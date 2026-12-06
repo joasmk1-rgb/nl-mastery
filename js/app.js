@@ -5724,7 +5724,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                                 <span class="conj-grid-pronom" style="flex:1 1 45%;">${rpEscapeHtml(m.frq.fr)}</span>
                                 <span class="conj-form">${rpEscapeHtml(m.frq.fullAnswer)}</span>${speakBtnHtml(m.frq.fullAnswer)}
                             </div>`).join('')}` : '<p style="color:var(--success);">Aucune erreur, bravo ! 🎉</p>'}
-                        ${nextStepHtml({ kind: 'conj', silent: !!run.sleep, intro: listenOnly ? '' : ok + ' sur ' + done + ' du premier coup.',
+                        ${nextStepHtml({ kind: 'conj', silent: !!run.sleep || typeof timed !== 'function', intro: listenOnly ? '' : ok + ' sur ' + done + ' du premier coup.',
                             again: { label: '🔁 Recommencer', say: 'on recommence', run: () => conjHfRestart() },
                             back: { label: '⚙️ Réglages', run: () => conjHfExit && conjHfExit() } })}
                     </div>`;
@@ -6172,7 +6172,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                 <div class="conj-card">
                     <div class="conj-verb-title">${st.deadline ? '⏱ Temps écoulé · ' : ''}Résultat : ${st.score}/${st.deadline ? st.index : st.questions.length}</div>
                     ${missedHtml}
-                    ${nextStepHtml({ kind: 'conj', intro: `${st.score} sur ${st.deadline ? st.index : st.questions.length}.`,
+                    ${nextStepHtml({ kind: 'conj', silent: !st.deadline, intro: `${st.score} sur ${st.deadline ? st.index : st.questions.length}.`,
                         again: { label: '🔁 Nouvelle série', say: 'une nouvelle série', run: () => conjTrainingLaunch() },
                         recos: [{ id: 'conjlisten', label: '🎧 Écoute en continu', say: 'les écouter en continu', keys: /ecout/, run: () => { showConjugaison(); conjListenOpen(); } }],
                         back: { label: '⚙️ Réglages', run: () => startConjTrainingSession() } })}
@@ -13033,7 +13033,8 @@ Juge d'abord le FOND (décisions, qui fait quoi, pour quand, clair et profession
         // recommandations liées à ce qu'on vient de faire (ctx.recos) complétées par les conseils
         // généraux (nextStepGlobalRecos : routine du jour, faute du tuteur, mots à revoir, formes
         // ratées, fondations ou parcours), ← retour éventuel, 🏠 J'arrête. Le tuteur pose la question
-        // à voix haute (sauf ctx.silent, ex. 😴) ; réponse au micro en français (🎤, tout seul en mains
+        // à voix haute en FIN DE SÉANCE seulement (Joas, même jour) : après une simple série
+        // (entraînements de l'écran du tuteur, conjugaison sans minuteur) ou en 😴, ctx.silent ; réponse au micro en français (🎤, tout seul en mains
         // libres) reconnue sans Gemini (nextStepMatch : « encore », « le deuxième », « j'arrête », mots
         // des boutons…), sinon confiée au compagnon vocal (buddySubmit), qui connaît toutes les activités.
         const NEXT_STEP_REG = new Map(); // jeton → { opts, ctx, said, done }
@@ -13181,8 +13182,9 @@ Juge d'abord le FOND (décisions, qui fait quoi, pour quand, clair et profession
             r.atEnd = true;
             r.answerLang = 'fr';
             try {
-                if (!ctx.silent) await routineSay(r, nextStepQuestion(ctx, opts));
-                if (routineActive(r) && micAuto() && window.SpeechRecognition && !r.rec) routineMic('fr', true);
+                if (ctx.silent) routineBubble('prof guide-voice', `<div>${rpEscapeHtml(nextStepQuestion(ctx, opts))}</div>`);
+                else await routineSay(r, nextStepQuestion(ctx, opts));
+                if (!ctx.silent && routineActive(r) && micAuto() && window.SpeechRecognition && !r.rec) routineMic('fr', true);
                 while (routineActive(r)) {
                     const v = await routineWait(r, opts.map((o, i) => ['ns' + i, o.label, o.cls]));
                     if (!routineActive(r) || v === 'quit') return null;
@@ -18004,6 +18006,7 @@ Réponds UNIQUEMENT en JSON : {"questions": [{"verdict": "juste|partiel|faux", "
             // 🧭 Et maintenant ? : encore, recommandations, retour ou j'arrête (aussi à la voix).
             const o = await nextStepRoutine(r, {
                 kind: 'drill:' + r.drill,
+                silent: res !== 'empty', // Joas : la voix seulement en fin de séance, pas après chaque série
                 again: res === 'empty' ? null : r.drill === 'dire' ? { label: '💭 Autre chose', say: 'autre chose à dire' }
                     : r.drill === 'deuxtemps' ? { label: '🔁 La refaire encore', say: 'la refaire encore' } : { label: '🔁 Encore une série', say: 'encore une série' },
                 recos: routineDrillRecos(r),
