@@ -4549,7 +4549,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
         // la liste jusqu'à la fin du minuteur. 😴 : écoute seule, voix plus lente, volume qui baisse
         // dans les 2 dernières minutes, arrêt automatique ; l'écran reste allumé pendant la lecture
         // (sinon le téléphone coupe la voix), puis il est libéré.
-        const AUDIO_DURATIONS = [0, 5, 10, 15, 30];
+        const AUDIO_DURATIONS = [0, 5, 10, 15, 30, 45, 60];
         function audioTimerSettings() {
             if (!state.settings) state.settings = {};
             const s = state.settings.audioTimer || {};
@@ -4569,7 +4569,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             const sleepOk = !(opts && opts.noSleep);
             const chip = (active, onclick, label) => `<button type="button" class="conj-filter-chip${active ? ' active' : ''}" onclick="${onclick}">${label}</button>`;
             return `<div class="conj-audio-label">Durée</div>
-                <div class="conj-audio-chips">${AUDIO_DURATIONS.map(m => chip(s.minutes === m, `audioTimerSet('minutes', ${m}, '${rerender}')`, m ? m + ' min' : zero)).join('')}</div>
+                <div class="conj-audio-chips">${AUDIO_DURATIONS.map(m => chip(s.minutes === m, `audioTimerSet('minutes', ${m}, '${rerender}')`, m ? (m === 60 ? '1 h' : m + ' min') : zero)).join('')}</div>
                 ${sleepOk ? `<div class="conj-audio-chips">${chip(s.sleep, `audioTimerSet('sleep', 0, '${rerender}')`, "😴 Pour m'endormir")}</div>` : ''}
                 ${s.sleep && sleepOk ? '<p class="conj-audio-hint">Écoute seule, voix plus lente, le volume baisse doucement à la fin, puis tout s\'arrête et l\'écran peut s\'éteindre. Baisse la luminosité ; ne verrouille pas l\'écran pendant la lecture, sinon le téléphone coupe la voix.</p>' : (s.minutes ? '<p class="conj-audio-hint">La liste recommence jusqu\'à la fin du minuteur.</p>' : '')}`;
         }
@@ -5630,7 +5630,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                 if (!el) return;
                 const asked = dir === 'fr2nl' ? q.frq.fr : q.frq.fullAnswer;
                 const expected = dir === 'fr2nl' ? q.frq.fullAnswer : q.frq.fr;
-                el.innerHTML = `<div class="conj-audio-verb"><span>${idx + 1} / ${list.length} · ${rpEscapeHtml(q.verb.infinitief)} · ${CONJ_TENSE_NAMES[q.tense]}</span></div>` +
+                el.innerHTML = `<div class="conj-audio-verb"><span>${idx + 1}${typeof timed === 'function' ? '' : ' / ' + list.length} · ${rpEscapeHtml(q.verb.infinitief)} · ${CONJ_TENSE_NAMES[q.tense]}</span></div>` +
                     `<div class="${dir === 'fr2nl' ? 'conj-audio-fr' : 'conj-audio-nl'}">${rpEscapeHtml(asked)}</div>` +
                     `<div class="${dir === 'fr2nl' ? 'conj-audio-nl' : 'conj-audio-fr'}">${reveal ? rpEscapeHtml(expected) : '…'}</div>` +
                     (status ? `<div class="conj-audio-status ${status.cls || ''}">${status.html}</div>` : '');
@@ -5643,9 +5643,19 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                 const targets = dir === 'fr2nl' ? [q.frq.fullAnswer, q.answer] : [q.frq.fr];
                 return heard.some(h => targets.some(t => rpSpeechMatch(h, t)));
             };
+            const keyOf = q => q.verb.infinitief + '|' + q.tense + '|' + q.pronomKey;
             for (let idx = 0; idx < list.length && !run.stop; idx++) {
+                // Session minutée : encore des questions tant qu'il reste du temps, d'abord des formes
+                // pas encore passées dans cette séance (toutes passées : on recommence le tirage).
+                if (typeof timed === 'function' && idx >= list.length - 2 && (!run.deadline || Date.now() < run.deadline)) {
+                    const seen = new Set(list.map(keyOf));
+                    const draw = () => timed().filter(q => (q.frq = q.frq || conjFrQuestion(q.verb, q.tense, q.pronomKey, q.answer, true)));
+                    let more = draw().filter(q => !seen.has(keyOf(q)));
+                    if (!more.length) more = draw();
+                    list.push(...more);
+                }
                 const q = list[idx];
-                const formKey = q.verb.infinitief + '|' + q.tense + '|' + q.pronomKey;
+                const formKey = keyOf(q);
                 if (run.known.has(formKey)) continue;
                 run.curForm = { key: formKey, inf: q.verb.infinitief, tense: q.tense, pk: q.pronomKey, label: q.frq.fullAnswer };
                 run.skip = false;
@@ -6047,9 +6057,10 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             const minutes = audioTimerSettings().minutes;
             let questions = pickConjTrainingQuestions(conjTrainingConfig());
             if (!questions.length) return;
-            if (minutes && conjTrainingConfig().handsfree) for (let k = 0; k < 6; k++) questions = questions.concat(pickConjTrainingQuestions(conjTrainingConfig()));
             if (conjTrainingConfig().handsfree) {
-                conjHandsfreeRun(questions, conjTrainingConfig().hfDir === 'nl2fr' ? 'nl2fr' : 'fr2nl', 'conj-training-content', 'conj-training-view', () => renderConjTrainingSetup(), !!conjTrainingConfig().hfListen, !!minutes);
+                // Minuteur : les questions sont reprises au fil de l'eau jusqu'à la fin du temps
+                // (avant le 6 décembre 2026, plafond caché de 7 × 20 = 140 formes).
+                conjHandsfreeRun(questions, conjTrainingConfig().hfDir === 'nl2fr' ? 'nl2fr' : 'fr2nl', 'conj-training-content', 'conj-training-view', () => renderConjTrainingSetup(), !!conjTrainingConfig().hfListen, minutes ? () => pickConjTrainingQuestions(conjTrainingConfig()) : false);
                 return;
             }
             questions.forEach(q => { q.frq = conjFrQuestion(q.verb, q.tense, q.pronomKey, q.answer); });
