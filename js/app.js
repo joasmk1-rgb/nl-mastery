@@ -5252,6 +5252,21 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
         function sceneMode() { return (state.settings && state.settings.sceneMode) || 'nl_fr'; }
         function sceneRate() { return (state.settings && state.settings.sceneRate) || 0.95; }
         function sceneSet(key, value) { state.settings[key] = value; save(); sceneRenderChips(); }
+        // 🧱 Par gros morceaux (Joas, 6 décembre 2026) : en mode bilingue, plusieurs répliques à la
+        // suite dans une langue, puis les mêmes dans l'autre, au lieu d'alterner à chaque réplique.
+        function sceneBlocksOn() { return !!(state.settings && state.settings.sceneBlocks); }
+        // Morceaux = répliques regroupées jusqu'à ~40 mots ou 4 répliques, coupées aux titres.
+        function sceneChunks(lines) {
+            const out = [];
+            let cur = null, words = 0;
+            lines.forEach((l, i) => {
+                if (l.qui === 'titre') { cur = null; out.push([i]); return; }
+                if (!cur || words >= 40 || cur.length >= 4) { cur = []; words = 0; out.push(cur); }
+                cur.push(i);
+                words += String(l.nl || '').split(/\s+/).length;
+            });
+            return out;
+        }
 
         function sceneRenderChips() {
             const el = document.getElementById('scene-chips');
@@ -5268,7 +5283,11 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                     ${chip(r === 0.95, "sceneSet('sceneRate',0.95)", 'Normal')}
                     ${chip(r === 1.15, "sceneSet('sceneRate',1.15)", '🐇 Rapide')}
                     ${chip(r === 1.35, "sceneSet('sceneRate',1.35)", '⚡ Très rapide')}
-                </div>`;
+                </div>
+                ${m !== 'nl' ? `<div class="conj-audio-chips">
+                    ${chip(!sceneBlocksOn(), "sceneSet('sceneBlocks',false)", 'Réplique par réplique')}
+                    ${chip(sceneBlocksOn(), "sceneSet('sceneBlocks',true)", '🧱 Par gros morceaux')}
+                </div>` : ''}`;
         }
 
         // Voix d'un personnage de scène : A et B = les deux voix de l'appareil, C et D (réunions à
@@ -5296,10 +5315,11 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                     <button type="button" class="btn btn-gray" onclick="conjAudioStop()">⏹</button>
                 </div>
                 ${scene.regen ? `<button type="button" class="report-link" onclick="sceneCurrent.regen()">🔄 Générer une autre scène</button>` : ''}
+                ${scene.extraHtml || ''}
                 <div id="scene-lines">${scene.lines.map((l, i) => l.qui === 'titre'
                     ? `<div class="scene-title" id="scene-line-${i}">${rpEscapeHtml(l.nl)}</div>`
                     : `<div class="scene-line scene-${l.qui}" id="scene-line-${i}" onclick="scenePlay(${i})">
-                        <div class="scene-who">${rpEscapeHtml(roles[l.qui] || l.qui)}</div>
+                        <div class="scene-who">${rpEscapeHtml(l.who || roles[l.qui] || l.qui)}</div>
                         <div class="scene-nl">${rpEscapeHtml(l.nl)}</div>
                         <div class="scene-fr">${rpEscapeHtml(l.fr || '')}</div>
                     </div>`).join('')}</div>
@@ -5320,20 +5340,40 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             const run = { stop: false, paused: false, skip: false, wakeLock: null, viewId: 'scene-view' };
             conjAudioRun = run;
             try { if (navigator.wakeLock) run.wakeLock = await navigator.wakeLock.request('screen'); } catch (e) { /* pas grave */ }
-            for (let i = from || 0; i < sc.lines.length && !run.stop; i++) {
-                const l = sc.lines[i];
-                run.skip = false;
+            const hl = i => {
                 const el = document.getElementById('scene-line-' + i);
                 document.querySelectorAll('#scene-lines .active').forEach(x => x.classList.remove('active'));
                 if (el) { el.classList.add('active'); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+            };
+            // Réplique par réplique, ou par gros morceaux (plusieurs répliques dans une langue, puis l'autre).
+            const blocks = sceneBlocksOn() && sceneMode() !== 'nl' ? sceneChunks(sc.lines) : sc.lines.map((l, i) => [i]);
+            const first = Math.max(0, blocks.findIndex(b => b.includes(from || 0)));
+            for (let b = first; b < blocks.length && !run.stop; b++) {
+                const idx = blocks[b].filter(i => i >= (from || 0));
+                run.skip = false;
                 const rate = sceneRate(), mode = sceneMode();
-                if (l.qui === 'titre') { await conjAudioWait(600); continue; }
-                const voice = sceneVoiceOpt(l.qui);
                 // Pauses raccourcies quand la lecture va plus vite.
                 const gap = ms => conjAudioWait(Math.round(ms * Math.min(1, 0.95 / rate)));
-                if (mode === 'fr_nl' && l.fr) { await conjAudioSay(l.fr, 'fr', rate); await gap(250); }
-                await conjAudioSay(l.nl, 'nl', rate, voice);
-                if (mode === 'nl_fr' && l.fr) { await gap(250); await conjAudioSay(l.fr, 'fr', rate); }
+                const t = sc.lines[idx[0]];
+                if (!t) continue;
+                if (t.qui === 'titre') { hl(idx[0]); if (t.say) await conjAudioSay(t.say, 'fr', rate); await conjAudioWait(600); continue; }
+                const sayFr = async () => {
+                    for (const i of idx) {
+                        if (run.stop || run.skip) return;
+                        if (!sc.lines[i].fr) continue;
+                        hl(i);
+                        await conjAudioSay(sc.lines[i].fr, 'fr', rate);
+                        if (idx.length > 1) await gap(200);
+                    }
+                };
+                if (mode === 'fr_nl') { await sayFr(); await gap(idx.length > 1 ? 500 : 250); }
+                for (const i of idx) {
+                    if (run.stop || run.skip) break;
+                    hl(i);
+                    await conjAudioSay(sc.lines[i].nl, 'nl', rate, sceneVoiceOpt(sc.lines[i].qui));
+                    if (idx.length > 1) await gap(300);
+                }
+                if (mode === 'nl_fr') { await gap(idx.length > 1 ? 500 : 250); await sayFr(); }
                 await gap(500);
             }
             if (conjAudioRun === run) {
@@ -9365,7 +9405,7 @@ Reste bref et concret, évite les corrections interminables. Ne remets jamais en
         // Bouton retour de la liste de scénarios : revient au choix de catégorie du groupe, ou à
         // Pratiquer quand le groupe n'a qu'une entrée (sinon on retomberait sur une carte unique).
         function rpBackFromScenarioList() {
-            if (rpCurrentCategory === '__lib:travail' || rpCurrentCategory === '__meet') rpShowJobHome();
+            if (['__lib:travail', '__meet', '__wrk', '__wrkmail'].includes(rpCurrentCategory)) rpShowJobHome();
             else rpShowCategoryPicker();
         }
 
@@ -9422,6 +9462,10 @@ Reste bref et concret, évite les corrections interminables. Ne remets jamais en
                 rpShowCaseHome();
             } else if (rpCurrentCategory === '__meet') {
                 meetShowHome();
+            } else if (rpCurrentCategory === '__wrk') {
+                wrkShowHome();
+            } else if (rpCurrentCategory === '__wrkmail') {
+                wrkMailsHome();
             } else if (rpCurrentCategory && rpCurrentCategory.startsWith('__mod:')) {
                 showModuleRp(rpCurrentCategory.slice(6));
             } else if (rpCurrentCategory && rpCurrentCategory.startsWith('__lib:')) {
@@ -11848,6 +11892,9 @@ Réponds UNIQUEMENT en JSON : {"correct": true, "explication_fr": "une phrase co
                 <details class="rp-more" style="width:100%; max-width:520px;"><summary>Changer de métier</summary>
                     <div class="conj-filter-chips-row">${metiers.map(m => chip(m === rpJobMetier, `rpJobSetMetier('${m}')`, RP_JOB_METIERS[m] || rpEscapeHtml(m))).join('')}</div>
                 </details>
+                ${studyLangCode() === 'nl' && rpJobMetier === 'admin_productie' ? `<div class="rp-group-title">📼 Au boulot, en vrai</div>
+                <button class="rp-scenario-btn" onclick="wrkShowHome()">📼 Briefings, consignes, missions <small>(à écouter au débit réel et à traduire)</small></button>
+                <button class="rp-scenario-btn" onclick="wrkMailsHome()">✉️ Mails de travail <small>(écouter, traduire, répondre)</small></button>` : ''}
                 ${studyLangCode() === 'nl' ? `<div class="rp-group-title">🧑‍🏫 Ma formation</div>
                 <button class="rp-scenario-btn" onclick="formationOpen()">🧑‍🏫 Mon inwerkperiode${state.formation && state.formation.pos ? ` <small>(moment ${Math.min(state.formation.pos + 1, formationAllMoments().length)} / ${formationAllMoments().length})</small>` : ''}</button>
                 <button class="rp-scenario-btn" onclick="showNumbers(true)">🔢 Les nombres au travail <small>(numéros d'article, quantités, prix, téléphones)</small></button>` : ''}
@@ -12948,6 +12995,319 @@ Juge d'abord le FOND (décisions, qui fait quoi, pour quand, clair et profession
                 ${arr(r.fautes).length ? `<div class="rp-iv-label">La langue</div>${arr(r.fautes).map(f => `<div class="rp-debrief-item"><div>« ${esc(f.phrase || '')} »</div><div class="rp-debrief-sub">${esc(f.probleme || '')}</div><div class="rp-iv-reference">→ ${esc(f.correct || '')}</div></div>`).join('')}` : ''}
                 ${r.version_corrigee_nl ? `<div class="rp-iv-label">✨ Ton texte corrigé</div><div class="rp-iv-reference" style="text-align:left;">${para(r.version_corrigee_nl)}</div>` : ''}
                 ${r.modele_nl ? `<details><summary>💬 Un modèle</summary><div style="text-align:left;">${para(r.modele_nl)}</div></details>` : ''}`;
+        }
+
+        // ===== 📼 Au boulot, en vrai (Joas, 6 décembre 2026) =====
+        // « Les modes où j'entends des conversations réelles de travail (briefings, ordres donnés aux
+        // équipes, missions) ne sont pas assez fournis » ; « des gros morceaux qui passent en néerlandais
+        // puis en français et vice versa » ; « des messages courants par mail ». Contenu figé, lu SANS
+        // Gemini : data/roleplay/work_audio.json = 17 longues scènes reconstruites à partir de ses notes et
+        // enregistrements de poste (noms de personnes, de sites et d'entreprise changés) et 41 mails de
+        // travail courts du même contexte (demander, je vérifie, débloquer, reports, reçus avec une réponse
+        // modèle). On écoute (lecteur des scènes, réplique par réplique ou par gros morceaux), on traduit
+        // une scène réplique par réplique ou les mails, dans les deux sens (drills morceaux / mails de
+        // l'écran du tuteur), on répond à un mail reçu (jugé par Gemini). Entrées : Mon travail du métier
+        // admin_productie, Écouter, la radio du mode voiture. Stats : state.workAudio { pos, q }.
+        let wrkData = null;
+        async function wrkLoad() {
+            if (wrkData) return wrkData;
+            const d = await fetch('data/roleplay/work_audio.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+            wrkData = { scenes: d.scenes || [], mails: d.mails || [], cats: d.categories_mails || {} };
+            return wrkData;
+        }
+        function wrkVisible() { return studyLangCode() === 'nl' && metierVisible('admin_productie'); }
+        function wrkStats() {
+            if (!state.workAudio) state.workAudio = {};
+            if (!state.workAudio.pos) state.workAudio.pos = {};
+            if (!state.workAudio.q) state.workAudio.q = {};
+            return state.workAudio;
+        }
+        function wrkDir() { return (state.settings && state.settings.wrkDir) === 'nl2fr' ? 'nl2fr' : 'fr2nl'; }
+        function wrkSetDir(d) { state.settings.wrkDir = d; save(); wrkShowHome(); }
+        const wrkBack = () => { showRoleplay('travail'); wrkShowHome(); };
+        const wrkMailBack = () => { showRoleplay('travail'); wrkMailsHome(); };
+        function wrkShowList(html) {
+            rpHideInterviewer();
+            rpJobHideDebrief();
+            document.getElementById('rp-scenario-list').innerHTML = html;
+            document.getElementById('rp-step-category').style.display = 'none';
+            document.getElementById('rp-step-scenario').style.display = '';
+            document.getElementById('rp-step-chat').style.display = 'none';
+        }
+
+        async function wrkShowHome() {
+            rpCurrentCategory = '__wrk';
+            const d = await wrkLoad();
+            const chip = (k, label) => `<button type="button" class="conj-filter-chip${wrkDir() === k ? ' active' : ''}" onclick="wrkSetDir('${k}')">${label}</button>`;
+            wrkShowList(`
+                <div class="rp-group-title">📼 Au boulot, en vrai</div>
+                <p class="rp-real-hint">Tes journées de travail : briefings, consignes à l'équipe, missions, coups de fil. 👂 pour écouter (débit réel : 🐇 ou ⚡ ; « 🧱 Par gros morceaux » pour entendre plusieurs répliques en néerlandais puis en français). 🧱 pour traduire la scène réplique par réplique.</p>
+                <div class="conj-filter-chips-row" style="width:100%; max-width:520px;">🧱 Traduire : ${chip('fr2nl', '🇫🇷 → 🇳🇱')}${chip('nl2fr', '🇳🇱 → 🇫🇷')}</div>
+                <button class="rp-scenario-btn" onclick="wrkListenAll()">▶️ Tout écouter à la suite <small>(${d.scenes.length} scènes)</small></button>
+                ${d.scenes.map((s, i) => `<div class="rp-scenario-row"><button class="rp-scenario-btn" onclick="wrkListen(${i})">👂 ${rpEscapeHtml(s.titre)}</button><button type="button" class="rp-prep-btn" onclick="wrkTrain(${i})" title="Traduire réplique par réplique">🧱</button></div>`).join('')}
+                <div class="rp-group-title">✉️ Mails de travail</div>
+                <button class="rp-scenario-btn" onclick="wrkMailsHome()">✉️ ${d.mails.length} mails courts : écouter, traduire, répondre</button>`);
+        }
+
+        // Scène seule, ou toutes à la suite (titre de chaque scène dit en français).
+        async function wrkListen(i, backFn) {
+            const d = await wrkLoad();
+            const s = d.scenes[i];
+            if (!s) return;
+            sceneOpen({ title: '📼 ' + s.titre, subtitle: s.contexte, lines: s.lignes, roles: s.roles, back: backFn || wrkBack,
+                extraHtml: `<button type="button" class="report-link" onclick="wrkTrain(${i})">🧱 Traduire cette scène réplique par réplique</button>` });
+        }
+        async function wrkListenAll(backFn) {
+            const d = await wrkLoad();
+            const lines = d.scenes.flatMap(s => [{ qui: 'titre', nl: '📼 ' + s.titre, say: s.titre }]
+                .concat(s.lignes.map(l => Object.assign({}, l, { who: s.roles[l.qui] || l.qui }))));
+            sceneOpen({ title: '📼 Au boulot, en vrai', subtitle: 'Toutes les scènes à la suite, comme une longue journée de travail.', lines, roles: {}, back: backFn || wrkBack });
+        }
+        async function wrkTrain(i) {
+            const d = await wrkLoad();
+            const s = d.scenes[i];
+            if (!s) return;
+            conjAudioStop();
+            const dir = wrkDir();
+            routineDrill('morceaux', wrkBack, { label: s.titre + (dir === 'nl2fr' ? ' · 🇳🇱 → 🇫🇷' : ' · 🇫🇷 → 🇳🇱'), scene: i, dir });
+        }
+
+        // Début de la phrase attendue, en indice (sans la formule de salutation d'un mail).
+        function wrkHint(t) {
+            const lines = String(t).split('\n');
+            if (lines.length > 1 && /^(dag|hoi|hallo|beste)\b/i.test(lines[0])) lines.shift();
+            const w = lines.join(' ').split(/\s+/).filter(Boolean);
+            return w.slice(0, 4).join(' ') + (w.length > 4 ? ' …' : '');
+        }
+        // Lecture de la question : français, ou néerlandais au débit choisi pour les scènes.
+        function wrkSay(text, lang, voice) {
+            return lang === 'fr' ? conjAudioSpeak(text, 'fr', 1.05) : conjAudioSpeak(text, 'nl', sceneRate(), voice);
+        }
+        function wrkRecord(id, ok) {
+            const q = wrkStats().q;
+            const s = q[id] || { ok: 0, ko: 0, last: 0 };
+            if (ok) s.ok++; else s.ko++;
+            s.last = Date.now();
+            q[id] = s;
+            save();
+        }
+
+        // Compréhension NL → FR jugée sur le sens (Gemini) ; null = pas de jugement possible.
+        async function wrkJudgeFr(nl, fr, given) {
+            if (normalize(given) === normalize(fr)) return { ok: true };
+            if (!GeminiService.isAvailable()) return { ok: null };
+            try {
+                const a = rpHelpParseJson(await GeminiService.generate(`Exercice de compréhension pour un apprenant francophone de ${studyLang().variante} (niveau ${liveLevel()}) qui travaille dans une usine en Flandre.
+Texte néerlandais : « ${nl} »
+Sens en français : « ${fr} »
+Ce qu'il a compris, dit en français (peut-être dicté : ignore ponctuation et erreurs de transcription) : « ${given} »
+Juge sur le SENS : a-t-il compris l'essentiel (qui, quoi, quand, combien, ce qui est demandé) ? Il peut résumer ou dire autrement ; un détail secondaire oublié n'est pas grave.
+- "compris" : true ou false.
+- "manque_fr" : une phrase courte sur ce qu'il a mal compris ou oublié d'important (vide s'il a tout compris).
+- "mot_cle" : le mot ou la tournure néerlandaise qui l'a sans doute trompé, avec son sens, par exemple « ten vroegste = au plus tôt » (vide sinon).
+Réponds UNIQUEMENT en JSON : {"compris": true, "manque_fr": "", "mot_cle": ""}`));
+                if (!a || typeof a.compris !== 'boolean') return { ok: null };
+                return { ok: a.compris, manque: String(a.manque_fr || ''), mot: String(a.mot_cle || '') };
+            } catch (e) { return { ok: null }; }
+        }
+
+        // Une question de traduction, dans un sens ou dans l'autre. q = { label, src, tgt, dir, voice, srcHtml }
+        // Renvoie null (quitté), '__stop', '__passive', ou { ok, none } (none = pas jugé).
+        async function wrkAsk(r, q) {
+            const fr2nl = q.dir === 'fr2nl';
+            const say = () => wrkSay(q.src, fr2nl ? 'fr' : 'nl', q.voice);
+            const srcHtml = q.srcHtml || (fr2nl ? `<div class="chunk-q-fr wrk-text">${rpEscapeHtml(q.src)}</div>`
+                : `<div class="chunk-q-nl wrk-text"><b>${rpEscapeHtml(q.src)}</b> ${speakBtnHtml(q.src)}</div>`);
+            if (routinePassive()) {
+                const v = await routineAskAnswer(r, `<div class="routine-q"><small>${q.label}</small>${srcHtml}</div>`, say, null);
+                if (v === null || v === '__stop') return v;
+                routineBubble('info', `<div class="routine-fb">🎧 <span class="wrk-text">${rpEscapeHtml(q.tgt)}</span> ${fr2nl ? speakBtnHtml(q.tgt) : ''}</div>`);
+                if (routineActive(r)) await wrkSay(q.tgt, fr2nl ? 'nl' : 'fr', q.voice);
+                return '__passive';
+            }
+            if (fr2nl) {
+                const res = await routineTranslateQ(r, { kind: 'phrase', label: q.label, fr: q.src, ex: q.tgt, target: q.tgt, before: '', after: '', gapFr: '', gapMark: '',
+                    hintHtml: `<div class="chunk-q-nl">${rpEscapeHtml(wrkHint(q.tgt))}</div>` });
+                if (res && typeof res === 'object') usedWordsRecord(q.tgt);
+                return res;
+            }
+            const given = await routineAskAnswer(r, `<div class="routine-q"><small>${q.label} · dis en français ce que tu as compris</small>${srcHtml}</div>`, say, null, { lang: 'fr' });
+            if (given === null || given === '__stop' || given === '__passive') return given;
+            let j = { ok: false };
+            if (given) {
+                const wait = routineBubble('info', '<span class="report-meta">🤔</span>');
+                j = await wrkJudgeFr(q.src, q.tgt, given);
+                if (wait) wait.remove();
+            }
+            if (!routineActive(r)) return null;
+            if (j.ok !== null) answerFx(!!j.ok);
+            routineBubble('info', `<div class="routine-fb ${j.ok === null ? '' : j.ok ? 'ok' : 'ko'}">${j.ok === null ? '📖 Voici le sens' : j.ok ? '✅ Bien compris' : given ? '❌ Pas tout à fait' : '🤷'}
+                ${j.manque ? `<div class="report-meta">${rpEscapeHtml(j.manque)}</div>` : ''}
+                ${j.mot ? `<div class="report-meta">🔑 ${rpEscapeHtml(j.mot)}</div>` : ''}
+                <div class="report-meta">💬 <span class="wrk-text">${rpEscapeHtml(q.tgt)}</span></div></div>`);
+            if (j.ok !== true && routineActive(r)) await conjAudioSpeak(q.tgt, 'fr', 1.05);
+            return { ok: !!j.ok, none: j.ok === null };
+        }
+
+        // 🧱 Une scène réplique par réplique, 8 par série, en reprenant où il s'était arrêté.
+        async function wrkDrillLines(r) {
+            const d = await wrkLoad();
+            const s = d.scenes[r.train && r.train.scene];
+            if (!s) return 'empty';
+            const dir = r.train.dir === 'nl2fr' ? 'nl2fr' : 'fr2nl';
+            const st = wrkStats();
+            const key = s.id + '|' + dir;
+            const idx = s.lignes.map((l, i) => i).filter(i => String(s.lignes[i].nl).split(/\s+/).length >= 5 && s.lignes[i].fr);
+            if (!idx.length) return 'empty';
+            const start = (st.pos[key] || 0) % idx.length;
+            const take = idx.slice(start, start + 8);
+            let score = 0, asked = 0;
+            for (let k = 0; k < take.length; k++) {
+                if (!routineActive(r)) return false;
+                const l = s.lignes[take[k]];
+                const prev = take[k] > 0 ? s.lignes[take[k] - 1] : null;
+                const who = s.roles[l.qui] || '';
+                const ctx = prev && k === 0 ? `<div class="report-meta">Juste avant, ${rpEscapeHtml(s.roles[prev.qui] || '')} : ${rpEscapeHtml(dir === 'fr2nl' ? prev.fr : prev.nl)}</div>` : '';
+                const src = dir === 'fr2nl' ? l.fr : l.nl;
+                r.ctx = `${dir === 'fr2nl' ? 'dire en néerlandais' : 'comprendre'} la réplique « ${src} » (scène « ${s.titre} », modèle : « ${l.nl} »)`;
+                const res = await wrkAsk(r, { label: `${take[k] + 1}/${s.lignes.length} · 🗣️ ${rpEscapeHtml(who)}`, src, tgt: dir === 'fr2nl' ? l.nl : l.fr, dir, voice: sceneVoiceOpt(l.qui),
+                    srcHtml: ctx + (dir === 'fr2nl' ? `<div class="chunk-q-fr">${rpEscapeHtml(src)}</div>` : `<div class="chunk-q-nl"><b>${rpEscapeHtml(src)}</b> ${speakBtnHtml(src)}</div>`) });
+                if (res === null) return false;
+                if (res === '__stop') break;
+                st.pos[key] = (st.pos[key] || 0) + 1;
+                if (res !== '__passive') {
+                    if (!res.none) { asked++; if (res.ok) score++; }
+                    wrkRecord(key + '|' + take[k], res.ok);
+                } else save();
+            }
+            r.ctx = null;
+            if (!routineActive(r)) return false;
+            const end = start + take.length >= idx.length;
+            if (asked) await routineSay(r, `${score} sur ${asked}. ${end ? 'Tu es arrivé à la fin de la scène : la prochaine série la reprend du début.' : 'La prochaine série continue la scène.'}`);
+            else if (end) await routineSay(r, 'Fin de la scène. La prochaine série la reprend du début.');
+            return true;
+        }
+
+        // ----- ✉️ Mails de travail -----
+        const WRK_MAIL_MODES = {
+            fr2nl: { label: '✍️ Écrire en néerlandais', desc: 'le mail en français, tu le dis ou l’écris en néerlandais' },
+            nl2fr: { label: '👂 Comprendre', desc: 'le mail en néerlandais, tu dis en français ce qu’il demande' },
+            repondre: { label: '↩️ Répondre à un mail reçu', desc: 'un collègue t’écrit, tu lui réponds' }
+        };
+        async function wrkMailsHome() {
+            rpCurrentCategory = '__wrkmail';
+            const d = await wrkLoad();
+            const nRep = d.mails.filter(m => m.reponse_nl).length;
+            wrkShowList(`
+                <div class="rp-group-title">✉️ Mails de travail</div>
+                <p class="rp-real-hint">Des mails courts comme ceux de ton poste : demander quand ou comment, dire que tu vérifies, débloquer un article, prévenir d'un report, répondre à un collègue.</p>
+                <button class="rp-scenario-btn" onclick="wrkMailsListen()">🎧 Écouter et lire les ${d.mails.length} mails</button>
+                ${Object.entries(WRK_MAIL_MODES).map(([k, m]) => `<button class="rp-scenario-btn" onclick="wrkMailsTrain('${k}')">${m.label} <small>(${k === 'repondre' ? nRep + ' mails de collègues' : m.desc})</small></button>`).join('')}
+                <button class="rp-scenario-btn" onclick="wrkShowHome()">📼 Les scènes du boulot</button>`);
+        }
+        function wrkMailWho(x) { return x === 'jij' ? 'Toi' : x; }
+        function wrkMailHtml(m, text, subject) {
+            return `<div class="wrk-mail"><div class="wrk-mail-head"><b>${rpEscapeHtml(wrkMailWho(m.de))}</b> → ${rpEscapeHtml(wrkMailWho(m.a))}${m.cc ? ' · cc ' + rpEscapeHtml(m.cc) : ''}<br><small>${rpEscapeHtml(subject)}</small></div><div class="wrk-text">${rpEscapeHtml(text)}</div></div>`;
+        }
+        async function wrkMailsListen(backFn) {
+            const d = await wrkLoad();
+            const lines = [];
+            Object.keys(d.cats).forEach(c => {
+                const ms = d.mails.filter(m => m.cat === c);
+                if (!ms.length) return;
+                lines.push({ qui: 'titre', nl: d.cats[c] });
+                ms.forEach(m => {
+                    lines.push({ qui: 'titre', nl: '✉️ ' + m.sujet_nl, say: m.sujet_fr });
+                    lines.push({ qui: m.de === 'jij' ? 'B' : 'A', nl: m.nl, fr: m.fr, who: wrkMailWho(m.de) + ' → ' + wrkMailWho(m.a) + (m.cc ? ' (cc ' + m.cc + ')' : '') });
+                    if (m.reponse_nl) lines.push({ qui: 'B', nl: m.reponse_nl, fr: m.reponse_fr, who: 'Toi → ' + m.de + ' (ta réponse)' });
+                });
+            });
+            sceneOpen({ title: '✉️ Mails de travail', subtitle: 'Chaque mail en néerlandais, puis en français (ou l’inverse, ou néerlandais seul : réglage ci-dessous).', lines, roles: {}, back: backFn || wrkMailBack });
+        }
+        function wrkMailsTrain(mode) {
+            conjAudioStop();
+            routineDrill('mails', wrkMailBack, { label: WRK_MAIL_MODES[mode].label.replace(/^\S+\s/, ''), mode });
+        }
+        async function wrkJudgeReply(m, given) {
+            if (!GeminiService.isAvailable()) return { ok: null };
+            try {
+                const a = rpHelpParseJson(await GeminiService.generate(`Exercice : répondre à un mail de travail en ${studyLang().nom} (administration de production dans une usine en Flandre). Apprenant francophone, niveau ${liveLevel()}.
+Mail reçu de ${m.de} : « ${m.nl} »
+Sa réponse (peut-être dictée : ignore ponctuation, majuscules et erreurs de transcription évidentes) : « ${given} »
+Exemple de réponse possible : « ${m.reponse_nl} ». Ce n'est qu'UNE façon de répondre : ne juge jamais sur la ressemblance avec cet exemple.
+- "repond" : sa réponse répond vraiment au mail (elle traite ce qui est demandé ou signalé, sur un ton professionnel acceptable).
+- "juste" : c'est un ${studyLang().nom} correct et naturel pour un mail de travail (une petite faute de dictée ne compte pas).
+- "sa_version" : SA réponse corrigée, en gardant au maximum ses idées et ses mots ; ajoute une salutation et une formule de fin courtes si elles manquent.
+- "explication_fr" : une ou deux phrases en français : d'abord ce qui manque sur le fond, puis la faute principale (vide si tout va bien).
+- ${TUTOR_REGLE_FIELD} (seulement s'il y a une vraie faute, sinon vide)
+Réponds UNIQUEMENT en JSON : {"repond": true, "juste": true, "sa_version": "", "explication_fr": "", "regle": ""}`));
+                if (!a || typeof a.repond !== 'boolean') return { ok: null };
+                return { ok: a.repond && a.juste !== false, close: a.repond && a.juste !== false && !!a.explication_fr, version: String(a.sa_version || ''), explication: String(a.explication_fr || ''), regle: String(a.regle || '') };
+            } catch (e) { return { ok: null }; }
+        }
+        // Une série de 6 mails : jamais faits d'abord, puis ratés, puis les plus anciens.
+        async function wrkDrillMails(r) {
+            const d = await wrkLoad();
+            const mode = r.train && r.train.mode;
+            let pool;
+            if (mode === 'repondre') pool = d.mails.filter(m => m.reponse_nl).map(m => ({ id: m.id + '|rep', m }));
+            else if (mode === 'nl2fr') pool = d.mails.map(m => ({ id: m.id + '|nl2fr', m, nl: m.nl, fr: m.fr, sujet: m.sujet_nl }));
+            else pool = d.mails.flatMap(m => m.de === 'jij' ? [{ id: m.id + '|fr2nl', m, nl: m.nl, fr: m.fr, sujet: m.sujet_fr }]
+                : m.reponse_nl ? [{ id: m.id + '|fr2nl', m: Object.assign({}, m, { de: 'jij', a: m.de, cc: '' }), nl: m.reponse_nl, fr: m.reponse_fr, sujet: 'Re : ' + m.sujet_fr }] : []);
+            if (!pool.length) return 'empty';
+            const q = wrkStats().q;
+            const rank = x => { const s = q[x.id]; return !s ? 0 : (s.ko >= s.ok ? 1e13 : 2e13) + (s.last || 0); };
+            pool = pool.map(x => [rank(x) + Math.random() * 1e6, x]).sort((a, b) => a[0] - b[0]).map(x => x[1]).slice(0, 6);
+            let score = 0, asked = 0;
+            for (let k = 0; k < pool.length; k++) {
+                if (!routineActive(r)) return false;
+                const x = pool[k];
+                const label = `Mail ${k + 1}/${pool.length}`;
+                let res;
+                if (mode === 'repondre') {
+                    const m = x.m;
+                    r.ctx = `répondre au mail de ${m.de} : « ${m.nl} » (réponse possible : « ${m.reponse_nl} »)`;
+                    const html = `<div class="routine-q"><small>${label} · réponds-lui, à l'oral ou à l'écrit</small>${wrkMailHtml(m, m.nl, m.sujet_nl)}${speakBtnHtml(m.nl)}
+                        <button type="button" class="report-link" onclick="this.nextElementSibling.style.display = ''; this.remove();">🇫🇷 Le sens</button><div class="report-meta wrk-text" style="display:none;">${rpEscapeHtml(m.fr)}</div></div>`;
+                    const given = await routineAskAnswer(r, html, () => wrkSay(m.nl, 'nl'), null);
+                    if (given === null) return false;
+                    if (given === '__stop') break;
+                    if (given === '__passive') {
+                        routineBubble('info', `<div class="routine-fb">🎧 ${wrkMailHtml({ de: 'jij', a: m.de }, m.reponse_nl, 'Re : ' + m.sujet_nl)} ${speakBtnHtml(m.reponse_nl)}</div>`);
+                        if (routineActive(r)) await wrkSay(m.reponse_nl, 'nl', sceneVoiceOpt('B'));
+                        continue;
+                    }
+                    let j = { ok: false };
+                    if (given) {
+                        const wait = routineBubble('info', '<span class="report-meta">🤔</span>');
+                        j = await wrkJudgeReply(m, given);
+                        if (wait) wait.remove();
+                    }
+                    if (!routineActive(r)) return false;
+                    if (j.ok === null) {
+                        routineBubble('info', `<div class="routine-fb">📖 Une réponse possible :<div class="wrk-text"><b>${rpEscapeHtml(m.reponse_nl)}</b></div> ${speakBtnHtml(m.reponse_nl)}<div class="report-meta">Sans la clé Gemini, je ne peux pas juger ta réponse.</div></div>`);
+                        await conjAudioSpeak(m.reponse_nl, 'nl', 0.95);
+                        res = { ok: false, none: true };
+                    } else {
+                        await routineJudgeFeedback(r, { kind: 'phrase', ex: m.reponse_nl }, given, j, `<span class="wrk-text">${rpEscapeHtml(m.reponse_nl)}</span>`);
+                        res = { ok: !!j.ok };
+                        if (given) usedWordsRecord(j.version || given);
+                    }
+                } else {
+                    const fr2nl = mode !== 'nl2fr';
+                    r.ctx = `${fr2nl ? 'écrire en néerlandais' : 'comprendre'} le mail « ${fr2nl ? x.fr : x.nl} » (modèle : « ${x.nl} »)`;
+                    res = await wrkAsk(r, { label, src: fr2nl ? x.fr : x.nl, tgt: fr2nl ? x.nl : x.fr, dir: fr2nl ? 'fr2nl' : 'nl2fr',
+                        srcHtml: wrkMailHtml(x.m, fr2nl ? x.fr : x.nl, x.sujet) + (fr2nl ? '' : speakBtnHtml(x.nl)) });
+                    if (res === null) return false;
+                    if (res === '__stop') break;
+                    if (res === '__passive') continue;
+                }
+                if (!res.none) { asked++; if (res.ok) score++; }
+                wrkRecord(x.id, res.ok);
+            }
+            r.ctx = null;
+            if (routineActive(r) && asked) await routineSay(r, `${score} sur ${asked}. Les mails ratés reviendront en premier.`);
+            return routineActive(r) ? true : false;
         }
 
         // ===== Pratique ciblée (jeu de rôle piloté par une notion du curriculum) =====
@@ -16918,6 +17278,7 @@ Réponds UNIQUEMENT en JSON : {"reponse_fr": "", "exemple_nl": ""}`;
                 ${nl ? `<div class="section-title" style="margin-top:6px;">🎧 Des conversations à écouter</div>
                 <button class="btn btn-green" onclick="listenConvRandom()">🎲 Une conversation au hasard</button>
                 <div class="hub-grid" style="margin-top:12px;">
+                    ${wrkVisible() ? conv('boulot', '📼', 'Au boulot, en vrai', 'Briefings, consignes, mails') : ''}
                     ${conv('travail', '💼', 'Mon travail', 'Les situations de ton métier')}
                     ${conv('reunions', '🗓️', 'Réunions', 'À plusieurs : stock, IT, SAP')}
                     ${conv('inwerk', '🧑‍🏫', 'Mon inwerkperiode', 'Tes journées, moment par moment')}
@@ -16938,6 +17299,11 @@ Réponds UNIQUEMENT en JSON : {"reponse_fr": "", "exemple_nl": ""}`;
         // des dialogues des modules. Retour = l'écran d'avant (historique).
         const listenBackFn = () => history.back();
         async function listenConvItems(kind) {
+            if (kind === 'boulot') {
+                const d = await wrkLoad();
+                return { title: '📼 Au boulot, en vrai', items: [{ label: '▶️ Toutes les scènes à la suite', go: () => wrkListenAll(listenBackFn) }, { label: '✉️ Les mails de travail', go: () => wrkMailsListen(listenBackFn) }]
+                    .concat(d.scenes.map((s, i) => ({ label: s.titre, go: () => wrkListen(i, listenBackFn) }))) };
+            }
             if (kind === 'travail') {
                 await rpLoadJobData();
                 const metier = (state.settings && state.settings.jobMetier) || rpJobMetier;
@@ -16983,7 +17349,7 @@ Réponds UNIQUEMENT en JSON : {"reponse_fr": "", "exemple_nl": ""}`;
         }
         function listenConvGo(i) { const x = listenConvCurrent[i]; if (x) x.go(); }
         async function listenConvRandom() {
-            const kinds = ['travail', 'travail', 'reunions', 'quotidien', 'entretiens'];
+            const kinds = ['travail', 'travail', 'reunions', 'quotidien', 'entretiens'].concat(wrkVisible() ? ['boulot', 'boulot'] : []);
             const { items } = await listenConvItems(kinds[Math.floor(Math.random() * kinds.length)]);
             if (items.length) items[Math.floor(Math.random() * items.length)].go();
         }
@@ -17350,6 +17716,25 @@ Réponds UNIQUEMENT en JSON : {"questions": [{"verdict": "juste|partiel|faux", "
                 why: "On refait ta conversation en néerlandais. Tu entends l'autre, puis je te rappelle ce que tu as dit en français : dis-le en néerlandais, à ta manière. Si tu bloques, 💡 te montre ta phrase. Je juge sur le sens et je corrige en gardant tes mots.",
                 whyPassive: "Ici, c'est toi qui parles : je repasse en mode actif."
             },
+            morceaux: {
+                icon: '🧱', label: 'Gros morceaux', back: '← Au boulot', nav: 'nav-pratiquer', run: r => wrkDrillLines(r),
+                get why() {
+                    return routine && routine.train && routine.train.dir === 'nl2fr'
+                        ? "On reprend la scène réplique par réplique. Je te la dis en néerlandais, au débit de la scène : dis-moi en français ce que tu as compris. Pas besoin de traduire mot à mot, c'est le sens qui compte."
+                        : "On reprend la scène réplique par réplique. Je te la dis en français : dis-la en néerlandais, à ta manière, à l'oral ou à l'écrit. 💡 te donne le début. Je juge sur le sens et je corrige en gardant tes mots.";
+                },
+                whyPassive: "On écoute la scène réplique par réplique : d'abord une langue, un blanc pour la dire dans ta tête, puis l'autre."
+            },
+            mails: {
+                icon: '✉️', label: 'Mails de travail', back: '← Mails', nav: 'nav-pratiquer', run: r => wrkDrillMails(r),
+                get why() {
+                    const m = routine && routine.train && routine.train.mode;
+                    return m === 'repondre' ? "Des collègues t'écrivent. Je te lis leur mail : réponds comme au travail, court et poli, à l'oral ou à l'écrit. Je regarde si ta réponse répond vraiment, je corrige ton néerlandais et je te montre une réponse possible."
+                        : m === 'nl2fr' ? "Je te lis des mails de travail en néerlandais : dis-moi en français ce qu'ils disent ou demandent. C'est le sens qui compte."
+                        : "Je te dis un mail en français : dis-le ou écris-le en néerlandais, à ta manière. Je juge sur le sens et je corrige en gardant tes mots.";
+                },
+                whyPassive: "On écoute des mails de travail : une langue, un blanc pour y penser, puis l'autre."
+            },
             dehet: {
                 icon: '⚖️', label: 'De ou het ?', run: r => routineDrillDeHet(r),
                 why: "De ou het ? Je te dis un nom : réponds avec son article, par exemple « de tafel », ou touche DE ou HET. Deux bonnes réponses, et le nom est acquis.",
@@ -17361,7 +17746,7 @@ Réponds UNIQUEMENT en JSON : {"questions": [{"verdict": "juste|partiel|faux", "
             if (!d) return;
             document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
             document.getElementById('routine-view').classList.add('active');
-            setActiveNav(d.nav || 'nav-vocab', k === 'dire' ? 'dire' : k === 'canevas' ? 'travail' : k === 'fond' ? 'parcours' : k === 'ordre' ? 'ordre' : (d.nav ? null : 'train'));
+            setActiveNav(d.nav || 'nav-vocab', k === 'dire' ? 'dire' : (k === 'canevas' || k === 'morceaux' || k === 'mails') ? 'travail' : k === 'fond' ? 'parcours' : k === 'ordre' ? 'ordre' : (d.nav ? null : 'train'));
             if (routine) routineQuitRun();
             const r = routine = { token: Date.now(), waiter: null, rec: null, step: null, flow: false, drill: k, back: back || showVocab, train: train || null };
             try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(w => { r.wakeLock = w; }).catch(() => {}); } catch (e) { /* pas grave */ }
@@ -19314,7 +19699,7 @@ ${fmt}`;
         }
 
         async function carRadioPlaylist() {
-            await Promise.all([rpLoadRealData(), rpLoadJobData(), rpLoadLibrary(), modRpLoadAll()]);
+            await Promise.all([rpLoadRealData(), rpLoadJobData(), rpLoadLibrary(), modRpLoadAll(), wrkLoad()]);
             const shuffle = a => a.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
             const scene = (key, launch) => async () => { const f = await sceneFetch(key, launch); return f && f.sc && { title: f.src.title, lines: f.sc.lignes, roleA: f.sc.roleA || f.src.roleA }; };
             const metier = (state.settings && state.settings.jobMetier) || rpJobMetier;
@@ -19336,7 +19721,17 @@ ${fmt}`;
                     return sc && { title: '🗓️ Réunion : ' + t.label.replace(/^\S+\s/, ''), lines: sc.lignes, roleA: sc.roleA };
                 })
             });
-            const order = ['actu', 'chunks', 'travail', 'reunion', 'processus', 'chunks', 'inwerk', 'langue', 'reunion', 'chunks', 'entretiens', 'processus', 'quotidien', 'chunks', 'cours', 'langue'];
+            // 📼 Au boulot, en vrai : scènes et mails figés (rien à générer), par paquets de 5 mails.
+            const wrk = wrkVisible() && wrkData ? wrkData : { scenes: [], mails: [] };
+            const mails = shuffle(wrk.mails);
+            lists.boulot = shuffle(wrk.scenes).map(s => async () => ({ title: '📼 ' + s.titre, lines: s.lignes }));
+            lists.mails = [];
+            for (let i = 0; i + 5 <= mails.length; i += 5) {
+                const pack = mails.slice(i, i + 5);
+                lists.mails.push(async () => ({ title: '✉️ Des mails du boulot', lines: pack.flatMap(m => [{ qui: m.de === 'jij' ? 'B' : 'A', nl: m.nl, fr: m.fr }]
+                    .concat(m.reponse_nl ? [{ qui: 'B', nl: m.reponse_nl, fr: m.reponse_fr }] : [])) }));
+            }
+            const order = ['actu', 'boulot', 'chunks', 'travail', 'reunion', 'boulot', 'processus', 'chunks', 'mails', 'inwerk', 'langue', 'boulot', 'reunion', 'chunks', 'entretiens', 'processus', 'boulot', 'quotidien', 'chunks', 'mails', 'cours', 'langue'];
             const out = [];
             for (let k = 0; out.length < 60 && order.some(o => lists[o].length); k++) { const l = lists[order[k % order.length]]; if (l.length) out.push(l.shift()); }
             return out;
@@ -19354,7 +19749,7 @@ ${fmt}`;
             const list = await carRadioPlaylist();
             if (!carActive(r)) return;
             if (!list.length) { carShow('<p>Rien à écouter pour l\'instant.</p>'); return; }
-            await carSay(r, "C'est parti pour vingt minutes de radio : le journal, les phrases de l'usine, des réunions, des conversations, comment marche ton travail, et des points de néerlandais. Écoute, sans rien dire. Pour passer au suivant, touche l'écran.", 'fr');
+            await carSay(r, "C'est parti pour vingt minutes de radio : le journal, " + (wrkVisible() ? 'des scènes et des mails de ton boulot, ' : '') + "les phrases de l'usine, des réunions, des conversations, comment marche ton travail, et des points de néerlandais. Écoute, sans rien dire. Pour passer au suivant, touche l'écran.", 'fr');
             const take = () => list.length ? list.shift()().catch(() => null) : null;
             let next = take();
             while (carActive(r) && next && Date.now() < r.until) {
@@ -19365,15 +19760,22 @@ ${fmt}`;
                 r.skip = false;
                 carShow(`<div class="car-fr">📻 ${esc(conv.title)}</div>${skipBtn}`);
                 await carSay(r, noEmoji(conv.title) + '.', 'fr');
-                for (const l of conv.lines) {
+                // Réplique par réplique, ou par gros morceaux (réglage des scènes).
+                const lines = conv.lines.filter(l => l.nl && l.qui !== 'titre');
+                const blocks = sceneBlocksOn() && sceneMode() !== 'nl' ? sceneChunks(lines) : lines.map((l, i) => [i]);
+                for (const idx of blocks) {
                     if (!carActive(r) || r.skip) break;
-                    if (!l.nl || l.qui === 'titre') continue;
-                    carShow(`<div class="car-fr">📻 ${esc(conv.title)}</div><div class="car-nl">${esc(l.nl)}</div>${l.fr ? `<div class="car-fr">${esc(l.fr)}</div>` : ''}${skipBtn}`);
+                    const ls = idx.map(i => lines[i]);
+                    carShow(`<div class="car-fr">📻 ${esc(conv.title)}</div>${ls.map(l => `<div class="car-nl">${esc(l.nl)}</div>`).join('')}${ls.some(l => l.fr) ? `<div class="car-fr">${ls.map(l => esc(l.fr || '')).join(' ')}</div>` : ''}${skipBtn}`);
                     const mode = sceneMode();
-                    if (mode === 'fr_nl' && l.fr) await carSay(r, l.fr, 'fr');
-                    if (!carActive(r) || r.skip) break;
-                    await conjAudioSpeak(l.nl, 'nl', r.slow ? 0.8 : 0.95, sceneVoiceOpt(l.qui));
-                    if (mode === 'nl_fr' && l.fr && carActive(r) && !r.skip) await carSay(r, l.fr, 'fr');
+                    const sayFr = async () => { for (const l of ls) { if (!carActive(r) || r.skip) return; if (l.fr) await carSay(r, l.fr, 'fr'); } };
+                    if (mode === 'fr_nl') await sayFr();
+                    for (const l of ls) {
+                        if (!carActive(r) || r.skip) break;
+                        await conjAudioSpeak(l.nl, 'nl', r.slow ? 0.8 : sceneRate(), sceneVoiceOpt(l.qui));
+                        if (ls.length > 1) await new Promise(res => setTimeout(res, 250));
+                    }
+                    if (mode === 'nl_fr' && carActive(r) && !r.skip) await sayFr();
                     await new Promise(res => setTimeout(res, 400));
                 }
                 if (!carActive(r)) return;
@@ -19472,6 +19874,8 @@ ${fmt}`;
             progresser: { desc: "page qui explique comment devenir bon en néerlandais et comment l'app y aide (conseils, routine)", run: () => showProgress() },
             ecouter: { desc: "exercice d'écoute (message vocal, annonce, radio, consigne, récit, avis) ; params.type parmi " + Object.keys(LISTEN_TYPES).join(', '), run: p => { showListen(); if (p.type && LISTEN_TYPES[p.type]) listenStart(p.type); } },
             dire: { desc: `dire en ${studyLang().nom} ce qu'on pense en français (le tuteur apprend la phrase)`, run: () => showSayIt() },
+            boulot: { desc: 'écouter et traduire des scènes de son vrai travail (briefings, consignes à l’équipe, missions, coups de fil)', run: () => { showRoleplay('travail'); wrkShowHome(); } },
+            mails: { desc: 'mails de travail courts : écouter, traduire, répondre à un collègue', run: () => { showRoleplay('travail'); wrkMailsHome(); } },
             reunion: { desc: 'réunion de travail à plusieurs (stock, solutions, mail de suivi ; IT et SAP), à écouter ou à jouer', run: () => { showRoleplay('travail'); meetShowHome(); } },
             nombres: { desc: "s'entraîner à dire et comprendre les nombres (numéros d'article, quantités, prix, téléphones), chronométré", run: () => showNumbers() },
             ordre: { desc: "l'ordre des mots (verbe en 2e position, verbe à la fin après dat / omdat, daarom…)", run: () => showWordOrder() },
@@ -19487,8 +19891,8 @@ ${fmt}`;
             profil: { desc: 'profil, statistiques, carte des compétences', run: () => showProfil() }
         };
         function buddyActionEntries() {
-            const unavailableEnglish = new Set(['dehet', 'separables', 'blocs', 'ordre', 'module', 'situation', 'faire_le_point', 'entretiens', 'rejouer', 'etude_de_cas', 'travail', 'progresser']);
-            const unavailableSpanish = new Set(['dehet', 'separables', 'blocs', 'ordre', 'module', 'situation', 'faire_le_point', 'entretiens', 'rejouer', 'etude_de_cas', 'travail', 'progresser']);
+            const unavailableEnglish = new Set(['boulot', 'mails', 'dehet', 'separables', 'blocs', 'ordre', 'module', 'situation', 'faire_le_point', 'entretiens', 'rejouer', 'etude_de_cas', 'travail', 'progresser']);
+            const unavailableSpanish = new Set(['boulot', 'mails', 'dehet', 'separables', 'blocs', 'ordre', 'module', 'situation', 'faire_le_point', 'entretiens', 'rejouer', 'etude_de_cas', 'travail', 'progresser']);
             return Object.entries(BUDDY_ACTIONS).filter(([key]) => studyLangCode() === 'nl'
                 || !(studyLangCode() === 'en' ? unavailableEnglish : unavailableSpanish).has(key));
         }
@@ -19513,6 +19917,8 @@ ${fmt}`;
             if (has(/etude de cas|business case/)) return { action: 'etude_de_cas' };
             if (has(/ma routine|routine du jour|lance la routine|ma seance du jour|entrainement du jour/)) return { action: 'routine' };
             if (has(/comment progresser|devenir bon|etre bon|conseils?|routine|comment (ca|ça) marche|par ou commencer/)) return { action: 'progresser' };
+            if (wrkVisible() && has(/(e-?)?mails?|courriel/)) return { action: 'mails' };
+            if (wrkVisible() && has(/briefing|au boulot|consignes|missions?/)) return { action: 'boulot' };
             if (has(/reunion|vergadering|meeting|stand.?up/)) return { action: 'reunion' };
             if (has(/ecout|comprehension orale|audition|message vocal|radio/) && !has(/scene|dialogue/)) return { action: 'ecouter', params: { type: has(/message|vocal|repondeur/) ? 'vocal' : has(/annonce|gare/) ? 'annonce' : has(/radio|info|meteo/) ? 'media' : has(/consigne|instruction/) ? 'consigne' : has(/recit|histoire|raconte/) ? 'recit' : has(/avis|debat|opinion/) ? 'avis' : null } };
             if (has(/dis le en|dire en neerlandais|comment dire ce que|ce qui me passe|exprimer ce que je pense|apprends? moi a dire/)) return { action: 'dire' };

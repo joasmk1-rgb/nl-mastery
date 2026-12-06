@@ -1,0 +1,2044 @@
+{
+ "_doc": "Au boulot, en vrai (Joas, novembre 2026) : scènes de travail reconstruites à partir de ses notes et enregistrements de poste (hors dépôt), noms de personnes, de sites et d'entreprises changés ; mails de travail courts du même contexte. Lu par l'app sans Gemini (bloc « Au boulot, en vrai » de js/app.js).",
+ "_source": "notes_joas_anonymisees",
+ "categories_mails": {
+  "vragen": "❓ Demander",
+  "nakijken": "🔍 Je vérifie, je reviens vers toi",
+  "deblokkeren": "🚧 Débloquer un article",
+  "planning": "🗓️ Planning et reports",
+  "ontvangen": "📥 Reçus : à toi de répondre",
+  "kort": "🙏 Remercier, confirmer, prévenir"
+ },
+ "scenes": [
+  {
+   "id": "wrk_briefing_maandag",
+   "titre": "Le briefing du lundi, 9 h",
+   "contexte": "Lundi, 9 h, devant le tableau du briefing : sécurité, absents, commandes en danger, puis la liste des articles bloqués. C'est toi qui fais circuler la liste.",
+   "roles": {
+    "A": "Geert · plant manager",
+    "B": "Toi",
+    "C": "Jens · productieleider",
+    "D": "Ine · lakkerij"
+   },
+   "lignes": [
+    {
+     "qui": "A",
+     "nl": "Goeiemorgen allemaal. Het is negen uur, we beginnen. We houden het kort, want de productie wacht. Eerst veiligheid: hoeveel dagen zonder ongeval zitten we nu?",
+     "fr": "Bonjour à tous. Il est neuf heures, on commence. On fait court, la production attend. D'abord la sécurité : on en est à combien de jours sans accident ?"
+    },
+    {
+     "qui": "C",
+     "nl": "Tweeënveertig dagen. Vrijdag was er wel een bijna-ongeval aan de zaag: een profiel is van de tafel gevallen. Niemand gewond, maar ik heb het genoteerd.",
+     "fr": "Quarante-deux jours. Vendredi, il y a quand même eu un presque-accident à la scie : un profilé est tombé de la table. Personne de blessé, mais je l'ai noté."
+    },
+    {
+     "qui": "A",
+     "nl": "Goed dat je het meldt. Zet het op het bord en bespreek het straks met de ploeg. Afwezigen?",
+     "fr": "Bien que tu le signales. Mets-le au tableau et parles-en tout à l'heure avec l'équipe. Des absents ?"
+    },
+    {
+     "qui": "C",
+     "nl": "Drie mensen in de montage, één in de confectie. Ik heb twee mensen van de voormontage naar de montage verschoven, anders halen we de orders van woensdag niet.",
+     "fr": "Trois personnes au montage, une à la confection. J'ai déplacé deux personnes du pré-montage vers le montage, sinon on n'arrive pas à sortir les commandes de mercredi."
+    },
+    {
+     "qui": "A",
+     "nl": "Oké. Dan focus klant. Wat moet er deze week weg, en wat is in gevaar?",
+     "fr": "D'accord. Alors focus client. Qu'est-ce qui doit partir cette semaine, et qu'est-ce qui est en danger ?"
+    },
+    {
+     "qui": "C",
+     "nl": "Er staan achtenzestig orders op de planning voor donderdag. Vijf daarvan zijn in gevaar: drie knikarmschermen en twee screens.",
+     "fr": "Il y a soixante-huit commandes au planning pour jeudi. Cinq sont en danger : trois stores à bras articulés et deux screens."
+    },
+    {
+     "qui": "A",
+     "nl": "Waarom?",
+     "fr": "Pourquoi ?"
+    },
+    {
+     "qui": "C",
+     "nl": "Bij de knikarmschermen ontbreken de armblokken, de stock staat op nul. Bij de screens is het de lak: de kleur is vrijdag afgekeurd.",
+     "fr": "Pour les stores à bras, il manque les blocs de bras, le stock est à zéro. Pour les screens, c'est la laque : la couleur a été refusée vendredi."
+    },
+    {
+     "qui": "D",
+     "nl": "Klopt. De kleur was niet egaal, we moeten opnieuw lakken. Ik kan ze woensdagochtend klaar hebben, ten vroegste.",
+     "fr": "C'est exact. La couleur n'était pas uniforme, on doit relaquer. Je peux les avoir prêts mercredi matin, au plus tôt."
+    },
+    {
+     "qui": "A",
+     "nl": "Woensdagochtend, dan halen we donderdag nog net. Dan de stockbreuken. Wat staat er op het bord?",
+     "fr": "Mercredi matin, alors on tient encore jeudi de justesse. Ensuite les ruptures de stock. Qu'est-ce qu'il y a au tableau ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Er staan zeven artikels op de lijst. Vier zijn aankoopartikels, twee moeten gelakt worden en één moet nog gezaagd worden.",
+     "fr": "Il y a sept articles sur la liste. Quatre sont des articles d'achat, deux doivent être laqués et un doit encore être scié."
+    },
+    {
+     "qui": "A",
+     "nl": "Heb je al gevraagd wanneer ze opgelost zijn?",
+     "fr": "Tu as déjà demandé quand ils seront résolus ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Nog niet voor allemaal. De twee lakartikels heb ik vanochtend aan Ine gevraagd. Voor de aankoopartikels moet ik eerst de inkopersgroep opzoeken.",
+     "fr": "Pas encore pour tous. Les deux articles à laquer, je les ai demandés à Ine ce matin. Pour les articles d'achat, je dois d'abord chercher le groupe d'acheteurs."
+    },
+    {
+     "qui": "A",
+     "nl": "Doe dat vandaag nog. Ik wil donderdag op de briefing voor elk artikel een datum zien. Geen datum is ook een antwoord: dan weten we dat we moeten uitstellen.",
+     "fr": "Fais-le encore aujourd'hui. Jeudi au briefing, je veux voir une date pour chaque article. Pas de date, c'est aussi une réponse : on sait alors qu'il faut reporter."
+    },
+    {
+     "qui": "B",
+     "nl": "Begrepen. Ik stuur de lijst rond en ik zet de antwoorden in het bestand voor donderdag.",
+     "fr": "Compris. Je fais circuler la liste et je mets les réponses dans le fichier pour jeudi."
+    },
+    {
+     "qui": "C",
+     "nl": "En vergeet de armblokken niet. Als die er donderdag niet zijn, moeten we drie orders uitstellen, en dan liefst vandaag nog, zodat de klant op tijd verwittigd wordt.",
+     "fr": "Et n'oublie pas les blocs de bras. S'ils ne sont pas là jeudi, on doit reporter trois commandes, et de préférence dès aujourd'hui, pour que le client soit prévenu à temps."
+    },
+    {
+     "qui": "B",
+     "nl": "Ik vraag het meteen aan aankoop. Als er geen levering is voor woensdag, laat ik het je weten en dan maken we de uitstelcases.",
+     "fr": "Je le demande tout de suite aux achats. S'il n'y a pas de livraison avant mercredi, je te préviens et on fait les dossiers de report."
+    },
+    {
+     "qui": "D",
+     "nl": "Nog één ding: we zijn bijna door onze grijze lak. Als er deze week veel grijze orders binnenkomen, hebben we een probleem.",
+     "fr": "Encore une chose : on a presque épuisé notre laque grise. Si beaucoup de commandes grises arrivent cette semaine, on a un problème."
+    },
+    {
+     "qui": "A",
+     "nl": "Bespreek dat met aankoop, Ine. Oké, dat was het. Donderdag zelfde uur. Veilig werken, iedereen.",
+     "fr": "Vois ça avec les achats, Ine. Bon, c'était tout. Jeudi, même heure. Travaillez en sécurité, tout le monde."
+    }
+   ]
+  },
+  {
+   "id": "wrk_opdracht_kevin",
+   "titre": "Kevin te confie ta nouvelle mission",
+   "contexte": "Après le briefing, Kevin t'explique ta nouvelle tâche : faire circuler la liste des articles bloqués vers les bonnes personnes et ramener une date pour chacun.",
+   "roles": {
+    "A": "Kevin · supply chain",
+    "B": "Toi"
+   },
+   "lignes": [
+    {
+     "qui": "A",
+     "nl": "Ik heb een nieuwe taak voor jou. Je weet dat er elke maandag en donderdag om negen uur een briefing is, met het bord waarop de geblokkeerde artikels staan?",
+     "fr": "J'ai une nouvelle tâche pour toi. Tu sais qu'il y a un briefing chaque lundi et jeudi à neuf heures, avec le tableau où sont notés les articles bloqués ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Ja, ik was er vanochtend bij. Er stonden een stuk of zeven artikels op.",
+     "fr": "Oui, j'y étais ce matin. Il y avait sept articles environ."
+    },
+    {
+     "qui": "A",
+     "nl": "Precies. Tot nu toe bleef die informatie een beetje op het bord hangen. Niemand wist wie wat moest opvolgen. Vanaf nu ben jij degene die de informatie laat circuleren.",
+     "fr": "Exactement. Jusqu'ici, cette information restait un peu accrochée au tableau. Personne ne savait qui devait suivre quoi. À partir de maintenant, c'est toi qui fais circuler l'information."
+    },
+    {
+     "qui": "B",
+     "nl": "Wat moet ik juist doen?",
+     "fr": "Qu'est-ce que je dois faire exactement ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Na de briefing maak je een lijst met de artikelnummers. Per artikel kijk je waar het probleem zit: lakken, zagen of aankoop. En dan vraag je aan de juiste persoon wanneer het opgelost kan worden.",
+     "fr": "Après le briefing, tu fais une liste avec les numéros d'article. Pour chaque article, tu regardes où est le problème : peinture, sciage ou achat. Et tu demandes à la bonne personne quand ça peut être résolu."
+    },
+    {
+     "qui": "B",
+     "nl": "En wie is de juiste persoon?",
+     "fr": "Et qui est la bonne personne ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Voor het lakken is dat Filip. Maar als je Filip een mail stuurt, zet je Ine altijd in cc, want zij is zijn verantwoordelijke. Voor de zagerij vraag je het aan Dirk.",
+     "fr": "Pour la peinture, c'est Filip. Mais quand tu écris à Filip, tu mets toujours Ine en copie, car c'est sa responsable. Pour la scierie, tu demandes à Dirk."
+    },
+    {
+     "qui": "B",
+     "nl": "En voor aankoop? Is dat altijd Sandra?",
+     "fr": "Et pour les achats ? C'est toujours Sandra ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Meestal wel, maar niet altijd. We hebben drie aankopers. Wie verantwoordelijk is, hangt af van het artikel. Dat zie je in de kolom inkopersgroep, in het scherm Vrijgegeven producten.",
+     "fr": "Le plus souvent, mais pas toujours. On a trois acheteurs. Qui est responsable dépend de l'article. Tu le vois dans la colonne groupe d'acheteurs, dans l'écran Produits lancés."
+    },
+    {
+     "qui": "B",
+     "nl": "Vrijgegeven producten... Dat is in Productiegegevensbeheer, toch?",
+     "fr": "Produits lancés... C'est dans la gestion des données de production, non ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Juist. Je zoekt het artikel op en dan zie je de inkopersgroep staan. Je hoeft niets aan te passen, alleen te kijken. Pas vooral niets aan in dat scherm.",
+     "fr": "C'est ça. Tu cherches l'article et tu vois le groupe d'acheteurs. Tu n'as rien à modifier, seulement regarder. Surtout, ne modifie rien dans cet écran."
+    },
+    {
+     "qui": "B",
+     "nl": "Oké, alleen kijken. En wat doe ik met de antwoorden?",
+     "fr": "D'accord, seulement regarder. Et qu'est-ce que je fais des réponses ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Die noteer je in de lijst, met de datum erbij. Zo hebben we donderdag op de briefing voor elk artikel een antwoord. En als iemand na twee dagen niet geantwoord heeft, stuur je een herinnering.",
+     "fr": "Tu les notes dans la liste, avec la date. Comme ça, jeudi au briefing, on a une réponse pour chaque article. Et si quelqu'un n'a pas répondu après deux jours, tu envoies un rappel."
+    },
+    {
+     "qui": "B",
+     "nl": "Een herinnering na twee dagen, goed. En als niemand weet wanneer het opgelost is?",
+     "fr": "Un rappel après deux jours, d'accord. Et si personne ne sait quand ce sera résolu ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Dan noteer je dat ook. Dat is belangrijke informatie: dan weet de productieleider dat hij moet uitstellen. Het ergste is als niemand iets weet en de order op de dag zelf niet vertrekt.",
+     "fr": "Alors tu le notes aussi. C'est une information importante : le chef de production sait alors qu'il doit reporter. Le pire, c'est quand personne ne sait rien et que la commande ne part pas le jour même."
+    },
+    {
+     "qui": "B",
+     "nl": "Begrepen. Ik begin er vandaag mee en ik laat je morgen zien hoe de lijst eruitziet.",
+     "fr": "Compris. Je commence aujourd'hui et je te montre demain à quoi ressemble la liste."
+    },
+    {
+     "qui": "A",
+     "nl": "Perfect. Begin met de artikels die voor donderdag nodig zijn. De rest kan later.",
+     "fr": "Parfait. Commence par les articles nécessaires pour jeudi. Le reste peut attendre."
+    }
+   ]
+  },
+  {
+   "id": "wrk_voorraad_checken",
+   "titre": "Vérifier un stock : la marche à suivre",
+   "contexte": "Kevin t'a envoyé la procédure par mail ; il te l'explique aussi de vive voix : où regarder le stock, et quoi écrire dans la liste de feedback selon l'emplacement.",
+   "roles": {
+    "A": "Kevin · supply chain",
+    "B": "Toi"
+   },
+   "lignes": [
+    {
+     "qui": "A",
+     "nl": "Ik heb je een mail gestuurd met de uitleg, maar ik leg het ook even mondeling uit, dat is makkelijker. Het gaat over de feedbacklijst van de supply chain.",
+     "fr": "Je t'ai envoyé un mail avec l'explication, mais je te l'explique aussi de vive voix, c'est plus simple. C'est à propos de la liste de feedback de la supply chain."
+    },
+    {
+     "qui": "B",
+     "nl": "Ik heb de mail gezien, maar ik heb nog niet alles begrepen.",
+     "fr": "J'ai vu le mail, mais je n'ai pas encore tout compris."
+    },
+    {
+     "qui": "A",
+     "nl": "Geen probleem. Stap één: je controleert of er stock is. Dat doe je in de voorraadview, voorhanden voorraad. Belangrijk: zet de filter op magazijn zo dat je Lindeveld én Oudeberg ziet. Anders mis je de helft.",
+     "fr": "Pas de problème. Étape un : tu vérifies s'il y a du stock. Tu le fais dans la vue du stock disponible. Important : règle le filtre magasin pour voir Lindeveld et Oudeberg. Sinon tu rates la moitié."
+    },
+    {
+     "qui": "B",
+     "nl": "Lindeveld en Oudeberg samen. En als het artikel er niet in staat?",
+     "fr": "Lindeveld et Oudeberg ensemble. Et si l'article n'y est pas ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Als een artikel er helemaal niet in staat, is er meestal gewoon geen stock. Dan ga je meteen naar de volgende stap.",
+     "fr": "Si un article n'y apparaît pas du tout, c'est en général qu'il n'y a simplement pas de stock. Tu passes alors directement à l'étape suivante."
+    },
+    {
+     "qui": "B",
+     "nl": "En als er wel stock is?",
+     "fr": "Et s'il y a du stock ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Dan kijk je op welke locatie. Er zijn drie gevallen. Staat het in het MIG, op locatie nul of I, dan mag je het eruit halen, helemaal of gedeeltelijk. In de feedbacklijst schrijf je dan MIG met de datum van vandaag, en in de kolom locatie picken kopieer je de locatie uit de view.",
+     "fr": "Alors tu regardes à quel emplacement. Il y a trois cas. S'il est au MIG, emplacement zéro ou I, tu peux le sortir, en totalité ou en partie. Dans la liste de feedback, tu écris MIG avec la date du jour, et dans la colonne emplacement de picking, tu copies l'emplacement vu dans la vue."
+    },
+    {
+     "qui": "B",
+     "nl": "MIG plus de datum, en de locatie erbij. Oké.",
+     "fr": "MIG plus la date, et l'emplacement avec. D'accord."
+    },
+    {
+     "qui": "A",
+     "nl": "Tweede geval: het staat in de Kardex, locatie K. Zelfde principe: Kardex met de datum. Maar opgelet: de Kardex mag je niet leegtrekken, tenzij Joris het toestaat. Je mag het hem altijd vragen, misschien mag een deel eruit.",
+     "fr": "Deuxième cas : il est dans le Kardex, emplacement K. Même principe : Kardex avec la date. Mais attention : tu ne peux pas vider le Kardex, sauf si Joris l'autorise. Tu peux toujours lui demander, peut-être qu'une partie peut sortir."
+    },
+    {
+     "qui": "B",
+     "nl": "En het derde geval?",
+     "fr": "Et le troisième cas ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Locatie P, dat is het plateau van de voormontage. Daar schrijf je Lien met de datum. En ook daar: het plateau mag je niet leegtrekken tenzij Lien akkoord gaat. Eerlijk gezegd ga ik daar zelden iets halen.",
+     "fr": "Emplacement P, c'est le plateau du pré-montage. Là, tu écris Lien avec la date. Et là aussi : tu ne peux pas vider le plateau sans l'accord de Lien. Pour être honnête, je vais rarement y chercher quelque chose."
+    },
+    {
+     "qui": "B",
+     "nl": "Dus het MIG mag altijd, de Kardex en het plateau alleen met toestemming.",
+     "fr": "Donc le MIG, toujours ; le Kardex et le plateau, seulement avec autorisation."
+    },
+    {
+     "qui": "A",
+     "nl": "Precies, dat heb je goed samengevat. En als er nergens genoeg stock is, schrijf je: onvoldoende stock of geen stock, aankoop, en de naam van de aankoper. Dan stuur je die aankoper een mail om Oudeberg aan te vullen.",
+     "fr": "Exactement, tu as bien résumé. Et s'il n'y a assez de stock nulle part, tu écris : stock insuffisant ou pas de stock, achat, et le nom de l'acheteur. Ensuite tu envoies un mail à cet acheteur pour réapprovisionner Oudeberg."
+    },
+    {
+     "qui": "B",
+     "nl": "Moet ik die mail zelf schrijven, of is er een sjabloon?",
+     "fr": "Je dois écrire ce mail moi-même, ou il y a un modèle ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Schrijf hem zelf, kort en duidelijk: het artikelnummer, hoeveel we nodig hebben en voor wanneer. Ik vul de lijst morgen eerst zelf in, als voorbeeld. Daarna filter jij op de datum van vandaag en druk je de vragen af voor het MIG, de Kardex en de voormontage.",
+     "fr": "Écris-le toi-même, court et clair : le numéro d'article, combien il nous en faut et pour quand. Demain, je remplis d'abord la liste moi-même, comme exemple. Ensuite, tu filtres sur la date du jour et tu imprimes les demandes pour le MIG, le Kardex et le pré-montage."
+    },
+    {
+     "qui": "B",
+     "nl": "Afdrukken, of doorsturen per mail?",
+     "fr": "Imprimer, ou transférer par mail ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Allebei kan. Afdrukken is vaak sneller: in het MIG lezen ze hun mails niet altijd tijdens de shift.",
+     "fr": "Les deux sont possibles. Imprimer est souvent plus rapide : au MIG, ils ne lisent pas toujours leurs mails pendant le poste."
+    }
+   ]
+  },
+  {
+   "id": "wrk_artikelnummers",
+   "titre": "Les numéros d'article : qui s'en occupe ?",
+   "contexte": "Kevin t'apprend à lire le début du numéro d'article pour savoir tout de suite à qui t'adresser, puis il te teste.",
+   "roles": {
+    "A": "Kevin · supply chain",
+    "B": "Toi"
+   },
+   "lignes": [
+    {
+     "qui": "A",
+     "nl": "Nog iets belangrijks: aan het artikelnummer zie je al wie je moet contacteren. Kijk naar het begin van het nummer.",
+     "fr": "Encore une chose importante : au numéro d'article, tu vois déjà qui contacter. Regarde le début du numéro."
+    },
+    {
+     "qui": "B",
+     "nl": "Het begin van het nummer? Hoe bedoel je?",
+     "fr": "Le début du numéro ? Comment ça ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Begint het met eenenvijftig, dan is het een voormontage-artikel. Is er in Lindeveld niet genoeg, dan schrijf je voormontage in de lijst, en Lien kijkt of ze het kan maken.",
+     "fr": "S'il commence par cinquante et un, c'est un article de pré-montage. S'il n'y en a pas assez à Lindeveld, tu écris pré-montage dans la liste, et Lien regarde si elle peut le fabriquer."
+    },
+    {
+     "qui": "B",
+     "nl": "Eenenvijftig is voormontage. En vijftig?",
+     "fr": "Cinquante et un, c'est le pré-montage. Et cinquante ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Vijftig is een onderdeel dat we zelf maken: lakken of zagen. Dat zie je aan het einde van de naam. Eindigt de naam op coated, dan is het lakken, en dat gaat elke week naar Ine. Eindigt de naam op machined, dan is het zagen, en dat gaat naar Dirk.",
+     "fr": "Cinquante, c'est une pièce qu'on fabrique nous-mêmes : laquage ou sciage. Tu le vois à la fin du nom. Si le nom finit par coated, c'est le laquage, et ça part chaque semaine chez Ine. S'il finit par machined, c'est le sciage, et ça va chez Dirk."
+    },
+    {
+     "qui": "B",
+     "nl": "Coated is lakken, machined is zagen. En als ik twijfel?",
+     "fr": "Coated, c'est le laquage ; machined, le sciage. Et si j'ai un doute ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Dan vraag je het aan Geert, hij kent alle artikels. En nog een tip: als er in Oudeberg genoeg stuks liggen, mag je het als opgelost markeren, met een opmerking dat er op die datum stock is op de twee locaties.",
+     "fr": "Alors tu demandes à Geert, il connaît tous les articles. Et encore une astuce : s'il y a assez de pièces à Oudeberg, tu peux le marquer comme résolu, avec une remarque disant qu'à cette date il y a du stock sur les deux sites."
+    },
+    {
+     "qui": "B",
+     "nl": "En de nummers die met nul of één beginnen?",
+     "fr": "Et les numéros qui commencent par zéro ou un ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Dat zijn aankoopartikels, soms ook met een vijf ervoor. Die kopen we bij een leverancier. Je kijkt of er in Lindeveld genoeg ligt, en anders moet het besteld worden.",
+     "fr": "Ce sont des articles d'achat, parfois aussi avec un cinq devant. On les achète chez un fournisseur. Tu regardes s'il y en a assez à Lindeveld, sinon il faut commander."
+    },
+    {
+     "qui": "B",
+     "nl": "Dan zoek ik de inkopersgroep op en ik mail de aankoper.",
+     "fr": "Alors je cherche le groupe d'acheteurs et j'écris à l'acheteur."
+    },
+    {
+     "qui": "A",
+     "nl": "Juist. We hebben er drie: Sandra, Els en Wouter. Probeer eens: ik geef je een nummer. Vijftig, twintig, achtenveertig, zeventien, en de naam eindigt op coated. Naar wie?",
+     "fr": "C'est ça. On en a trois : Sandra, Els et Wouter. Essaie : je te donne un numéro. Cinquante, vingt, quarante-huit, dix-sept, et le nom finit par coated. Chez qui ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Dat begint met vijftig en eindigt op coated, dus lakken. Dan stuur ik het naar Filip, met Ine in cc.",
+     "fr": "Ça commence par cinquante et finit par coated, donc laquage. Alors je l'envoie à Filip, avec Ine en copie."
+    },
+    {
+     "qui": "A",
+     "nl": "Goed zo. En eenenvijftig, nul acht, drieëndertig?",
+     "fr": "Très bien. Et cinquante et un, zéro huit, trente-trois ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Eenenvijftig is voormontage, dus eerst kijken of er stock is in Lindeveld, en anders naar Lien.",
+     "fr": "Cinquante et un, c'est le pré-montage, donc d'abord regarder s'il y a du stock à Lindeveld, sinon chez Lien."
+    },
+    {
+     "qui": "A",
+     "nl": "Perfect, je hebt het door. Na een week doe je dat zonder na te denken.",
+     "fr": "Parfait, tu as compris. Après une semaine, tu le feras sans réfléchir."
+    }
+   ]
+  },
+  {
+   "id": "wrk_ploegbriefing",
+   "titre": "Jens briefe l'équipe du matin",
+   "contexte": "Briefing d'atelier à 6 h 30 : Jens donne les consignes de la journée à son équipe. Tu es là pour les questions de stock et d'étiquettes.",
+   "roles": {
+    "A": "Jens · productieleider",
+    "B": "Toi",
+    "C": "Kim · montage",
+    "D": "Yusuf · montage"
+   },
+   "lignes": [
+    {
+     "qui": "A",
+     "nl": "Goeiemorgen iedereen, even luisteren. Vandaag wordt het een drukke dag. We hebben tweeëntwintig orders die morgen vertrekken, en drie mensen zijn ziek. Dus we moeten slim werken.",
+     "fr": "Bonjour tout le monde, écoutez un instant. Aujourd'hui, ça va être une journée chargée. On a vingt-deux commandes qui partent demain, et trois personnes sont malades. Donc il faut travailler intelligemment."
+    },
+    {
+     "qui": "A",
+     "nl": "Eerst veiligheid. Vrijdag is er bijna iets gebeurd aan de zaag: een profiel is van de tafel gevallen. Draag altijd je veiligheidsschoenen en laat geen profielen over de rand van de tafel uitsteken.",
+     "fr": "D'abord la sécurité. Vendredi, il a failli se passer quelque chose à la scie : un profilé est tombé de la table. Portez toujours vos chaussures de sécurité et ne laissez pas de profilés dépasser du bord de la table."
+    },
+    {
+     "qui": "C",
+     "nl": "Was dat aan de grote zaag?",
+     "fr": "C'était à la grande scie ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Ja, aan de grote. Kim, jij staat vandaag aan de montage van de knikarmschermen. Begin met de orders voor morgen, die staan bovenaan de lijst. De rest komt daarna.",
+     "fr": "Oui, à la grande. Kim, toi aujourd'hui tu es au montage des stores à bras articulés. Commence par les commandes pour demain, elles sont en haut de la liste. Le reste vient après."
+    },
+    {
+     "qui": "C",
+     "nl": "Oké. Maar voor twee van die orders ontbreken de armblokken. Wat doe ik daarmee?",
+     "fr": "D'accord. Mais pour deux de ces commandes, il manque les blocs de bras. Qu'est-ce que j'en fais ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Die zet je opzij. Niet aan beginnen, anders staat het half gemonteerd in de weg. Kun jij nakijken wanneer die armblokken komen?",
+     "fr": "Tu les mets de côté. N'y touche pas, sinon ça reste à moitié monté et ça gêne. Tu peux vérifier quand ces blocs de bras arrivent ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Ja, ik kijk het na bij aankoop en ik laat het je voor de middag weten.",
+     "fr": "Oui, je vérifie auprès des achats et je te le dis avant midi."
+    },
+    {
+     "qui": "A",
+     "nl": "Yusuf, jij doet vandaag de screens. Let op de kleuren: we hebben vorige week twee keer de verkeerde kleur op een palet gezet. Elke palet krijgt één referentie en één kleur, niet gemengd.",
+     "fr": "Yusuf, toi tu fais les screens aujourd'hui. Fais attention aux couleurs : la semaine dernière, on a mis deux fois la mauvaise couleur sur une palette. Chaque palette reçoit une seule référence et une seule couleur, pas de mélange."
+    },
+    {
+     "qui": "D",
+     "nl": "En de etiketten? De printer bij de verpakking doet weer raar.",
+     "fr": "Et les étiquettes ? L'imprimante de l'emballage fait encore des siennes."
+    },
+    {
+     "qui": "A",
+     "nl": "Ik heb IT al gebeld, ze komen om tien uur. Tot dan print je de etiketten op het bureau. Vraag het aan de administratie.",
+     "fr": "J'ai déjà appelé l'IT, ils viennent à dix heures. D'ici là, tu imprimes les étiquettes au bureau. Demande à l'administration."
+    },
+    {
+     "qui": "B",
+     "nl": "Dat is goed, ik print ze voor jullie. Stuur me gewoon de ordernummers.",
+     "fr": "Pas de souci, je vous les imprime. Envoyez-moi juste les numéros de commande."
+    },
+    {
+     "qui": "A",
+     "nl": "Super. En nog iets: zet de omsnoeringsmachine uit als je ze niet gebruikt. Vorige week stond ze het hele weekend aan.",
+     "fr": "Super. Et encore une chose : éteignez la cercleuse quand vous ne l'utilisez pas. La semaine dernière, elle est restée allumée tout le week-end."
+    },
+    {
+     "qui": "D",
+     "nl": "Dat was ik niet, hè!",
+     "fr": "C'était pas moi, hein !"
+    },
+    {
+     "qui": "A",
+     "nl": "Ik zeg niet dat jij het was. Ik zeg dat iedereen erop let. Wie als laatste vertrekt, controleert de machines.",
+     "fr": "Je ne dis pas que c'était toi. Je dis que tout le monde fait attention. Le dernier qui part contrôle les machines."
+    },
+    {
+     "qui": "C",
+     "nl": "Om hoe laat is de pauze vandaag? Normaal of later?",
+     "fr": "La pause est à quelle heure aujourd'hui ? Normale ou plus tard ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Normaal, om tien uur. Maar om beurten: eerst de montage, dan de verpakking, zodat de lijn niet stilvalt.",
+     "fr": "Normale, à dix heures. Mais à tour de rôle : d'abord le montage, ensuite l'emballage, pour que la ligne ne s'arrête pas."
+    },
+    {
+     "qui": "A",
+     "nl": "Oké, dat was het. Als er iets is, kom je naar mij, niet naar je collega die het ook niet weet. Goede dag, en veilig werken.",
+     "fr": "Bon, c'était tout. S'il y a quelque chose, vous venez me voir, pas votre collègue qui ne sait pas non plus. Bonne journée, et travaillez en sécurité."
+    }
+   ]
+  },
+  {
+   "id": "wrk_lakkerij",
+   "titre": "À la lakkerij avec Ine et Filip",
+   "contexte": "Tu passes à la peinture pour les deux articles à laquer de la liste du briefing : où en sont-ils, et pour quand ?",
+   "roles": {
+    "A": "Ine · verantwoordelijke lakkerij",
+    "B": "Toi",
+    "C": "Filip · lakkerij"
+   },
+   "lignes": [
+    {
+     "qui": "B",
+     "nl": "Goeiemiddag. Ik kom voor de lijst van de briefing. Er staan twee artikels op die gelakt moeten worden. Mag ik even vragen hoe het ermee staat?",
+     "fr": "Bonjour. Je viens pour la liste du briefing. Il y a deux articles à laquer dessus. Je peux demander où ils en sont ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Natuurlijk. Welke nummers zijn het?",
+     "fr": "Bien sûr. Quels numéros ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Vijftig, twintig, achtenveertig, zeventien en vijftig, twintig, vijftig, nul twee. Allebei in antraciet.",
+     "fr": "Cinquante, vingt, quarante-huit, dix-sept et cinquante, vingt, cinquante, zéro deux. Les deux en anthracite."
+    },
+    {
+     "qui": "C",
+     "nl": "Antraciet, dat is een standaardkleur. Die van nul twee zijn gisteren gelakt. Ze moeten nog drogen en dan gaan ze vanmiddag naar de voormontage.",
+     "fr": "Anthracite, c'est une couleur standard. Ceux qui finissent par zéro deux ont été laqués hier. Ils doivent encore sécher, puis ils partent cet après-midi au pré-montage."
+    },
+    {
+     "qui": "B",
+     "nl": "Dan noteer ik dat het vandaag opgelost is. En het andere artikel?",
+     "fr": "Alors je note que c'est résolu aujourd'hui. Et l'autre article ?"
+    },
+    {
+     "qui": "C",
+     "nl": "Dat is een ander verhaal. Die partij is vrijdag afgekeurd. De lak was niet egaal, er zaten vlekken op. We moeten alles opnieuw doen.",
+     "fr": "C'est une autre histoire. Ce lot a été refusé vendredi. La laque n'était pas uniforme, il y avait des taches. On doit tout refaire."
+    },
+    {
+     "qui": "A",
+     "nl": "We moeten ze eerst afschuren en dan opnieuw lakken. Reken op woensdagochtend.",
+     "fr": "On doit d'abord les poncer, puis les relaquer. Compte sur mercredi matin."
+    },
+    {
+     "qui": "B",
+     "nl": "Woensdagochtend. Is dat zeker, of is dat ten vroegste?",
+     "fr": "Mercredi matin. C'est sûr, ou c'est au plus tôt ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Ten vroegste. Als er vandaag geen spoedorders bijkomen, lukt het. Maar ik beloof niets.",
+     "fr": "Au plus tôt. S'il n'arrive pas de commandes urgentes aujourd'hui, ça ira. Mais je ne promets rien."
+    },
+    {
+     "qui": "B",
+     "nl": "Oké, dan schrijf ik woensdag ten vroegste, en ik vraag het dinsdagnamiddag nog eens na. Is dat goed?",
+     "fr": "D'accord, alors j'écris mercredi au plus tôt, et je redemande mardi après-midi. Ça te va ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Dat is perfect. En als je Filip een mail stuurt, zet mij er altijd in cc. Dan weet ik ook wat er gevraagd wordt.",
+     "fr": "C'est parfait. Et quand tu écris à Filip, mets-moi toujours en copie. Comme ça je sais aussi ce qui est demandé."
+    },
+    {
+     "qui": "B",
+     "nl": "Dat zal ik doen. Kevin had het me al gezegd.",
+     "fr": "Je le ferai. Kevin me l'avait déjà dit."
+    },
+    {
+     "qui": "C",
+     "nl": "Nog iets: als een order een speciale kleur heeft, geen standaardkleur, dan rekenen we vijf dagen extra. Dat staat niet altijd goed in de planning.",
+     "fr": "Autre chose : quand une commande a une couleur spéciale, pas une couleur standard, on compte cinq jours de plus. Ce n'est pas toujours bien indiqué dans le planning."
+    },
+    {
+     "qui": "B",
+     "nl": "Vijf dagen extra voor een speciale kleur. Goed om te weten, dan kan ik het meteen zeggen als iemand vraagt waarom het zo lang duurt.",
+     "fr": "Cinq jours de plus pour une couleur spéciale. Bon à savoir, je pourrai le dire tout de suite si quelqu'un demande pourquoi c'est si long."
+    },
+    {
+     "qui": "A",
+     "nl": "Precies. Eigenlijk zou het in de planning moeten staan. Als je ziet dat het ontbreekt, meld het dan aan Jens.",
+     "fr": "Exactement. Normalement, ça devrait être dans le planning. Si tu vois que ça manque, signale-le à Jens."
+    },
+    {
+     "qui": "B",
+     "nl": "Goed. Bedankt voor de uitleg, ik laat jullie verder werken.",
+     "fr": "D'accord. Merci pour l'explication, je vous laisse travailler."
+    }
+   ]
+  },
+  {
+   "id": "wrk_uitstel",
+   "titre": "Bert t'explique les reports de livraison",
+   "contexte": "Geert a envoyé un mail : cinq commandes à reporter de deux semaines. Bert, au planning, fait la première avec toi pas à pas.",
+   "roles": {
+    "A": "Bert · planning",
+    "B": "Toi"
+   },
+   "lignes": [
+    {
+     "qui": "A",
+     "nl": "Je hebt de mail van Geert gekregen met de orders die uitgesteld moeten worden? Dan doen we de eerste samen, dan kun je de rest alleen.",
+     "fr": "Tu as reçu le mail de Geert avec les commandes à reporter ? Alors on fait la première ensemble, et tu pourras faire le reste seul."
+    },
+    {
+     "qui": "B",
+     "nl": "Ja, er staan vijf orders in. Twee weken uitstellen, staat er, omdat er geen armblokken zijn.",
+     "fr": "Oui, il y a cinq commandes. Reporter de deux semaines, c'est écrit, parce qu'il n'y a pas de blocs de bras."
+    },
+    {
+     "qui": "A",
+     "nl": "Oké. Het principe is eenvoudig: elke order die om eender welke reden niet op tijd vertrekt, moet aan de klant gemeld worden. Daarvoor maken we een uitstelcase in AX.",
+     "fr": "D'accord. Le principe est simple : toute commande qui, pour n'importe quelle raison, ne part pas à temps doit être signalée au client. Pour ça, on crée un dossier de report dans AX."
+    },
+    {
+     "qui": "B",
+     "nl": "En hoe lang stellen we normaal uit?",
+     "fr": "Et on reporte de combien, normalement ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Standaard één week. Tenzij je weet dat één week niet genoeg is, zoals hier: Geert schrijft twee weken, dus twee weken.",
+     "fr": "Une semaine par défaut. Sauf si tu sais qu'une semaine ne suffira pas, comme ici : Geert écrit deux semaines, donc deux semaines."
+    },
+    {
+     "qui": "A",
+     "nl": "Je zoekt de order op in Alle productieorders. Je filtert de kolom configuratie op het nummer uit de mail. Je ziet dan meerdere lijnen, één per afdeling.",
+     "fr": "Tu cherches la commande dans Tous les ordres de production. Tu filtres la colonne configuration avec le numéro du mail. Tu vois alors plusieurs lignes, une par département."
+    },
+    {
+     "qui": "B",
+     "nl": "Ja, dat is wat ik niet snap. Welke lijn moet ik nemen?",
+     "fr": "Oui, c'est ça que je ne comprends pas. Quelle ligne je dois prendre ?"
+    },
+    {
+     "qui": "A",
+     "nl": "De lijn van de afdeling waar het probleem zit. Als je de lakkerij uitstelt, schuift de montage automatisch mee. Je hoeft dus niet alle lijnen te doen.",
+     "fr": "La ligne du département où se trouve le problème. Si tu reportes la peinture, le montage suit automatiquement. Tu n'as donc pas besoin de faire toutes les lignes."
+    },
+    {
+     "qui": "B",
+     "nl": "Oké, de afdeling met het probleem. En dan?",
+     "fr": "D'accord, le département qui a le problème. Et ensuite ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Dan klik je op uitstel verzenddatum. Je krijgt een venster met de beschikbare data. Kies de datum die het dichtst bij twee weken ligt. Meestal is dat een donderdag.",
+     "fr": "Ensuite tu cliques sur report de la date d'expédition. Une fenêtre s'ouvre avec les dates disponibles. Choisis la date la plus proche de deux semaines. C'est en général un jeudi."
+    },
+    {
+     "qui": "A",
+     "nl": "Daarna vul je de case in. Categorie: dringend of niet dringend. Dringend als de vraag vandaag binnenkomt voor een order die bijna vertrekt, niet dringend als je het op voorhand weet.",
+     "fr": "Ensuite tu remplis le dossier. Catégorie : urgent ou pas urgent. Urgent si la demande arrive aujourd'hui pour une commande qui part bientôt, pas urgent si tu le sais à l'avance."
+    },
+    {
+     "qui": "B",
+     "nl": "Hier is het dringend, denk ik, want de orders staan op de planning van deze week.",
+     "fr": "Ici c'est urgent, je pense, puisque les commandes sont au planning de cette semaine."
+    },
+    {
+     "qui": "A",
+     "nl": "Juist. Dan de reden: je kiest de code uit de lijst, en in de omschrijving zet je het artikelnummer en een korte uitleg. Opgelet: die omschrijving ziet de klant. Dus geen interne details, geen namen, gewoon zakelijk.",
+     "fr": "C'est ça. Ensuite le motif : tu choisis le code dans la liste, et dans la description tu mets le numéro d'article et une courte explication. Attention : cette description, le client la voit. Donc pas de détails internes, pas de noms, juste factuel."
+    },
+    {
+     "qui": "B",
+     "nl": "Zakelijk, zonder interne details. En als maar een deel van de order te laat is?",
+     "fr": "Factuel, sans détails internes. Et si une partie seulement de la commande est en retard ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Dan kies je deellevering in plaats van volledig uitstel. Daarna stuur je de bevestigingsmail, via documenten, bevestig gewijzigde verzenddatum. De klant en de verkoop krijgen automatisch een mail.",
+     "fr": "Alors tu choisis livraison partielle au lieu de report complet. Ensuite tu envoies le mail de confirmation, via documents, confirmer la date d'expédition modifiée. Le client et les ventes reçoivent automatiquement un mail."
+    },
+    {
+     "qui": "A",
+     "nl": "En als laatste: de case afsluiten. Vink afgesloten aan bij de activiteiten. Anders blijft hij openstaan in de lijst van de te behandelen cases.",
+     "fr": "Et pour finir : clôturer le dossier. Coche clôturé dans les activités. Sinon il reste ouvert dans la liste des dossiers à traiter."
+    },
+    {
+     "qui": "B",
+     "nl": "Afsluiten, niet vergeten. Mag ik de tweede alleen doen, en jij kijkt mee?",
+     "fr": "Clôturer, à ne pas oublier. Je peux faire la deuxième seul, et tu regardes ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Doe maar. Ik kijk mee, en daarna doe je de drie andere alleen.",
+     "fr": "Vas-y. Je regarde, et ensuite tu fais les trois autres seul."
+    }
+   ]
+  },
+  {
+   "id": "wrk_tel_aankoop",
+   "titre": "Au téléphone avec Sandra (achats)",
+   "contexte": "Un article d'achat bloque des commandes de jeudi : tu appelles l'acheteuse pour savoir quand la livraison arrive, et s'il y a moyen d'aller plus vite.",
+   "roles": {
+    "A": "Sandra · aankoop",
+    "B": "Toi"
+   },
+   "lignes": [
+    {
+     "qui": "A",
+     "nl": "Aankoop, met Sandra.",
+     "fr": "Achats, Sandra à l'appareil."
+    },
+    {
+     "qui": "B",
+     "nl": "Dag Sandra, met de administratie productie. Ik bel voor een artikel dat op de lijst van de briefing staat. Heb je even?",
+     "fr": "Bonjour Sandra, ici l'administration de production. J'appelle pour un article qui est sur la liste du briefing. Tu as un moment ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Ja, zeg het maar.",
+     "fr": "Oui, je t'écoute."
+    },
+    {
+     "qui": "B",
+     "nl": "Het gaat over artikel nul, vijftien, tweeëndertig, negen. Het is een aankoopartikel en de stock staat op nul, in Lindeveld en in Oudeberg.",
+     "fr": "C'est pour l'article zéro, quinze, trente-deux, neuf. C'est un article d'achat et le stock est à zéro, à Lindeveld et à Oudeberg."
+    },
+    {
+     "qui": "A",
+     "nl": "Even kijken... Nul vijftien tweeëndertig negen, dat zijn de afdekkapjes. Die komen van Delmaro. Er is een bestelling onderweg.",
+     "fr": "Voyons... Zéro quinze trente-deux neuf, ce sont les caches de finition. Ils viennent de chez Delmaro. Il y a une commande en route."
+    },
+    {
+     "qui": "B",
+     "nl": "Weet je wanneer ze geleverd worden?",
+     "fr": "Tu sais quand ils seront livrés ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Volgens de bevestiging donderdag. Maar Delmaro is de laatste tijd niet zo stipt. Vorige keer waren ze drie dagen te laat.",
+     "fr": "D'après la confirmation, jeudi. Mais Delmaro n'est pas très ponctuel ces derniers temps. La dernière fois, ils avaient trois jours de retard."
+    },
+    {
+     "qui": "B",
+     "nl": "We hebben ze nodig voor orders die donderdag vertrekken. Als ze pas donderdag binnenkomen, is dat te laat voor de montage.",
+     "fr": "On en a besoin pour des commandes qui partent jeudi. S'ils n'arrivent que jeudi, c'est trop tard pour le montage."
+    },
+    {
+     "qui": "A",
+     "nl": "Ik begrijp het. Ik kan vragen of ze een deel vroeger kunnen sturen, met een koerier. Hoeveel heb je dringend nodig?",
+     "fr": "Je comprends. Je peux demander s'ils peuvent envoyer une partie plus tôt, par coursier. Combien t'en faut-il d'urgence ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Voor de orders van donderdag hebben we veertig stuks nodig. De rest kan later.",
+     "fr": "Pour les commandes de jeudi, il nous en faut quarante. Le reste peut venir plus tard."
+    },
+    {
+     "qui": "A",
+     "nl": "Veertig stuks, oké. Ik bel ze vandaag nog en ik laat het je weten. Kun je het me in een mailtje sturen? Dan heb ik het zwart op wit.",
+     "fr": "Quarante pièces, d'accord. Je les appelle aujourd'hui et je te tiens au courant. Tu peux me l'envoyer dans un petit mail ? Comme ça je l'ai noir sur blanc."
+    },
+    {
+     "qui": "B",
+     "nl": "Natuurlijk, ik stuur je meteen een mail met het artikelnummer, het aantal en de datum.",
+     "fr": "Bien sûr, je t'envoie tout de suite un mail avec le numéro d'article, la quantité et la date."
+    },
+    {
+     "qui": "A",
+     "nl": "En zet Jens erbij in cc, dan weet de productie het ook.",
+     "fr": "Et mets Jens en copie, comme ça la production est au courant aussi."
+    },
+    {
+     "qui": "B",
+     "nl": "Doe ik. En als Delmaro niet vroeger kan leveren, moeten we de orders uitstellen. Kun je het me voor morgenmiddag laten weten?",
+     "fr": "Je le fais. Et si Delmaro ne peut pas livrer plus tôt, on doit reporter les commandes. Tu peux me le dire avant demain midi ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Morgenmiddag is goed. Als je niets hoort, bel me gerust.",
+     "fr": "Demain midi, c'est bon. Si tu n'as pas de nouvelles, appelle-moi sans problème."
+    },
+    {
+     "qui": "B",
+     "nl": "Super, bedankt Sandra. Tot later.",
+     "fr": "Super, merci Sandra. À plus tard."
+    },
+    {
+     "qui": "A",
+     "nl": "Graag gedaan, tot later.",
+     "fr": "Avec plaisir, à plus tard."
+    }
+   ]
+  },
+  {
+   "id": "wrk_kanban_lotte",
+   "titre": "Les cartes kanban avec Lotte",
+   "contexte": "Lotte gère le Kardex et reçoit les cartes vertes des ateliers. Elle t'explique ce qu'elle résout elle-même, ce qu'elle transmet, et quand c'est urgent.",
+   "roles": {
+    "A": "Lotte · Kardex",
+    "B": "Toi"
+   },
+   "lignes": [
+    {
+     "qui": "A",
+     "nl": "Kijk, dit zijn de groene kaarten van vanochtend. Elke kaart is een vraag van een afdeling: ik heb dit artikel nodig.",
+     "fr": "Regarde, voilà les cartes vertes de ce matin. Chaque carte, c'est une demande d'un atelier : j'ai besoin de cet article."
+    },
+    {
+     "qui": "B",
+     "nl": "Hoeveel kaarten krijg je ongeveer per dag?",
+     "fr": "Tu reçois combien de cartes par jour, à peu près ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Een vijftigtal. Soms meer, in het hoogseizoen. Eerst scan ik ze allemaal, dan zie ik in het bestand wat er gevraagd wordt.",
+     "fr": "Une cinquantaine. Parfois plus, en haute saison. D'abord je les scanne toutes, puis je vois dans le fichier ce qui est demandé."
+    },
+    {
+     "qui": "B",
+     "nl": "En dan los je ze zelf op?",
+     "fr": "Et ensuite tu les résous toi-même ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Wat ik kan, ja. Als het artikel in de Kardex ligt, haal ik het eruit en het gaat naar de afdeling. Wat ik niet kan oplossen, gaat naar Kevin, en die kijkt verder: het MIG, Oudeberg, of bestellen.",
+     "fr": "Ce que je peux, oui. Si l'article est dans le Kardex, je le sors et il part vers l'atelier. Ce que je ne peux pas résoudre va chez Kevin, et il cherche plus loin : le MIG, Oudeberg, ou commander."
+    },
+    {
+     "qui": "B",
+     "nl": "Wat betekent het als er twee kaarten van hetzelfde artikel bij jou liggen?",
+     "fr": "Ça veut dire quoi quand il y a deux cartes du même article chez toi ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Dat is het signaal. Er zijn maximaal twee kaarten per artikel in omloop. Als ze allebei hier liggen, staat de afdeling helemaal zonder. Dan is het dringend.",
+     "fr": "C'est le signal. Il y a au maximum deux cartes par article en circulation. Si les deux sont ici, l'atelier n'en a plus du tout. Alors c'est urgent."
+    },
+    {
+     "qui": "B",
+     "nl": "Ah, dus twee kaarten van hetzelfde artikel: dan moet ik meteen reageren.",
+     "fr": "Ah, donc deux cartes du même article : là, je dois réagir tout de suite."
+    },
+    {
+     "qui": "A",
+     "nl": "Ja, zeker als er orders zijn die morgen vertrekken. Een artikel dat ontbreekt voor een order van volgende week, dat is minder erg. Voor morgen is het een probleem.",
+     "fr": "Oui, surtout s'il y a des commandes qui partent demain. Un article qui manque pour une commande de la semaine prochaine, c'est moins grave. Pour demain, c'est un problème."
+    },
+    {
+     "qui": "B",
+     "nl": "Hoe lang duurt het normaal voordat een kaart terug in de afdeling is?",
+     "fr": "Combien de temps faut-il normalement pour qu'une carte revienne à l'atelier ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Een tot twee dagen. Dat is net het probleem: als een kaart vandaag vertrekt en de order morgen, zijn we te laat. Daarom moet het snel gaan.",
+     "fr": "Un à deux jours. C'est justement le problème : si une carte part aujourd'hui et la commande demain, on est en retard. C'est pour ça que ça doit aller vite."
+    },
+    {
+     "qui": "B",
+     "nl": "En waarom vraagt iedereen eerst of de Kardex leeg mag?",
+     "fr": "Et pourquoi tout le monde demande d'abord si on peut vider le Kardex ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Omdat de Kardex een buffer is. Als ik alles weggeef, hebben we morgen niets meer voor de spoedorders. Daarom vraag je het altijd eerst aan Joris.",
+     "fr": "Parce que le Kardex est un tampon. Si je donne tout, demain on n'a plus rien pour les commandes urgentes. C'est pour ça que tu demandes toujours d'abord à Joris."
+    },
+    {
+     "qui": "B",
+     "nl": "Begrepen. Mag ik morgen een uurtje naast je zitten om te zien hoe je de kaarten verwerkt?",
+     "fr": "Compris. Je peux m'asseoir à côté de toi une petite heure demain pour voir comment tu traites les cartes ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Graag. Kom om half acht, dan zijn de kaarten van de nacht er ook al.",
+     "fr": "Avec plaisir. Viens à sept heures et demie, les cartes de la nuit seront déjà là aussi."
+    }
+   ]
+  },
+  {
+   "id": "wrk_klein_magazijn",
+   "titre": "Au petit magasin avec Nathalie",
+   "contexte": "Nathalie prépare les chariots de petites pièces pour le montage. Elle te montre comment, et ce qu'elle attend de l'administration quand il manque quelque chose.",
+   "roles": {
+    "A": "Nathalie · klein magazijn",
+    "B": "Toi"
+   },
+   "lignes": [
+    {
+     "qui": "A",
+     "nl": "Hier maken we de karren klaar voor de montage. Elke kar is voor één order, of voor een paar kleine orders samen.",
+     "fr": "Ici, on prépare les chariots pour le montage. Chaque chariot est pour une commande, ou pour quelques petites commandes ensemble."
+    },
+    {
+     "qui": "B",
+     "nl": "Hoe weet je wat er op een kar moet?",
+     "fr": "Comment tu sais ce qui doit aller sur un chariot ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Ik krijg de lijst uit het systeem: per order alle kleine onderdelen. Schroeven, kapjes, steunen, de afstandsbediening als er een motor is.",
+     "fr": "Je reçois la liste du système : par commande, toutes les petites pièces. Vis, caches, supports, la télécommande s'il y a un moteur."
+    },
+    {
+     "qui": "B",
+     "nl": "En waar liggen al die onderdelen?",
+     "fr": "Et où sont toutes ces pièces ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Alles heeft een locatie, per rek en per vak. Kijk: rek drie, vak twaalf. Het nummer op het etiket moet hetzelfde zijn als op de lijst. Nooit op het zicht nemen, altijd het nummer controleren.",
+     "fr": "Tout a un emplacement, par étagère et par case. Regarde : étagère trois, case douze. Le numéro sur l'étiquette doit être le même que sur la liste. Ne jamais prendre à vue, toujours contrôler le numéro."
+    },
+    {
+     "qui": "B",
+     "nl": "Ook als het er hetzelfde uitziet?",
+     "fr": "Même si ça a l'air pareil ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Vooral dan. Er zijn kapjes die bijna hetzelfde zijn, maar voor een ander model. Eén verkeerd kapje, en de monteur kan niet verder.",
+     "fr": "Surtout dans ce cas. Il y a des caches presque identiques, mais pour un autre modèle. Un seul mauvais cache, et le monteur est bloqué."
+    },
+    {
+     "qui": "B",
+     "nl": "Wat doe je als er een onderdeel ontbreekt?",
+     "fr": "Qu'est-ce que tu fais quand il manque une pièce ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Dan hang ik een rode kaart aan de kar, met het nummer van het onderdeel. Zo weet de montage dat ze nog niet compleet is. En ik meld het aan de administratie, dus aan jou.",
+     "fr": "Alors j'accroche une carte rouge au chariot, avec le numéro de la pièce. Comme ça le montage sait qu'il n'est pas encore complet. Et je le signale à l'administration, donc à toi."
+    },
+    {
+     "qui": "B",
+     "nl": "Oké. Dan kijk ik of er stock is in het MIG of in Oudeberg.",
+     "fr": "D'accord. Alors je regarde s'il y a du stock au MIG ou à Oudeberg."
+    },
+    {
+     "qui": "A",
+     "nl": "Precies. En als het snel moet, bel je me even. Mijn mails lees ik pas op het einde van de dag.",
+     "fr": "Exactement. Et si c'est pressé, tu m'appelles. Mes mails, je ne les lis qu'en fin de journée."
+    },
+    {
+     "qui": "B",
+     "nl": "Goed om te weten. Hoeveel karren maak je per dag?",
+     "fr": "Bon à savoir. Tu prépares combien de chariots par jour ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Tussen de twintig en de dertig. Op maandag meer, omdat er in het weekend niets gebeurt.",
+     "fr": "Entre vingt et trente. Le lundi plus, parce que rien ne se passe le week-end."
+    },
+    {
+     "qui": "B",
+     "nl": "En wanneer moeten ze klaar zijn?",
+     "fr": "Et ils doivent être prêts quand ?"
+    },
+    {
+     "qui": "A",
+     "nl": "De karren voor de ochtend maak ik de dag ervoor klaar. Om half zeven begint de montage, dan moet alles er staan.",
+     "fr": "Les chariots du matin, je les prépare la veille. Le montage commence à six heures et demie, tout doit être là."
+    },
+    {
+     "qui": "B",
+     "nl": "Bedankt, Nathalie. Ik begrijp nu veel beter waarom die lijst zo belangrijk is.",
+     "fr": "Merci, Nathalie. Je comprends beaucoup mieux maintenant pourquoi cette liste est si importante."
+    }
+   ]
+  },
+  {
+   "id": "wrk_ontvangst_mig",
+   "titre": "Réception au MIG avec Stijn",
+   "contexte": "Un camion de Delmaro arrive au magasin. Stijn te montre le contrôle du bon de livraison, ce qu'on fait quand il manque des pièces, et la suite dans AX.",
+   "roles": {
+    "A": "Stijn · magazijn",
+    "B": "Toi",
+    "C": "Le chauffeur"
+   },
+   "lignes": [
+    {
+     "qui": "C",
+     "nl": "Goeiemorgen, ik heb een levering van Delmaro. Waar mag ik lossen?",
+     "fr": "Bonjour, j'ai une livraison de Delmaro. Où je peux décharger ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Aan poort twee, achteruit. Heb je de pakbon?",
+     "fr": "Au quai deux, en marche arrière. Tu as le bon de livraison ?"
+    },
+    {
+     "qui": "C",
+     "nl": "Hier is hij. Vier paletten.",
+     "fr": "Le voici. Quatre palettes."
+    },
+    {
+     "qui": "A",
+     "nl": "Kijk, eerst vergelijken we de pakbon met de bestelling. Het bestelnummer staat hier bovenaan.",
+     "fr": "Regarde, d'abord on compare le bon de livraison avec la commande. Le numéro de commande est ici, en haut."
+    },
+    {
+     "qui": "B",
+     "nl": "En als het niet klopt?",
+     "fr": "Et si ça ne correspond pas ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Dan noteer je het op de pakbon, voordat de chauffeur vertrekt. Anders kunnen we achteraf niets meer bewijzen.",
+     "fr": "Alors tu le notes sur le bon, avant que le chauffeur parte. Sinon, après, on ne peut plus rien prouver."
+    },
+    {
+     "qui": "A",
+     "nl": "Vier paletten op de pakbon, vier paletten op de vrachtwagen. Dat klopt al. Nu tellen we de dozen.",
+     "fr": "Quatre palettes sur le bon, quatre palettes dans le camion. Ça, c'est bon. Maintenant on compte les cartons."
+    },
+    {
+     "qui": "B",
+     "nl": "Op de pakbon staan tweehonderd stuks van artikel nul vijftien tweeëndertig negen. Ik tel er maar honderdzestig.",
+     "fr": "Sur le bon, il y a deux cents pièces de l'article zéro quinze trente-deux neuf. J'en compte seulement cent soixante."
+    },
+    {
+     "qui": "A",
+     "nl": "Dan is er een tekort van veertig. Schrijf het op de pakbon: honderdzestig ontvangen in plaats van tweehonderd. En laat de chauffeur tekenen.",
+     "fr": "Alors il en manque quarante. Écris-le sur le bon : cent soixante reçues au lieu de deux cents. Et fais signer le chauffeur."
+    },
+    {
+     "qui": "C",
+     "nl": "Ik teken, maar ik heb de paletten zo gekregen, hè. Ik heb niets geopend.",
+     "fr": "Je signe, mais j'ai reçu les palettes comme ça, hein. Je n'ai rien ouvert."
+    },
+    {
+     "qui": "A",
+     "nl": "Dat weten we, geen probleem. Het is gewoon om het te noteren. Bedankt, goede rit.",
+     "fr": "On sait, pas de problème. C'est juste pour le noter. Merci, bonne route."
+    },
+    {
+     "qui": "A",
+     "nl": "Nu boeken we de ontvangst in AX. We ontvangen alleen wat er echt is: honderdzestig, niet tweehonderd.",
+     "fr": "Maintenant on enregistre la réception dans AX. On ne réceptionne que ce qui est vraiment là : cent soixante, pas deux cents."
+    },
+    {
+     "qui": "B",
+     "nl": "En de veertig die ontbreken?",
+     "fr": "Et les quarante qui manquent ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Die blijven open op de bestelling. Jij stuurt een mail naar aankoop, naar Sandra, met een foto van de pakbon. Zij neemt contact op met de leverancier.",
+     "fr": "Ils restent ouverts sur la commande. Toi, tu envoies un mail aux achats, à Sandra, avec une photo du bon. Elle contacte le fournisseur."
+    },
+    {
+     "qui": "B",
+     "nl": "Oké. En waar gaan de paletten nu naartoe?",
+     "fr": "D'accord. Et les palettes vont où maintenant ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Eerst scannen, dan krijgen ze een locatie. Deze gaan naar locatie nul, want de montage heeft ze vandaag nog nodig.",
+     "fr": "D'abord on scanne, ensuite elles reçoivent un emplacement. Celles-ci vont à l'emplacement zéro, parce que le montage en a besoin dès aujourd'hui."
+    },
+    {
+     "qui": "B",
+     "nl": "Moet ik ook iets doen met de kaarten?",
+     "fr": "Je dois aussi faire quelque chose avec les cartes ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Ja: de kaarten die op dit artikel wachten, kun je nu oplossen. Maar alleen voor honderdzestig stuks, hè. Niet meer weggeven dan wat er is.",
+     "fr": "Oui : les cartes qui attendent cet article, tu peux maintenant les résoudre. Mais seulement pour cent soixante pièces, hein. Ne pas donner plus que ce qu'il y a."
+    }
+   ]
+  },
+  {
+   "id": "wrk_bart_shuttle",
+   "titre": "Bart, le cariste, et les missions de la journée",
+   "contexte": "Tu dois faire venir cinq palettes d'Oudeberg à Lindeveld avant midi. Tu t'organises avec Bart, le cariste, qui fait aussi la navette.",
+   "roles": {
+    "A": "Bart · heftruckchauffeur",
+    "B": "Toi"
+   },
+   "lignes": [
+    {
+     "qui": "B",
+     "nl": "Dag Bart. Ik heb een lijst met dingen die vandaag van Oudeberg naar Lindeveld moeten. Heb je tijd voor de middag?",
+     "fr": "Salut Bart. J'ai une liste de choses qui doivent aller aujourd'hui d'Oudeberg à Lindeveld. Tu as le temps avant midi ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Laat eens zien. Hoeveel paletten zijn het?",
+     "fr": "Fais voir. Ça fait combien de palettes ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Vijf paletten. Drie met profielen voor de zagerij en twee met doeken voor de montage.",
+     "fr": "Cinq palettes. Trois avec des profilés pour la scierie et deux avec des toiles pour le montage."
+    },
+    {
+     "qui": "A",
+     "nl": "Vijf paletten, dat past in één rit. Maar de shuttle vertrekt pas om elf uur. Is dat op tijd?",
+     "fr": "Cinq palettes, ça tient en un trajet. Mais la navette ne part qu'à onze heures. C'est à temps ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Voor de profielen wel. Voor de doeken is het krap: de montage heeft ze om één uur nodig.",
+     "fr": "Pour les profilés, oui. Pour les toiles, c'est juste : le montage en a besoin à une heure."
+    },
+    {
+     "qui": "A",
+     "nl": "Dan laad ik de doeken als laatste. Dan staan ze vooraan en kan ik ze als eerste lossen.",
+     "fr": "Alors je charge les toiles en dernier. Comme ça elles sont devant et je peux les décharger en premier."
+    },
+    {
+     "qui": "B",
+     "nl": "Slim. Wie moet ik verwittigen dat ze eraan komen?",
+     "fr": "Malin. Qui je dois prévenir qu'elles arrivent ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Bel de montage als ik vertrek, dan weten ze dat ik er binnen twintig minuten ben. En zet in het bestand dat de paletten onderweg zijn.",
+     "fr": "Appelle le montage quand je pars, comme ça ils savent que je suis là dans vingt minutes. Et note dans le fichier que les palettes sont en route."
+    },
+    {
+     "qui": "B",
+     "nl": "Goed. Weet jij op welke locatie de profielen in Oudeberg liggen?",
+     "fr": "D'accord. Tu sais à quel emplacement sont les profilés à Oudeberg ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Ik denk in hal twee, maar check het in AX. Geef me het locatienummer, dan zoek ik geen kwartier.",
+     "fr": "Je pense dans le hall deux, mais vérifie dans AX. Donne-moi le numéro d'emplacement, comme ça je ne cherche pas un quart d'heure."
+    },
+    {
+     "qui": "B",
+     "nl": "Ik kijk het meteen na. Ik stuur je de locaties per bericht.",
+     "fr": "Je vérifie tout de suite. Je t'envoie les emplacements par message."
+    },
+    {
+     "qui": "A",
+     "nl": "Liever op papier. Met handschoenen aan is mijn gsm niet handig. Print de lijst en leg hem in mijn bakje.",
+     "fr": "Plutôt sur papier. Avec des gants, mon téléphone n'est pas pratique. Imprime la liste et mets-la dans mon bac."
+    },
+    {
+     "qui": "B",
+     "nl": "Oké, ik print het en leg het in je bakje. En nog iets: er staat een palet met een verkeerde kleur in de gang bij de verpakking. Mag die terug naar het magazijn?",
+     "fr": "D'accord, je l'imprime et je le mets dans ton bac. Autre chose : il y a une palette avec une mauvaise couleur dans l'allée près de l'emballage. Elle peut retourner au magasin ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Wie heeft dat gezegd?",
+     "fr": "Qui a dit ça ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Jens. Hij wil dat de gang vrij is voor de middag.",
+     "fr": "Jens. Il veut que l'allée soit libre avant midi."
+    },
+    {
+     "qui": "A",
+     "nl": "Dan doe ik dat eerst, dat is vijf minuten. Daarna de shuttle. Nog iets, of mag ik rijden?",
+     "fr": "Alors je fais ça d'abord, c'est cinq minutes. Ensuite la navette. Autre chose, ou je peux y aller ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Nee, dat is alles. Bedankt, Bart.",
+     "fr": "Non, c'est tout. Merci, Bart."
+    }
+   ]
+  },
+  {
+   "id": "wrk_werkbonnen",
+   "titre": "Les bons de travail de Lien",
+   "contexte": "7 h 30 : Lien, au pré-montage, attend les bons de travail des options à emballer. Ils ne sont pas arrivés, et elle a des consignes pour toi.",
+   "roles": {
+    "A": "Lien · voormontage",
+    "B": "Toi"
+   },
+   "lignes": [
+    {
+     "qui": "A",
+     "nl": "Ah, jij bent de nieuwe van de administratie? Ik moet je iets vragen over de werkbonnen.",
+     "fr": "Ah, c'est toi le nouveau de l'administration ? Je dois te demander quelque chose à propos des bons de travail."
+    },
+    {
+     "qui": "B",
+     "nl": "Ja, dat ben ik. Zeg het maar.",
+     "fr": "Oui, c'est moi. Je t'écoute."
+    },
+    {
+     "qui": "A",
+     "nl": "Elke ochtend moet ik de werkbonnen hebben voor de opties die ingepakt moeten worden: afstandsbedieningen, sensoren, verlichting. Die worden op het bureau afgedrukt.",
+     "fr": "Chaque matin, je dois avoir les bons de travail pour les options à emballer : télécommandes, capteurs, éclairage. Ils sont imprimés au bureau."
+    },
+    {
+     "qui": "B",
+     "nl": "En die heb je vandaag nog niet gekregen?",
+     "fr": "Et aujourd'hui, tu ne les as pas encore reçus ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Nee. Normaal liggen ze om zeven uur in mijn bakje. Nu is het half acht en er ligt niets. Mijn mensen staan te wachten.",
+     "fr": "Non. Normalement ils sont dans mon bac à sept heures. Il est sept heures et demie et il n'y a rien. Mes gens attendent."
+    },
+    {
+     "qui": "B",
+     "nl": "Sorry, dat wist ik niet. Ik kijk het meteen na. Waar vind ik ze in het systeem?",
+     "fr": "Désolé, je ne savais pas. Je vérifie tout de suite. Où je les trouve dans le système ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Kevin weet het precies. Je zoekt de productieorders voor de opties, met de datum van vandaag, en je drukt de werkbonnen af. Dan breng je ze hierheen.",
+     "fr": "Kevin sait exactement. Tu cherches les ordres de production des options, avec la date du jour, et tu imprimes les bons de travail. Ensuite tu les apportes ici."
+    },
+    {
+     "qui": "B",
+     "nl": "Ik vraag het aan Kevin en ik breng ze binnen een kwartier. Is dat goed?",
+     "fr": "Je demande à Kevin et je les apporte dans un quart d'heure. Ça va ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Een kwartier is goed. En nog iets: als er een order bij zit waarvoor een onderdeel ontbreekt, druk die bon dan niet af. Anders beginnen mijn mensen eraan en moeten ze halverwege stoppen.",
+     "fr": "Un quart d'heure, c'est bon. Et autre chose : s'il y a une commande pour laquelle il manque une pièce, n'imprime pas ce bon-là. Sinon mes gens commencent et doivent s'arrêter à mi-chemin."
+    },
+    {
+     "qui": "B",
+     "nl": "Dus eerst controleren of alles er is, en pas dan afdrukken.",
+     "fr": "Donc d'abord vérifier que tout est là, et seulement ensuite imprimer."
+    },
+    {
+     "qui": "A",
+     "nl": "Precies. En als er iets ontbreekt, zet je het op de lijst voor de briefing.",
+     "fr": "Exactement. Et s'il manque quelque chose, tu le mets sur la liste du briefing."
+    },
+    {
+     "qui": "B",
+     "nl": "Begrepen. Mag ik je ook iets vragen? Als ik in de lijst iets van het plateau wil halen, moet ik het eerst aan jou vragen, toch?",
+     "fr": "Compris. Je peux te demander quelque chose aussi ? Si dans la liste je veux prendre quelque chose sur le plateau, je dois d'abord te le demander, c'est ça ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Ja, altijd. Het plateau is mijn buffer. Een paar stuks mag meestal wel, maar vraag het eerst. Niet zomaar meenemen.",
+     "fr": "Oui, toujours. Le plateau, c'est mon tampon. Quelques pièces, en général c'est possible, mais demande d'abord. Ne prends rien comme ça."
+    },
+    {
+     "qui": "B",
+     "nl": "Afgesproken, ik vraag het altijd eerst. Ik ben over een kwartier terug met de bonnen.",
+     "fr": "C'est noté, je demanderai toujours d'abord. Je reviens dans un quart d'heure avec les bons."
+    }
+   ]
+  },
+  {
+   "id": "wrk_rondgang_geert",
+   "titre": "Le tour de l'usine avec Geert",
+   "contexte": "Geert, le plant manager, te fait visiter la production pour que tu comprennes ce qu'il y a derrière les numéros d'AX : de la scie au montage, et les délais.",
+   "roles": {
+    "A": "Geert · plant manager",
+    "B": "Toi"
+   },
+   "lignes": [
+    {
+     "qui": "A",
+     "nl": "Welkom. Ik neem je even mee door de fabriek, dan begrijp je beter wat er achter al die nummers in AX zit.",
+     "fr": "Bienvenue. Je t'emmène faire un tour de l'usine, comme ça tu comprendras mieux ce qu'il y a derrière tous ces numéros dans AX."
+    },
+    {
+     "qui": "A",
+     "nl": "Alles begint hier, in de zagerij. Hier worden de aluminium profielen op maat gezaagd, en soms geboord of geplooid. Elk scherm is op maat, dus we hebben geen stock van afgewerkte producten. Alles wordt gemaakt voor een klant.",
+     "fr": "Tout commence ici, à la scierie. Ici, les profilés en aluminium sont coupés sur mesure, et parfois percés ou pliés. Chaque store est sur mesure, donc on n'a pas de stock de produits finis. Tout est fabriqué pour un client."
+    },
+    {
+     "qui": "B",
+     "nl": "Dus elke order is anders?",
+     "fr": "Donc chaque commande est différente ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Elke order heeft zijn eigen maten en zijn eigen kleur. Daarom is de planning zo belangrijk. Na de zagerij gaan de profielen naar de lakkerij.",
+     "fr": "Chaque commande a ses propres dimensions et sa propre couleur. C'est pour ça que le planning est si important. Après la scierie, les profilés vont à la peinture."
+    },
+    {
+     "qui": "A",
+     "nl": "In de lakkerij worden de profielen en de kleine onderdelen gelakt. We hebben een paar standaardkleuren altijd op voorraad. Een speciale kleur kost vijf dagen extra.",
+     "fr": "À la peinture, on laque les profilés et les petites pièces. On a quelques couleurs standard toujours en stock. Une couleur spéciale coûte cinq jours de plus."
+    },
+    {
+     "qui": "B",
+     "nl": "En wat gebeurt daar aan de overkant?",
+     "fr": "Et qu'est-ce qui se passe là-bas, en face ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Dat is de confectie. Daar maken we de doeken, het textiel van de schermen. De doeken worden opgerold en op een rek gehangen, tot de montage ze nodig heeft.",
+     "fr": "C'est la confection. Là, on fabrique les toiles, le tissu des stores. Les toiles sont enroulées et suspendues à un rack, jusqu'à ce que le montage en ait besoin."
+    },
+    {
+     "qui": "A",
+     "nl": "Daarna komt de voormontage. Daar bouwen we de onderdelen die al samen kunnen, voordat alles naar de montage gaat. En de montage is altijd de laatste stap: profielen, doek, motor, alles samen.",
+     "fr": "Ensuite vient le pré-montage. Là, on assemble les pièces qui peuvent déjà aller ensemble, avant que tout parte au montage. Et le montage est toujours la dernière étape : profilés, toile, moteur, tout ensemble."
+    },
+    {
+     "qui": "B",
+     "nl": "Hoeveel tijd zit er tussen de bestelling en het vertrek?",
+     "fr": "Combien de temps il y a entre la commande et le départ ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Voor een luifel tien dagen, voor andere producten twaalf, voor een veranda vijftien. En we halen dat in ongeveer vijfennegentig procent van de gevallen.",
+     "fr": "Pour un store, dix jours ; pour d'autres produits, douze ; pour une véranda, quinze. Et on y arrive dans environ quatre-vingt-quinze pour cent des cas."
+    },
+    {
+     "qui": "B",
+     "nl": "En de andere vijf procent?",
+     "fr": "Et les cinq pour cent restants ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Een machine die stilvalt, mensen die ziek zijn, of een onderdeel dat ontbreekt. Dat laatste is het vaakst. Daarom ben jij hier: om te zien wat ontbreekt, voordat het een probleem wordt.",
+     "fr": "Une machine qui tombe en panne, des gens malades, ou une pièce qui manque. C'est ce dernier cas le plus fréquent. C'est pour ça que tu es là : pour voir ce qui manque, avant que ça devienne un problème."
+    },
+    {
+     "qui": "B",
+     "nl": "Dus mijn werk is eigenlijk vooruitkijken.",
+     "fr": "Donc mon travail, c'est en fait d'anticiper."
+    },
+    {
+     "qui": "A",
+     "nl": "Precies. Een probleem dat je vandaag ziet, kun je oplossen. Een probleem dat je pas ziet op de dag van vertrek, wordt een uitstel. En een uitstel betekent een ontevreden klant.",
+     "fr": "Exactement. Un problème que tu vois aujourd'hui, tu peux le résoudre. Un problème que tu ne vois que le jour du départ devient un report. Et un report, c'est un client mécontent."
+    },
+    {
+     "qui": "B",
+     "nl": "Begrepen. Mag ik op een dag ook een uur in elke afdeling meelopen?",
+     "fr": "Compris. Je pourrais un jour passer aussi une heure dans chaque atelier ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Graag. Spreek het af met de verantwoordelijken. Hoe beter je de vloer kent, hoe beter je werk op het bureau.",
+     "fr": "Volontiers. Arrange-toi avec les responsables. Mieux tu connais le terrain, meilleur est ton travail au bureau."
+    }
+   ]
+  },
+  {
+   "id": "wrk_verpakking",
+   "titre": "À l'emballage : une référence, une couleur",
+   "contexte": "Jens et Sven, à l'emballage, t'expliquent la nouvelle règle de rangement des palettes et ce que l'administration doit vérifier.",
+   "roles": {
+    "A": "Jens · productieleider",
+    "B": "Toi",
+    "C": "Sven · verpakking"
+   },
+   "lignes": [
+    {
+     "qui": "A",
+     "nl": "Kijk eens naar die hoek. Vorige week stond hier alles door elkaar: verschillende referenties, verschillende kleuren. Niemand vond nog iets.",
+     "fr": "Regarde ce coin. La semaine dernière, tout était mélangé ici : différentes références, différentes couleurs. Plus personne ne trouvait rien."
+    },
+    {
+     "qui": "C",
+     "nl": "Ja, en dan moesten we alles drie keer verzetten om één palet te vinden.",
+     "fr": "Oui, et on devait tout déplacer trois fois pour trouver une palette."
+    },
+    {
+     "qui": "A",
+     "nl": "Daarom werken we vanaf nu anders. Elke palet krijgt één referentie en één kleur, niet gemengd. Elke kooi is voor één referentie.",
+     "fr": "C'est pour ça qu'à partir de maintenant on travaille autrement. Chaque palette reçoit une référence et une couleur, pas de mélange. Chaque cage est pour une seule référence."
+    },
+    {
+     "qui": "B",
+     "nl": "En hoe weet ik welke kooi voor welke referentie is?",
+     "fr": "Et comment je sais quelle cage est pour quelle référence ?"
+    },
+    {
+     "qui": "C",
+     "nl": "Er hangt een bord aan elke kooi. Zeshonderdtachtig hier, zeshonderdvijftig daar. En de kleur staat op het etiket van de palet.",
+     "fr": "Il y a un panneau sur chaque cage. Six cent quatre-vingts ici, six cent cinquante là. Et la couleur est sur l'étiquette de la palette."
+    },
+    {
+     "qui": "A",
+     "nl": "Elke doos die klaar is, wordt gescand. Pas als ze gescand is, mag ze op de palet. Zo weten we in het systeem precies wat waar staat.",
+     "fr": "Chaque carton terminé est scanné. C'est seulement une fois scanné qu'il peut aller sur la palette. Comme ça on sait exactement dans le système ce qui est où."
+    },
+    {
+     "qui": "B",
+     "nl": "En als een doos niet gescand kan worden?",
+     "fr": "Et si un carton ne peut pas être scanné ?"
+    },
+    {
+     "qui": "C",
+     "nl": "Dan zet je ze apart, op de tafel daar, en je belt mij. Nooit op de palet zetten zonder scan.",
+     "fr": "Alors tu le mets à part, sur la table là-bas, et tu m'appelles. Jamais sur la palette sans scan."
+    },
+    {
+     "qui": "A",
+     "nl": "Als de palet vol is, komt er een etiket op en gaat ze door de omsnoeringsmachine. Vergeet de machine niet uit te zetten na gebruik.",
+     "fr": "Quand la palette est pleine, on met une étiquette et elle passe dans la cercleuse. N'oubliez pas d'éteindre la machine après usage."
+    },
+    {
+     "qui": "B",
+     "nl": "Wat moet ik als administratie hiermee doen?",
+     "fr": "Qu'est-ce que je dois faire avec ça, côté administration ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Twee dingen. Als iemand van de verkoop belt om te vragen of een order klaar is, kun je in het systeem zien of alle dozen gescand zijn. En als je ziet dat er een doos ontbreekt, kom je even kijken.",
+     "fr": "Deux choses. Si quelqu'un des ventes appelle pour demander si une commande est prête, tu peux voir dans le système si tous les cartons sont scannés. Et si tu vois qu'il manque un carton, tu viens voir."
+    },
+    {
+     "qui": "B",
+     "nl": "Dus ik kijk eerst in het systeem, en als er iets niet klopt, kom ik naar de verpakking.",
+     "fr": "Donc je regarde d'abord dans le système, et si quelque chose ne va pas, je viens à l'emballage."
+    },
+    {
+     "qui": "C",
+     "nl": "Juist. En bel liever dan te mailen. Wij zitten niet achter een computer.",
+     "fr": "C'est ça. Et appelle plutôt que d'écrire. Nous, on n'est pas derrière un ordinateur."
+    },
+    {
+     "qui": "A",
+     "nl": "Nog een laatste ding: als er een palet klaarstaat met een verkeerde kleur, wordt die niet geladen. Dan bel je meteen mij. Een verkeerde kleur bij de klant kost ons een volledige nieuwe levering.",
+     "fr": "Une dernière chose : si une palette prête a la mauvaise couleur, on ne la charge pas. Tu m'appelles tout de suite. Une mauvaise couleur chez le client, ça nous coûte une nouvelle livraison complète."
+    },
+    {
+     "qui": "B",
+     "nl": "Begrepen: één referentie en één kleur per palet, scannen, en bij twijfel bellen.",
+     "fr": "Compris : une référence et une couleur par palette, scanner, et en cas de doute appeler."
+    }
+   ]
+  },
+  {
+   "id": "wrk_briefing_donderdag",
+   "titre": "Le briefing du jeudi : on fait le point",
+   "contexte": "Jeudi, 9 h : suivi de la liste de lundi. Tu donnes l'état de chaque article ; il faut décider des reports.",
+   "roles": {
+    "A": "Geert · plant manager",
+    "B": "Toi",
+    "C": "Jens · productieleider",
+    "D": "Sandra · aankoop"
+   },
+   "lignes": [
+    {
+     "qui": "A",
+     "nl": "Goeiemorgen. Donderdag, opvolging van maandag. Hoe staat het met de lijst?",
+     "fr": "Bonjour. Jeudi, suivi de lundi. Où en est la liste ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Van de zeven artikels zijn er vier opgelost. Het artikel van de zagerij is gisteren gezaagd en de twee lakartikels zijn klaar. Eén aankoopartikel is binnengekomen.",
+     "fr": "Sur les sept articles, quatre sont résolus. L'article de la scierie a été scié hier et les deux articles à laquer sont prêts. Un article d'achat est arrivé."
+    },
+    {
+     "qui": "A",
+     "nl": "Goed. En de drie andere?",
+     "fr": "Bien. Et les trois autres ?"
+    },
+    {
+     "qui": "B",
+     "nl": "De afdekkapjes van Delmaro: Sandra heeft gevraagd om veertig stuks vroeger te sturen. Ze komen vanmiddag met een koerier.",
+     "fr": "Les caches de Delmaro : Sandra a demandé qu'ils envoient quarante pièces plus tôt. Ils arrivent cet après-midi par coursier."
+    },
+    {
+     "qui": "D",
+     "nl": "Dat klopt, ik heb de bevestiging vanochtend gekregen. Veertig stuks, voor drie uur.",
+     "fr": "C'est exact, j'ai reçu la confirmation ce matin. Quarante pièces, avant trois heures."
+    },
+    {
+     "qui": "C",
+     "nl": "Drie uur is goed, dan kunnen we morgen vertrekken. En de armblokken?",
+     "fr": "Trois heures, c'est bon, on peut partir demain. Et les blocs de bras ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Die zijn het probleem. De leverancier levert pas over twee weken. Ik heb gevraagd of er een alternatief is, maar er ligt niets in Oudeberg.",
+     "fr": "C'est eux le problème. Le fournisseur ne livre que dans deux semaines. J'ai demandé s'il y a une alternative, mais il n'y a rien à Oudeberg."
+    },
+    {
+     "qui": "A",
+     "nl": "Dan moeten we uitstellen. Hoeveel orders?",
+     "fr": "Alors on doit reporter. Combien de commandes ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Drie orders. Ik heb de uitstelcases gisteren al voorbereid, volgens je mail: twee weken, met de reden en het artikelnummer erbij.",
+     "fr": "Trois commandes. J'ai déjà préparé les dossiers de report hier, d'après ton mail : deux semaines, avec le motif et le numéro d'article."
+    },
+    {
+     "qui": "A",
+     "nl": "Zijn ze al verstuurd?",
+     "fr": "Ils sont déjà envoyés ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Nog niet. Ik wilde eerst je akkoord. Als het goed is, stuur ik de bevestigingen vanochtend nog naar de klanten.",
+     "fr": "Pas encore. Je voulais d'abord ton accord. Si c'est bon, j'envoie les confirmations aux clients dès ce matin."
+    },
+    {
+     "qui": "A",
+     "nl": "Doe dat. Hoe sneller de klant het weet, hoe beter. Jens, kun je de orders van de planning halen, zodat niemand eraan begint?",
+     "fr": "Fais-le. Plus vite le client le sait, mieux c'est. Jens, tu peux retirer les commandes du planning, pour que personne ne les commence ?"
+    },
+    {
+     "qui": "C",
+     "nl": "Doe ik meteen na de briefing.",
+     "fr": "Je le fais juste après le briefing."
+    },
+    {
+     "qui": "A",
+     "nl": "En het laatste artikel?",
+     "fr": "Et le dernier article ?"
+    },
+    {
+     "qui": "B",
+     "nl": "De grijze lak. Ine zegt dat er nog genoeg is voor deze week. Sandra?",
+     "fr": "La laque grise. Ine dit qu'il y en a encore assez pour cette semaine. Sandra ?"
+    },
+    {
+     "qui": "D",
+     "nl": "De bestelling is geplaatst. Levering dinsdag.",
+     "fr": "La commande est passée. Livraison mardi."
+    },
+    {
+     "qui": "A",
+     "nl": "Oké. Nog één ding: dit werkt goed. Voor het eerst hebben we op donderdag voor elk artikel een antwoord. Ga zo door.",
+     "fr": "D'accord. Encore une chose : ça marche bien. Pour la première fois, jeudi, on a une réponse pour chaque article. Continue comme ça."
+    },
+    {
+     "qui": "B",
+     "nl": "Bedankt. Ik stuur na de briefing een korte samenvatting naar iedereen.",
+     "fr": "Merci. Après le briefing, j'envoie un court résumé à tout le monde."
+    }
+   ]
+  },
+  {
+   "id": "wrk_dag_afsluiten",
+   "titre": "Fin de journée avec Kevin",
+   "contexte": "17 h : Kevin fait le point avec toi sur la liste, les réponses manquantes et ce que tu fais demain en premier.",
+   "roles": {
+    "A": "Kevin · supply chain",
+    "B": "Toi"
+   },
+   "lignes": [
+    {
+     "qui": "A",
+     "nl": "En, hoe was je dag? Ben je ver geraakt met de lijst?",
+     "fr": "Alors, ta journée ? Tu as bien avancé avec la liste ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Redelijk. Ik heb alle artikels nagekeken en ik heb vier mails gestuurd. Twee mensen hebben al geantwoord.",
+     "fr": "Pas mal. J'ai vérifié tous les articles et j'ai envoyé quatre mails. Deux personnes ont déjà répondu."
+    },
+    {
+     "qui": "A",
+     "nl": "Dat is goed voor een eerste keer. Wie heeft nog niet geantwoord?",
+     "fr": "C'est bien pour une première fois. Qui n'a pas encore répondu ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Dirk van de zagerij, en Wouter van aankoop. Dirk heb ik ook gebeld, maar hij nam niet op.",
+     "fr": "Dirk de la scierie, et Wouter des achats. Dirk, je l'ai aussi appelé, mais il n'a pas décroché."
+    },
+    {
+     "qui": "A",
+     "nl": "Dirk staat de hele dag aan de machines, die leest zijn mails niet. Morgenvroeg ga je gewoon even langs in de zagerij. Dat werkt het best.",
+     "fr": "Dirk est toute la journée aux machines, il ne lit pas ses mails. Demain matin, tu passes simplement à la scierie. C'est ce qui marche le mieux."
+    },
+    {
+     "qui": "B",
+     "nl": "Oké, ik ga morgenvroeg langs. En Wouter?",
+     "fr": "D'accord, je passe demain matin. Et Wouter ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Wouter is deze week op verlof, denk ik. Kijk in de agenda. Als hij afwezig is, neemt Sandra over. Stuur het dan naar haar, met Wouter in cc.",
+     "fr": "Wouter est en congé cette semaine, je crois. Regarde dans l'agenda. S'il est absent, c'est Sandra qui reprend. Envoie-le-lui alors, avec Wouter en copie."
+    },
+    {
+     "qui": "B",
+     "nl": "Ah, dat wist ik niet. Ik kijk het meteen na.",
+     "fr": "Ah, je ne savais pas. Je vérifie tout de suite."
+    },
+    {
+     "qui": "A",
+     "nl": "Nog iets: zet in de lijst altijd de datum waarop je iets gevraagd hebt. Dan zie je meteen wie je moet herinneren.",
+     "fr": "Autre chose : note toujours dans la liste la date à laquelle tu as demandé quelque chose. Comme ça tu vois tout de suite à qui faire un rappel."
+    },
+    {
+     "qui": "B",
+     "nl": "Goed idee. Ik voeg een kolom toe: gevraagd op.",
+     "fr": "Bonne idée. J'ajoute une colonne : demandé le."
+    },
+    {
+     "qui": "A",
+     "nl": "Wat ga je morgen als eerste doen?",
+     "fr": "Qu'est-ce que tu fais en premier demain ?"
+    },
+    {
+     "qui": "B",
+     "nl": "De werkbonnen voor Lien om zeven uur, dan de kaarten met Lotte, en daarna naar de zagerij voor Dirk.",
+     "fr": "Les bons de travail pour Lien à sept heures, puis les cartes avec Lotte, et ensuite la scierie pour Dirk."
+    },
+    {
+     "qui": "A",
+     "nl": "Perfect, je hebt het onder controle. Vergeet niet uit te klokken. Tot morgen!",
+     "fr": "Parfait, tu maîtrises. N'oublie pas de badger en sortant. À demain !"
+    },
+    {
+     "qui": "B",
+     "nl": "Tot morgen, Kevin. Bedankt voor je hulp vandaag.",
+     "fr": "À demain, Kevin. Merci pour ton aide aujourd'hui."
+    }
+   ]
+  }
+ ],
+ "mails": [
+  {
+   "id": "v_wanneer",
+   "cat": "vragen",
+   "de": "jij",
+   "a": "Kevin",
+   "sujet_nl": "Feedbacklijst: wanneer invullen?",
+   "sujet_fr": "Liste de feedback : quand la remplir ?",
+   "nl": "Dag Kevin,\nWanneer moet ik de feedbacklijst invullen: elke dag, of alleen na de briefing van maandag en donderdag?\nAlvast bedankt.\nGroeten",
+   "fr": "Bonjour Kevin,\nQuand dois-je remplir la liste de feedback : tous les jours, ou seulement après le briefing du lundi et du jeudi ?\nMerci d'avance.\nCordialement"
+  },
+  {
+   "id": "v_procedure",
+   "cat": "vragen",
+   "de": "jij",
+   "a": "Bert",
+   "sujet_nl": "Vraag over een deellevering",
+   "sujet_fr": "Question sur une livraison partielle",
+   "nl": "Dag Bert,\nKun je me de procedure voor een deellevering nog eens uitleggen? Ik weet niet zeker of ik volledig uitstel of deellevering moet kiezen voor order 26-1184.\nHeb je vandaag vijf minuten?\nBedankt!",
+   "fr": "Bonjour Bert,\nTu peux me réexpliquer la procédure pour une livraison partielle ? Je ne suis pas sûr de devoir choisir report complet ou livraison partielle pour la commande 26-1184.\nTu as cinq minutes aujourd'hui ?\nMerci !"
+  },
+  {
+   "id": "v_bestand",
+   "cat": "vragen",
+   "de": "jij",
+   "a": "Kevin",
+   "sujet_nl": "Kanbanbestand niet gevonden",
+   "sujet_fr": "Fichier kanban introuvable",
+   "nl": "Dag Kevin,\nIn welke map staat het kanbanbestand? Ik vind het niet meer op de gedeelde schijf sinds de update van vanochtend.\nGroeten",
+   "fr": "Bonjour Kevin,\nDans quel dossier se trouve le fichier kanban ? Je ne le trouve plus sur le lecteur partagé depuis la mise à jour de ce matin.\nCordialement"
+  },
+  {
+   "id": "v_verantwoordelijk",
+   "cat": "vragen",
+   "de": "jij",
+   "a": "Sandra",
+   "sujet_nl": "Wie volgt dit artikel op?",
+   "sujet_fr": "Qui suit cet article ?",
+   "nl": "Dag Sandra,\nWeet jij wie verantwoordelijk is voor artikel 0-1789-04? In de inkopersgroep staat een code die ik niet ken.\nBedankt voor je hulp.",
+   "fr": "Bonjour Sandra,\nSais-tu qui est responsable de l'article 0-1789-04 ? Dans le groupe d'acheteurs, il y a un code que je ne connais pas.\nMerci pour ton aide."
+  },
+  {
+   "id": "v_bellen",
+   "cat": "vragen",
+   "de": "jij",
+   "a": "Jens",
+   "sujet_nl": "Even bellen over donderdag?",
+   "sujet_fr": "Un appel à propos de jeudi ?",
+   "nl": "Dag Jens,\nMag ik je straks even bellen over de orders van donderdag? Het gaat over de armblokken, en dat gaat sneller dan per mail.\nWanneer past het voor jou?",
+   "fr": "Bonjour Jens,\nJe peux t'appeler tout à l'heure à propos des commandes de jeudi ? C'est au sujet des blocs de bras, et ce sera plus rapide que par mail.\nQuand est-ce que ça t'arrange ?"
+  },
+  {
+   "id": "v_wie_doet",
+   "cat": "vragen",
+   "de": "jij",
+   "a": "Kevin",
+   "sujet_nl": "Verzenddatum: doe ik het of jij?",
+   "sujet_fr": "Date d'expédition : je m'en occupe ou toi ?",
+   "nl": "Dag Kevin,\nGeert vraagt om de verzenddatum van order 26-1190 te wijzigen. Moet ik dat zelf in AX aanpassen, of doe jij dat?\nIk wil niets verkeerd doen.\nGroeten",
+   "fr": "Bonjour Kevin,\nGeert demande de modifier la date d'expédition de la commande 26-1190. Dois-je le changer moi-même dans AX, ou c'est toi qui le fais ?\nJe ne veux rien faire de travers.\nCordialement"
+  },
+  {
+   "id": "v_instructie",
+   "cat": "vragen",
+   "de": "jij",
+   "a": "Bert",
+   "sujet_nl": "Werkinstructie uitstelcases?",
+   "sujet_fr": "Instruction de travail pour les reports ?",
+   "nl": "Dag Bert,\nBestaat er een werkinstructie voor het afsluiten van de uitstelcases? Dan kan ik ze nalezen als ik twijfel.\nAlvast bedankt!",
+   "fr": "Bonjour Bert,\nExiste-t-il une instruction de travail pour la clôture des dossiers de report ? Comme ça je pourrai la relire quand j'ai un doute.\nMerci d'avance !"
+  },
+  {
+   "id": "v_tegen_wanneer",
+   "cat": "vragen",
+   "de": "jij",
+   "a": "Geert",
+   "sujet_nl": "Lijst geblokkeerde artikels: tegen wanneer?",
+   "sujet_fr": "Liste des articles bloqués : pour quand ?",
+   "nl": "Dag Geert,\nTegen wanneer heb je de lijst met de geblokkeerde artikels nodig? Vandaag voor vijf uur, of is morgenvroeg ook goed?\nMet vriendelijke groeten",
+   "fr": "Bonjour Geert,\nPour quand as-tu besoin de la liste des articles bloqués ? Aujourd'hui avant cinq heures, ou demain matin, ça va aussi ?\nBien cordialement"
+  },
+  {
+   "id": "n_ik_kijk",
+   "cat": "nakijken",
+   "de": "jij",
+   "a": "Jens",
+   "sujet_nl": "Re: armblokken",
+   "sujet_fr": "Re : blocs de bras",
+   "nl": "Dag Jens,\nIk kijk het na in de map van de leveringen en ik laat het je voor de middag weten.\nGroeten",
+   "fr": "Bonjour Jens,\nJe vérifie dans le dossier des livraisons et je te le dis avant midi.\nCordialement"
+  },
+  {
+   "id": "n_resultaat",
+   "cat": "nakijken",
+   "de": "jij",
+   "a": "Jens",
+   "sujet_nl": "Re: stock artikel 50-2048-17",
+   "sujet_fr": "Re : stock de l'article 50-2048-17",
+   "nl": "Dag Jens,\nIk heb het nagekeken: er liggen nog zestig stuks van artikel 50-2048-17 in Oudeberg. Bart brengt ze morgenvroeg mee met de shuttle.\nGroeten",
+   "fr": "Bonjour Jens,\nJ'ai vérifié : il reste soixante pièces de l'article 50-2048-17 à Oudeberg. Bart les ramène demain matin avec la navette.\nCordialement"
+  },
+  {
+   "id": "n_bezig",
+   "cat": "nakijken",
+   "de": "jij",
+   "a": "Geert",
+   "sujet_nl": "Re: lijst van de briefing",
+   "sujet_fr": "Re : liste du briefing",
+   "nl": "Dag Geert,\nIk ben ermee bezig. Ik heb nog geen antwoord van aankoop voor twee artikels. Morgen voor tien uur stuur ik je de volledige lijst.\nGroeten",
+   "fr": "Bonjour Geert,\nJ'y travaille. Je n'ai pas encore de réponse des achats pour deux articles. Demain avant dix heures, je t'envoie la liste complète.\nCordialement"
+  },
+  {
+   "id": "n_doorgestuurd",
+   "cat": "nakijken",
+   "de": "jij",
+   "a": "Ine",
+   "sujet_nl": "Re: grijze lak",
+   "sujet_fr": "Re : laque grise",
+   "nl": "Dag Ine,\nIk heb je vraag doorgestuurd naar Sandra van aankoop. Zodra ik een antwoord heb, laat ik het je weten.\nGroeten",
+   "fr": "Bonjour Ine,\nJ'ai transféré ta question à Sandra, aux achats. Dès que j'ai une réponse, je te le fais savoir.\nCordialement"
+  },
+  {
+   "id": "n_opvolgen",
+   "cat": "nakijken",
+   "de": "jij",
+   "a": "Wouter",
+   "sujet_nl": "Herinnering: artikel 0-1532-09",
+   "sujet_fr": "Rappel : article 0-1532-09",
+   "nl": "Dag Wouter,\nIk kom even terug op mijn mail van maandag over artikel 0-1532-09. Heb je al een leverdatum van de leverancier?\nWe hebben het donderdag nodig voor drie orders.\nBedankt!",
+   "fr": "Bonjour Wouter,\nJe reviens vers toi au sujet de mon mail de lundi sur l'article 0-1532-09. As-tu déjà une date de livraison du fournisseur ?\nNous en avons besoin jeudi pour trois commandes.\nMerci !"
+  },
+  {
+   "id": "n_niet_gevonden",
+   "cat": "nakijken",
+   "de": "jij",
+   "a": "Kevin",
+   "sujet_nl": "Artikel niet in de voorraadview",
+   "sujet_fr": "Article absent de la vue du stock",
+   "nl": "Dag Kevin,\nIk heb in de voorraadview gezocht, maar artikel 51-0833-02 staat er niet in, ook niet in Oudeberg. Betekent dat dat er geen stock is?\nGroeten",
+   "fr": "Bonjour Kevin,\nJ'ai cherché dans la vue du stock, mais l'article 51-0833-02 n'y apparaît pas, même pas à Oudeberg. Ça veut dire qu'il n'y a pas de stock ?\nCordialement"
+  },
+  {
+   "id": "d_lakken",
+   "cat": "deblokkeren",
+   "de": "jij",
+   "a": "Filip",
+   "cc": "Ine",
+   "sujet_nl": "Twee artikels om te lakken",
+   "sujet_fr": "Deux articles à laquer",
+   "nl": "Dag Filip,\nOp de briefing van vanochtend stonden twee artikels die nog gelakt moeten worden: 50-2048-17 en 50-2050-02, allebei in antraciet.\nWeet je wanneer ze klaar zijn?\nAlvast bedankt.\nGroeten",
+   "fr": "Bonjour Filip,\nAu briefing de ce matin, il y avait deux articles qui doivent encore être laqués : 50-2048-17 et 50-2050-02, les deux en anthracite.\nSais-tu quand ils seront prêts ?\nMerci d'avance.\nCordialement"
+  },
+  {
+   "id": "d_zagen",
+   "cat": "deblokkeren",
+   "de": "jij",
+   "a": "Dirk",
+   "sujet_nl": "Artikel 50-1677-31: wanneer gezaagd?",
+   "sujet_fr": "Article 50-1677-31 : scié quand ?",
+   "nl": "Dag Dirk,\nArtikel 50-1677-31 staat op de lijst van de briefing. Volgens het systeem is het nog niet gezaagd.\nKun je me zeggen wanneer het klaar is? We hebben het nodig voor orders van vrijdag.\nBedankt!",
+   "fr": "Bonjour Dirk,\nL'article 50-1677-31 est sur la liste du briefing. D'après le système, il n'est pas encore scié.\nPeux-tu me dire quand il sera prêt ? Nous en avons besoin pour des commandes de vendredi.\nMerci !"
+  },
+  {
+   "id": "d_aanvullen",
+   "cat": "deblokkeren",
+   "de": "jij",
+   "a": "Sandra",
+   "cc": "Jens",
+   "sujet_nl": "Oudeberg aanvullen: artikel 0-1532-09",
+   "sujet_fr": "Réapprovisionner Oudeberg : article 0-1532-09",
+   "nl": "Dag Sandra,\nVan artikel 0-1532-09 is er geen stock meer, niet in Lindeveld en niet in Oudeberg. We hebben veertig stuks nodig voor donderdag.\nKun je Oudeberg laten aanvullen?\nGroeten",
+   "fr": "Bonjour Sandra,\nIl n'y a plus de stock de l'article 0-1532-09, ni à Lindeveld ni à Oudeberg. Il nous en faut quarante pour jeudi.\nPeux-tu faire réapprovisionner Oudeberg ?\nCordialement"
+  },
+  {
+   "id": "d_kardex",
+   "cat": "deblokkeren",
+   "de": "jij",
+   "a": "Joris",
+   "sujet_nl": "Kardex: mag ik twintig stuks nemen?",
+   "sujet_fr": "Kardex : puis-je prendre vingt pièces ?",
+   "nl": "Dag Joris,\nIn de Kardex liggen nog dertig stuks van artikel 51-0412-05. De montage heeft er twintig nodig voor morgen.\nMag ik er twintig uithalen, of heb je ze nodig als buffer?\nGroeten",
+   "fr": "Bonjour Joris,\nIl reste trente pièces de l'article 51-0412-05 dans le Kardex. Le montage en a besoin de vingt pour demain.\nPuis-je en sortir vingt, ou en as-tu besoin comme tampon ?\nCordialement"
+  },
+  {
+   "id": "d_plateau",
+   "cat": "deblokkeren",
+   "de": "jij",
+   "a": "Lien",
+   "sujet_nl": "Plateau: vijf stuks voor een dringende order",
+   "sujet_fr": "Plateau : cinq pièces pour une commande urgente",
+   "nl": "Dag Lien,\nOp het plateau van de voormontage liggen vijftien stuks van artikel 51-0833-02. Mag ik er vijf nemen voor een dringende order?\nAls het niet past, zoek ik een andere oplossing.\nBedankt!",
+   "fr": "Bonjour Lien,\nSur le plateau du pré-montage, il y a quinze pièces de l'article 51-0833-02. Puis-je en prendre cinq pour une commande urgente ?\nSi ça ne t'arrange pas, je cherche une autre solution.\nMerci !"
+  },
+  {
+   "id": "d_lijst",
+   "cat": "deblokkeren",
+   "de": "jij",
+   "a": "Ine, Dirk, Sandra",
+   "sujet_nl": "Geblokkeerde artikels na de briefing",
+   "sujet_fr": "Articles bloqués après le briefing",
+   "nl": "Dag allemaal,\nIn bijlage vinden jullie de lijst van de geblokkeerde artikels van de briefing van vandaag. Per artikel staat wie het opvolgt.\nKunnen jullie me tegen woensdag laten weten wanneer jullie artikels opgelost zijn?\nBedankt en groeten",
+   "fr": "Bonjour à tous,\nVous trouverez en pièce jointe la liste des articles bloqués du briefing d'aujourd'hui. Pour chaque article, il est indiqué qui le suit.\nPouvez-vous me dire d'ici mercredi quand vos articles seront résolus ?\nMerci et bonne journée"
+  },
+  {
+   "id": "d_herinnering",
+   "cat": "deblokkeren",
+   "de": "jij",
+   "a": "Dirk",
+   "sujet_nl": "Kleine herinnering: 50-1677-31",
+   "sujet_fr": "Petit rappel : 50-1677-31",
+   "nl": "Dag Dirk,\nKleine herinnering: ik heb nog geen datum voor artikel 50-1677-31. De briefing is morgen om negen uur.\nAls het makkelijker is, kom ik straks even langs in de zagerij.\nGroeten",
+   "fr": "Bonjour Dirk,\nPetit rappel : je n'ai pas encore de date pour l'article 50-1677-31. Le briefing est demain à neuf heures.\nSi c'est plus simple, je passe tout à l'heure à la scierie.\nCordialement"
+  },
+  {
+   "id": "p_uitstel_ok",
+   "cat": "planning",
+   "de": "jij",
+   "a": "Geert",
+   "sujet_nl": "Re: uitstelcases",
+   "sujet_fr": "Re : dossiers de report",
+   "nl": "Dag Geert,\nDe vijf orders uit je mail zijn met twee weken uitgesteld. De cases zijn afgesloten en de klanten hebben de bevestiging gekregen.\nGroeten",
+   "fr": "Bonjour Geert,\nLes cinq commandes de ton mail sont reportées de deux semaines. Les dossiers sont clôturés et les clients ont reçu la confirmation.\nCordialement"
+  },
+  {
+   "id": "p_uitstel_vraag",
+   "cat": "planning",
+   "de": "jij",
+   "a": "Bert",
+   "sujet_nl": "Geen datum binnen twee weken",
+   "sujet_fr": "Pas de date dans les deux semaines",
+   "nl": "Dag Bert,\nVoor order 26-1201 zie ik geen beschikbare datum binnen twee weken. De eerste mogelijke datum is binnen drie weken.\nMag ik die kiezen, of moet ik het eerst aan Geert vragen?\nGroeten",
+   "fr": "Bonjour Bert,\nPour la commande 26-1201, je ne vois pas de date disponible dans les deux semaines. La première date possible est dans trois semaines.\nPuis-je la choisir, ou dois-je d'abord demander à Geert ?\nCordialement"
+  },
+  {
+   "id": "p_deellevering",
+   "cat": "planning",
+   "de": "jij",
+   "a": "Jens",
+   "sujet_nl": "Order 26-1184: deellevering?",
+   "sujet_fr": "Commande 26-1184 : livraison partielle ?",
+   "nl": "Dag Jens,\nVoor order 26-1184 kunnen we morgen twintig van de vijfentwintig stuks leveren. De rest volgt volgende week.\nIs een deellevering goed voor jou, of wachten we liever?\nGroeten",
+   "fr": "Bonjour Jens,\nPour la commande 26-1184, nous pouvons livrer demain vingt pièces sur vingt-cinq. Le reste suit la semaine prochaine.\nUne livraison partielle te va, ou préfères-tu attendre ?\nCordialement"
+  },
+  {
+   "id": "p_nieuwe_datum",
+   "cat": "planning",
+   "de": "jij",
+   "a": "Sandra",
+   "cc": "Jens",
+   "sujet_nl": "Re: levering Delmaro",
+   "sujet_fr": "Re : livraison Delmaro",
+   "nl": "Dag Sandra,\nBedankt voor je antwoord. Ik heb de nieuwe leverdatum van Delmaro genoteerd: dinsdag. Ik zet Jens in cc, zodat de productie het ook weet.\nGroeten",
+   "fr": "Bonjour Sandra,\nMerci pour ta réponse. J'ai noté la nouvelle date de livraison de Delmaro : mardi. Je mets Jens en copie pour que la production soit au courant aussi.\nCordialement"
+  },
+  {
+   "id": "p_verplaatst",
+   "cat": "planning",
+   "de": "jij",
+   "a": "Lien",
+   "sujet_nl": "Order 26-1177 uitgesteld",
+   "sujet_fr": "Commande 26-1177 reportée",
+   "nl": "Dag Lien,\nOrder 26-1177 is uitgesteld naar volgende donderdag. Ik heb de werkbon dus niet afgedrukt.\nJe mensen hoeven er vandaag niet aan te beginnen.\nGroeten",
+   "fr": "Bonjour Lien,\nLa commande 26-1177 est reportée à jeudi prochain. Je n'ai donc pas imprimé le bon de travail.\nTes gens n'ont pas besoin de la commencer aujourd'hui.\nCordialement"
+  },
+  {
+   "id": "o_kevin_lijst",
+   "cat": "ontvangen",
+   "de": "Kevin",
+   "a": "jij",
+   "sujet_nl": "Feedbacklijst vandaag",
+   "sujet_fr": "Liste de feedback aujourd'hui",
+   "nl": "Hoi,\nKun je vandaag de feedbacklijst invullen voor de artikels van de briefing? Ik heb er zelf twee ingevuld als voorbeeld.\nLaat me weten als je vragen hebt.\nKevin",
+   "fr": "Salut,\nPeux-tu remplir aujourd'hui la liste de feedback pour les articles du briefing ? J'en ai rempli deux moi-même comme exemple.\nDis-moi si tu as des questions.\nKevin",
+   "reponse_nl": "Dag Kevin,\nGoed, ik doe het vanmiddag. Ik bekijk eerst jouw twee voorbeelden. Als ik vragen heb, kom ik even langs.\nBedankt!",
+   "reponse_fr": "Bonjour Kevin,\nD'accord, je le fais cet après-midi. Je regarde d'abord tes deux exemples. Si j'ai des questions, je passe te voir.\nMerci !"
+  },
+  {
+   "id": "o_geert_waarom",
+   "cat": "ontvangen",
+   "de": "Geert",
+   "a": "jij",
+   "sujet_nl": "Order 26-1190 nog niet uitgesteld?",
+   "sujet_fr": "Commande 26-1190 pas encore reportée ?",
+   "nl": "Hallo,\nIk zie dat order 26-1190 nog niet uitgesteld is, terwijl ik het maandag gevraagd heb. Wat is er gebeurd?\nGeert",
+   "fr": "Bonjour,\nJe vois que la commande 26-1190 n'est pas encore reportée, alors que je l'ai demandé lundi. Que s'est-il passé ?\nGeert",
+   "reponse_nl": "Dag Geert,\nSorry, dat is mijn fout: ik had in AX niet de juiste lijn gekozen. Ik heb het nu gecorrigeerd en de klant heeft de bevestiging gekregen.\nHet zal niet meer gebeuren.\nGroeten",
+   "reponse_fr": "Bonjour Geert,\nDésolé, c'est ma faute : je n'avais pas choisi la bonne ligne dans AX. Je l'ai corrigé et le client a reçu la confirmation.\nÇa ne se reproduira pas.\nCordialement"
+  },
+  {
+   "id": "o_jens_armblokken",
+   "cat": "ontvangen",
+   "de": "Jens",
+   "a": "jij",
+   "sujet_nl": "Armblokken voor donderdag",
+   "sujet_fr": "Blocs de bras pour jeudi",
+   "nl": "Hoi,\nWe missen armblokken voor drie orders van donderdag. Kun je kijken of er ergens nog stock is?\nJens",
+   "fr": "Salut,\nIl nous manque des blocs de bras pour trois commandes de jeudi. Tu peux regarder s'il reste du stock quelque part ?\nJens",
+   "reponse_nl": "Dag Jens,\nIk kijk het meteen na in de voorraadview, voor Lindeveld en Oudeberg. Ik laat het je binnen het uur weten.\nGroeten",
+   "reponse_fr": "Bonjour Jens,\nJe vérifie tout de suite dans la vue du stock, pour Lindeveld et Oudeberg. Je te le dis dans l'heure.\nCordialement"
+  },
+  {
+   "id": "o_sandra_delmaro",
+   "cat": "ontvangen",
+   "de": "Sandra",
+   "a": "jij",
+   "cc": "Jens",
+   "sujet_nl": "Levering Delmaro uitgesteld",
+   "sujet_fr": "Livraison Delmaro retardée",
+   "nl": "Hallo,\nDelmaro laat weten dat de levering van de afdekkapjes pas volgende woensdag komt. Een gedeeltelijke levering is niet mogelijk.\nSandra",
+   "fr": "Bonjour,\nDelmaro nous informe que la livraison des caches n'arrivera que mercredi prochain. Une livraison partielle n'est pas possible.\nSandra",
+   "reponse_nl": "Dag Sandra,\nBedankt voor het bericht. Dan zijn we te laat voor de orders van donderdag. Ik verwittig Jens en ik bereid de uitstelcases voor.\nGroeten",
+   "reponse_fr": "Bonjour Sandra,\nMerci pour le message. Alors nous serons en retard pour les commandes de jeudi. Je préviens Jens et je prépare les dossiers de report.\nCordialement"
+  },
+  {
+   "id": "o_ine_afgekeurd",
+   "cat": "ontvangen",
+   "de": "Ine",
+   "a": "jij",
+   "sujet_nl": "Partij 50-2048-17 afgekeurd",
+   "sujet_fr": "Lot 50-2048-17 refusé",
+   "nl": "Hallo,\nDe partij van artikel 50-2048-17 is afgekeurd bij de kwaliteitscontrole. We lakken opnieuw, klaar ten vroegste woensdag.\nIne",
+   "fr": "Bonjour,\nLe lot de l'article 50-2048-17 a été refusé au contrôle qualité. Nous relaquons, prêt au plus tôt mercredi.\nIne",
+   "reponse_nl": "Dag Ine,\nBedankt om het te laten weten. Ik pas de datum aan in de lijst en ik meld het op de briefing van morgen.\nGroeten",
+   "reponse_fr": "Bonjour Ine,\nMerci de me prévenir. J'adapte la date dans la liste et je le signale au briefing de demain.\nCordialement"
+  },
+  {
+   "id": "o_lotte_kaarten",
+   "cat": "ontvangen",
+   "de": "Lotte",
+   "a": "jij",
+   "sujet_nl": "Twee kaarten van 51-0412-05",
+   "sujet_fr": "Deux cartes du 51-0412-05",
+   "nl": "Hoi,\nEr liggen twee kaarten van artikel 51-0412-05 bij mij. De voormontage staat dus zonder. Kun jij het opvolgen?\nLotte",
+   "fr": "Salut,\nJ'ai deux cartes de l'article 51-0412-05. Le pré-montage n'en a donc plus. Tu peux t'en occuper ?\nLotte",
+   "reponse_nl": "Dag Lotte,\nDank je, ik volg het op. Ik kijk of er stock is in het MIG, en anders vraag ik het aan Lien.\nIk laat het je straks weten.\nGroeten",
+   "reponse_fr": "Bonjour Lotte,\nMerci, je m'en occupe. Je regarde s'il y a du stock au MIG, sinon je demande à Lien.\nJe te tiens au courant tout à l'heure.\nCordialement"
+  },
+  {
+   "id": "o_bart_paletten",
+   "cat": "ontvangen",
+   "de": "Bart",
+   "a": "jij",
+   "sujet_nl": "Paletten uit Oudeberg",
+   "sujet_fr": "Palettes d'Oudeberg",
+   "nl": "Hoi,\nDe paletten uit Oudeberg staan klaar aan poort twee. Moeten ze naar de montage of naar het magazijn?\nBart",
+   "fr": "Salut,\nLes palettes d'Oudeberg sont prêtes au quai deux. Elles vont au montage ou au magasin ?\nBart",
+   "reponse_nl": "Dag Bart,\nDe twee paletten met doeken mogen naar de montage, die zijn dringend. De drie paletten met profielen gaan naar het magazijn, locatie nul.\nBedankt!",
+   "reponse_fr": "Salut Bart,\nLes deux palettes de toiles peuvent aller au montage, elles sont urgentes. Les trois palettes de profilés vont au magasin, emplacement zéro.\nMerci !"
+  },
+  {
+   "id": "o_it_onderhoud",
+   "cat": "ontvangen",
+   "de": "IT-helpdesk",
+   "a": "jij",
+   "sujet_nl": "AX niet beschikbaar van 8 tot 10 uur",
+   "sujet_fr": "AX indisponible de 8 h à 10 h",
+   "nl": "Beste collega,\nWegens onderhoud is AX vanochtend niet beschikbaar tussen 8 en 10 uur. Gelieve in die periode geen ontvangsten te boeken.\nIT-helpdesk",
+   "fr": "Cher collègue,\nPour cause de maintenance, AX ne sera pas disponible ce matin entre 8 h et 10 h. Merci de ne pas enregistrer de réceptions pendant cette période.\nHelpdesk IT",
+   "reponse_nl": "Dag,\nBedankt voor de info. Ik boek de ontvangsten van vanochtend dan na tien uur.\nGroeten",
+   "reponse_fr": "Bonjour,\nMerci pour l'info. J'enregistrerai donc les réceptions de ce matin après dix heures.\nCordialement"
+  },
+  {
+   "id": "o_nathalie_kar",
+   "cat": "ontvangen",
+   "de": "Nathalie",
+   "a": "jij",
+   "sujet_nl": "Kar 26-1192: steun ontbreekt",
+   "sujet_fr": "Chariot 26-1192 : support manquant",
+   "nl": "Hoi,\nVoor de kar van order 26-1192 ontbreekt een steun. Er hangt een rode kaart aan. Kun je kijken wanneer die komt?\nNathalie",
+   "fr": "Salut,\nPour le chariot de la commande 26-1192, il manque un support. Il y a une carte rouge dessus. Tu peux regarder quand il arrive ?\nNathalie",
+   "reponse_nl": "Dag Nathalie,\nIk heb het nagekeken: de steunen komen morgenvroeg binnen. Ik breng er een naar jou zodra ze er zijn.\nGroeten",
+   "reponse_fr": "Bonjour Nathalie,\nJ'ai vérifié : les supports arrivent demain matin. Je t'en apporte un dès qu'ils sont là.\nCordialement"
+  },
+  {
+   "id": "o_hr_uren",
+   "cat": "ontvangen",
+   "de": "Personeelsdienst",
+   "a": "jij",
+   "sujet_nl": "Urenregistratie onvolledig",
+   "sujet_fr": "Relevé des heures incomplet",
+   "nl": "Beste,\nJe urenregistratie van vorige week is nog niet volledig. Kun je ze voor vrijdag aanvullen?\nPersoneelsdienst",
+   "fr": "Bonjour,\nTon relevé des heures de la semaine dernière n'est pas encore complet. Peux-tu le compléter avant vendredi ?\nService du personnel",
+   "reponse_nl": "Dag,\nSorry, dat was ik vergeten. Ik vul ze vandaag nog aan.\nMet vriendelijke groeten",
+   "reponse_fr": "Bonjour,\nDésolé, je l'avais oublié. Je le complète encore aujourd'hui.\nBien cordialement"
+  },
+  {
+   "id": "o_kevin_uitleg",
+   "cat": "ontvangen",
+   "de": "Kevin",
+   "a": "jij",
+   "sujet_nl": "Morgen: uitleg kanbankaarten",
+   "sujet_fr": "Demain : explication des cartes kanban",
+   "nl": "Hoi,\nMorgen om tien uur leg ik je uit hoe je de kanbankaarten verwerkt. Breng je laptop mee.\nKevin",
+   "fr": "Salut,\nDemain à dix heures, je t'explique comment traiter les cartes kanban. Apporte ton portable.\nKevin",
+   "reponse_nl": "Dag Kevin,\nPrima, ik ben er om tien uur met mijn laptop. Mag ik dan ook mijn vragen over de feedbacklijst stellen?\nTot morgen!",
+   "reponse_fr": "Bonjour Kevin,\nParfait, je serai là à dix heures avec mon portable. Je pourrai aussi poser mes questions sur la liste de feedback ?\nÀ demain !"
+  },
+  {
+   "id": "k_bedankt",
+   "cat": "kort",
+   "de": "jij",
+   "a": "Kevin",
+   "sujet_nl": "Bedankt voor de uitleg",
+   "sujet_fr": "Merci pour l'explication",
+   "nl": "Dag Kevin,\nBedankt voor je uitleg van vanochtend, het is nu veel duidelijker. Ik heb de stappen opgeschreven, zodat ik het de volgende keer alleen kan.\nGroeten",
+   "fr": "Bonjour Kevin,\nMerci pour ton explication de ce matin, c'est beaucoup plus clair maintenant. J'ai noté les étapes, pour pouvoir le faire seul la prochaine fois.\nCordialement"
+  },
+  {
+   "id": "k_afwezig",
+   "cat": "kort",
+   "de": "jij",
+   "a": "Kevin",
+   "cc": "Jens",
+   "sujet_nl": "Morgenvoormiddag afwezig",
+   "sujet_fr": "Absent demain matin",
+   "nl": "Dag Kevin,\nIk ben morgenvoormiddag afwezig voor een afspraak bij de dokter. Ik ben er vanaf één uur.\nDe lijst voor de briefing heb ik vandaag al ingevuld.\nGroeten",
+   "fr": "Bonjour Kevin,\nJe suis absent demain matin pour un rendez-vous chez le médecin. Je serai là à partir d'une heure.\nJ'ai déjà rempli la liste pour le briefing aujourd'hui.\nCordialement"
+  },
+  {
+   "id": "k_ontvangen",
+   "cat": "kort",
+   "de": "jij",
+   "a": "Sandra",
+   "sujet_nl": "Re: nieuwe leverdatum",
+   "sujet_fr": "Re : nouvelle date de livraison",
+   "nl": "Dag Sandra,\nGoed ontvangen, bedankt! Ik pas het aan in de lijst.\nGroeten",
+   "fr": "Bonjour Sandra,\nBien reçu, merci ! Je le mets à jour dans la liste.\nCordialement"
+  },
+  {
+   "id": "k_samenvatting",
+   "cat": "kort",
+   "de": "jij",
+   "a": "Geert, Jens, Ine, Sandra",
+   "sujet_nl": "Samenvatting van de briefing",
+   "sujet_fr": "Résumé du briefing",
+   "nl": "Dag allemaal,\nKorte samenvatting van de briefing van vandaag: vier artikels zijn opgelost, de afdekkapjes komen vanmiddag met een koerier, en drie orders worden met twee weken uitgesteld.\nDe volgende briefing is maandag om negen uur.\nGroeten",
+   "fr": "Bonjour à tous,\nCourt résumé du briefing d'aujourd'hui : quatre articles sont résolus, les caches arrivent cet après-midi par coursier, et trois commandes sont reportées de deux semaines.\nLe prochain briefing est lundi à neuf heures.\nCordialement"
+  }
+ ]
+}

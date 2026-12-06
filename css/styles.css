@@ -371,6 +371,11 @@
         .scene-line.scene-B { background: color-mix(in srgb, var(--primary) 12%, transparent); margin-left: auto; }
         .scene-line.scene-C { background: color-mix(in srgb, #d98a1f 14%, transparent); }
         .scene-line.scene-D { background: color-mix(in srgb, #2a9d6f 14%, transparent); }
+        /* 📼 Au boulot, en vrai : mails de travail (retours à la ligne gardés) */
+        .wrk-text, .routine-q .chunk-q-fr, .scene-nl, .scene-fr { white-space: pre-line; }
+        .wrk-mail { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 8px 10px; margin: 6px 0; text-align: left; }
+        .wrk-mail-head { font-size: 0.8rem; color: var(--text-secondary); border-bottom: 1px solid var(--border); padding-bottom: 4px; margin-bottom: 6px; }
+        .wrk-mail-head b { color: var(--text); }
         .scene-line.active, .scene-title.active { outline: 2px solid var(--primary); }
         .scene-who { font-size: 0.72rem; font-weight: 700; color: var(--text-secondary); }
         .scene-nl { font-weight: 600; }
