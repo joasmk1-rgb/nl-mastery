@@ -5024,8 +5024,10 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                     document.getElementById(boxId).innerHTML = `
                         <div class="conj-card conj-audio">
                             <div class="conj-audio-title">${run.sleep ? '😴 Bonne nuit !' : '🎧 Terminé !'}${stats}</div>
-                            <button class="btn btn-green" style="margin-top:8px;" onclick="${cont ? `conjAudioStart({ range: ${cont.range || 20} })` : 'conjAudioStart()'}">🔁 Recommencer</button>
-                            <button class="btn btn-gray" onclick="${setupCall}">⚙️ Changer les réglages</button>
+                            ${nextStepHtml({ kind: 'conj', silent: !!run.sleep,
+                                again: { label: '🔁 Recommencer', say: 'on recommence', run: () => conjAudioStart(cont ? { range: cont.range || 20 } : undefined) },
+                                recos: [{ id: 'conjtrain', label: "✍️ M'entraîner sur ces verbes", say: "t'entraîner sur ces verbes", keys: /entrain|exerc/, run: () => startConjTrainingSession() }],
+                                back: { label: '⚙️ Réglages', run: () => cont ? conjListenRender() : conjAudioRenderSetup() } })}
                         </div>`;
                 }
             }
@@ -5201,8 +5203,11 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                 box.innerHTML = `
                     <div class="conj-card conj-audio">
                         <div class="conj-audio-title">${run.sleep ? '😴 Bonne nuit !' : run.deadline ? '🎧 Minuteur terminé.' : `🎧 Terminé : ${items.length} mot(s) écouté(s).`}</div>
-                        <button class="btn btn-green" style="margin-top:8px;" onclick="wordAudioStart()">🔁 Recommencer</button>
-                        <button class="btn btn-gray" onclick="wordAudioRenderSetup()">⚙️ Changer les réglages</button>
+                        ${nextStepHtml({ kind: 'words', silent: !!run.sleep,
+                            again: { label: '🔁 Recommencer', say: 'on réécoute', run: () => wordAudioStart() },
+                            recos: wordAudioCtx.boxId === 'vocab-listen-audio' ? [{ id: 'wordtrain', label: "🎯 M'entraîner sur ces mots", say: "t'entraîner sur ces mots", keys: /entrain|exerc|interro/,
+                                run: () => { const src = state.settings.vocabListenSrc; if (src) { vocabCurrent = { kind: src.kind, key: src.key }; vocabTrain(); } } }] : [],
+                            back: { label: '⚙️ Réglages', run: () => wordAudioRenderSetup() } })}
                     </div>`;
             }
         }
@@ -5323,6 +5328,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                         <div class="scene-nl">${rpEscapeHtml(l.nl)}</div>
                         <div class="scene-fr">${rpEscapeHtml(l.fr || '')}</div>
                     </div>`).join('')}</div>
+                <div id="scene-next"></div>
                 <p class="conj-audio-hint">Touche une réplique pour reprendre la lecture à partir d'elle. Garde l'écran allumé.</p>`;
             sceneRenderChips();
             window.scrollTo(0, 0);
@@ -5339,6 +5345,8 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             conjAudioStop();
             const run = { stop: false, paused: false, skip: false, wakeLock: null, viewId: 'scene-view' };
             conjAudioRun = run;
+            const nextBox = document.getElementById('scene-next');
+            if (nextBox) nextBox.innerHTML = '';
             try { if (navigator.wakeLock) run.wakeLock = await navigator.wakeLock.request('screen'); } catch (e) { /* pas grave */ }
             const hl = i => {
                 const el = document.getElementById('scene-line-' + i);
@@ -5380,6 +5388,16 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                 conjAudioRelease(run);
                 conjAudioRun = null;
                 document.querySelectorAll('#scene-lines .active').forEach(x => x.classList.remove('active'));
+                // Fin de la scène : 🧭 Et maintenant ?
+                const nx = document.getElementById('scene-next');
+                if (nx && !run.stop) {
+                    const replay = { id: 'replay', label: '🔁 Réécouter', say: 'la réécouter', keys: /reecout|reecoute|encore une fois/, run: () => scenePlay(0) };
+                    nx.innerHTML = nextStepHtml({ kind: 'scene',
+                        again: sc.regen ? { label: '🔄 Une autre scène', say: 'une autre scène', run: () => sc.regen() } : { label: '🔁 Réécouter', say: 'la réécouter', run: () => scenePlay(0) },
+                        recos: (sc.recos || []).concat(sc.regen ? [replay] : []).slice(0, 2),
+                        back: sc.back ? { label: '← Retour', run: () => sceneBack() } : null });
+                    nx.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                }
             }
         }
 
@@ -5706,8 +5724,9 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                                 <span class="conj-grid-pronom" style="flex:1 1 45%;">${rpEscapeHtml(m.frq.fr)}</span>
                                 <span class="conj-form">${rpEscapeHtml(m.frq.fullAnswer)}</span>${speakBtnHtml(m.frq.fullAnswer)}
                             </div>`).join('')}` : '<p style="color:var(--success);">Aucune erreur, bravo ! 🎉</p>'}
-                        <button class="btn btn-green" style="margin-top:12px;" onclick="conjHfRestart()">🔁 Recommencer</button>
-                        <button class="btn btn-gray" onclick="conjHfExit && conjHfExit()">⚙️ Retour</button>
+                        ${nextStepHtml({ kind: 'conj', silent: !!run.sleep, intro: listenOnly ? '' : ok + ' sur ' + done + ' du premier coup.',
+                            again: { label: '🔁 Recommencer', say: 'on recommence', run: () => conjHfRestart() },
+                            back: { label: '⚙️ Réglages', run: () => conjHfExit && conjHfExit() } })}
                     </div>`;
                 conjHfLast = { questions, dir, boxId, viewId, onExit, listenOnly };
             }
@@ -6153,9 +6172,10 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                 <div class="conj-card">
                     <div class="conj-verb-title">${st.deadline ? '⏱ Temps écoulé · ' : ''}Résultat : ${st.score}/${st.deadline ? st.index : st.questions.length}</div>
                     ${missedHtml}
-                    <button class="btn btn-green" style="margin-top:14px;" onclick="conjTrainingLaunch()">🔁 Nouvelle session</button>
-                    <button class="btn btn-gray" style="margin-top:8px;" onclick="startConjTrainingSession()">⚙️ Changer les réglages</button>
-                    <button class="btn btn-gray" style="margin-top:8px;" onclick="showConjugaison()">Retour</button>
+                    ${nextStepHtml({ kind: 'conj', intro: `${st.score} sur ${st.deadline ? st.index : st.questions.length}.`,
+                        again: { label: '🔁 Nouvelle série', say: 'une nouvelle série', run: () => conjTrainingLaunch() },
+                        recos: [{ id: 'conjlisten', label: '🎧 Écoute en continu', say: 'les écouter en continu', keys: /ecout/, run: () => { showConjugaison(); conjListenOpen(); } }],
+                        back: { label: '⚙️ Réglages', run: () => startConjTrainingSession() } })}
                 </div>`;
         }
 
@@ -10380,9 +10400,8 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
             const box = document.getElementById('rp-debrief-content');
             const header = `<div class="conj-verb-title">🏁 Bilan — ${rpEscapeHtml(bank.label)}${it.diff ? ' · ' + (RP_DIFFICULTY_LABELS[it.diff] || it.diff) : ''}</div>`;
             const footer = `${usedSessionHtml()}
-                <button class="btn btn-green" style="margin-top:14px;" onclick="tutorOpen('rp')">🧑‍🏫 Revoir avec mon tuteur</button>
-                <button class="btn btn-gray" style="margin-top:8px;" onclick="${it.index < 0 ? 'rpCanvasInterview()' : `rpRealSetup(${it.index})`}">🔁 Refaire l'entretien</button>
-                <button class="btn btn-gray" style="margin-top:8px;" onclick="rpShowRealCandidateList()">Retour aux entretiens</button>`;
+                ${nextStepHtml({ kind: 'rp', again: { label: "🔁 Refaire l'entretien", say: "refaire l'entretien", run: () => it.index < 0 ? rpCanvasInterview() : rpRealSetup(it.index) },
+                    recos: [nextStepTutor('rp')], back: { label: '← Entretiens', run: () => rpShowRealCandidateList() } })}`;
             const lines = rpConversationHistory.slice(1).map(m => (m.role === 'user' ? 'CANDIDAT : ' : 'RECRUTEUR : ') + m.parts[0].text);
             if (!rpConversationHistory.slice(1).some(m => m.role === 'user')) {
                 box.innerHTML = `<div class="conj-card">${header}<p>Tu n'as encore rien répondu : rien à analyser.</p>${footer}</div>`;
@@ -12329,9 +12348,8 @@ Réponds UNIQUEMENT en JSON : {"correct": true, "explication_fr": "une phrase co
             const box = document.getElementById('rp-debrief-content');
             const header = `<div class="conj-verb-title">🏁 Bilan — ${rpEscapeHtml(day.label)}</div>`;
             const footer = `${usedSessionHtml()}
-                <button class="btn btn-green" style="margin-top:14px;" onclick="tutorOpen('day')">🧑‍🏫 Revoir avec mon tuteur</button>
-                <button class="btn btn-gray" style="margin-top:8px;" onclick="rpShowJobHome()">Nouvelle journée</button>
-                <button class="btn btn-gray" style="margin-top:8px;" onclick="rpShowCategoryPicker()">Retour au jeu de rôle</button>`;
+                ${nextStepHtml({ kind: 'rp', again: { label: '🗓️ Nouvelle journée', say: 'une nouvelle journée', run: () => rpShowJobHome() },
+                    recos: [nextStepTutor('day')], back: { label: '← Jeu de rôle', run: () => rpShowCategoryPicker() } })}`;
             const spoken = day.log.reduce((n, e) => n + e.turns.filter(t => t.qui === 'apprenant').length, 0);
             if (!spoken) {
                 box.innerHTML = `<div class="conj-card">${header}<p>Tu n'as répondu à aucune situation : rien à analyser.</p>${footer}</div>`;
@@ -12584,9 +12602,8 @@ Réponds UNIQUEMENT en JSON : {"correct": true, "explication_fr": "une phrase co
             const box = document.getElementById('rp-debrief-content');
             const header = `<div class="conj-verb-title">🏁 Bilan — ${rpEscapeHtml(st.cas.titre_fr || 'Étude de cas')}</div>`;
             const footer = `${usedSessionHtml()}
-                <button class="btn btn-green" style="margin-top:14px;" onclick="tutorOpen('case')">🧑‍🏫 Revoir avec mon tuteur</button>
-                <button class="btn btn-gray" style="margin-top:8px;" onclick="rpShowCaseHome()">Nouvelle étude de cas</button>
-                <button class="btn btn-gray" style="margin-top:8px;" onclick="rpShowCategoryPicker()">Retour au jeu de rôle</button>`;
+                ${nextStepHtml({ kind: 'rp', again: { label: '📊 Nouvelle étude de cas', say: 'une nouvelle étude de cas', run: () => rpShowCaseHome() },
+                    recos: [nextStepTutor('case')], back: { label: '← Jeu de rôle', run: () => rpShowCategoryPicker() } })}`;
             if (!st.turns.some(t => t.qui === 'CANDIDAT')) {
                 box.innerHTML = `<div class="conj-card">${header}<p>Tu n'as pas encore répondu : rien à analyser.</p>${footer}</div>`;
                 return;
@@ -12905,8 +12922,8 @@ Après 8 à 12 échanges, ${s.participants[0].nom} résume les décisions (qui f
                 </div>
                 <div id="meet-write-result"></div>`;
             const footer = `${usedSessionHtml()}
-                <button class="btn btn-green" style="margin-top:14px;" onclick="tutorOpen('rp')">🧑‍🏫 Revoir avec mon tuteur</button>
-                <button class="btn btn-gray" style="margin-top:8px;" onclick="meetShowHome()">Une autre réunion</button>`;
+                ${nextStepHtml({ kind: 'rp', intro: W.label + " : tu peux d'abord l'écrire au-dessus.", again: { label: '🗓️ Une autre réunion', say: 'une autre réunion', run: () => meetShowHome() },
+                    recos: [nextStepTutor('rp')] })}`;
             if (!st.turns.some(x => x.qui === 'APPRENANT')) {
                 box.innerHTML = `<div class="conj-card">${header}<p>Tu n'as rien dit pendant la réunion : rien à analyser.</p>${footer}</div>`;
                 return;
@@ -13008,6 +13025,213 @@ Juge d'abord le FOND (décisions, qui fait quoi, pour quand, clair et profession
                 ${r.modele_nl ? `<details><summary>💬 Un modèle</summary><div style="text-align:left;">${para(r.modele_nl)}</div></details>` : ''}`;
         }
 
+        // ===== 🧭 Et maintenant ? (Joas, 6 décembre 2026) =====
+        // « Qu'il y ait un guide après chaque chose faite sur l'app : est-ce qu'on continue, est-ce
+        // qu'on arrête, d'autres mots… avec des recommandations, et si possible à la voix. » À la fin
+        // d'une activité : UNE carte commune (nextStepHtml), ou sur l'écran du tuteur les mêmes choix
+        // dans le chat (nextStepRoutine). Choix : 🔁 encore (même activité, autres éléments), 1 ou 2
+        // recommandations liées à ce qu'on vient de faire (ctx.recos) complétées par les conseils
+        // généraux (nextStepGlobalRecos : routine du jour, faute du tuteur, mots à revoir, formes
+        // ratées, fondations ou parcours), ← retour éventuel, 🏠 J'arrête. Le tuteur pose la question
+        // à voix haute (sauf ctx.silent, ex. 😴) ; réponse au micro en français (🎤, tout seul en mains
+        // libres) reconnue sans Gemini (nextStepMatch : « encore », « le deuxième », « j'arrête », mots
+        // des boutons…), sinon confiée au compagnon vocal (buddySubmit), qui connaît toutes les activités.
+        const NEXT_STEP_REG = new Map(); // jeton → { opts, ctx, said, done }
+        let nextStepLast = 0, nextStepListening = 0;
+        const NEXT_STOP_RE = /arret|stop|fini |termine|ca suffit|ca ira|c est tout|assez|pause|plus tard|non merci|^ non $|pas continu|plus continu|marre|genoeg|klaar|ophouden|accueil|maison/;
+        const NEXT_AGAIN_RE = /encore|recommenc|refai|continu|on y va|une autre|un autre|d autres|nouvel|suivant|pareil|meme chose|^ oui|^ ok|d accord|vas y|allez|nog|opnieuw|verder|again/;
+        const NEXT_BACK_RE = /retour|reglage|parametre|changer|terug/;
+        const NEXT_ORDINALS = [/premi|eerste|^ (1|un|une) $/, /deuxi|second|tweede|^ (2|deux) $/, /troisi|derde|^ (3|trois) $/, /quatri|vierde|^ (4|quatre) $/];
+        const NEXT_LABEL_SKIP = new Set(['encore', 'autre', 'autres', 'nouvelle', 'nouveau', 'retour']);
+
+        function nextStepGlobalRecos(kind) {
+            const out = [];
+            const nl = studyLangCode() === 'nl';
+            try {
+                const rs = routineState(), steps = Object.keys(ROUTINE_STEPS), left = steps.filter(k => !rs.done[k]);
+                if (left.length && kind !== 'routine') out.push({ id: 'routine', label: `☀️ Finir ma routine (${steps.length - left.length}/${steps.length})`, say: 'ta routine du jour', keys: /routine/, run: () => showRoutine() });
+            } catch (e) { /* routine indisponible */ }
+            const rules = Object.entries((state.tutorMem && state.tutorMem.rules) || {}).filter(([, x]) => x && !x.done && (x.n || 0) >= 2).sort((a, b) => (b[1].n || 0) - (a[1].n || 0));
+            if (nl && rules.length && kind !== 'drill:motif' && GeminiService.isAvailable()) {
+                const lb = String(rules[0][1].label || 'ma faute');
+                out.push({ id: 'motif', label: '🎯 Ma faute : ' + (lb.length > 38 ? lb.slice(0, 36) + '…' : lb), say: 'ta faute qui revient', keys: /faute|regle/, run: () => tutorMemTrain(rules[0][0]) });
+            }
+            let rev = 0;
+            try { rev = routineRevoirItems().length; } catch (e) { rev = 0; }
+            if (rev && kind !== 'drill:revoir') out.push({ id: 'revoir', label: `🔁 Mots à revoir (${rev})`, say: 'tes mots à revoir', keys: /revoir|rate|erreur/, run: () => startRevision() });
+            const weak = Object.values(state.conjStats || {}).filter(conjIsWeak).length;
+            if (weak && kind !== 'conj' && (nl || langHas('conjugaison'))) out.push({ id: 'conjweak', label: `🔤 Formes ratées (${weak})`, say: 'tes formes de conjugaison ratées', keys: /forme|conjug/, run: () => { startConjTrainingSession(); if (conjugationLoaded) conjTrainingLaunch(); } });
+            let nx = null;
+            try { nx = homeNext(false); } catch (e) { nx = null; }
+            if (nx && nx.k === 'fond' && kind !== 'drill:fond') out.push({ id: 'fond', label: '🧱 Les fondations', say: 'les fondations', keys: /fondation/, run: () => fondStart() });
+            else if (nl && kind !== 'cours') out.push({ id: 'cours', label: '🎓 La suite de mon parcours', say: 'la suite de ton parcours', keys: /parcours|cours|module|lecon/, run: () => showApprendre() });
+            return out;
+        }
+
+        function nextStepOptions(ctx) {
+            const opts = [];
+            if (ctx.again) opts.push(Object.assign({ id: 'again', cls: 'btn-green', keys: NEXT_AGAIN_RE, say: 'on recommence' }, ctx.again));
+            const mine = (ctx.recos || []).filter(Boolean).slice(0, 2);
+            const glob = ctx.noGlobal ? [] : nextStepGlobalRecos(ctx.kind || '').filter(g => !mine.some(m => m.id === g.id));
+            mine.concat(glob.slice(0, mine.length ? 1 : 2)).forEach(o => opts.push(Object.assign({ cls: 'ns-reco' }, o)));
+            if (ctx.back) opts.push(Object.assign({ id: 'back', cls: 'btn-gray', small: true, keys: NEXT_BACK_RE }, ctx.back));
+            opts.push({ id: 'stop', label: "🏠 J'arrête", cls: 'btn-gray', small: true, keys: NEXT_STOP_RE, run: () => showHome() });
+            return opts;
+        }
+
+        function nextStepQuestion(ctx, opts) {
+            const parts = opts.filter(o => !o.small && o.say).slice(0, 3).map(o => o.say); // phrase courte : 3 choix dits au plus
+            const q = parts.length ? parts.join(', ') + ', ou on arrête ?' : 'on arrête ?';
+            return (ctx.intro ? ctx.intro + ' ' : '') + 'Et maintenant ? ' + q.charAt(0).toUpperCase() + q.slice(1);
+        }
+
+        // Réponse dite ou écrite → indice du choix, -1 si rien de reconnu.
+        function nextStepMatch(text, opts) {
+            const t = ' ' + normalize(String(text || '')).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+            if (!t.trim()) return -1;
+            const main = opts.filter(o => !o.small);
+            for (let i = 0; i < NEXT_ORDINALS.length; i++) if (main[i] && NEXT_ORDINALS[i].test(t)) return opts.indexOf(main[i]);
+            const rank = o => o.id === 'again' ? 3 : o.id === 'back' ? 2 : o.id === 'stop' ? 1 : 0;
+            const order = opts.map((o, i) => i).sort((a, b) => rank(opts[a]) - rank(opts[b]));
+            for (const i of order) if (opts[i].keys && opts[i].keys.test(t)) return i;
+            for (const i of order) {
+                const words = normalize(opts[i].label).replace(/[^a-z ]/g, ' ').split(/\s+/).filter(w => w.length >= 5 && !NEXT_LABEL_SKIP.has(w));
+                if (words.some(w => t.includes(' ' + w))) return i;
+            }
+            return -1;
+        }
+
+        function nextStepHtml(ctx) {
+            const token = ++nextStepLast;
+            const opts = nextStepOptions(ctx);
+            NEXT_STEP_REG.set(token, { opts, ctx, said: false, done: false });
+            if (NEXT_STEP_REG.size > 12) NEXT_STEP_REG.delete(NEXT_STEP_REG.keys().next().value);
+            const btn = (o, i) => `<button type="button" class="btn ${o.cls || 'btn-gray'}" onclick="nextStepGo(${token}, ${i})">${rpEscapeHtml(o.label)}</button>`;
+            setTimeout(() => nextStepAnnounce(token), 300);
+            return `<div class="next-step" id="ns-${token}">
+                <div class="ns-title">🧭 Et maintenant ?</div>
+                <div class="ns-main">${opts.map((o, i) => o.small ? '' : btn(o, i)).join('')}</div>
+                <div class="ns-foot">${window.SpeechRecognition ? `<button type="button" class="btn btn-gray ns-mic" id="ns-mic-${token}" onclick="nextStepMic(${token})">🎤 Dis-le</button>` : ''}${opts.map((o, i) => o.small ? btn(o, i) : '').join('')}</div>
+                <div class="ns-hint" id="ns-hint-${token}">${window.SpeechRecognition ? 'Touche 🎤 et dis « encore », « la deuxième », « j\'arrête »… ou ce que tu veux faire.' : ''}</div>
+            </div>`;
+        }
+
+        function nextStepGo(token, i) {
+            const e = NEXT_STEP_REG.get(token);
+            const o = e && e.opts[i];
+            if (!o) return;
+            e.done = true;
+            try { window.speechSynthesis.cancel(); } catch (x) { /* pas de voix */ }
+            try { if (o.run) o.run(); } catch (err) { console.warn('Et maintenant ?', err); }
+        }
+
+        // La carte peut n'apparaître qu'après une analyse (bilans) : la question attend qu'elle soit
+        // à l'écran et qu'aucune autre voix ne parle ; une carte plus récente la remplace.
+        async function nextStepAnnounce(token) {
+            const e = NEXT_STEP_REG.get(token);
+            if (!e || e.said || e.ctx.silent) return;
+            e.said = true;
+            const t0 = Date.now();
+            const visible = () => { const el = document.getElementById('ns-' + token); return !!(el && el.offsetParent); };
+            while (!visible() || ttsBusy()) {
+                if (token !== nextStepLast || e.done || Date.now() - t0 > 180000) return;
+                await new Promise(r => setTimeout(r, 400));
+            }
+            if (token !== nextStepLast || e.done) return;
+            await conjAudioSpeak(nextStepQuestion(e.ctx, e.opts), 'fr', 1.05);
+            if (token === nextStepLast && !e.done && visible() && micAuto()) nextStepMic(token);
+        }
+
+        async function nextStepMic(token) {
+            const e = NEXT_STEP_REG.get(token);
+            if (!e || nextStepListening) return;
+            if (!window.SpeechRecognition) { toast("La reconnaissance vocale n'est pas disponible ici : touche un bouton."); return; }
+            try { window.speechSynthesis.cancel(); } catch (x) { /* pas de voix */ }
+            const btn = document.getElementById('ns-mic-' + token), hint = document.getElementById('ns-hint-' + token);
+            nextStepListening = token;
+            if (btn) { btn.classList.add('listening'); btn.textContent = "🎤 Je t'écoute…"; }
+            for (let k = 0; k < 20 && ttsBusy(); k++) await new Promise(r => setTimeout(r, 150));
+            const heard = await conjAudioListen('fr-FR', 7000);
+            nextStepListening = 0;
+            if (btn) { btn.classList.remove('listening'); btn.textContent = '🎤 Dis-le'; }
+            if (e.done) return;
+            if (heard && heard.denied) { if (hint) hint.textContent = 'Micro refusé : autorise-le dans le navigateur.'; return; }
+            const alts = (heard || []).filter(a => a && !isEchoText(a));
+            if (!alts.length) { if (hint) hint.textContent = "Je n'ai rien entendu : touche 🎤 et réessaie, ou choisis un bouton."; return; }
+            for (const a of alts) {
+                const i = nextStepMatch(a, e.opts);
+                if (i >= 0) { if (hint) hint.textContent = '« ' + a + ' »'; nextStepGo(token, i); return; }
+            }
+            e.done = true;
+            nextStepToBuddy(alts[0]);
+        }
+        // Autre demande (« fais-moi faire des mails ») : le compagnon vocal s'en occupe.
+        function nextStepToBuddy(text) {
+            if (typeof buddyOpen !== 'function') return;
+            buddyOpen(false);
+            buddySubmit(text);
+        }
+
+        // Écran du tuteur (routine, entraînements) : la question dans le chat, les choix en boutons,
+        // réponse au 🎤 ou au 🇫🇷 (r.atEnd : le 🇫🇷 ne pose plus de question au tuteur), ou écrite.
+        async function nextStepRoutine(r, ctx) {
+            const opts = nextStepOptions(ctx);
+            const token = ++nextStepLast;
+            NEXT_STEP_REG.set(token, { opts, ctx, said: true, done: false });
+            r.atEnd = true;
+            r.answerLang = 'fr';
+            try {
+                if (!ctx.silent) await routineSay(r, nextStepQuestion(ctx, opts));
+                if (routineActive(r) && micAuto() && window.SpeechRecognition && !r.rec) routineMic('fr', true);
+                while (routineActive(r)) {
+                    const v = await routineWait(r, opts.map((o, i) => ['ns' + i, o.label, o.cls]));
+                    if (!routineActive(r) || v === 'quit') return null;
+                    if (typeof v === 'string' && /^ns\d+$/.test(v)) return opts[Number(v.slice(2))] || null;
+                    if (typeof v === 'string') return { id: v }; // étape de la routine touchée en haut, etc.
+                    if (v && typeof v === 'object' && v.text) {
+                        routineBubble('moi', rpEscapeHtml(v.text));
+                        const i = nextStepMatch(v.text, opts);
+                        if (i >= 0) return opts[i];
+                        nextStepToBuddy(v.text);
+                    }
+                }
+                return null;
+            } finally {
+                r.atEnd = false;
+                r.answerLang = null;
+                const e = NEXT_STEP_REG.get(token);
+                if (e) e.done = true;
+            }
+        }
+
+        function nextStepTutor(src) {
+            return { id: 'tutor', label: '🧑‍🏫 Revoir avec mon tuteur', say: 'revoir avec ton tuteur', keys: /tuteur|corrig|revoir avec/, run: () => tutorOpen(src) };
+        }
+        // Recommandations liées à l'entraînement qu'on vient de finir sur l'écran du tuteur.
+        function routineDrillRecos(r) {
+            const t = r.train || {}, gem = GeminiService.isAvailable(), nl = studyLangCode() === 'nl';
+            const dire = { id: 'dire', label: nl ? '💭 Dis-le en néerlandais' : '💭 Dis-le', say: 'dis-le en néerlandais', keys: /dis le|dire/, run: () => showSayIt() };
+            switch (r.drill) {
+                case 'train': {
+                    const vc = vocabCurrent;
+                    const same = vc && String(t.sourceKey || '').startsWith((vc.kind === 'list' ? 'list:' : 'cat:') + vc.key + '::');
+                    return same && gem ? [{ id: 'entalk', label: '💬 En parler', say: 'en parler, pour employer ces mots', keys: /parl|conversation|discut/, run: () => vocabTalk() }] : [];
+                }
+                case 'revoir': return nl ? [{ id: 'dehet', label: '⚖️ De ou het ?', say: 'de ou het', keys: /de ou het|article/, run: () => startArticleRevision() }] : [];
+                case 'blocs': case 'ordre': return gem ? [dire] : [];
+                case 'dire': return [{ id: 'talk', label: '💬 Discuter', say: 'une conversation', keys: /discut|conversation/, run: () => showTalk() }];
+                case 'morceaux': return [
+                    { id: 'wrklisten', label: '👂 Réécouter la scène', say: 'réécouter la scène', keys: /ecout|scene/, run: () => wrkListen(t.scene) },
+                    { id: 'mails', label: '✉️ Mails de travail', say: 'les mails de travail', keys: /mail/, run: () => { showRoleplay('travail'); wrkMailsHome(); } }];
+                case 'mails': return t.mode !== 'repondre'
+                    ? [{ id: 'reply', label: '↩️ Répondre à des mails', say: 'répondre à des mails', keys: /repond/, run: () => wrkMailsTrain('repondre') }]
+                    : [{ id: 'wrk', label: '📼 Au boulot, en vrai', say: 'les scènes du boulot', keys: /boulot|scene|briefing/, run: () => { showRoleplay('travail'); wrkShowHome(); } }];
+                case 'canevas': return gem ? [{ id: 'rh', label: '🧑‍💼 Entretien RH sur mesure', say: 'un entretien sur mesure', keys: /entretien/, run: () => rpCanvasInterview() }] : [];
+                case 'fond': return !t.test && t.palier ? [{ id: 'fondtest', label: '📝 Tester ce palier', say: 'tester ce palier', keys: /test/, run: () => fondStart(t.palier, true) }] : [];
+                default: return [];
+            }
+        }
+
         // ===== 📼 Au boulot, en vrai (Joas, 6 décembre 2026) =====
         // « Les modes où j'entends des conversations réelles de travail (briefings, ordres donnés aux
         // équipes, missions) ne sont pas assez fournis » ; « des gros morceaux qui passent en néerlandais
@@ -13066,6 +13290,8 @@ Juge d'abord le FOND (décisions, qui fait quoi, pour quand, clair et profession
             const s = d.scenes[i];
             if (!s) return;
             sceneOpen({ title: '📼 ' + s.titre, subtitle: s.contexte, lines: s.lignes, roles: s.roles, back: backFn || wrkBack,
+                recos: [{ id: 'wrktrain', label: '🧱 Traduire cette scène', say: 'la traduire par morceaux', keys: /tradui|morceau/, run: () => wrkTrain(i) }]
+                    .concat(d.scenes[i + 1] ? [{ id: 'wrknext', label: '👂 Scène suivante', say: 'la scène suivante', keys: /suivant|prochaine/, run: () => wrkListen(i + 1, backFn) }] : []),
                 extraHtml: `<button type="button" class="report-link" onclick="wrkTrain(${i})">🧱 Traduire cette scène réplique par réplique</button>` });
         }
         async function wrkListenAll(backFn) {
@@ -14453,10 +14679,8 @@ Réponds UNIQUEMENT en JSON : {"forces": ["2 ou 3 points forts précis, avec un 
             document.querySelector('#prof-content .prof-mic-row').style.display = 'none';
             document.querySelector('#prof-content .prof-top-actions').style.display = 'none';
             profAppend({ who: 'info', html: profDebriefHtml(lesson) + usedSessionHtml() + `
-                <div class="prof-actions">
-                    <button class="btn btn-green" onclick="prof = null; profRenderSetup();">🔁 Nouveau cours</button>
-                    ${lesson.added ? `<button class="btn btn-gray" onclick="vocabOpenCat('list', PROF_WORDS_LIST)">📋 Revoir « ${PROF_WORDS_LIST} »</button>` : ''}
-                </div>` });
+                ${nextStepHtml({ kind: 'prof', again: { label: '🔁 Nouveau cours', say: 'un nouveau cours', run: () => { prof = null; profRenderSetup(); } },
+                    recos: lesson.added ? [{ id: 'proflist', label: '📋 Les mots du cours', say: 'revoir les mots du cours', keys: /mots du cours|liste/, run: () => vocabOpenCat('list', PROF_WORDS_LIST) }] : [] })}` });
             await conjAudioSpeakMixed((r.forces[0] || '') + ' ' + (r.defi ? 'Ton défi : ' + r.defi : ''), 1);
         }
 
@@ -15765,7 +15989,8 @@ Réponds UNIQUEMENT en JSON : {"memoire": "", "mots": [{"nl": "", "fr": ""}], "t
                 ${r && r.tournure && r.tournure.nl ? `<div class="prof-deb-sec">💬 Tournure du jour</div><p><b>${rpEscapeHtml(r.tournure.nl)}</b> ${speakBtnHtml(r.tournure.nl)}<br><small>${rpEscapeHtml(r.tournure.fr || '')}</small></p>` : ''}
                 ${talkWordTargetHtml(t)}
                 ${usedSessionHtml()}
-                <div class="prof-actions"><button class="btn btn-green" onclick="tutorOpen('talk')">🧑‍🏫 Revoir avec mon tuteur</button><button class="btn btn-gray" onclick="talk = null; talkRenderSetup();">💬 Nouvelle conversation</button><button class="btn btn-gray" onclick="talkResume()">🔁 On continue encore un peu</button></div>
+                ${nextStepHtml({ kind: 'talk', again: { label: '💬 Nouvelle conversation', say: 'une nouvelle conversation', run: () => { talk = null; talkRenderSetup(); } },
+                    recos: [nextStepTutor('talk'), { id: 'resume', label: '🔁 On continue encore un peu', say: 'continuer encore un peu', keys: /continu|encore un peu/, run: () => talkResume() }] })}
             </div>` });
             const bar = document.querySelector('#talk-content .talk-bar');
             if (bar) bar.style.display = 'none';
@@ -16176,11 +16401,8 @@ Réponds UNIQUEMENT en JSON : {"reaction": "", "reaction_fr": "", "relance": "",
                 <div class="prof-target-title">🏁 ${r.answers.length} réponse${r.answers.length > 1 ? 's' : ''} sur ${r.d.turns.length} répliques</div>
                 ${corr.length ? `<div class="prof-deb-sec">✍️ À retenir</div><ul>${corr.map(x => `<li>« ${rpEscapeHtml(x.text)} »<br><b>${rpEscapeHtml(x.corr.corrige)}</b> ${speakBtnHtml(x.corr.corrige)}<br><small>${rpEscapeHtml(x.corr.explication || '')}</small></li>`).join('')}</ul>` : '<p class="report-meta">Aucune faute relevée' + (GeminiService.isAvailable() ? '.' : ' (corrections indisponibles sans clé Gemini).') + '</p>'}
                 ${usedSessionHtml()}
-                <div class="prof-actions">
-                    <button class="btn btn-green" onclick="tutorOpen('replay')">🧑‍🏫 Revoir avec mon tuteur</button>
-                    <button class="btn btn-gray" onclick="rpReplaySetup(${r.index})">🔁 Recommencer</button>
-                    <button class="btn btn-gray" onclick="rpShowReplayList()">← Entretiens réels</button>
-                </div>
+                ${nextStepHtml({ kind: 'replay', again: { label: '🔁 Recommencer', say: 'le refaire', run: () => rpReplaySetup(r.index) },
+                    recos: [nextStepTutor('replay')], back: { label: '← Entretiens réels', run: () => rpShowReplayList() } })}
             </div>`);
         }
 
@@ -17549,10 +17771,8 @@ Réponds UNIQUEMENT en JSON : {"questions": [{"verdict": "juste|partiel|faux", "
                 ${r && r.conseil_fr ? `<p>💡 ${rpEscapeHtml(r.conseil_fr)}</p>` : ''}
                 <details class="listen-res"><summary>📄 Le texte entendu</summary>${d.lignes.map(x => `<div class="listen-line"><b>${x.qui}</b> ${rpEscapeHtml(x.nl)} ${speakBtnHtml(x.nl)}</div>`).join('')}</details>
                 ${arr(d.mots).length ? `<details class="listen-res"><summary>📖 Mots utiles</summary>${arr(d.mots).map(m => `<div><b>${rpEscapeHtml(m.nl)}</b> ${speakBtnHtml(m.nl)} = ${rpEscapeHtml(m.fr || '')}</div>`).join('')}</details>` : ''}
-                <div class="prof-actions">
-                    <button class="btn btn-green" onclick="listenStart('${l.type}')">${LISTEN_TYPES[l.type].icon} Une autre du même type</button>
-                    <button class="btn btn-gray" onclick="showListen()">👂 Autre écoute</button>
-                </div>`;
+                ${nextStepHtml({ kind: 'listen', again: { label: LISTEN_TYPES[l.type].icon + ' Une autre du même type', say: 'une autre écoute du même type', run: () => listenStart(l.type) },
+                    back: { label: '👂 Autre écoute', run: () => showListen() } })}`;
             l.phase = 'done';
         }
 
@@ -17781,10 +18001,19 @@ Réponds UNIQUEMENT en JSON : {"questions": [{"verdict": "juste|partiel|faux", "
             if (!routineActive(r) || res === false) return;
             // En écoute seule, ça tourne tout seul (comme en cours) tant qu'il y a de quoi faire.
             if (routinePassive() && res !== 'empty') { routineDrillLoop(r, false); return; }
-            const v = await routineWait(r, (res === 'empty' ? [] : [['again', r.drill === 'dire' ? '💭 Autre chose' : r.drill === 'deuxtemps' ? '🔁 La refaire encore' : '🔁 Encore une série']]).concat([['back', d.back || (r.train ? '← Retour' : '← Vocabulaire'), 'btn-gray']]));
-            if (!routineActive(r) || v === 'quit') return;
-            if (v === 'back') { routineQuitRun(); r.back(); return; }
-            routineDrillLoop(r, false);
+            // 🧭 Et maintenant ? : encore, recommandations, retour ou j'arrête (aussi à la voix).
+            const o = await nextStepRoutine(r, {
+                kind: 'drill:' + r.drill,
+                again: res === 'empty' ? null : r.drill === 'dire' ? { label: '💭 Autre chose', say: 'autre chose à dire' }
+                    : r.drill === 'deuxtemps' ? { label: '🔁 La refaire encore', say: 'la refaire encore' } : { label: '🔁 Encore une série', say: 'encore une série' },
+                recos: routineDrillRecos(r),
+                back: { label: d.back || (r.train ? '← Retour' : '← Vocabulaire') }
+            });
+            if (!o || !routineActive(r)) return;
+            if (o.id === 'again') { routineDrillLoop(r, false); return; }
+            if (!o.run && o.id !== 'back') return;
+            routineQuitRun();
+            if (o.id === 'back') r.back(); else o.run();
         }
 
         // ===== 🇫🇷 → 🇳🇱 En deux temps (Joas, 7 novembre 2026) =====
@@ -18348,6 +18577,16 @@ Réponds UNIQUEMENT en JSON : {"sens": ["passage 1", "passage 2"]} (même ordre,
             const rs = routineState();
             const left = Object.keys(ROUTINE_STEPS).filter(k => !rs.done[k]);
             if (routinePassive() && left.length) { r.flow = true; routineNext(r); return; }
+            if (!left.length) {
+                // Routine finie : 🧭 Et maintenant ? (refaire une étape : toucher l'étape en haut).
+                const o = await nextStepRoutine(r, { kind: 'routine', recos: [{ id: 'pratique', label: '💬 Pratiquer encore', say: 'pratiquer encore', keys: /pratiqu|parler|discut/ }] });
+                if (!o || !routineActive(r)) return;
+                if (ROUTINE_STEPS[o.id]) { routineRun(r, o.id); return; }
+                if (!o.run) return;
+                routineQuitRun();
+                o.run();
+                return;
+            }
             const v = await routineWait(r, (left.length ? [['flow', "🌊 Laisse-toi porter"]] : []).concat(left.map(k => [k, ROUTINE_STEPS[k].icon + ' ' + ROUTINE_STEPS[k].label, 'btn-gray'])).concat(left.length ? [] : [['pratique', '💬 Pratiquer encore', 'btn-gray']]));
             if (!routineActive(r) || v === 'quit') return;
             if (v === 'flow') { r.flow = true; routineNext(r); return; }
@@ -18429,6 +18668,7 @@ Réponds UNIQUEMENT en JSON : {"sens": ["passage 1", "passage 2"]} (même ordre,
             const v = input ? input.value.trim() : '';
             if (!v) { routineMic('fr'); return; }
             input.value = '';
+            if (routine && routine.atEnd && routine.waiter) { routinePick({ text: v }); return; }
             routineAsk(v);
         }
         function routineStopRec() { if (routine && routine.rec) { const st = routine.rec; routine.rec = null; st.finish(false); } }
@@ -18445,7 +18685,7 @@ Réponds UNIQUEMENT en JSON : {"sens": ["passage 1", "passage 2"]} (même ordre,
                 isActive: () => routineActive(r),
                 onState: () => { if (btn) btn.classList.add('listening'); },
                 onEnd: st => { if (r.rec === st) r.rec = null; if (btn) btn.classList.remove('listening'); },
-                onSubmit: text => { if (lang === 'fr' && !answer) routineAsk(text); else if (r.waiter) routinePick({ text }); }
+                onSubmit: text => { if (lang === 'fr' && !answer && !r.atEnd) routineAsk(text); else if (r.waiter) routinePick({ text }); }
             });
         }
         // Question au tuteur (en français ou en néerlandais), à tout moment.

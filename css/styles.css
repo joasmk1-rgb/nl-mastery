@@ -1095,3 +1095,13 @@
         .ts-line.ts-me { border-left: 3px solid var(--success); }
         .ts-line.ts-them { border-left: 3px solid var(--primary); }
         .rp-done { align-self: center; font-size: 0.85rem; color: var(--success); margin: 6px 0; text-align: center; }
+
+        /* 🧭 Et maintenant ? : choix proposés à la fin de chaque activité */
+        .next-step { margin-top: 14px; padding: 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--card-bg); text-align: left; }
+        .next-step .ns-title { font-weight: 700; margin-bottom: 2px; }
+        .next-step .ns-main .btn { margin-top: 8px; }
+        .btn.ns-reco { background: var(--primary); color: #fff; }
+        .next-step .ns-foot { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+        .next-step .ns-foot .btn { flex: 1 1 0; width: auto; margin-top: 0; min-height: 42px; padding: 8px 10px; font-size: 0.9rem; white-space: nowrap; }
+        .next-step .ns-mic.listening { background: var(--wrong); color: #fff; }
+        .next-step .ns-hint { font-size: 0.78rem; color: var(--text-secondary); margin-top: 6px; }
