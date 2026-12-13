@@ -4598,7 +4598,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             state.settings.conjAudio = {
                 tenses: tenses.length ? tenses : ['present'],
                 mode: CONJ_AUDIO_MODES.some(m => m.key === s.mode) ? s.mode : 'repeat',
-                order: s.order === 'nl' ? 'nl' : 'fr',
+                order: s.order === 'nl' || s.order === 'nlonly' ? s.order : 'fr',
                 rate: AUDIO_RATES.some(r => r.v === s.rate) ? s.rate : 0.95,
                 pause: AUDIO_PAUSES.includes(s.pause) ? s.pause : 4,
                 count: [1, 5, 10].includes(s.count) ? s.count : 1,
@@ -4649,6 +4649,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                     <div class="conj-audio-chips">
                         ${chip(s.order === 'fr', "conjAudioSet('order','fr')", '🇫🇷 Français d\'abord')}
                         ${chip(s.order === 'nl', "conjAudioSet('order','nl')", `${studyLang().nomPropre} d'abord`)}
+                        ${chip(s.order === 'nlonly', "conjAudioSet('order','nlonly')", `${studyLang().nomPropre} seulement`)}
                     </div>
                     ${audioSpeedPauseHtml(s, 'conjAudioSet')}
                     ${audioTimerHtml('conjListenRender')}
@@ -4684,6 +4685,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                     <div class="conj-audio-chips">
                         ${chip(s.order === 'fr', "conjAudioSet('order','fr')", '🇫🇷 Français d\'abord (je cherche)')}
                         ${chip(s.order === 'nl', "conjAudioSet('order','nl')", `${studyLang().nomPropre} d'abord (je découvre)`)}
+                        ${chip(s.order === 'nlonly', "conjAudioSet('order','nlonly')", `${studyLang().nomPropre} seulement`)}
                     </div>
                     ${audioSpeedPauseHtml(s, 'conjAudioSet')}
                     <div class="conj-audio-label">Verbes</div>
@@ -4968,7 +4970,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                     conjAudioShow(`<div class="conj-audio-verb">${rpEscapeHtml(v.infinitief)} <span>— ${rpEscapeHtml(v.fr)}</span></div><div class="conj-audio-tense">${CONJ_TENSE_NAMES[t]}</div>`);
                     run.skip = false;
                     await conjAudioSay(v.infinitief, 'nl', s.rate);
-                    await conjAudioSay(v.fr + '. ' + CONJ_TENSE_NAMES[t] + '.', 'fr', s.rate);
+                    if (s.order !== 'nlonly') await conjAudioSay(v.fr + '. ' + CONJ_TENSE_NAMES[t] + '.', 'fr', s.rate);
                     for (const p of CONJ_AUDIO_PERSONS) {
                         if (run.stop) break;
                         run.skip = false;
@@ -4978,8 +4980,8 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                         run.curForm = { key: formKey, inf: v.infinitief, tense: t, pk: p.stat, label: sentence };
                         const frText = fr && fr[t] && fr[t][p.key] ? String(fr[t][p.key]) : '';
                         const header = `<div class="conj-audio-verb">${rpEscapeHtml(v.infinitief)} <span>— ${CONJ_TENSE_NAMES[t]} · ${p.plural ? 'pluriel' : 'singulier'}</span></div>`;
-                        const card = (showNl, extra) => header +
-                            `<div class="conj-audio-fr">${rpEscapeHtml(frText || '—')}</div>` +
+                        const card = (showNl, extra, hideFr) => header +
+                            `<div class="conj-audio-fr">${hideFr ? '…' : rpEscapeHtml(frText || '—')}</div>` +
                             `<div class="conj-audio-nl">${showNl ? rpEscapeHtml(sentence) : '…'}</div>` + (extra || '');
                         if (s.order === 'fr' && frText) {
                             conjAudioShow(card(false));
@@ -4988,6 +4990,13 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                             if (run.stop || run.skip) continue;
                             conjAudioShow(card(true));
                             await conjAudioSay(sentence, 'nl', s.rate);
+                        } else if (s.order === 'nlonly') {
+                            // Compréhension : le néerlandais seul ; la traduction s'affiche après, sans être dite.
+                            conjAudioShow(card(true, '', true));
+                            await conjAudioSay(sentence, 'nl', s.rate);
+                            if (run.stop || run.skip) continue;
+                            await conjAudioWait(700);
+                            conjAudioShow(card(true));
                         } else {
                             conjAudioShow(card(true));
                             await conjAudioSay(sentence, 'nl', s.rate);
@@ -5078,7 +5087,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             const s = state.settings.wordAudio || {};
             state.settings.wordAudio = {
                 mode: s.mode === 'listen' ? 'listen' : 'repeat',
-                order: s.order === 'fr' ? 'fr' : 'nl',
+                order: s.order === 'fr' || s.order === 'nlonly' ? s.order : 'nl',
                 rate: AUDIO_RATES.some(r => r.v === s.rate) ? s.rate : 0.95,
                 pause: AUDIO_PAUSES.includes(s.pause) ? s.pause : 2,
                 count: WORD_AUDIO_COUNTS.includes(s.count) ? s.count : 20
@@ -5126,7 +5135,9 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                     <div class="conj-audio-chips">
                         ${chip(s.order === 'nl', "wordAudioSet('order','nl')", '🇳🇱 Néerlandais d\'abord')}
                         ${chip(s.order === 'fr', "wordAudioSet('order','fr')", wordAudioCtx.frFirst || '🇫🇷 Français d\'abord (je cherche)')}
+                        ${chip(s.order === 'nlonly', "wordAudioSet('order','nlonly')", '🇳🇱 Néerlandais seulement')}
                     </div>
+                    ${s.order === 'nlonly' ? '<p class="conj-audio-hint">Pour la compréhension : rien n\'est dit en français, la traduction s\'affiche juste après, pour vérifier.</p>' : ''}
                     ${audioSpeedPauseHtml(s, 'wordAudioSet')}
                     <div class="conj-audio-label">Combien ?</div>
                     <div class="conj-audio-chips">${WORD_AUDIO_COUNTS.map(n => chip(s.count === n, `wordAudioSet('count',${n})`, n ? String(n) : 'Tous')).join('')}</div>
@@ -5172,6 +5183,11 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                 const el = document.getElementById('word-audio-now');
                 if (!el) return;
                 const frH = i.frHtml || rpEscapeHtml(i.fr), nlH = i.nlHtml || rpEscapeHtml(i.nl);
+                if (s.order === 'nlonly') {
+                    el.innerHTML = `<div class="conj-audio-verb"><span>${idx + 1} / ${list.length} · ${i.tag ? rpEscapeHtml(i.tag) : rpEscapeHtml(categoryLabel(i.file))}</span></div>` +
+                        `<div class="conj-audio-nl">${nlH}</div><div class="conj-audio-fr">${showSecond ? frH : '…'}</div>`;
+                    return;
+                }
                 el.innerHTML = `<div class="conj-audio-verb"><span>${idx + 1} / ${list.length} · ${i.tag ? rpEscapeHtml(i.tag) : rpEscapeHtml(categoryLabel(i.file))}</span></div>` +
                     `<div class="${s.order === 'fr' ? 'conj-audio-fr' : 'conj-audio-nl'}">${s.order === 'fr' ? frH : nlH}</div>` +
                     `<div class="${s.order === 'fr' ? 'conj-audio-nl' : 'conj-audio-fr'}">${showSecond ? (s.order === 'fr' ? nlH : frH) : '…'}</div>`;
@@ -5196,6 +5212,13 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                     if (run.stop || run.skip) continue;
                     show(i, idx, true);
                     await sayNl(i);
+                } else if (s.order === 'nlonly') {
+                    // Compréhension : le néerlandais seul ; la traduction s'affiche après, sans être dite.
+                    show(i, idx, false);
+                    await sayNl(i);
+                    if (run.stop || run.skip) continue;
+                    await conjAudioWait(700);
+                    show(i, idx, true);
                 } else {
                     show(i, idx, true);
                     await sayNl(i);
