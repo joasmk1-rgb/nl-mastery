@@ -3033,7 +3033,7 @@ if (firebaseAvailable) {
                 if (studyLangCode() !== 'nl') {
                     voc.innerHTML = `
                     <div class="hub-card" style="grid-column:1 / -1;" onclick="showConjugaison()"><span class="hub-card-icon">🔤</span><div class="hub-card-title">Conjugaison ${studyLang().nom}</div><div class="hub-card-desc">${conjugationData.length} verbes fréquents, quatre temps, avec entraînement écrit et audio.</div></div>
-                    <div class="hub-card" style="grid-column:1 / -1;" onclick="vocabListenOpen()"><span class="hub-card-icon">🎧</span><div class="hub-card-title">Écouter des mots</div><div class="hub-card-desc">Écoute les mots ${studyLang().nom} des catégories chargées.</div></div>
+                    <div class="hub-card" style="grid-column:1 / -1;" onclick="vocabListenOpen()"><span class="hub-card-icon">🎧</span><div class="hub-card-title">Écoute en continu</div><div class="hub-card-desc">Mots et conjugaison, en boucle ou 😴</div></div>
                     <div class="hub-card" style="grid-column:1 / -1;" onclick="studyReturnFn = showVocab; startRevision()"><span class="hub-card-icon">🔁</span><div class="hub-card-title">Mots à revoir</div><div class="hub-card-desc">${wordCount} mot${wordCount > 1 ? 's' : ''} à réviser, avec ton tuteur.</div></div>
                     <div class="hub-card" style="grid-column:1 / -1;" onclick="startAdaptiveTest()"><span class="hub-card-icon">📏</span><div class="hub-card-title">Mon niveau de vocabulaire</div><div class="hub-card-desc">Mesure les mots ${studyLang().nom} que tu connais déjà.</div></div>`;
                     return;
@@ -3046,8 +3046,8 @@ if (firebaseAvailable) {
                     </div>
                     <div class="hub-card" style="grid-column:1 / -1;" onclick="vocabListenOpen()">
                         <span class="hub-card-icon">🎧</span>
-                        <div class="hub-card-title">Écouter des mots</div>
-                        <div class="hub-card-desc">En boucle, ou 😴 pour t'endormir</div>
+                        <div class="hub-card-title">Écoute en continu</div>
+                        <div class="hub-card-desc">Conjugaison, mots, blocs… en boucle ou 😴</div>
                     </div>
                     <div class="hub-card" onclick="studyReturnFn = showVocab; startRevision()">
                         <span class="hub-card-icon">🔁</span>
@@ -5093,6 +5093,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
         }
 
         function wordAudioItems() {
+            if (wordAudioCtx.gen) return wordAudioCtx.gen(wordAudioSettings().count);
             const selected = wordAudioCtx.items ? wordAudioCtx.items : (wlSelected.size ? wlLastItems.filter(i => wlSelected.has(i.id)) : wlLastItems);
             const n = wordAudioSettings().count;
             return n ? selected.slice(0, n) : selected;
@@ -5111,11 +5112,11 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             if (!box) return;
             const s = wordAudioSettings();
             const chip = (active, onclick, label) => `<button type="button" class="conj-filter-chip${active ? ' active' : ''}" onclick="${onclick}">${label}</button>`;
-            const source = wordAudioCtx.items ? wordAudioCtx.label : (wlSelected.size ? `les ${wlLastItems.filter(i => wlSelected.has(i.id)).length} mots sélectionnés` : `les ${wlLastItems.length} mots de la liste affichée (filtres et tri compris)`);
+            const source = wordAudioCtx.items || wordAudioCtx.gen ? wordAudioCtx.label : (wlSelected.size ? `les ${wlLastItems.filter(i => wlSelected.has(i.id)).length} mots sélectionnés` : `les ${wlLastItems.length} mots de la liste affichée (filtres et tri compris)`);
             box.innerHTML = `
                 <div class="conj-card conj-audio">
-                    <div class="conj-audio-title">🎧 Écouter les mots</div>
-                    <p class="conj-audio-hint" style="margin-top:0;">On lit ${source}.${wordAudioCtx.items ? '' : ' Choisis une catégorie (Verbes, Adjectifs, Adverbes...) dans le filtre au-dessus pour n\'écouter qu\'elle.'}</p>
+                    <div class="conj-audio-title">🎧 ${rpEscapeHtml(wordAudioCtx.title || 'Écouter les mots')}</div>
+                    <p class="conj-audio-hint" style="margin-top:0;">On lit ${source}.${wordAudioCtx.items || wordAudioCtx.gen ? '' : ' Choisis une catégorie (Verbes, Adjectifs, Adverbes...) dans le filtre au-dessus pour n\'écouter qu\'elle.'}</p>
                     <div class="conj-audio-label">Mode</div>
                     <div class="conj-audio-chips">
                         ${chip(s.mode === 'listen', "wordAudioSet('mode','listen')", '👂 Écoute seule')}
@@ -5124,10 +5125,10 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                     <div class="conj-audio-label">Ordre</div>
                     <div class="conj-audio-chips">
                         ${chip(s.order === 'nl', "wordAudioSet('order','nl')", '🇳🇱 Néerlandais d\'abord')}
-                        ${chip(s.order === 'fr', "wordAudioSet('order','fr')", '🇫🇷 Français d\'abord (je cherche)')}
+                        ${chip(s.order === 'fr', "wordAudioSet('order','fr')", wordAudioCtx.frFirst || '🇫🇷 Français d\'abord (je cherche)')}
                     </div>
                     ${audioSpeedPauseHtml(s, 'wordAudioSet')}
-                    <div class="conj-audio-label">Nombre de mots</div>
+                    <div class="conj-audio-label">Combien ?</div>
                     <div class="conj-audio-chips">${WORD_AUDIO_COUNTS.map(n => chip(s.count === n, `wordAudioSet('count',${n})`, n ? String(n) : 'Tous')).join('')}</div>
                     ${audioTimerHtml('wordAudioRenderSetup')}
                     <button class="btn btn-green" style="margin-top:12px;" onclick="wordAudioStart()">▶️ Lancer</button>
@@ -5136,8 +5137,9 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
 
         async function wordAudioStart() {
             if (!('speechSynthesis' in window)) { alert('Ton navigateur ne sait pas lire à voix haute.'); return; }
+            const ctx = wordAudioCtx;
             const items = wordAudioItems();
-            if (!items.length) { alert('Aucun mot dans la liste affichée.'); return; }
+            if (!items.length) { alert(ctx.empty || 'Aucun mot dans la liste affichée.'); return; }
             const s = wordAudioSettings();
             conjAudioStop();
             const run = { stop: false, paused: false, skip: false, wakeLock: null, viewId: wordAudioCtx.viewId };
@@ -5155,43 +5157,49 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                         <button type="button" class="btn btn-gray" onclick="conjAudioSkip()">⏭ Passer</button>
                         <button type="button" class="btn btn-gray" onclick="conjAudioStop(); wordAudioRenderSetup();">⏹ Arrêter</button>
                     </div>
-                    <div class="wa-mark">
+                    ${ctx.noMark ? '' : `<div class="wa-mark">
                         <button type="button" class="btn btn-green" onclick="wordAudioMark(true)">✅ Je le connais</button>
                         <button type="button" class="btn btn-red" onclick="wordAudioMark(false)">❌ À revoir</button>
                     </div>
-                    <div id="wa-mark-fb" class="report-meta"></div>
+                    <div id="wa-mark-fb" class="report-meta"></div>`}
                 </div>`;
             run.known = new Set();
+            let list = items, cycle = 0;
+            // Un élément peut porter son affichage (frHtml / nlHtml), son étiquette (tag), ce qui est dit
+            // en français (frSay : '' = rien, ex. un nombre montré en chiffres), un 2e passage en
+            // néerlandais (nlAfter : le bloc seul après sa phrase) et son ✅ / ❌ (mark).
             const show = (i, idx, showSecond) => {
                 const el = document.getElementById('word-audio-now');
                 if (!el) return;
-                const first = s.order === 'fr' ? i.fr : i.nl;
-                const second = s.order === 'fr' ? i.nl : i.fr;
-                el.innerHTML = `<div class="conj-audio-verb"><span>${idx + 1} / ${items.length} · ${rpEscapeHtml(categoryLabel(i.file))}</span></div>` +
-                    `<div class="${s.order === 'fr' ? 'conj-audio-fr' : 'conj-audio-nl'}">${rpEscapeHtml(first)}</div>` +
-                    `<div class="${s.order === 'fr' ? 'conj-audio-nl' : 'conj-audio-fr'}">${showSecond ? rpEscapeHtml(second) : '…'}</div>`;
+                const frH = i.frHtml || rpEscapeHtml(i.fr), nlH = i.nlHtml || rpEscapeHtml(i.nl);
+                el.innerHTML = `<div class="conj-audio-verb"><span>${idx + 1} / ${list.length} · ${i.tag ? rpEscapeHtml(i.tag) : rpEscapeHtml(categoryLabel(i.file))}</span></div>` +
+                    `<div class="${s.order === 'fr' ? 'conj-audio-fr' : 'conj-audio-nl'}">${s.order === 'fr' ? frH : nlH}</div>` +
+                    `<div class="${s.order === 'fr' ? 'conj-audio-nl' : 'conj-audio-fr'}">${showSecond ? (s.order === 'fr' ? nlH : frH) : '…'}</div>`;
             };
-            let list = items, cycle = 0;
+            const sayNl = async i => {
+                await conjAudioSay(i.nl, 'nl', s.rate);
+                if (i.nlAfter && !run.stop && !run.skip) { await conjAudioWait(350); await conjAudioSay(i.nlAfter, 'nl', s.rate); }
+            };
             do {
-            if (cycle++ > 0) list = items.slice().sort(() => Math.random() - 0.5); // tours suivants dans le désordre
+            if (cycle++ > 0) list = ctx.regen ? wordAudioItems() : items.slice().sort(() => Math.random() - 0.5); // tours suivants dans le désordre
             for (let idx = 0; idx < list.length && !run.stop; idx++) {
                 const i = list[idx];
                 if (run.known.has(i.id)) continue; // marqué « je le connais » pendant cette écoute
                 run.curItem = i;
                 run.skip = false;
                 // Une traduction comme « le fait de / l'acte de » se lit mieux sans les barres obliques.
-                const frSpoken = i.fr.replace(/\s*\/\s*/g, ', ');
+                const frSpoken = i.frSay !== undefined ? i.frSay : String(i.fr).replace(/\s*\/\s*/g, ', ');
                 if (s.order === 'fr') {
                     show(i, idx, false);
-                    await conjAudioSay(frSpoken, 'fr', s.rate);
-                    if (mode === 'repeat') await conjAudioWait(s.pause * 1000);
+                    if (frSpoken) await conjAudioSay(frSpoken, 'fr', s.rate);
+                    if (mode === 'repeat' || !frSpoken) await conjAudioWait(Math.max(frSpoken ? 0 : 1500, s.pause * 1000));
                     if (run.stop || run.skip) continue;
                     show(i, idx, true);
-                    await conjAudioSay(i.nl, 'nl', s.rate);
+                    await sayNl(i);
                 } else {
                     show(i, idx, true);
-                    await conjAudioSay(i.nl, 'nl', s.rate);
-                    await conjAudioSay(frSpoken, 'fr', s.rate);
+                    await sayNl(i);
+                    if (frSpoken && !run.stop && !run.skip) await conjAudioSay(frSpoken, 'fr', s.rate);
                 }
                 if (run.stop || run.skip) continue;
                 await conjAudioWait(mode === 'repeat' ? s.pause * 1000 : (run.sleep ? 1500 : s.pause ? 300 : 0));
@@ -5202,10 +5210,10 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                 if (conjAudioRun === run) conjAudioRun = null;
                 box.innerHTML = `
                     <div class="conj-card conj-audio">
-                        <div class="conj-audio-title">${run.sleep ? '😴 Bonne nuit !' : run.deadline ? '🎧 Minuteur terminé.' : `🎧 Terminé : ${items.length} mot(s) écouté(s).`}</div>
-                        ${nextStepHtml({ kind: 'words', silent: !!run.sleep,
+                        <div class="conj-audio-title">${run.sleep ? '😴 Bonne nuit !' : run.deadline ? '🎧 Minuteur terminé.' : `🎧 Terminé : ${items.length} ${ctx.noun || 'mot'}(s) écouté(s).`}</div>
+                        ${nextStepHtml({ kind: ctx.nsKind || 'words', silent: !!run.sleep,
                             again: { label: '🔁 Recommencer', say: 'on réécoute', run: () => wordAudioStart() },
-                            recos: wordAudioCtx.boxId === 'vocab-listen-audio' ? [{ id: 'wordtrain', label: "🎯 M'entraîner sur ces mots", say: "t'entraîner sur ces mots", keys: /entrain|exerc|interro/,
+                            recos: ctx.trainReco ? [ctx.trainReco] : ctx.boxId === 'vocab-listen-audio' && ['file', 'list'].includes((state.settings.vocabListenSrc || {}).kind) ? [{ id: 'wordtrain', label: "🎯 M'entraîner sur ces mots", say: "t'entraîner sur ces mots", keys: /entrain|exerc|interro/,
                                 run: () => { const src = state.settings.vocabListenSrc; if (src) { vocabCurrent = { kind: src.kind, key: src.key }; vocabTrain(); } } }] : [],
                             back: { label: '⚙️ Réglages', run: () => wordAudioRenderSetup() } })}
                     </div>`;
@@ -5230,21 +5238,24 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
         function wordAudioMark(ok) {
             const run = conjAudioRun, i = run && run.curItem;
             if (!i) return;
+            const msg = i.mark ? i.mark(!!ok) : wordAudioMarkWord(i, !!ok);
+            save();
+            const fb = document.getElementById('wa-mark-fb');
+            if (fb) fb.innerHTML = msg;
+            if (ok) { if (run.known) run.known.add(i.id); run.curItem = null; conjAudioSkip(); } // connu : on passe directement au suivant
+        }
+        function wordAudioMarkWord(i, ok) {
             const key = i.id + '::fr2nl';
             state.stats.wordSeen[key] = (state.stats.wordSeen[key] || 0) + 1;
             if (ok) {
                 state.stats.trueMastered[key] = true;
                 state.stats.wrongCount[key] = 0;
                 if (!state.mastered.includes(key)) state.mastered.push(key);
-                if (run.known) run.known.add(i.id);
             } else {
                 state.stats.wrongCount[key] = Math.max(1, state.stats.wrongCount[key] || 0);
                 state.stats.trueMastered[key] = false;
             }
-            save();
-            const fb = document.getElementById('wa-mark-fb');
-            if (fb) fb.innerHTML = ok ? `✅ « ${rpEscapeHtml(i.nl)} » : connu, je ne le relis plus.` : `❌ « ${rpEscapeHtml(i.nl)} » ajouté à tes mots à revoir.`;
-            if (ok) { run.curItem = null; conjAudioSkip(); } // connu : on passe directement au suivant
+            return ok ? `✅ « ${rpEscapeHtml(i.nl)} » : connu, je ne le relis plus.` : `❌ « ${rpEscapeHtml(i.nl)} » ajouté à tes mots à revoir.`;
         }
 
         // ===== Écouter une scène (spectateur) =====
@@ -6765,28 +6776,154 @@ Reste bref et concret, évite les corrections interminables. Ne remets jamais en
             vocabListenPick(src.kind, src.key);
             box.scrollIntoView({ block: 'nearest' });
         }
-        function vocabListenPick(kind, key) {
+        // 🎧 Écoute en continu (Vocabulaire → S'entraîner ; Joas, 11 décembre 2026 : « le mode conjugaison
+        // avec son écoute, c'est celui que j'utilise le plus ; j'aimerais pareil pour les blocs et le reste »).
+        // Un seul lecteur, celui des mots (durée, 😴, ✅ / ❌, Pause / Passer, 🧭 à la fin), pour : les mots
+        // (catégories, thèmes, listes), 🧩 les blocs (phrase FR, blanc, phrase NL avec le bloc en gras, puis
+        // le bloc seul ; ratés d'abord, puis du plus courant au plus rare), 🔁 les mots à revoir, ⚖️ de / het,
+        // 🔢 les nombres (tirés au hasard, rien compté). 🔤 Conjugaison = son écoute en continu, sur son écran.
+        const VOCAB_LISTEN_KINDS = [
+            { k: 'conj', label: '🔤 Conjugaison' },
+            { k: 'mots', label: '📖 Mots' },
+            { k: 'chunks', label: '🧩 Blocs de mots', nlOnly: true },
+            { k: 'revoir', label: '🔁 Mots à revoir' },
+            { k: 'dehet', label: '⚖️ De ou het', nlOnly: true },
+            { k: 'nombres', label: '🔢 Nombres', nlOnly: true }
+        ];
+        function vocabListenKinds() {
+            const nl = studyLangCode() === 'nl';
+            return VOCAB_LISTEN_KINDS.filter(x => (!x.nlOnly || nl) && (x.k !== 'conj' || nl || langHas('conjugaison')));
+        }
+        // Ouvre Vocabulaire → S'entraîner sur l'écoute en continu (compagnon vocal).
+        function vocabListenShow(kind) {
+            showVocab('train');
             const box = document.getElementById('vocab-listen-box');
             if (!box) return;
+            box.innerHTML = '';
+            if (kind) vocabListenPick(kind); else vocabListenOpen();
+            box.scrollIntoView({ block: 'start' });
+        }
+        function vocabListenConj() {
+            conjAudioStop();
+            showConjugaison();
+            const b = document.getElementById('conj-listen-box');
+            if (b) b.innerHTML = '';
+            conjListenOpen();
+        }
+        async function vocabListenPick(kind, key) {
+            const box = document.getElementById('vocab-listen-box');
+            if (!box) return;
+            if (kind === 'conj') { vocabListenConj(); return; }
             if (!state.settings) state.settings = {};
-            state.settings.vocabListenSrc = { kind, key };
+            if (!vocabListenKinds().some(x => x.k === kind)) kind = 'mots';
+            if (kind === 'mots') { const w = state.settings.vocabListenWords || { kind: 'file', key: 'NOMS_NL' }; kind = w.kind; key = w.key; }
+            const isWords = kind === 'file' || kind === 'list';
+            state.settings.vocabListenSrc = { kind, key: key || null };
+            if (isWords) state.settings.vocabListenWords = { kind, key };
             save();
             conjAudioStop();
+            if (kind === 'chunks') await loadChunks();
             const chip = (active, onclick, label) => `<button type="button" class="conj-filter-chip${active ? ' active' : ''}" onclick="${onclick}">${label}</button>`;
             const on = (k, x) => kind === k && key === x;
             const themes = (vocabThemes || []).filter(t => !metierHiddenFile(t.file));
             const lists = Object.keys(state.customLists || {}).filter(n => state.customLists[n].length);
             box.innerHTML = `<div class="conj-card conj-audio">
-                    <div class="conj-audio-title">🎧 Écouter des mots</div>
-                    <div class="conj-audio-label">Quels mots ?</div>
+                    <div class="conj-audio-title">🎧 Écoute en continu</div>
+                    <div class="conj-audio-label">Quoi ?</div>
+                    <div class="conj-audio-chips">${vocabListenKinds().map(x => chip(x.k === 'mots' ? isWords : x.k === kind, `vocabListenPick('${x.k}')`, x.label)).join('')}</div>
+                    ${isWords ? `<div class="conj-audio-label">Quels mots ?</div>
                     <div class="conj-audio-chips">${VOCAB_LISTEN_FILES.filter(f => fullDb.some(i => i.file === f)).map(f => chip(on('file', f), `vocabListenPick('file', '${f}')`, rpEscapeHtml(categoryLabel(f)))).join('')}</div>
                     ${themes.length ? `<div class="conj-audio-chips">${themes.map(t => chip(on('file', t.file), `vocabListenPick('file', '${t.file}')`, rpEscapeHtml(categoryLabel(t.file)))).join('')}</div>` : ''}
-                    ${lists.length ? `<div class="conj-audio-chips">${lists.map(n => chip(on('list', n), `vocabListenPick('list', decodeURIComponent('${encodeURIComponent(n).replace(/'/g, '%27')}'))`, '📋 ' + rpEscapeHtml(n))).join('')}</div>` : ''}
+                    ${lists.length ? `<div class="conj-audio-chips">${lists.map(n => chip(on('list', n), `vocabListenPick('list', decodeURIComponent('${encodeURIComponent(n).replace(/'/g, '%27')}'))`, '📋 ' + rpEscapeHtml(n))).join('')}</div>` : ''}` : ''}
                 </div>
                 <div id="vocab-listen-audio"></div>`;
-            const label = kind === 'list' ? key : categoryLabel(key);
-            wordAudioCtx = { boxId: 'vocab-listen-audio', viewId: 'vocab-view', items: vocabItems(kind, key), label: `les mots « ${label} », du plus courant au plus rare` };
+            const base = { boxId: 'vocab-listen-audio', viewId: 'vocab-view' };
+            const back = () => { studyReturnFn = showVocab; };
+            if (isWords) {
+                const label = kind === 'list' ? key : categoryLabel(key);
+                wordAudioCtx = Object.assign(base, { items: vocabItems(kind, key), label: `les mots « ${label} », du plus courant au plus rare` });
+            } else if (kind === 'chunks') {
+                wordAudioCtx = Object.assign(base, { title: 'Écouter les blocs de mots', gen: chunkListenItems, noun: 'bloc', nsKind: 'drill:blocs',
+                    label: "les blocs de mots : la phrase, puis le bloc seul ; ceux que tu as ratés d'abord, puis du plus courant au plus rare",
+                    empty: 'Pas de bloc disponible pour l\'instant.',
+                    trainReco: { id: 'blocs', label: "🧩 M'entraîner sur les blocs", say: "t'entraîner sur les blocs", keys: /entrain|exerc|bloc/, run: () => { back(); showChunkTraining(); } } });
+            } else if (kind === 'revoir') {
+                const n = routineRevoirItems().length;
+                wordAudioCtx = Object.assign(base, { title: 'Écouter mes mots à revoir', gen: revoirListenItems, nsKind: 'drill:revoir',
+                    label: n ? `tes ${n} mot${n > 1 ? 's' : ''} raté${n > 1 ? 's' : ''}, les plus ratés d'abord ; ✅ les retire de la liste` : "tes mots ratés (pour l'instant, il n'y en a aucun)",
+                    empty: "Tu n'as aucun mot raté à revoir pour l'instant, bravo !",
+                    trainReco: { id: 'revoir', label: "🔁 M'entraîner sur ces mots", say: "t'entraîner sur ces mots", keys: /entrain|exerc|revoir/, run: () => { back(); startRevision(); } } });
+            } else if (kind === 'dehet') {
+                wordAudioCtx = Object.assign(base, { title: 'Écouter : de ou het', gen: dehetListenItems, noun: 'nom', nsKind: 'drill:dehet',
+                    label: "des noms avec leur article : tes erreurs de / het d'abord, sinon les noms courants pas encore acquis",
+                    frFirst: "🇫🇷 Français d'abord (je cherche l'article)", empty: 'Tous les noms courants sont acquis côté de / het, bravo !',
+                    trainReco: { id: 'dehet', label: "⚖️ M'entraîner : de ou het", say: "t'entraîner sur de ou het", keys: /entrain|exerc|article|de ou het/, run: () => { back(); startArticleRevision(); } } });
+            } else if (kind === 'nombres') {
+                wordAudioCtx = Object.assign(base, { title: 'Écouter les nombres', gen: numListenItems, regen: true, noMark: true, noun: 'nombre', nsKind: 'drill:nombres',
+                    label: "des nombres du travail (numéros d'article, quantités, prix, GSM), toujours nouveaux",
+                    frFirst: "👀 Le nombre d'abord (je le dis dans ma tête)",
+                    trainReco: { id: 'nombres', label: "🔢 M'entraîner aux nombres", say: "t'entraîner aux nombres", keys: /entrain|exerc|nombre/, run: () => showNumbers() } });
+            }
             wordAudioRenderSetup();
+        }
+
+        // Blocs à écouter : ratés d'abord (les plus anciens en tête), puis un bloc par mot du plus courant
+        // au plus rare, puis les autres blocs, et les blocs acquis (✅ ou deux bonnes réponses) à la fin.
+        function chunkListenItems(n) {
+            const st = state.chunkStats || {};
+            const seen = new Set(), all = [];
+            fullDb.filter(i => i.nl).sort((a, b) => (b.freq || 0) - (a.freq || 0)).forEach(i => chunksForItem(i).forEach((k, j) => {
+                if (!k || !k.c || !k.ex || !k.fr || seen.has(k.c)) return;
+                seen.add(k.c);
+                all.push({ k, j, s: st[k.c] || null });
+            }));
+            const failed = all.filter(x => x.s && x.s.streak === 0).sort((a, b) => (a.s.last || 0) - (b.s.last || 0));
+            const fresh = all.filter(x => !(x.s && (x.s.streak === 0 || x.s.streak >= 2))).sort((a, b) => (a.j > 0) - (b.j > 0));
+            const known = all.filter(x => x.s && x.s.streak >= 2);
+            const list = failed.concat(fresh, known);
+            return (n ? list.slice(0, n) : list).map(x => chunkListenItem(x.k, x.s));
+        }
+        function chunkListenItem(k, st) {
+            const b = chunkBlank(k);
+            return { id: 'CHUNK:' + k.c, nl: k.ex, fr: k.fr, nlAfter: k.c,
+                nlHtml: b ? escHtml(b.before) + '<b>' + escHtml(b.answer) + '</b>' + escHtml(b.after) : escHtml(k.ex),
+                tag: '🧩 ' + (st && st.streak === 0 ? 'à revoir' : st && st.streak >= 2 ? 'acquis' : 'bloc') + ' · ' + k.c + (k.ai ? ' · 🤖' : ''),
+                mark: ok => {
+                    if (!state.chunkStats) state.chunkStats = {};
+                    const c = state.chunkStats[k.c] || { ok: 0, ko: 0, streak: 0, last: 0 };
+                    if (ok) { c.ok++; c.streak = Math.max(2, c.streak + 1); } else { c.ko++; c.streak = 0; }
+                    c.last = Date.now();
+                    state.chunkStats[k.c] = c;
+                    return ok ? `✅ « ${escHtml(k.c)} » : acquis, je ne le relis plus.` : `❌ « ${escHtml(k.c)} » reviendra en premier dans les blocs de mots.`;
+                } };
+        }
+        function revoirListenItems(n) {
+            const items = routineRevoirItems();
+            return (n ? items.slice(0, n) : items).map(i => Object.assign({}, i, { tag: '🔁 à revoir · ' + categoryLabel(i.file),
+                mark: ok => { const msg = wordAudioMarkWord(i, ok); if (ok) state.stats.wrongCount[i.id + '::nl2fr'] = 0; return ok ? `✅ « ${rpEscapeHtml(i.nl)} » : connu, il sort de tes mots à revoir.` : msg; } }));
+        }
+        function dehetListenItems(n) {
+            let items = getArticleReviewItems().filter(nounHasArticle), fresh = false;
+            if (!items.length) {
+                items = fullDb.filter(i => i.file === 'NOMS_NL' && nounHasArticle(i) && (state.stats.articleStreak[dirKey(i.id)] || 0) < 2).sort((a, b) => (b.freq || 0) - (a.freq || 0));
+                fresh = true;
+            }
+            return (n ? items.slice(0, n) : items).map(i => {
+                const word = stripArticle(i.nl), art = correctArticleFor(i), key = dirKey(i.id);
+                return { id: 'DEHET:' + i.id, nl: art + ' ' + word, fr: String(i.fr), frSay: String(i.fr).replace(/\([^)]*\)/g, '').split('/').map(x => x.trim()).filter(Boolean).join(', '), tag: '⚖️ ' + (fresh ? 'nom courant' : 'à revoir'),
+                    mark: ok => {
+                        if (ok) { state.stats.articleStreak[key] = Math.max(2, (state.stats.articleStreak[key] || 0) + 1); state.stats.articleMistakes[key] = 0; }
+                        else { state.stats.articleStreak[key] = 0; state.stats.articleMistakes[key] = (state.stats.articleMistakes[key] || 0) + 1; }
+                        return ok ? `✅ « ${rpEscapeHtml(art + ' ' + word)} » : acquis.` : `❌ « ${rpEscapeHtml(art + ' ' + word)} » ajouté à tes erreurs de / het.`;
+                    } };
+            });
+        }
+        function numListenItems(n) {
+            return Array.from({ length: n || 20 }, () => {
+                const x = numMakeItem();
+                return { id: 'NUM:' + Math.random().toString(36).slice(2), nl: x.readings[0], fr: x.show, frSay: '', tag: '🔢 ' + x.label,
+                    frHtml: `<span style="font-size:1.4em; letter-spacing:1px;">${escHtml(x.show)}</span>` };
+            });
         }
 
         // 💬 En parler : une conversation de Discuter qui fait employer 8 mots de la fiche (ratés
@@ -20117,6 +20254,7 @@ ${fmt}`;
             erreurs: { desc: 'réviser les mots ratés', check: () => routineRevoirItems().length ? null : "Tu n'as aucun mot raté à revoir pour l'instant, bravo ! On fait autre chose ?", run: () => { studyReturnFn = showHome; startRevision(); } },
             dehet: { desc: 'réviser les articles de / het', run: () => { studyReturnFn = showHome; startArticleRevision(); } },
             conjugaison: { desc: `conjugaison ${studyLang().nom} ; params.verbe = infinitif pour ouvrir sa fiche ; params.entrainer=true pour l'entraînement`, run: p => { const v = p.verbe && conjugationLoaded && conjugationData.find(x => normalize(x.infinitief) === normalize(p.verbe)); if (p.entrainer && !v) return startConjTrainingSession(); showConjugaison(); if (v) showConjugaisonDetail(v.infinitief); } },
+            ecoute_continue: { desc: "écoute en continu, passive, en boucle avec minuteur ou pour s'endormir ; params.quoi parmi conjugaison, mots, blocs, revoir, dehet, nombres", run: p => vocabListenShow({ conjugaison: 'conj', mots: 'mots', blocs: 'chunks', revoir: 'revoir', dehet: 'dehet', nombres: 'nombres' }[p.quoi] || null) },
             separables: { desc: "entraînement aux verbes à particule séparable", run: () => startSeparableTrainingSession() },
             blocs: { desc: 'blocs de mots (mots en contexte)', run: () => showChunkTraining() },
             test: { desc: 'mesurer mon niveau de vocabulaire (test rapide par fréquence)', run: () => startAdaptiveTest() },
@@ -20161,6 +20299,7 @@ ${fmt}`;
             m = t.match(/(?:que veut dire|ca veut dire quoi|wat betekent|qu'est-ce que veut dire) (.+?) $/);
             if (m) return { translate: { dir: 'nl2fr', q: m[1].trim() } };
             const verbe = conjugationLoaded ? conjugationData.find(v => t.includes(' ' + normalize(v.infinitief) + ' ')) : null;
+            if (has(/ecoute en continu|ecoute passive|en boucle|m.?endormir|ecouter (les |des |mes )?(blocs|chunks|mots a revoir|nombres|articles)/)) return { action: 'ecoute_continue', params: { quoi: has(/bloc|chunk/) ? 'blocs' : has(/conjug/) ? 'conjugaison' : has(/de ou het|article/) ? 'dehet' : has(/nombre|chiffre/) ? 'nombres' : has(/revoir|rate/) ? 'revoir' : has(/mot/) ? 'mots' : null } };
             if (has(/conjug|vervoeg/)) return { action: 'conjugaison', params: { verbe: verbe && verbe.infinitief, entrainer: has(/entrain|exerc|interroge/) } };
             if (has(/separable|particule/)) return { action: 'separables' };
             if (has(/erreur|rate|fautes|mots a revoir/)) return { action: 'erreurs' };
