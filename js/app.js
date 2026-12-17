@@ -3169,6 +3169,144 @@ if (firebaseAvailable) {
             showHome();
         }
 
+        // ===== 👋 L'accueil du tuteur (17 décembre 2026) =====
+        // Joas : « rendre l'app plus vivante ». En tête de l'accueil, le tuteur dit un mot qui change selon
+        // l'heure et ce qui a été fait : salut en néerlandais, routine, temps passé aujourd'hui, phrases
+        // écoutées, série de jours, faute qui revient, mots à revoir. Calculé par l'app, sans Gemini.
+        // Au plus une action en plus du gros bouton « Continuer » (jamais la même chose que lui). Voix :
+        // les navigateurs n'autorisent la parole qu'après un premier toucher ; elle part donc toute seule
+        // quand on revient sur l'app déjà ouverte (une fois par moment de la journée), sinon d'un toucher
+        // sur la bulle. Réglage state.settings.greetVoice (🔔 / 🔕 dans la bulle).
+        const GREET_KEY = 'nl_greet_v1';
+        let homeGreetCur = null, homeGreetAnimated = false, homeGreetAnimPending = false, homeGreetHiddenAt = 0;
+        function homeGreetPeriod(h) { return h < 5 ? 'nuit' : h < 12 ? 'matin' : h < 18 ? 'aprem' : 'soir'; }
+        function homeGreetHello(period) {
+            const c = studyLangCode();
+            const T = {
+                nl: { nuit: 'Nog wakker', matin: 'Goeiemorgen', aprem: 'Goeiemiddag', soir: 'Goeienavond' },
+                en: { nuit: 'Still awake', matin: 'Good morning', aprem: 'Good afternoon', soir: 'Good evening' },
+                es: { nuit: '¿Todavía despierto', matin: 'Buenos días', aprem: 'Buenas tardes', soir: 'Buenas noches' }
+            };
+            return (T[c] || T.nl)[period];
+        }
+        // Minutes passées dans l'app un jour donné (accueil, profil et pages d'aide exclus).
+        function homeGreetMinutes(day) {
+            const b = (state.usage && state.usage.days && state.usage.days[day]) || {};
+            const skip = ['home-view', 'profil-view', 'progress-view', 'onboarding-view', 'compte-view'];
+            return Math.round(Object.keys(b).filter(k => b[k] && typeof b[k] === 'object' && !skip.includes(k)).reduce((n, k) => n + (b[k].s || 0), 0) / 60);
+        }
+        function homeGreetHeardToday() {
+            const d = new Date(); d.setHours(0, 0, 0, 0);
+            const t0 = d.getTime(), L = listenSeen();
+            return Object.values(L.t).filter(t => t >= t0).length;
+        }
+        function homeGreet(isBrandNew) {
+            const now = new Date(), period = homeGreetPeriod(now.getHours());
+            const name = currentUserDoc && currentUserDoc.pseudo ? currentUserDoc.pseudo : '';
+            const hello = homeGreetHello(period) + (name ? ', ' + name : '') + (period === 'nuit' ? ' ?' : ' !');
+            const nl = studyLangCode() === 'nl';
+            const seed = now.getDate() * 4 + ['nuit', 'matin', 'aprem', 'soir'].indexOf(period);
+            if (isBrandNew) return { period, hello, fr: "Je suis ton tuteur. Commence par la découverte : je te montre comment ça marche, puis on voit ce que tu sais déjà.", action: null };
+            const streak = (state.stats && state.stats.dailyStreak) || 0;
+            const minutes = homeGreetMinutes(usageDay());
+            const heard = homeGreetHeardToday();
+            let rs = null, total = 0, done = 0;
+            try { rs = routineState(); total = Object.keys(ROUTINE_STEPS).length; done = Object.keys(ROUTINE_STEPS).filter(k => rs.done[k]).length; } catch (e) { rs = null; }
+            const weekday = now.getDay() >= 1 && now.getDay() <= 5;
+            const job = !!(state.settings && state.settings.jobMetier);
+            const parts = [];
+            // 1. Ce qui compte maintenant, selon l'heure.
+            if (period === 'nuit') parts.push(minutes ? `${minutes} min de ${studyLang().nom} aujourd'hui. Une écoute 😴 pour t'endormir dessus ?` : 'Une petite écoute 😴 pour t\'endormir dessus ?');
+            else if (period === 'soir' && minutes >= 5) parts.push(`Aujourd'hui : ${minutes} min de ${studyLang().nom}${heard ? `, ${heard} phrase${heard > 1 ? 's' : ''} écoutée${heard > 1 ? 's' : ''}` : ''}. Bien joué !${rs && done < total ? (done ? ` Il te reste la fin de ta routine (${done}/${total}).` : ' Ta routine t\'attend encore.') : ''}`);
+            else if (period === 'soir') parts.push(`Pas encore de ${studyLang().nom} aujourd'hui : même 10 minutes, ça compte${streak > 1 ? ` (et ça garde ta série de ${streak} jours)` : ''}.`);
+            else if (rs && done === 0) parts.push(`${period === 'matin' && weekday && job ? 'Avant le boulot, ta' : 'Ta'} routine t'attend : un quart d'heure pour ${period === 'matin' ? 'bien démarrer' : 'garder le rythme'}.`);
+            else if (rs && done < total) parts.push(`Ta routine est commencée (${done}/${total}) : on la finit ?`);
+            else parts.push(`Routine faite${minutes ? `, ${minutes} min aujourd'hui` : ''}, bravo ! ${['Une conversation pour pratiquer ?', 'Un peu d\'écoute en continu ?', 'La suite de ton parcours ?'][seed % 3]}`);
+            // 2. Un fait de plus, qui tourne d'un moment à l'autre.
+            const top = typeof tutorMemTop === 'function' ? tutorMemTop(1) : [];
+            const fault = top.length && Date.now() - (top[0][1].last || 0) < 7 * 864e5 ? top[0] : null;
+            let rev = 0;
+            try { rev = routineRevoirItems().length; } catch (e) { rev = 0; }
+            const extras = [];
+            if (fault && nl) extras.push({ k: 'fault', t: `La faute qui revient en ce moment : « ${fault[1].label} ».` });
+            if (streak > 1 && period !== 'soir') extras.push({ k: 'streak', t: `🔥 ${streak} jours de suite !` });
+            if (rev >= 5) extras.push({ k: 'rev', t: `${rev} mots à revoir t'attendent.` });
+            if (heard && period !== 'soir' && period !== 'nuit') extras.push({ k: 'heard', t: `Déjà ${heard} phrase${heard > 1 ? 's' : ''} écoutée${heard > 1 ? 's' : ''} aujourd'hui.` });
+            const extra = extras.length ? extras[seed % extras.length] : null;
+            if (extra) parts.push(extra.t);
+            // 3. Une action au plus, jamais celle du gros bouton.
+            let action = null;
+            if (period === 'nuit' || (period === 'soir' && minutes >= 5)) action = { label: '🎧 Écoute en continu', run: 'vocabListenShow()' };
+            else if (extra && extra.k === 'fault' && GeminiService.isAvailable()) action = { label: '🎯 5 phrases sur cette faute', run: `tutorMemTrain('${fault[0]}')` };
+            else if (extra && extra.k === 'rev') action = { label: `🔁 Mots à revoir (${rev})`, run: 'startRevision()' };
+            return { period, hello, fr: parts.join(' '), action };
+        }
+        function homeGreetVoiceOn() { return !(state.settings && state.settings.greetVoice === false); }
+        function homeGreetHtml(g) {
+            homeGreetCur = g;
+            const tut = routineTutor() || { emoji: '🧑‍🏫' };
+            // Les trois points seulement quand l'accueil est vraiment à l'écran (pas derrière la connexion).
+            const home = document.getElementById('home-view');
+            const anim = !homeGreetAnimated && !document.hidden && !!home && home.classList.contains('active') && !document.body.classList.contains('gated');
+            homeGreetAnimPending = anim;
+            return `<div class="home-greet" onclick="homeGreetSpeak()" role="button" title="Écouter">
+                <div class="hg-avatar">${tut.emoji}</div>
+                <div class="hg-bubble">
+                    <div class="hg-dots"${anim ? '' : ' style="display:none"'}><span></span><span></span><span></span></div>
+                    <div class="hg-text${anim ? '' : ' show'}"><b>${rpEscapeHtml(g.hello)}</b> ${rpEscapeHtml(g.fr)}</div>
+                    <div class="hg-tools${anim ? '' : ' show'}">
+                        ${g.action ? `<button type="button" class="hg-action" onclick="event.stopPropagation(); ${g.action.run}">${g.action.label}</button>` : ''}
+                        <button type="button" class="hg-mini" onclick="event.stopPropagation(); homeGreetSpeak()" title="Écouter">🔊</button>
+                        <button type="button" class="hg-mini" onclick="event.stopPropagation(); homeGreetToggleVoice()" title="${homeGreetVoiceOn() ? 'Le tuteur parle quand tu reviens sur l\'app : toucher pour qu\'il se taise' : 'Le tuteur se tait : toucher pour qu\'il parle quand tu reviens'}">${homeGreetVoiceOn() ? '🔔' : '🔕'}</button>
+                    </div>
+                </div>
+            </div>`;
+        }
+        // Les trois points puis le message, la première fois de la séance.
+        function homeGreetAnimate() {
+            if (homeGreetAnimated || !homeGreetAnimPending) return;
+            homeGreetAnimated = true;
+            homeGreetAnimPending = false;
+            setTimeout(() => {
+                document.querySelectorAll('.home-greet .hg-dots').forEach(d => d.style.display = 'none');
+                document.querySelectorAll('.home-greet .hg-text, .home-greet .hg-tools').forEach(d => d.classList.add('show'));
+            }, 900);
+        }
+        async function homeGreetSpeak() {
+            const g = homeGreetCur;
+            if (!g || !('speechSynthesis' in window)) return;
+            if (window.speechSynthesis.speaking) { window.speechSynthesis.cancel(); return; } // 2e toucher : silence
+            try { localStorage.setItem(GREET_KEY, usageDay() + '|' + g.period); } catch (e) { /* pas grave */ }
+            const clean = t => String(t).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').trim();
+            const bubble = document.querySelector('.home-greet');
+            if (bubble) bubble.classList.add('talking');
+            await conjAudioSpeak(clean(g.hello), 'nl', 0.95);
+            if (document.getElementById('home-view').classList.contains('active')) await conjAudioSpeak(clean(g.fr), 'fr', 1.05);
+            document.querySelectorAll('.home-greet.talking').forEach(b => b.classList.remove('talking'));
+        }
+        function homeGreetToggleVoice() {
+            state.settings.greetVoice = !homeGreetVoiceOn();
+            save();
+            toast(state.settings.greetVoice ? '🔔 Ton tuteur te dira bonjour quand tu reviens sur l\'app.' : '🔕 Ton tuteur ne parle plus tout seul (touche la bulle pour l\'écouter).');
+            renderDashboard();
+        }
+        // Retour sur l'app déjà ouverte (au moins 10 min ailleurs) : accueil remis à jour et dit une fois
+        // par moment de la journée.
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) { homeGreetHiddenAt = Date.now(); return; }
+            const away = homeGreetHiddenAt && Date.now() - homeGreetHiddenAt > 10 * 60000;
+            homeGreetHiddenAt = 0;
+            const home = document.getElementById('home-view');
+            if (!away || !home || !home.classList.contains('active') || document.body.classList.contains('gated')) return;
+            homeGreetAnimated = false;
+            renderDashboard();
+            const g = homeGreetCur;
+            let last = '';
+            try { last = localStorage.getItem(GREET_KEY) || ''; } catch (e) { last = ''; }
+            const canSpeak = !navigator.userActivation || navigator.userActivation.hasBeenActive;
+            if (g && homeGreetVoiceOn() && canSpeak && last !== usageDay() + '|' + g.period && !conjAudioRun) setTimeout(() => homeGreetSpeak(), 1200);
+        });
+
         function renderDashboard() {
             const block = document.getElementById('dashboard-block');
             if (!block) return;
@@ -3179,15 +3317,7 @@ if (firebaseAvailable) {
             // Ne s'affiche que pour un compte réellement neuf (aucune notion jamais tentée, aucun
             // historique de placement) — dès la première vraie réponse, ce bloc disparaît de
             // lui-même au prochain rendu.
-            // ===== -1. Bonjour / état actuel =====
-            // Première ligne de l'écran : qui es-tu et où en es-tu, avant toute recommandation —
-            // pas de nouvelle donnée, juste une phrase construite à partir de ce qui existe déjà
-            // (pseudo du compte, streak).
-            const greetName = currentUserDoc && currentUserDoc.pseudo ? currentUserDoc.pseudo : '';
-            const streak = (state.stats && state.stats.dailyStreak) || 0;
-            const greetStateLine = streak > 1
-                ? `🔥 ${streak} jours de suite — continue comme ça !`
-                : `Prêt(e) à continuer ton apprentissage de ${studyLang().nom} ?`;
+            // ===== -1. Bonjour / état actuel : l'accueil du tuteur (homeGreet), dans l'en-tête plus bas. =====
 
             const isBrandNew = isBrandNewUser();
             const placementNudgeHtml = isBrandNew ? `
@@ -3216,14 +3346,11 @@ if (firebaseAvailable) {
             const cecrPct = totalReadyCount ? Math.round((masteredCount / totalReadyCount) * 100) : 0;
             // En-tête unique : bonjour, série de jours, niveau et progression sur une seule carte
             // compacte (avant : une carte "Bonjour" en haut et une carte "Ta progression" en bas).
+            // Le tuteur accueille (homeGreet) à la place de l'ancien « Bonjour » fixe ; la série de jours est
+            // dans son message.
             const headerHtml = `
                 <div class="dash-card dash-header-card">
-                    <div class="dash-header-top">
-                        <div>
-                            <div style="font-size:1.05rem; font-weight:700;">${greetName ? `Bonjour ${greetName} 👋` : 'Bonjour 👋'}</div>
-                            <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:2px;">${greetStateLine}</div>
-                        </div>
-                    </div>
+                    ${homeGreetHtml(homeGreet(isBrandNew))}
                     <div class="dash-progress-bar"><div class="dash-progress-fill" style="width:${cecrPct}%"></div></div>
                     ${curriculumLoaded ? `<div style="font-size:0.76rem; color:var(--text-secondary); margin-top:6px;">${masteredCount}/${totalReadyCount} notions maîtrisées · vocabulaire couvert ${vp.pct}%${usedWordsCount() ? ` · 🗣️ ${usedWordsCount()} mots dits à l'oral` : ''}</div>` : ''}
                 </div>`;
@@ -3261,6 +3388,7 @@ if (firebaseAvailable) {
                 ${homeAdviceHtml()}
                 ${socialHtml}
                 ${accountNudgeHtml}`;
+            homeGreetAnimate();
         }
 
         // ===== Vue "Cours" (modules en situation, grammaire, notions à consolider) =====
@@ -4652,6 +4780,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                         ${chip(s.order === 'nlonly', "conjAudioSet('order','nlonly')", `${studyLang().nomPropre} seulement`)}
                     </div>
                     ${audioSpeedPauseHtml(s, 'conjAudioSet')}
+                    ${listenQuizHtml('conjListenRender')}
                     ${audioTimerHtml('conjListenRender')}
                     <button class="btn btn-green" style="margin-top:8px;" onclick="conjAudioStart({ range: ${s.range} })">▶️ Lancer</button>
                 </div>`;
@@ -4694,7 +4823,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                         ${remaining > 1 ? chip(s.count === 5, 'conjAudioSet(\'count\',5)', '+ les suivants (5)') : ''}
                         ${remaining > 5 ? chip(s.count === 10, 'conjAudioSet(\'count\',10)', '+ les suivants (10)') : ''}
                     </div>
-                    ${s.mode === 'check' ? '<p class="conj-audio-hint">Après chaque forme, le micro t\'écoute quelques secondes : redis la forme avec le pronom (ex. « wij werken »).</p>' : ''}
+                    ${s.mode === 'check' ? '<p class="conj-audio-hint">Après chaque forme, le micro t\'écoute quelques secondes : redis la forme avec le pronom (ex. « wij werken »).</p>' : listenQuizHtml('conjAudioRenderSetup')}
                     <p class="conj-audio-hint">Garde l'écran allumé : sur téléphone, la lecture s'arrête quand il se verrouille.</p>
                     <button class="btn btn-green" style="margin-top:8px;" onclick="conjAudioStart()">▶️ Lancer</button>
                 </div>`;
@@ -5010,8 +5139,12 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                             if (frText) await conjAudioSay(frText, 'fr', s.rate);
                         }
                         if (run.stop || run.skip) continue;
-                        if (mode === 'listen') { await conjAudioWait(run.sleep ? 1500 : s.pause ? 300 : 0); continue; }
-                        if (mode === 'repeat') { conjAudioShow(card(true, '<div class="conj-audio-status">🗣️ À toi…</div>')); await conjAudioWait(s.pause * 1000); continue; }
+                        // Question surprise : retrouver une forme entendue un peu plus tôt.
+                        const cq = frText ? { key: formKey, knownKey: formKey, prod: s.order !== 'nlonly', nl: sentence, fr: frText, frSay: frText, alts: [form],
+                            onWrong: () => conjRecordResult(v.infinitief, t, p.stat, false),
+                            onRight: s.order !== 'nlonly' ? () => conjRecordResult(v.infinitief, t, p.stat, true) : null } : null;
+                        if (mode === 'listen') { await conjAudioWait(run.sleep ? 1500 : s.pause ? 300 : 0); await listenQuizTick(run, mode, cq, 'conj-audio-now', s.rate); continue; }
+                        if (mode === 'repeat') { conjAudioShow(card(true, '<div class="conj-audio-status">🗣️ À toi…</div>')); await conjAudioWait(s.pause * 1000); await listenQuizTick(run, mode, cq, 'conj-audio-now', s.rate); continue; }
                         // Répétition vérifiée : deux essais au plus, seul le premier compte.
                         for (let attempt = 0; attempt < 2 && !run.stop && !run.skip; attempt++) {
                             while (run.paused && !run.stop) await conjAudioWait(100);
@@ -5152,9 +5285,128 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                     ${audioSpeedPauseHtml(s, 'wordAudioSet')}
                     ${wordAudioCtx.leveled ? `<div class="conj-audio-label">Niveau</div>
                     <div class="conj-audio-chips">${LISTEN_LEVELS.map(([k, l]) => chip(wordListenLevel() === k, `wordAudioSet('level','${k}')`, l)).join('')}</div>` : ''}
+                    ${wordAudioCtx.noMark ? '' : listenQuizHtml('wordAudioRenderSetup')}
                     ${audioTimerHtml('wordAudioRenderSetup')}
                     <button class="btn btn-green" style="margin-top:12px;" onclick="wordAudioStart()">▶️ Lancer</button>
                 </div>`;
+        }
+
+        // ===== 🎯 Questions surprises pendant l'écoute (17 décembre 2026) =====
+        // Joas : « rendre l'app plus vivante et interactive ». En écoute seule ou « répète après moi »
+        // (jamais en 😴 ni en répétition vérifiée), toutes les 5 à 7 lectures, le tuteur coupe et pose
+        // une question sur ce qui est passé un peu plus tôt (pas les deux dernières) : « Comment on dit… ? »
+        // (français → néerlandais, pour les mots et les formes courtes) ou « Que veut dire… ? » (ordre
+        // « néerlandais seulement », et phrases longues). Réponse au micro, jugée par l'app (Gemini en
+        // secours pour le sens en français). Raté = à revoir (comme ❌) ; forme conjuguée retrouvée =
+        // réussie. Deux questions sans réponse de suite, ou « plus de questions » : on n'en pose plus
+        // pendant cette écoute. Réglage state.settings.listenQuiz (oui par défaut).
+        function listenQuizOn() { return !!window.SpeechRecognition && !(state.settings && state.settings.listenQuiz === false); }
+        function listenQuizSet(on) { state.settings.listenQuiz = !!on; save(); }
+        function listenQuizHtml(rerender) {
+            if (!window.SpeechRecognition) return '';
+            const on = listenQuizOn();
+            const chip = (active, onclick, label) => `<button type="button" class="conj-filter-chip${active ? ' active' : ''}" onclick="${onclick}">${label}</button>`;
+            return `<div class="conj-audio-label">Questions surprises</div>
+                <div class="conj-audio-chips">${chip(on, `listenQuizSet(true); ${rerender}()`, '🎯 Oui')}${chip(!on, `listenQuizSet(false); ${rerender}()`, 'Non')}</div>
+                ${on ? '<p class="conj-audio-hint">De temps en temps, je te demande ce que tu viens d\'entendre : réponds au micro (ou dis « plus de questions »). Jamais en 😴.</p>' : ''}`;
+        }
+
+        // Ce qu'on accepte en néerlandais : chaque variante (« a / b »), sans parenthèses ni ponctuation.
+        function lqNlAlts(nl) {
+            return String(nl || '').split(/\s*[\/;]\s*/).map(x => x.replace(/\([^)]*\)/g, ' ').replace(/[.!?¿¡…"«»,:]/g, ' ').replace(/\s+/g, ' ').trim()).filter(Boolean);
+        }
+        const LQ_STOP_FR = new Set('le la les un une des de du au aux et ou en je tu il elle on nous vous ils elles me te se ce ca cela que qui est sont pas ne y a ai as son sa ses mon ma mes ton ta tes leur leurs'.split(' '));
+        function lqFrTokens(t) { return normalize(String(t || '')).replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 1 && !LQ_STOP_FR.has(w)); }
+        // Sens en français reconnu par l'app : au moins la moitié des mots qui comptent (début de mot
+        // commun de 5 lettres accepté : « retards » / « retard »).
+        function lqFrMatch(heard, fr) {
+            const said = new Set((heard || []).flatMap(h => lqFrTokens(h)));
+            const has = w => said.has(w) || (w.length >= 5 && [...said].some(x => x.length >= 5 && x.slice(0, 5) === w.slice(0, 5)));
+            return String(fr || '').split(/\s*[\/;,]\s*/).some(a => {
+                const t = lqFrTokens(a.replace(/\([^)]*\)/g, ' '));
+                return t.length && t.filter(has).length / t.length >= (t.length <= 2 ? 0.5 : 0.6);
+            });
+        }
+        async function lqFrJudge(nl, fr, said) {
+            if (!GeminiService.isAvailable()) return false;
+            const p = GeminiService.generate(`Un apprenant francophone de néerlandais a entendu : « ${nl} ». Il dit que ça veut dire : « ${said} ». Sens attendu : « ${fr} ». Le sens qu'il donne est-il juste, même dit avec d'autres mots ou à peu près ? Réponds UNIQUEMENT en JSON : {"ok": true}`)
+                .then(t => { const r = rpHelpParseJson(t); return !!(r && r.ok); }).catch(() => false);
+            return Promise.race([p, new Promise(res => setTimeout(() => res(false), 6000))]);
+        }
+
+        // Une question. q = { prod, nl, fr, frSay, alts } ; renvoie 'ok' | 'ko' | 'silence' | null (arrêt).
+        async function listenQuizAsk(run, q, elId, rate) {
+            const prod = q.prod;
+            const show = (status, cls, extra) => {
+                const el = document.getElementById(elId);
+                if (el) el.innerHTML = `<div class="lq-card"><div class="lq-title">🎯 Petite question !</div>
+                    <div class="${prod ? 'conj-audio-fr' : 'conj-audio-nl'}">${rpEscapeHtml(prod ? q.fr : q.nl)}</div>${extra || ''}
+                    <div class="conj-audio-status${cls ? ' ' + cls : ''}">${status}</div></div>`;
+            };
+            show(prod ? 'Comment on dit ça en néerlandais ?' : 'Ça veut dire quoi ?');
+            await conjAudioSay(prod ? `Petite question ! Comment on dit : ${q.frSay} ?` : 'Petite question ! Que veut dire :', 'fr', 1);
+            if (!prod) await conjAudioSay(q.nl, 'nl', rate);
+            if (run.stop || run.skip) return null;
+            show(prod ? '🎤 Dis-le en néerlandais…' : '🎤 Dis en français ce que ça veut dire…');
+            await new Promise(r => setTimeout(r, 250));
+            const heard = await conjAudioListen(prod ? studyLang().micLang : 'fr-FR', 7000);
+            if (run.stop || run.skip || conjAudioRun !== run) return null;
+            if (heard && heard.denied) {
+                run.quizOff = true;
+                show('Micro refusé : pas de questions pendant cette écoute.', 'bad');
+                await conjAudioWait(1500);
+                return null;
+            }
+            const said = heard && heard.length ? String(heard[0]) : '';
+            if (said && /\b(plus de questions?|pas de questions?|arrete les questions|stop les questions|geen vragen)\b/.test(normalize(said))) {
+                run.quizOff = true;
+                show("👌 D'accord, plus de questions pendant cette écoute.");
+                await conjAudioSay("D'accord, je ne te pose plus de questions.", 'fr', 1);
+                return null;
+            }
+            let res = 'silence';
+            if (said && prod) res = q.alts.some(a => conjAudioMatches(heard, a)) ? 'ok' : 'ko';
+            else if (said) { show('🤔 …'); res = lqFrMatch(heard, q.fr) || await lqFrJudge(q.nl, q.fr, said) ? 'ok' : 'ko'; }
+            if (run.stop || conjAudioRun !== run) return null;
+            const answer = `<div class="${prod ? 'conj-audio-nl' : 'conj-audio-fr'}">${rpEscapeHtml(prod ? q.nl : q.fr)}</div>`;
+            const heardLine = said ? `« ${rpEscapeHtml(said)} »` : 'Rien entendu';
+            if (res === 'ok') {
+                answerFx(true);
+                show('✅ ' + heardLine, 'good', answer);
+                await conjAudioSay(['Oui !', 'Exact !', 'Bravo !', 'Parfait !'][Math.floor(Math.random() * 4)], 'fr', 1);
+            } else {
+                if (res === 'ko') answerFx(false);
+                show((res === 'ko' ? '❌ ' : '') + heardLine, res === 'ko' ? 'bad' : '', answer);
+                await conjAudioSay(res === 'ko' ? "Presque. C'était :" : 'La réponse :', 'fr', 1);
+                await conjAudioSay(prod ? q.nl : q.fr, prod ? 'nl' : 'fr', rate);
+            }
+            await conjAudioWait(900);
+            return res;
+        }
+
+        // Après chaque élément lu : on le garde, et toutes les 5 à 7 lectures on pose une question sur un
+        // élément entendu un peu plus tôt, pas encore demandé ni marqué connu.
+        async function listenQuizTick(run, mode, q, elId, rate) {
+            if (!q || run.stop || run.skip || run.sleep || run.quizOff || mode === 'check' || !listenQuizOn()) return;
+            const Q = run.quiz || (run.quiz = { pool: [], n: 0, next: 4 + Math.floor(Math.random() * 3), asked: new Set(), silent: 0 });
+            Q.pool.push(q);
+            if (Q.pool.length > 30) Q.pool.shift();
+            if (++Q.n < Q.next) return;
+            const cands = Q.pool.slice(0, -2).filter(x => !Q.asked.has(x.key) && !(run.known && run.known.has(x.knownKey)));
+            if (!cands.length) return;
+            const pick = cands[Math.floor(Math.random() * cands.length)];
+            Q.asked.add(pick.key);
+            Q.n = 0;
+            Q.next = 5 + Math.floor(Math.random() * 3);
+            const res = await listenQuizAsk(run, pick, elId, rate);
+            if (!res) return;
+            if (res === 'ko' && pick.onWrong) pick.onWrong();
+            if (res === 'ok' && pick.onRight) pick.onRight();
+            if (res !== 'silence') { Q.silent = 0; save(); return; }
+            if (++Q.silent >= 2) {
+                run.quizOff = true;
+                await conjAudioSay('Je te laisse écouter tranquillement.', 'fr', 1);
+            }
         }
 
         async function wordAudioStart() {
@@ -5202,6 +5454,15 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                 el.innerHTML = `<div class="conj-audio-verb"><span>${idx + 1} / ${list.length} · ${i.tag ? rpEscapeHtml(i.tag) : rpEscapeHtml(categoryLabel(i.file))}</span></div>` +
                     `<div class="${s.order === 'fr' ? 'conj-audio-fr' : 'conj-audio-nl'}">${s.order === 'fr' ? frH : nlH}</div>` +
                     `<div class="${s.order === 'fr' ? 'conj-audio-nl' : 'conj-audio-fr'}">${showSecond ? (s.order === 'fr' ? nlH : frH) : '…'}</div>`;
+            };
+            // Question surprise possible sur cet élément (pas les nombres ni les listes sans ✅ / ❌).
+            const quizOf = i => {
+                if (ctx.noMark || !i || !i.fr || !i.nl) return null;
+                // La question ne prend que le premier sens (« la chose / les choses » → « la chose »).
+                const frSay = String(i.frSay !== undefined ? i.frSay : i.fr).split(/\s*\/\s*/)[0].trim();
+                const prod = s.order !== 'nlonly' && !!frSay && String(i.nl).trim().split(/\s+/).length <= 4;
+                return { key: i.lkey || 'w:' + i.id, knownKey: i.id, prod, nl: i.nl, fr: String(i.frSay || i.fr), frSay, alts: lqNlAlts(i.nl),
+                    onWrong: () => { if (i.mark) i.mark(false); else wordAudioMarkWord(i, false); } };
             };
             const sayNl = async i => {
                 await conjAudioSay(i.nl, 'nl', s.rate);
@@ -5254,6 +5515,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                 }
                 if (run.stop || run.skip) continue;
                 await conjAudioWait(mode === 'repeat' ? s.pause * 1000 : (run.sleep ? 1500 : s.pause ? 300 : 0));
+                await listenQuizTick(run, mode, quizOf(i), 'word-audio-now', s.rate);
             }
             } while (run.deadline && !run.stop);
             if (conjAudioRun === run || run.timeUp) {
@@ -6427,10 +6689,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             }
             // opt.search : recherche Google (vraie actualité, radio du mode voiture) ; incompatible avec
             // le JSON imposé, le prompt demande alors le JSON en texte.
-            async function generate(prompt, opt) {
-                const apiKey = getKey();
-                if (!apiKey) throw new Error('Aucune clé API Gemini enregistrée (Profil → 🤖 Intelligence IA).');
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`;
+            function buildBody(prompt, opt) {
                 // Quand le prompt demande du JSON, on l'impose à l'API : sinon Gemini glisse parfois
                 // une phrase ou un caractère qui rend la réponse illisible.
                 const search = !!(opt && opt.search);
@@ -6440,6 +6699,13 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                 if (languageInstruction) body.systemInstruction = { parts: [{ text: languageInstruction }] };
                 if (wantsJson) body.generationConfig = { responseMimeType: 'application/json' };
                 if (search) body.tools = [{ google_search: {} }];
+                return body;
+            }
+            async function generate(prompt, opt) {
+                const apiKey = getKey();
+                if (!apiKey) throw new Error('Aucune clé API Gemini enregistrée (Profil → 🤖 Intelligence IA).');
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`;
+                const body = buildBody(prompt, opt);
                 // Gemini surchargé (« trop de demandes ») : deux nouveaux essais, après 2 puis 5 s.
                 const busy = (status, msg) => status === 429 || status === 500 || status === 503 || /overload|high demand|unavailable|exhausted|try again/i.test(msg || '');
                 let data = null;
@@ -6460,10 +6726,54 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                 }
                 throw new Error('Réponse Gemini vide ou bloquée.');
             }
+            // Réponse EN DIRECT (Joas, 17 décembre 2026 : « rendre l'app plus vivante ») : le même appel,
+            // mais en flux (streamGenerateContent, SSE). onText(texte reçu jusqu'ici) à chaque morceau :
+            // une conversation peut afficher et dire la réplique dès qu'elle est arrivée, sans attendre la
+            // correction et les suggestions qui suivent dans le JSON. Au moindre souci (navigateur sans
+            // flux, erreur, Gemini surchargé, coupure), on repasse par generate et ses réessais : la
+            // réponse complète renvoyée fait alors foi.
+            async function stream(prompt, onText, opt) {
+                const apiKey = getKey();
+                if (!apiKey) throw new Error('Aucune clé API Gemini enregistrée (Profil → 🤖 Intelligence IA).');
+                if (!window.ReadableStream || !window.TextDecoder || (opt && opt.search)) return generate(prompt, opt);
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse&key=${apiKey}`;
+                let got = '';
+                try {
+                    const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(buildBody(prompt, opt)) });
+                    if (!response.ok || !response.body) throw new Error('HTTP ' + response.status);
+                    const reader = response.body.getReader(), dec = new TextDecoder();
+                    let buf = '';
+                    const line = l => {
+                        l = l.trim();
+                        if (!l.startsWith('data:')) return;
+                        const d = JSON.parse(l.slice(5));
+                        if (d.error) throw new Error(d.error.message || 'Erreur API Gemini');
+                        const c = d.candidates && d.candidates[0];
+                        const t = (c && c.content && c.content.parts || []).map(x => x.thought ? '' : (x.text || '')).join('');
+                        if (!t) return;
+                        got += t;
+                        if (onText) { try { onText(got); } catch (e) { console.error(e); } }
+                    };
+                    for (;;) {
+                        const { value, done } = await reader.read();
+                        if (done) break;
+                        buf += dec.decode(value, { stream: true });
+                        let i;
+                        while ((i = buf.indexOf('\n')) >= 0) { line(buf.slice(0, i)); buf = buf.slice(i + 1); }
+                    }
+                    if (buf.trim()) line(buf);
+                    if (!got.trim()) throw new Error('vide');
+                    usageCount('g');
+                    return got;
+                } catch (e) {
+                    return generate(prompt, opt);
+                }
+            }
             return {
                 isAvailable,
                 getKey,
                 generate,
+                stream,
                 explainConcept: (notionContent) => generate(
                     `Tu es un professeur de ${studyLang().nom} pour francophones. Explique ce concept autrement, avec un angle différent et un exemple concret, en français, en 4 phrases maximum :\n\n${notionContent}`
                 ),
@@ -9707,6 +10017,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
 
             rpConversationHistory.push({ role: "user", parts: [{ text: userText }] });
             document.getElementById('rp-status').innerText = "L'IA réfléchit...";
+            rpTyping(true);
 
             try {
                 // Règles de conversation naturelle pour TOUS les jeux de rôle, + deux réessais si
@@ -9729,6 +10040,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
                 }
 
                 usageCount(data.error ? 'ge' : 'g');
+                rpTyping(false);
                 if (data.error) {
                     throw new Error(data.error.message || "Erreur API inconnue");
                 }
@@ -9748,6 +10060,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
                 }
             } catch (error) {
                 console.error(error);
+                rpTyping(false);
                 // On retire le message de l'utilisateur qui vient d'échouer, pour ne pas fausser
                 // l'historique si la conversation reprend ensuite en mode script.
                 rpConversationHistory.pop();
@@ -9763,6 +10076,20 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
                     statusDiv.innerText = `Erreur : ${error.message}`;
                 }
             }
+        }
+
+        // Les trois points « … écrit » dans le chat pendant que l'interlocuteur prépare sa réplique.
+        function rpTyping(on) {
+            const old = document.getElementById('rp-typing');
+            if (old) old.remove();
+            const h = document.getElementById('rp-chat-history');
+            if (!on || !h) return;
+            const d = document.createElement('div');
+            d.id = 'rp-typing';
+            d.className = 'rp-message assistant typing';
+            d.innerHTML = '<span></span><span></span><span></span>';
+            h.appendChild(d);
+            h.scrollTop = h.scrollHeight;
         }
 
         function rpSpeakText(text) {
@@ -10065,6 +10392,38 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             const m = String(text).match(/[\[{][\s\S]*[\]}]/);
             if (!m) return null;
             try { return JSON.parse(m[0]); } catch (e) { return null; }
+        }
+
+        // Réponse en direct : les champs texte de PREMIER niveau d'un JSON encore en train d'arriver,
+        // seulement ceux dont la valeur est complète (guillemet fermant reçu). Les "nl" des suggestions,
+        // plus profonds, ne sont jamais pris pour la réplique.
+        function jsonTopStrings(txt) {
+            const out = {};
+            txt = String(txt || '');
+            let depth = 0, key = null, value = false, i = 0;
+            const n = txt.length;
+            while (i < n) {
+                const c = txt[i];
+                if (c === '"') {
+                    let j = i + 1, esc = false;
+                    for (; j < n; j++) { const d = txt[j]; if (esc) esc = false; else if (d === '\\') esc = true; else if (d === '"') break; }
+                    if (j >= n) break; // chaîne pas encore finie
+                    let v = null;
+                    try { v = JSON.parse(txt.slice(i, j + 1)); } catch (e) { v = null; }
+                    if (depth === 1) {
+                        if (value) { if (key !== null && v !== null) out[key] = v; value = false; key = null; }
+                        else key = v;
+                    }
+                    i = j + 1;
+                    continue;
+                }
+                if (c === '{' || c === '[') depth++;
+                else if (c === '}' || c === ']') depth--;
+                else if (depth === 1 && c === ':') value = true;
+                else if (depth === 1 && c === ',') { value = false; key = null; }
+                i++;
+            }
+            return out;
         }
 
         function rpHelpPhraseCard(phrase, fr) {
@@ -14233,8 +14592,8 @@ Ne donne jamais de longue correction grammaticale pendant la conversation orale 
             if (on && chat) {
                 const d = document.createElement('div');
                 d.id = 'prof-thinking';
-                d.className = 'prof-msg info';
-                d.innerText = '…';
+                d.className = 'prof-msg prof typing';
+                d.innerHTML = '<span></span><span></span><span></span>';
                 chat.appendChild(d);
                 chat.scrollTop = chat.scrollHeight;
             }
@@ -14716,20 +15075,41 @@ ${hist ? 'Conversation jusqu\'ici :\n' + hist : (prof.phase === 0 ? 'Commence le
 Réponds UNIQUEMENT en JSON : {"fr": "", "nl": "ce que tu dis en ${english ? 'anglais' : 'néerlandais'}", "nl_fr": "traduction française de nl"}`;
         }
 
+        // Réponse en direct : la réplique du prof part dès que "fr" et "nl" sont arrivés.
         async function profConvTurn(isLast) {
             profThinking(true);
-            const r = await profGemini(profConvPrompt(isLast));
+            const p0 = prof;
+            let early = null, r = null;
+            const onText = txt => {
+                if (early || prof !== p0 || !profActive()) return;
+                const f = jsonTopStrings(txt);
+                if (typeof f.nl === 'string' && f.nl.trim() && typeof f.fr === 'string') early = profPresent(f.fr, f.nl);
+            };
+            try { r = rpHelpParseJson(await GeminiService.stream(profConvPrompt(isLast), onText)); } catch (e) { r = { error: e.message }; }
             profThinking(false);
-            if (!profActive()) return;
-            if (!r || r.error || !r.nl) {
+            if (!profActive() || prof !== p0) return;
+            if (!early && (!r || r.error || !r.nl)) {
                 profAppend({ who: 'info', html: `⚠️ Le prof n'a pas répondu (${rpEscapeHtml((r && r.error) || 'réponse illisible')}). <button class="rp-coach-btn" onclick="profConvTurn(${!!isLast})">Réessayer</button>` });
                 return;
             }
-            prof.history.push({ who: 'prof', nl: r.nl, fr: r.fr || '' });
-            profAppend({ who: 'prof', fr: r.fr || '', nl: r.nl, nl_fr: r.nl_fr || '' });
-            await profSpeak(r.fr, r.nl);
+            if (!early) early = profPresent(r.fr, r.nl);
+            if (r && r.nl_fr && (!r.nl || r.nl === early.msg.nl)) {
+                early.msg.nl_fr = r.nl_fr;
+                if (early.div) early.div.insertAdjacentHTML('beforeend', `<details class="prof-trad"><summary>Traduction</summary>${rpEscapeHtml(r.nl_fr)}</details>`);
+            }
+            await early.done;
+            if (!profActive()) return;
             if (isLast) { profOfferNext(prof.phase === 0 ? 'Passer au point ciblé' : 'Voir le bilan'); return; }
             profAwaitAnswer();
+        }
+
+        function profPresent(fr, nl) {
+            const old = document.getElementById('prof-thinking');
+            if (old) old.remove();
+            prof.history.push({ who: 'prof', nl, fr: fr || '' });
+            const msg = { who: 'prof', fr: fr || '', nl, nl_fr: '' };
+            const div = profAppend(msg);
+            return { msg, div, done: profSpeak(fr, nl) };
         }
 
         // Prompt du CORRECTEUR : ne voit qu'une phrase de l'apprenant.
@@ -15729,10 +16109,16 @@ Réponds UNIQUEMENT en JSON : {"ok": true, "explication_fr": "une phrase courte"
             row.style.display = '';
             document.getElementById('guide-conv-extra').innerHTML = kind === 'exam'
                 ? `<button class="btn btn-gray" style="margin-top:8px;" onclick="guideResolve('__fin__')">🏁 J'ai fini : évaluer ma présentation</button>` : '';
-            const themSay = async (nl, fr, nlFr) => {
-                guideBubble('prof', `${fr ? `<div class="prof-fr">🇫🇷 ${rpEscapeHtml(fr)}</div>` : ''}<div class="prof-nl">${rpEscapeHtml(nl)} ${speakBtnHtml(nl)}</div>${nlFr ? `<details class="prof-trad"><summary>Traduction</summary>${rpEscapeHtml(nlFr)}</details>` : ''}`);
-                if (fr) await conjAudioSayMixed(fr, 1);
-                await conjAudioSay(nl, 'nl', 0.9, { speaker: 0 });
+            // Renvoie la promesse de fin de lecture, avec la bulle (done.div) pour y ajouter la traduction
+            // quand elle arrive après (réponse en direct).
+            const themSay = (nl, fr, nlFr) => {
+                const div = guideBubble('prof', `${fr ? `<div class="prof-fr">🇫🇷 ${rpEscapeHtml(fr)}</div>` : ''}<div class="prof-nl">${rpEscapeHtml(nl)} ${speakBtnHtml(nl)}</div>${nlFr ? `<details class="prof-trad"><summary>Traduction</summary>${rpEscapeHtml(nlFr)}</details>` : ''}`);
+                const done = (async () => {
+                    if (fr) await conjAudioSayMixed(fr, 1);
+                    await conjAudioSay(nl, 'nl', 0.9, { speaker: 0 });
+                })();
+                done.div = div;
+                return done;
             };
             await themSay(jeu.welcome, '', '');
             const fallback = ['Oké. En verder?', 'Goed. Vertel nog iets.', 'Interessant! En wat nog meer?'];
@@ -15749,7 +16135,18 @@ Réponds UNIQUEMENT en JSON : {"ok": true, "explication_fr": "une phrase courte"
                 if (!ans.isFr) { conv.userLines.push(ans.text); turns++; }
                 const closing = !!maxTurns && turns >= maxTurns;
                 conv.busy = true;
-                let reply = null;
+                let reply = null, early = null;
+                const dots = GeminiService.getKey() ? guideBubble('prof typing', '<span></span><span></span><span></span>') : null;
+                const onText = txt => {
+                    if (early || !guideAlive(token)) return;
+                    const f = jsonTopStrings(txt);
+                    if (typeof f.nl === 'string' && f.nl.trim() && typeof f.fr === 'string') {
+                        if (dots) dots.remove();
+                        conv.history.push({ who: 'them', nl: f.nl });
+                        early = themSay(f.nl, f.fr, '');
+                        early.nl = f.nl;
+                    }
+                };
                 // Examen : l'app sait quels sujets sont déjà abordés ; l'examinateur ne les redemande
                 // pas et ne fait parler que de ce qui manque, puis conclut.
                 let remaining = null;
@@ -15762,25 +16159,31 @@ Réponds UNIQUEMENT en JSON : {"ok": true, "explication_fr": "une phrase courte"
                 if (GeminiService.getKey()) {
                     const hist = conv.history.map(h => h.who === 'them' ? 'Toi (personnage) : ' + h.nl : 'Apprenant' + (h.isFr ? ' (EN FRANÇAIS)' : '') + ' : ' + h.text).join('\n');
                     try {
-                        reply = rpHelpParseJson(await GeminiService.generate(prompt +
+                        reply = rpHelpParseJson(await GeminiService.stream(prompt +
                             '\n\n' + CONV_NATURAL_RULES + (tutorMemPromptLine() ? '\n\n' + tutorMemPromptLine() : '') + '\n\nRègles en plus :\n- Tiens compte de TOUT ce qu\'il a déjà dit, même dans une longue réplique : ne redemande JAMAIS une information qu\'il a déjà donnée ; rebondis dessus (« Ah, u heet dus… ») et passe à ce qui manque.\n- Si l\'apprenant parle FRANÇAIS (une question, un mot qui lui manque), réponds-lui d\'abord en français dans "fr" (1 ou 2 phrases simples, avec la formule néerlandaise utile), puis relance en néerlandais dans "nl" en restant dans ton rôle. Sinon "fr" reste vide.\n- 1 ou 2 phrases courtes en néerlandais.' +
                             (remaining ? (conv.coveredLabels.length ? '\n- Sujets qu\'il a DÉJÀ abordés (ne les redemande pas) : ' + conv.coveredLabels.join(', ') + '.' : '') + (remaining.length ? '\n- Sujets que l\'application n\'a pas repérés : ' + remaining.join(', ') + '. VÉRIFIE dans la conversation s\'il les a en fait déjà abordés autrement (ex. « ik ben Joas » = donner son nom) : ceux-là, ne les redemande pas et mets-les dans "sujets_abordes". Pour les autres, amène-le naturellement vers l\'un d\'eux, un seul à la fois. S\'il ne reste vraiment rien, conclus sans nouvelle question et mets "fin": true.' : '\n- Il a abordé tous les sujets : réagis, conclus gentiment sans nouvelle question, et mets "fin": true.') : '') +
                             (closing ? '\n- C\'est ta DERNIÈRE réplique : réagis et conclus gentiment, sans nouvelle question.' : '') +
                             '\n- "suggestions" : 3 réponses courtes QU\'IL pourrait te dire maintenant, à son niveau, variées, avec leur traduction.' +
-                            '\n\nConversation :\n' + hist + '\n\nRéponds UNIQUEMENT en JSON : {"fr": "", "nl": "", "nl_fr": "traduction française de nl", "suggestions": [{"nl": "", "fr": ""}], "fin": false' + (remaining ? ', "sujets_abordes": []' : '') + '}'));
+                            '\n\nConversation :\n' + hist + '\n\nRéponds UNIQUEMENT en JSON, dans cet ordre : {"fr": "", "nl": "", "nl_fr": "traduction française de nl", "suggestions": [{"nl": "", "fr": ""}], "fin": false' + (remaining ? ', "sujets_abordes": []' : '') + '}', onText));
                     } catch (e) { reply = null; }
                 }
+                if (dots) dots.remove();
                 guideRenderSugg(reply && Array.isArray(reply.suggestions) ? reply.suggestions : []);
                 // Sujets que l'examinateur a reconnus alors que l'application ne les avait pas repérés.
                 if (remaining && reply && Array.isArray(reply.sujets_abordes)) {
                     conv.judgeCovered = new Set([...(conv.judgeCovered || []), ...reply.sujets_abordes.filter(l => remaining.includes(l))]);
                     remaining = remaining.filter(l => !conv.judgeCovered.has(l));
                 }
-                if (!reply || !reply.nl) reply = { nl: fallback[turns % fallback.length], fr: '', nl_fr: '' };
+                if (!reply || !reply.nl) reply = early ? { nl: '' } : { nl: fallback[turns % fallback.length], fr: '', nl_fr: '' };
                 conv.busy = false;
                 if (!guideAlive(token)) break;
-                conv.history.push({ who: 'them', nl: reply.nl });
-                await themSay(reply.nl, reply.fr, reply.nl_fr);
+                if (early) {
+                    if (reply.nl_fr && early.div && (!reply.nl || reply.nl === early.nl)) early.div.insertAdjacentHTML('beforeend', `<details class="prof-trad"><summary>Traduction</summary>${rpEscapeHtml(reply.nl_fr)}</details>`);
+                    await early;
+                } else {
+                    conv.history.push({ who: 'them', nl: reply.nl });
+                    await themSay(reply.nl, reply.fr, reply.nl_fr);
+                }
                 if (closing) finished = true;
                 if (kind === 'exam' && (turns >= 14 || (remaining && !remaining.length && reply.fin === true))) finished = true;
             }
@@ -16159,7 +16562,7 @@ ${talk.sit ? `Tu joues une scène : ton rôle est « ${talk.sit.role || p.name} 
 Souviens-toi de ces échanges précédents : ${mem || 'aucun'}.
 Une vraie conversation : réagis à sa réponse, raconte aussi un peu de toi et pose UNE question à la fois. S'il parle en français, aide-le brièvement en français puis relance en ${target}. Ne prétends pas que les phrases fournies sont des faits vérifiés.\nDans "fr_help", écris uniquement une aide très courte, directement adressée à l'apprenant et naturelle à lire à voix haute (par exemple : « Tu peux dire … »). N'y écris jamais une consigne destinée à un modèle, une analyse, une description de la réponse attendue ou une phrase comme « le répondant a dit… ». Si aucune aide directe n'est nécessaire, renvoie une chaîne vide.
 ${hist ? `Historique :\n${hist}` : (talk.sit ? `Ouvre directement la scène en ${target}, par une réplique naturelle et adaptée à la situation.` : 'Commence par une salutation et une question simple.')}
-Réponds UNIQUEMENT en JSON : {"reply_nl":"réplique en ${target}","reply_fr":"traduction française","fr_help":"aide en français ou chaîne vide","correction":null,"suggestions":[{"nl":"réponse possible en ${target}","fr":"traduction"}],"notions_ok":[],"notions_ko":[],"fin":false}`;
+Réponds UNIQUEMENT en JSON, dans cet ordre : {"fr_help":"aide en français ou chaîne vide","reply_nl":"réplique en ${target}","reply_fr":"traduction française","correction":null,"suggestions":[{"nl":"réponse possible en ${target}","fr":"traduction"}],"notions_ok":[],"notions_ko":[],"fin":false}`;
             }
             return `${p.base} Tu parles avec un(e) apprenant(e) francophone de néerlandais, niveau ${PROF_LEVEL_DESC[talk.level]}.
 ${talk.point ? talkPointPrompt() : talk.lesson ? convPrompt() : talk.sit ? `Aujourd'hui, vous jouez une SITUATION de la vie courante en Flandre. Tu restes ${p.name} (même voix, même caractère), mais tu joues ce rôle : ${talk.sit.role}
@@ -16183,7 +16586,7 @@ Règles :
 - "notions_ok" / "notions_ko" : à propos de SA DERNIÈRE phrase en néerlandais.${notionPromptPart()}
 - "suggestions" : 3 réponses courtes QU'IL pourrait te dire maintenant, à son niveau et variées (répondre, donner une raison ou un détail, te poser une question en retour), avec leur traduction.
 ${hist ? "Conversation jusqu'ici :\n" + hist : (talk.sit ? `Commence la situation par cette réplique, telle quelle ou presque : « ${talk.sit.welcome} »` : "Commence la conversation : salue-le naturellement et pose une première question simple sur le sujet.")}
-Réponds UNIQUEMENT en JSON : {"reply_nl": "", "reply_fr": "traduction française de reply_nl", "fr_help": "", "correction": null, "suggestions": [{"nl": "", "fr": ""}], "notions_ok": [], "notions_ko": [], "fin": false${talk.lesson ? ', "tache": "", "validee": null, "ratee": null, "a_enseigner": null' : ''}}`;
+Réponds UNIQUEMENT en JSON, dans cet ordre : {"fr_help": "", "reply_nl": "", "reply_fr": "traduction française de reply_nl", "correction": null, "suggestions": [{"nl": "", "fr": ""}], "notions_ok": [], "notions_ko": [], "fin": false${talk.lesson ? ', "tache": "", "validee": null, "ratee": null, "a_enseigner": null' : ''}}`;
         }
 
         function talkThinking(on) {
@@ -16201,30 +16604,39 @@ Réponds UNIQUEMENT en JSON : {"reply_nl": "", "reply_fr": "traduction français
             }
         }
 
+        // Réponse en direct (17 décembre 2026) : la réplique s'affiche et se dit dès qu'elle est arrivée
+        // dans le flux (fr_help et reply_nl sont en tête du JSON) ; correction, traduction et suggestions
+        // se posent ensuite, pendant que la voix parle.
         async function talkTurn(lastMsg, lastDiv) {
             talkThinking(true);
             let r = null;
+            const t0 = talk;
             const prompt = () => talk.frMode ? talkFrPrompt() : talkPrompt();
-            try { r = rpHelpParseJson(await GeminiService.generate(prompt())); } catch (e) { r = { error: e.message }; }
-            if (talk && !talk.ended && (!r || r.error || !r.reply_nl)) {
+            let early = null;
+            const ready = f => typeof f.reply_nl === 'string' && f.reply_nl.trim() && (t0.frMode || typeof f.fr_help === 'string');
+            const onText = txt => {
+                if (early || talk !== t0 || t0.ended) return;
+                const f = jsonTopStrings(txt);
+                if (ready(f)) early = talkPresent(f.reply_nl, f.fr_help);
+            };
+            try { r = rpHelpParseJson(await GeminiService.stream(prompt(), onText)); } catch (e) { r = { error: e.message }; }
+            if (!early && talk && !talk.ended && (!r || r.error || !r.reply_nl)) {
                 try { r = rpHelpParseJson(await GeminiService.generate(prompt())); } catch (e) { r = { error: e.message }; }
             }
-            if (!talk || talk.ended) return;
-            talkThinking(false);
-            if (!r || r.error || !r.reply_nl) {
+            if (!talk || talk.ended || talk !== t0) return;
+            if (!early && (!r || r.error || !r.reply_nl)) {
+                talkThinking(false);
                 talkAppend({ who: 'info', html: `⚠️ Pas de réponse (${rpEscapeHtml((r && r.error) || 'réponse illisible')}). <button class="rp-coach-btn" onclick="talkTurn()">Réessayer</button>${talk.point && talk.userCount ? ' <button class="rp-coach-btn" onclick="talkEnd()">🏁 Terminer et faire le point</button>' : ''}` });
                 return;
             }
+            if (!r || r.error) r = {}; // flux coupé après la réplique : on garde ce qui est déjà dit
             if (talk.frMode) {
-                talk.history.push({ who: 'them', nl: r.reply_nl });
-                talkAppend({ who: 'them', nl: r.reply_nl, frm: true });
-                if (talkActive()) await conjAudioSpeak(r.reply_nl, 'fr', 1.05);
+                if (!early) early = talkPresent(r.reply_nl, '');
+                talkThinking(false);
+                await early.done;
                 if (r.fin === true && talk.userCount > 0 && talkActive()) talkEnd();
                 return;
             }
-            const rawHelp = typeof r.fr_help === 'string' ? r.fr_help.trim() : '';
-            const metaHelp = /\b(le répondant|la réponse attendue|réponds?-lui|dis-lui|consigne|instruction|prompt|analyse|l'apprenant doit)\b/i.test(rawHelp);
-            const speakableHelp = studyLangCode() === 'nl' || (rawHelp.length <= 220 && !metaHelp) ? rawHelp : '';
             if (lastMsg && r.correction && r.correction.regle && r.correction.natural) tutorMemAdd([{ faux: lastMsg.text, correct: r.correction.natural, regle: r.correction.regle }], 'discuter');
             if (lastMsg && liveCorrectOn() && r.correction && ((r.correction.natural && normalize(r.correction.natural) !== normalize(lastMsg.text)) || r.correction.a_cote)) {
                 r.correction.francais = (Array.isArray(r.correction.francais) ? r.correction.francais : []).filter(x => x && x.fr && x.nl);
@@ -16235,16 +16647,44 @@ Réponds UNIQUEMENT en JSON : {"reply_nl": "", "reply_fr": "traduction français
             if (lastMsg) notionUsageRecord(r.notions_ok, r.notions_ko);
             if (lastMsg) { const ids = usedWordsRecord(lastMsg.text, r.correction && r.correction.natural ? r.correction : null); if (talk.point && Array.isArray(ids)) ids.forEach(id => talk.point.words.add(id)); }
             if (talk.lesson) convHandle(r);
-            talk.history.push({ who: 'them', nl: r.reply_nl });
             talk.suggestions = (Array.isArray(r.suggestions) ? r.suggestions : []).filter(s => s && s.nl).slice(0, 3);
-            talkAppend({ who: 'them', nl: r.reply_nl, fr: r.reply_fr || '', help: speakableHelp });
+            if (!early) early = talkPresent(r.reply_nl, r.fr_help);
+            if (r.reply_fr && (!r.reply_nl || r.reply_nl === early.msg.nl)) {
+                early.msg.fr = r.reply_fr;
+                const el = early.div && early.div.querySelector('.talk-fr');
+                if (el) el.textContent = r.reply_fr;
+            }
             talkRenderSugg();
-            if (!talkActive()) return;
-            if (speakableHelp) await conjAudioSpeakMixed(speakableHelp, 1, PROF_RATE[talk.level], talkActive);
-            if (talkActive()) await conjAudioSpeak(r.reply_nl, studyLangCode(), PROF_RATE[talk.level], { speaker: talk.p.speaker });
+            talkThinking(false);
+            await early.done;
+            if (!talkActive() || talk !== t0) return;
             // Le partenaire a conclu : le récap s'enchaîne tout seul (on peut encore continuer).
-            if (r.fin === true && talk.userCount > 0 && talkActive()) { talkEnd(); return; }
-            if (micAuto() && talkActive() && talk.handsfree && window.SpeechRecognition && !talkRec) talkMic(studyLang().micLang);
+            if (r.fin === true && talk.userCount > 0) { talkEnd(); return; }
+            if (micAuto() && talk.handsfree && window.SpeechRecognition && !talkRec) talkMic(studyLang().micLang);
+        }
+
+        // La réplique du partenaire : bulle + voix (l'aide en français d'abord). Les points d'attente
+        // disparaissent, mais talk.busy reste vrai jusqu'à ce que toute la réponse soit traitée.
+        function talkPresent(nl, rawHelp) {
+            const typing = document.getElementById('talk-typing');
+            if (typing) typing.remove();
+            talk.history.push({ who: 'them', nl });
+            if (talk.frMode) {
+                const msg = { who: 'them', nl, frm: true };
+                const div = talkAppend(msg);
+                return { msg, div, done: talkActive() ? conjAudioSpeak(nl, 'fr', 1.05) : Promise.resolve() };
+            }
+            rawHelp = typeof rawHelp === 'string' ? rawHelp.trim() : '';
+            const metaHelp = /\b(le répondant|la réponse attendue|réponds?-lui|dis-lui|consigne|instruction|prompt|analyse|l'apprenant doit)\b/i.test(rawHelp);
+            const help = studyLangCode() === 'nl' || (rawHelp.length <= 220 && !metaHelp) ? rawHelp : '';
+            const msg = { who: 'them', nl, fr: '', help };
+            const div = talkAppend(msg);
+            const done = (async () => {
+                if (!talkActive()) return;
+                if (help) await conjAudioSpeakMixed(help, 1, PROF_RATE[talk.level], talkActive);
+                if (talkActive()) await conjAudioSpeak(nl, studyLangCode(), PROF_RATE[talk.level], { speaker: talk.p.speaker });
+            })();
+            return { msg, div, done };
         }
 
         function talkSubmit(text, isFr) {

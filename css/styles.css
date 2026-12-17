@@ -451,6 +451,9 @@
         .conj-audio-status { margin-top: 12px; font-size: 0.9rem; color: var(--text-secondary); }
         .conj-audio-status.good { color: var(--correct, #2e9e5b); }
         .conj-audio-status.bad { color: var(--wrong); }
+        .lq-card { border-left: 4px solid var(--primary); padding-left: 12px; animation: lqPop .25s ease-out; }
+        .lq-title { font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+        @keyframes lqPop { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
         .conj-audio-controls { display: flex; gap: 8px; }
         .conj-audio-controls .btn { margin: 0; flex: 1; padding: 10px 6px; }
         .conj-tense-card { background: var(--surface-2); border-radius: var(--radius-md); padding: 10px 12px; }
@@ -564,6 +567,17 @@
         /* Accueil épuré : en-tête compact (bonjour + niveau + progression), raccourcis discrets
            sous l'action principale, et rappel de compte en simple ligne de bas de page. */
         .dash-header-card { padding: 14px 18px; }
+        .home-greet { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; margin-bottom: 10px; }
+        .hg-avatar { font-size: 1.7rem; line-height: 1; width: 42px; height: 42px; flex: 0 0 42px; border-radius: 50%; background: var(--bg); display: flex; align-items: center; justify-content: center; transition: transform .2s; }
+        .home-greet.talking .hg-avatar { animation: hgTalk .9s ease-in-out infinite; box-shadow: 0 0 0 3px var(--primary); }
+        @keyframes hgTalk { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+        .hg-bubble { flex: 1; background: var(--bg); border-radius: 4px 16px 16px 16px; padding: 10px 12px; font-size: 0.92rem; line-height: 1.45; min-height: 20px; }
+        .hg-dots span { display: inline-block; width: 7px; height: 7px; margin: 0 2px; border-radius: 50%; background: var(--text-secondary); animation: talkDot 1s infinite; }
+        .hg-dots span:nth-child(2) { animation-delay: .15s; } .hg-dots span:nth-child(3) { animation-delay: .3s; }
+        .hg-text { display: none; } .hg-text.show { display: block; animation: lqPop .3s ease-out; }
+        .hg-tools { display: none; margin-top: 8px; gap: 6px; align-items: center; flex-wrap: wrap; } .hg-tools.show { display: flex; }
+        .hg-action { border: 1px solid var(--primary); color: var(--primary); background: transparent; border-radius: 16px; padding: 5px 12px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+        .hg-mini { border: none; background: transparent; font-size: 1rem; padding: 2px 4px; cursor: pointer; opacity: .75; }
         .dash-header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
         .dash-footnote { width: 100%; max-width: 520px; font-size: 0.76rem; color: var(--text-secondary); text-align: center; cursor: pointer; padding: 6px 0 12px; }
         /* Sections repliables (modules du parcours, détails du profil, listes de Pratiquer) :
@@ -722,8 +736,10 @@
         .talk-msg.them { align-self: flex-start; background: var(--card-bg); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
         .talk-msg.me { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 4px; }
         .talk-msg.info { align-self: stretch; max-width: none; background: none; padding: 0; font-size: 0.85rem; }
-        .talk-msg.typing span { display: inline-block; width: 7px; height: 7px; margin: 0 2px; border-radius: 50%; background: var(--text-secondary); animation: talkDot 1s infinite; }
+        .talk-msg.typing span, .rp-message.typing span, .prof-msg.typing span { display: inline-block; width: 7px; height: 7px; margin: 0 2px; border-radius: 50%; background: var(--text-secondary); animation: talkDot 1s infinite; }
         .talk-msg.typing span:nth-child(2) { animation-delay: .15s; } .talk-msg.typing span:nth-child(3) { animation-delay: .3s; }
+        .rp-message.typing span:nth-child(2), .prof-msg.typing span:nth-child(2) { animation-delay: .15s; } .rp-message.typing span:nth-child(3), .prof-msg.typing span:nth-child(3) { animation-delay: .3s; }
+        .rp-message.typing, .prof-msg.typing { width: fit-content; }
         @keyframes talkDot { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
         .talk-nl .rpw { cursor: pointer; }
         .talk-tools { display: flex; gap: 6px; margin-top: 4px; }
