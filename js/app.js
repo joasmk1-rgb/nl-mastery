@@ -3873,7 +3873,7 @@ if (firebaseAvailable) {
             if (!chunksLoading) {
                 chunksLoading = fetch('data/chunks/chunks_nl.json')
                     .then(r => r.ok ? r.json() : { chunks: {} })
-                    .then(d => { chunksData = d.chunks || {}; aiChunksMergeCache(); return chunksData; })
+                    .then(d => { chunksData = d.chunks || {}; aiChunksMergeCache(); chunkSpokenApply(); return chunksData; })
                     .catch(() => { chunksData = {}; return chunksData; });
             }
             return chunksLoading;
@@ -4922,7 +4922,13 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             if (s.mode === 'check' && !window.SpeechRecognition) { alert("Ton navigateur ne supporte pas la reconnaissance vocale : choisis « Répète après moi », ou utilise Google Chrome."); return; }
             conjAudioStop();
             let verbs;
-            if (cont) verbs = conjByFrequency().sorted.slice(0, cont.range || 20);
+            const tensesKey = s.tenses.slice().sort().join('+');
+            if (cont) {
+                // Joas, 17 décembre 2026 : « je ne fais souvent que les 30 premières minutes » → au hasard, les verbes
+                // pas entendus depuis 2 jours d'abord, les plus courants un peu plus souvent.
+                const top = conjByFrequency().sorted.slice(0, cont.range || 20);
+                verbs = listenOrder(top, v => 'c:' + v.infinitief + '|' + tensesKey, v => 1 / (1 + top.indexOf(v) / 15));
+            }
             else {
                 const pos = conjCurrentList.indexOf(first.infinitief);
                 const names = pos >= 0 ? conjCurrentList.slice(pos, pos + s.count) : [first.infinitief];
@@ -4956,6 +4962,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             if (cycle++ > 0) verbs = verbs.slice().sort(() => Math.random() - 0.5); // les tours suivants dans le désordre
             for (const v of verbs) {
                 if (run.stop) break;
+                if (cont) listenSeenMark('c:' + v.infinitief + '|' + tensesKey);
                 let fr = null;
                 try { fr = await conjFetchFrenchForms(v, true); } catch (e) { fr = null; }
                 if (run.stop) break;
@@ -5090,7 +5097,8 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                 order: s.order === 'fr' || s.order === 'nlonly' ? s.order : 'nl',
                 rate: AUDIO_RATES.some(r => r.v === s.rate) ? s.rate : 0.95,
                 pause: AUDIO_PAUSES.includes(s.pause) ? s.pause : 2,
-                count: WORD_AUDIO_COUNTS.includes(s.count) ? s.count : 20
+                count: WORD_AUDIO_COUNTS.includes(s.count) ? s.count : 20,
+                level: ['facile', 'moyen', 'difficile'].includes(s.level) ? s.level : null
             };
             return state.settings.wordAudio;
         }
@@ -5102,10 +5110,13 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
         }
 
         function wordAudioItems() {
-            if (wordAudioCtx.gen) return wordAudioCtx.gen(wordAudioSettings().count);
-            const selected = wordAudioCtx.items ? wordAudioCtx.items : (wlSelected.size ? wlLastItems.filter(i => wlSelected.has(i.id)) : wlLastItems);
-            const n = wordAudioSettings().count;
-            return n ? selected.slice(0, n) : selected;
+            const cap = listenCap();
+            if (wordAudioCtx.gen) return wordAudioCtx.gen(cap);
+            let selected = wordAudioCtx.items ? wordAudioCtx.items : (wlSelected.size ? wlLastItems.filter(i => wlSelected.has(i.id)) : wlLastItems);
+            if (wordAudioCtx.leveled) selected = listenByLevel(selected, listenWordInLevel);
+            // Au hasard, ce qui n'a pas été entendu depuis 2 jours d'abord, les mots déjà connus à la fin.
+            const list = listenOrder(selected, i => 'w:' + i.id, i => listenFreqWeight(i.freq), i => !!state.stats.trueMastered[i.id + '::fr2nl']);
+            return cap ? list.slice(0, cap) : list;
         }
 
         function wordAudioOpen() {
@@ -5121,7 +5132,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             if (!box) return;
             const s = wordAudioSettings();
             const chip = (active, onclick, label) => `<button type="button" class="conj-filter-chip${active ? ' active' : ''}" onclick="${onclick}">${label}</button>`;
-            const source = wordAudioCtx.items || wordAudioCtx.gen ? wordAudioCtx.label : (wlSelected.size ? `les ${wlLastItems.filter(i => wlSelected.has(i.id)).length} mots sélectionnés` : `les ${wlLastItems.length} mots de la liste affichée (filtres et tri compris)`);
+            const source = wordAudioCtx.items || wordAudioCtx.gen ? wordAudioCtx.label : (wlSelected.size ? `les ${wlLastItems.filter(i => wlSelected.has(i.id)).length} mots sélectionnés, au hasard` : `les ${wlLastItems.length} mots de la liste affichée (filtres compris), au hasard`);
             box.innerHTML = `
                 <div class="conj-card conj-audio">
                     <div class="conj-audio-title">🎧 ${rpEscapeHtml(wordAudioCtx.title || 'Écouter les mots')}</div>
@@ -5139,8 +5150,8 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                     </div>
                     ${s.order === 'nlonly' ? '<p class="conj-audio-hint">Pour la compréhension : rien n\'est dit en français, la traduction s\'affiche juste après, pour vérifier.</p>' : ''}
                     ${audioSpeedPauseHtml(s, 'wordAudioSet')}
-                    <div class="conj-audio-label">Combien ?</div>
-                    <div class="conj-audio-chips">${WORD_AUDIO_COUNTS.map(n => chip(s.count === n, `wordAudioSet('count',${n})`, n ? String(n) : 'Tous')).join('')}</div>
+                    ${wordAudioCtx.leveled ? `<div class="conj-audio-label">Niveau</div>
+                    <div class="conj-audio-chips">${LISTEN_LEVELS.map(([k, l]) => chip(wordListenLevel() === k, `wordAudioSet('level','${k}')`, l)).join('')}</div>` : ''}
                     ${audioTimerHtml('wordAudioRenderSetup')}
                     <button class="btn btn-green" style="margin-top:12px;" onclick="wordAudioStart()">▶️ Lancer</button>
                 </div>`;
@@ -5196,13 +5207,30 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                 await conjAudioSay(i.nl, 'nl', s.rate);
                 if (i.nlAfter && !run.stop && !run.skip) { await conjAudioWait(350); await conjAudioSay(i.nlAfter, 'nl', s.rate); }
             };
+            // Préparation par paquets de 10 (blocs réécrits en néerlandais parlé), le paquet suivant en avance.
+            const prepWait = new WeakMap();
+            const prepFor = its => {
+                const todo = its.filter(x => x && typeof x === 'object' && !prepWait.has(x));
+                if (!todo.length) return;
+                const pr = Promise.resolve().then(() => ctx.prepare(todo)).catch(() => {});
+                todo.forEach(x => prepWait.set(x, pr));
+            };
             do {
             if (cycle++ > 0) list = ctx.regen ? wordAudioItems() : items.slice().sort(() => Math.random() - 0.5); // tours suivants dans le désordre
             for (let idx = 0; idx < list.length && !run.stop; idx++) {
                 const i = list[idx];
                 if (run.known.has(i.id)) continue; // marqué « je le connais » pendant cette écoute
+                if (ctx.prepare) {
+                    if (!prepWait.has(i)) prepFor(list.slice(idx, idx + 10));
+                    if (idx % 10 === 5) prepFor(list.slice(idx + 5, idx + 15));
+                    const el = document.getElementById('word-audio-now');
+                    if (idx === 0 && el) el.innerHTML = '<p class="conj-audio-hint">✍️ Je prépare des phrases en néerlandais parlé…</p>';
+                    await Promise.race([prepWait.get(i), new Promise(res => setTimeout(res, 15000))]);
+                    if (run.stop) break;
+                }
                 run.curItem = i;
                 run.skip = false;
+                if (i.lkey !== '') listenSeenMark(i.lkey || 'w:' + i.id);
                 // Une traduction comme « le fait de / l'acte de » se lit mieux sans les barres obliques.
                 const frSpoken = i.frSay !== undefined ? i.frSay : String(i.fr).replace(/\s*\/\s*/g, ', ');
                 if (s.order === 'fr') {
@@ -6803,12 +6831,18 @@ Reste bref et concret, évite les corrections interminables. Ne remets jamais en
         // avec son écoute, c'est celui que j'utilise le plus ; j'aimerais pareil pour les blocs et le reste »).
         // Un seul lecteur, celui des mots (durée, 😴, ✅ / ❌, Pause / Passer, 🧭 à la fin), pour : les mots
         // (catégories, thèmes, listes), 🧩 les blocs (phrase FR, blanc, phrase NL avec le bloc en gras, puis
-        // le bloc seul ; ratés d'abord, puis du plus courant au plus rare), 🔁 les mots à revoir, ⚖️ de / het,
-        // 🔢 les nombres (tirés au hasard, rien compté). 🔤 Conjugaison = son écoute en continu, sur son écran.
+        // le bloc seul), 🗣️ des phrases parlées, 🔁 les mots à revoir, ⚖️ de / het, 🔢 les nombres (rien
+        // compté). 🔤 Conjugaison = son écoute en continu, sur son écran.
+        // 17 décembre 2026 (Joas : « je ne fais souvent que les 30 premières minutes, j'entends toujours les
+        // mêmes mots ; ce n'est pas du vocabulaire naturel ; peut-être un niveau de difficulté ») : ordre au
+        // hasard en commençant par ce qui n'a pas été entendu depuis 2 jours (listenOrder), un niveau Facile /
+        // Moyen / Difficile (à la place de « Combien ? »), les blocs réécrits en néerlandais parlé
+        // (chunkSpokenEnsure) et la source « Phrases parlées ».
         const VOCAB_LISTEN_KINDS = [
             { k: 'conj', label: '🔤 Conjugaison' },
             { k: 'mots', label: '📖 Mots' },
             { k: 'chunks', label: '🧩 Blocs de mots', nlOnly: true },
+            { k: 'phrases', label: '🗣️ Phrases parlées', nlOnly: true },
             { k: 'revoir', label: '🔁 Mots à revoir' },
             { k: 'dehet', label: '⚖️ De ou het', nlOnly: true },
             { k: 'nombres', label: '🔢 Nombres', nlOnly: true }
@@ -6846,6 +6880,10 @@ Reste bref et concret, évite les corrections interminables. Ne remets jamais en
             save();
             conjAudioStop();
             if (kind === 'chunks') await loadChunks();
+            if (kind === 'phrases') {
+                box.innerHTML = '<div class="conj-card conj-audio"><p class="conj-audio-hint">🗣️ Je rassemble les phrases…</p></div>';
+                await spokenPhrasesLoad();
+            }
             const chip = (active, onclick, label) => `<button type="button" class="conj-filter-chip${active ? ' active' : ''}" onclick="${onclick}">${label}</button>`;
             const on = (k, x) => kind === k && key === x;
             const themes = (vocabThemes || []).filter(t => !metierHiddenFile(t.file));
@@ -6864,25 +6902,32 @@ Reste bref et concret, évite les corrections interminables. Ne remets jamais en
             const back = () => { studyReturnFn = showVocab; };
             if (isWords) {
                 const label = kind === 'list' ? key : categoryLabel(key);
-                wordAudioCtx = Object.assign(base, { items: vocabItems(kind, key), label: `les mots « ${label} », du plus courant au plus rare` });
+                wordAudioCtx = Object.assign(base, { items: vocabItems(kind, key), leveled: kind === 'file',
+                    label: `les mots « ${label} », au hasard : d'abord ceux que tu n'as pas entendus depuis 2 jours` });
             } else if (kind === 'chunks') {
-                wordAudioCtx = Object.assign(base, { title: 'Écouter les blocs de mots', gen: chunkListenItems, noun: 'bloc', nsKind: 'drill:blocs',
-                    label: "les blocs de mots : la phrase, puis le bloc seul ; ceux que tu as ratés d'abord, puis du plus courant au plus rare",
+                wordAudioCtx = Object.assign(base, { title: 'Écouter les blocs de mots', gen: chunkListenItems, prepare: chunkListenPrepare, leveled: true, noun: 'bloc', nsKind: 'drill:blocs',
+                    label: "les blocs de mots dans une phrase parlée (la phrase, puis le bloc seul), au hasard ; ceux que tu as ratés reviennent plus souvent",
                     empty: 'Pas de bloc disponible pour l\'instant.',
                     trainReco: { id: 'blocs', label: "🧩 M'entraîner sur les blocs", say: "t'entraîner sur les blocs", keys: /entrain|exerc|bloc/, run: () => { back(); showChunkTraining(); } } });
+            } else if (kind === 'phrases') {
+                const n = (spokenPhrasesCache || []).length;
+                wordAudioCtx = Object.assign(base, { title: 'Écouter des phrases parlées', gen: phraseListenItems, leveled: true, noun: 'phrase', nsKind: 'drill:dire',
+                    label: `${n} phrases de tous les jours, écrites pour l'oral : dialogues des cours, kits, scènes que tu as déjà écoutées, tes listes ; au hasard. ✅ = comprise, ❌ = dans « 💭 Mes phrases »`,
+                    empty: 'Pas encore de phrases : écoute une scène ou fais un cours, elles arriveront ici.',
+                    trainReco: { id: 'dire', label: '💭 Dis-le en néerlandais', say: 'dire tes propres phrases', keys: /dis|dire|phrase/, run: () => showSayIt() } });
             } else if (kind === 'revoir') {
                 const n = routineRevoirItems().length;
                 wordAudioCtx = Object.assign(base, { title: 'Écouter mes mots à revoir', gen: revoirListenItems, nsKind: 'drill:revoir',
-                    label: n ? `tes ${n} mot${n > 1 ? 's' : ''} raté${n > 1 ? 's' : ''}, les plus ratés d'abord ; ✅ les retire de la liste` : "tes mots ratés (pour l'instant, il n'y en a aucun)",
+                    label: n ? `tes ${n} mot${n > 1 ? 's' : ''} raté${n > 1 ? 's' : ''}, au hasard, les plus ratés plus souvent ; ✅ les retire de la liste` : "tes mots ratés (pour l'instant, il n'y en a aucun)",
                     empty: "Tu n'as aucun mot raté à revoir pour l'instant, bravo !",
                     trainReco: { id: 'revoir', label: "🔁 M'entraîner sur ces mots", say: "t'entraîner sur ces mots", keys: /entrain|exerc|revoir/, run: () => { back(); startRevision(); } } });
             } else if (kind === 'dehet') {
-                wordAudioCtx = Object.assign(base, { title: 'Écouter : de ou het', gen: dehetListenItems, noun: 'nom', nsKind: 'drill:dehet',
-                    label: "des noms avec leur article : tes erreurs de / het d'abord, sinon les noms courants pas encore acquis",
+                wordAudioCtx = Object.assign(base, { title: 'Écouter : de ou het', gen: dehetListenItems, leveled: true, noun: 'nom', nsKind: 'drill:dehet',
+                    label: "des noms avec leur article, au hasard ; tes erreurs de / het reviennent plus souvent",
                     frFirst: "🇫🇷 Français d'abord (je cherche l'article)", empty: 'Tous les noms courants sont acquis côté de / het, bravo !',
                     trainReco: { id: 'dehet', label: "⚖️ M'entraîner : de ou het", say: "t'entraîner sur de ou het", keys: /entrain|exerc|article|de ou het/, run: () => { back(); startArticleRevision(); } } });
             } else if (kind === 'nombres') {
-                wordAudioCtx = Object.assign(base, { title: 'Écouter les nombres', gen: numListenItems, regen: true, noMark: true, noun: 'nombre', nsKind: 'drill:nombres',
+                wordAudioCtx = Object.assign(base, { title: 'Écouter les nombres', gen: numListenItems, regen: true, noMark: true, leveled: true, noun: 'nombre', nsKind: 'drill:nombres',
                     label: "des nombres du travail (numéros d'article, quantités, prix, GSM), toujours nouveaux",
                     frFirst: "👀 Le nombre d'abord (je le dis dans ma tête)",
                     trainReco: { id: 'nombres', label: "🔢 M'entraîner aux nombres", say: "t'entraîner aux nombres", keys: /entrain|exerc|nombre/, run: () => showNumbers() } });
@@ -6890,27 +6935,80 @@ Reste bref et concret, évite les corrections interminables. Ne remets jamais en
             wordAudioRenderSetup();
         }
 
-        // Blocs à écouter : ratés d'abord (les plus anciens en tête), puis un bloc par mot du plus courant
-        // au plus rare, puis les autres blocs, et les blocs acquis (✅ ou deux bonnes réponses) à la fin.
+        // ----- Ce qui a été entendu, et dans quel ordre écouter -----
+        // Sur l'appareil (localStorage nl_listen_seen_v1, hors progression) : t = { clé: date d'écoute },
+        // k = { clé: 1 } pour une phrase marquée ✅. listenOrder met d'abord, au hasard, ce qui n'a pas été
+        // entendu depuis 2 jours (les plus courants un peu favorisés par le poids), puis ce qui a été entendu
+        // récemment (le plus ancien d'abord), et ce qui est connu à la fin.
+        const LISTEN_SEEN_KEY = 'nl_listen_seen_v1';
+        const LISTEN_FRESH_MS = 2 * 864e5;
+        let listenSeenData = null, listenSeenTimer = null;
+        function listenSeen() {
+            if (!listenSeenData) {
+                try { listenSeenData = JSON.parse(localStorage.getItem(LISTEN_SEEN_KEY) || '{}') || {}; } catch (e) { listenSeenData = {}; }
+                if (!listenSeenData.t) listenSeenData.t = {};
+                if (!listenSeenData.k) listenSeenData.k = {};
+            }
+            return listenSeenData;
+        }
+        function listenSeenSave() {
+            clearTimeout(listenSeenTimer);
+            listenSeenTimer = setTimeout(() => {
+                const L = listenSeen(), keys = Object.keys(L.t);
+                if (keys.length > 8000) keys.sort((x, y) => L.t[x] - L.t[y]).slice(0, keys.length - 6000).forEach(k => delete L.t[k]);
+                try { localStorage.setItem(LISTEN_SEEN_KEY, JSON.stringify(L)); } catch (e) { /* stockage plein */ }
+            }, 1000);
+        }
+        function listenSeenMark(key) { if (key) { listenSeen().t[key] = Date.now(); listenSeenSave(); } }
+        function listenKnownSet(key, on) { const L = listenSeen(); if (on) L.k[key] = 1; else delete L.k[key]; listenSeenSave(); }
+        function listenOrder(items, keyOf, weightOf, knownOf) {
+            const L = listenSeen(), now = Date.now();
+            return items.map(it => {
+                const k = keyOf(it), t = L.t[k] || 0;
+                const group = (knownOf && knownOf(it)) || L.k[k] ? 2 : (!t || now - t >= LISTEN_FRESH_MS) ? 0 : 1;
+                const w = Math.max(0.05, weightOf ? weightOf(it) : 1);
+                return { it, group, t, r: Math.pow(Math.random(), 1 / w) };
+            }).sort((x, y) => (x.group - y.group) || (x.group === 1 ? x.t - y.t : y.r - x.r)).map(x => x.it);
+        }
+        // Poids selon la fréquence (Zipf ~3 à 7) : les mots courants sortent plus souvent, sans être toujours en tête.
+        const listenFreqWeight = f => Math.pow(2, (f || 3.5) - 4);
+        // Niveau : Facile (mots A1), Moyen (A2), Difficile (B1 et plus) ; découpage choisi pour des paquets de
+        // taille comparable (la plupart des mots courants sont classés A2) ; par défaut, celui de l'apprenant.
+        const LISTEN_LEVELS = [['facile', '🟢 Facile'], ['moyen', '🟡 Moyen'], ['difficile', '🔴 Difficile']];
+        const LISTEN_LEVEL_CECR = { facile: ['A1'], moyen: ['A2'], difficile: ['B1', 'B2', 'C1', 'C2'] };
+        function listenLevelDefault() { const l = routineWordLevel(); return l === 'A1' ? 'facile' : l === 'A2' ? 'moyen' : 'difficile'; }
+        function wordListenLevel() { const lv = wordAudioSettings().level; return LISTEN_LEVEL_CECR[lv] ? lv : listenLevelDefault(); }
+        function listenWordInLevel(i, lvl) { return LISTEN_LEVEL_CECR[lvl].includes(i.niveauCECR || freqToNiveauCECR(i.freq)); }
+        // Filtre par niveau, sauf s'il reste trop peu d'éléments (on garde alors tout).
+        function listenByLevel(items, inLevel, min) {
+            const lvl = wordListenLevel(), f = items.filter(x => inLevel(x, lvl));
+            return f.length >= (min || 12) ? f : items;
+        }
+        // Sans minuteur (« Une fois la liste »), une écoute s'arrête à 100 éléments.
+        function listenCap() { return audioTimerSettings().minutes ? 0 : 100; }
+
+        // Blocs à écouter : au hasard (ceux qui n'ont pas été entendus depuis 2 jours d'abord), les ratés
+        // trois fois plus souvent, les acquis (✅ ou deux bonnes réponses) à la fin ; niveau = celui du mot.
         function chunkListenItems(n) {
             const st = state.chunkStats || {};
             const seen = new Set(), all = [];
-            fullDb.filter(i => i.nl).sort((a, b) => (b.freq || 0) - (a.freq || 0)).forEach(i => chunksForItem(i).forEach((k, j) => {
+            fullDb.forEach(i => { if (i.nl) chunksForItem(i).forEach(k => {
                 if (!k || !k.c || !k.ex || !k.fr || seen.has(k.c)) return;
                 seen.add(k.c);
-                all.push({ k, j, s: st[k.c] || null });
-            }));
-            const failed = all.filter(x => x.s && x.s.streak === 0).sort((a, b) => (a.s.last || 0) - (b.s.last || 0));
-            const fresh = all.filter(x => !(x.s && (x.s.streak === 0 || x.s.streak >= 2))).sort((a, b) => (a.j > 0) - (b.j > 0));
-            const known = all.filter(x => x.s && x.s.streak >= 2);
-            const list = failed.concat(fresh, known);
+                all.push({ k, i, s: st[k.c] || null });
+            }); });
+            const pool = listenByLevel(all, (x, lvl) => listenWordInLevel(x.i, lvl), 30);
+            const list = listenOrder(pool, x => 'b:' + x.k.c, x => listenFreqWeight(x.i.freq) * (x.s && x.s.streak === 0 ? 3 : 1), x => !!(x.s && x.s.streak >= 2));
             return (n ? list.slice(0, n) : list).map(x => chunkListenItem(x.k, x.s));
         }
-        function chunkListenItem(k, st) {
+        function chunkListenFields(k, st) {
             const b = chunkBlank(k);
-            return { id: 'CHUNK:' + k.c, nl: k.ex, fr: k.fr, nlAfter: k.c,
+            return { nl: k.ex, fr: k.fr, nlAfter: k.c,
                 nlHtml: b ? escHtml(b.before) + '<b>' + escHtml(b.answer) + '</b>' + escHtml(b.after) : escHtml(k.ex),
-                tag: '🧩 ' + (st && st.streak === 0 ? 'à revoir' : st && st.streak >= 2 ? 'acquis' : 'bloc') + ' · ' + k.c + (k.ai ? ' · 🤖' : ''),
+                tag: '🧩 ' + (st && st.streak === 0 ? 'à revoir' : st && st.streak >= 2 ? 'acquis' : 'bloc') + ' · ' + k.c + (k.ai ? ' · 🤖' : '') };
+        }
+        function chunkListenItem(k, st) {
+            return Object.assign({ id: 'CHUNK:' + k.c, lkey: 'b:' + k.c, k, st,
                 mark: ok => {
                     if (!state.chunkStats) state.chunkStats = {};
                     const c = state.chunkStats[k.c] || { ok: 0, ko: 0, streak: 0, last: 0 };
@@ -6918,22 +7016,128 @@ Reste bref et concret, évite les corrections interminables. Ne remets jamais en
                     c.last = Date.now();
                     state.chunkStats[k.c] = c;
                     return ok ? `✅ « ${escHtml(k.c)} » : acquis, je ne le relis plus.` : `❌ « ${escHtml(k.c)} » reviendra en premier dans les blocs de mots.`;
-                } };
+                } }, chunkListenFields(k, st));
         }
+        // Avant de lire un paquet de blocs : phrases réécrites en néerlandais parlé (une fois pour toutes).
+        async function chunkListenPrepare(items) {
+            await chunkSpokenEnsure(items.map(x => x.k).filter(Boolean));
+            items.forEach(x => { if (x.k) Object.assign(x, chunkListenFields(x.k, x.st)); });
+        }
+
+        // ----- Blocs en néerlandais parlé -----
+        // Les phrases d'exemple viennent de Tatoeba : souvent traduites de l'anglais, littéraires ou datées
+        // (contes, « Tom », passé simple en français). À mesure qu'on les écoute, chaque paquet est réécrit UNE
+        // fois par Gemini en phrase courte de néerlandais parlé (Flandre, néerlandais standard) avec un français
+        // naturel, puis figé : copie sur l'appareil (localStorage nl_chunk_spoken_v1) et bibliothèque commune
+        // (sharedChunks/nl__parle__<bloc>, même règle que les blocs IA : création seule, l'admin corrige).
+        // La phrase réécrite remplace l'ancienne partout (écoute, entraînement, liste de mots) ; les
+        // statistiques restent attachées au bloc. Blocs déjà écrits par l'IA (ai: true) : pas touchés.
+        const CHUNK_SPOKEN_LS = 'nl_chunk_spoken_v1';
+        function chunkSpokenCache() { try { return JSON.parse(localStorage.getItem(CHUNK_SPOKEN_LS) || '{}') || {}; } catch (e) { return {}; } }
+        function chunkSpokenOk(c, v) { return !!(v && v.ex && v.fr && String(v.ex).toLowerCase().includes(c)); }
+        function chunkSpokenApply() {
+            if (!chunksData) return;
+            const cache = chunkSpokenCache();
+            Object.values(chunksData).forEach(list => (list || []).forEach(k => {
+                const v = k && !k.ai && cache[k.c];
+                if (chunkSpokenOk(k.c, v)) { k.ex = v.ex; k.fr = v.fr; k.spoken = true; }
+            }));
+        }
+        const chunkSpokenTried = new Set();
+        async function chunkSpokenEnsure(ks) {
+            const todo = [...new Map((ks || []).filter(k => k && k.c && !k.ai && !k.spoken && !chunkSpokenTried.has(k.c)).map(k => [k.c, k])).values()];
+            if (!todo.length) return;
+            todo.forEach(k => chunkSpokenTried.add(k.c));
+            const found = {};
+            await Promise.all(todo.map(async k => {
+                const ref = sharedChunkRef('parle__' + k.c);
+                if (!ref) return;
+                try { const snap = await ref.get(); const v = snap.exists && (snap.data().chunks || [])[0]; if (chunkSpokenOk(k.c, v)) found[k.c] = { ex: v.ex, fr: v.fr }; } catch (e) { /* hors ligne */ }
+            }));
+            const rest = todo.filter(k => !found[k.c]);
+            if (rest.length && GeminiService.isAvailable()) {
+                try {
+                    const a = rpHelpParseJson(await GeminiService.generate(`Tu réécris des phrases d'exemple pour un apprenant francophone (niveau B1) qui vit et travaille en Flandre. Les phrases actuelles viennent d'une base de traductions : souvent littéraires, bizarres ou d'un autre temps (contes, « Tom », passé simple en français).
+Pour chaque bloc, écris UNE phrase de néerlandais PARLÉ, comme on la dit vraiment au travail ou dans la vie de tous les jours en Flandre (néerlandais standard, pas de dialecte, pas de « ge / gij ») :
+- courte (4 à 10 mots), directe, utile, naturelle ; de préférence avec ik, je, we ou u ;
+- elle contient EXACTEMENT le bloc, tel quel, mot pour mot ;
+- pas de prénom anglais, pas de conte, pas de tournure littéraire ou vieillie ;
+- "fr" : sa traduction en français PARLÉ et naturel (pas de passé simple, pas de « j'ignore », pas de « auparavant »).
+Blocs (avec l'exemple actuel, à ne pas recopier) :
+${rest.slice(0, 12).map(k => `- « ${k.c} » (exemple actuel : « ${k.ex} »)`).join('\n')}
+Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
+                    ((a && a.phrases) || []).forEach(x => {
+                        const c = String(x && x.c || '').trim().toLowerCase();
+                        const v = { ex: String(x.ex || '').trim(), fr: String(x.fr || '').trim() };
+                        if (!rest.some(k => k.c === c) || !chunkSpokenOk(c, v) || v.ex.split(/\s+/).length > 16) return;
+                        found[c] = v;
+                        const ref = sharedChunkRef('parle__' + c);
+                        if (ref) ref.set({ key: c, lang: studyLangCode(), kind: 'parle', chunks: [{ c, ex: v.ex, fr: v.fr }], at: Date.now() }).catch(e => console.warn('Blocs parlés :', e.message));
+                    });
+                } catch (e) { /* Gemini indisponible : on garde les phrases d'origine */ }
+            }
+            if (!Object.keys(found).length) return;
+            const cache = chunkSpokenCache();
+            Object.assign(cache, found);
+            try { localStorage.setItem(CHUNK_SPOKEN_LS, JSON.stringify(cache)); } catch (e) { /* plein */ }
+            chunkSpokenApply();
+        }
+
+        // ----- 🗣️ Phrases parlées -----
+        // Des phrases déjà écrites pour l'oral, sans Gemini : dialogues des cours A1-A2, phrases des kits,
+        // scènes de « Au boulot » (si le métier est visible), scènes et émissions de radio déjà écoutées sur cet
+        // appareil, phrases de ses listes. Niveau selon la longueur. ✅ = comprise (plus relue), ❌ = ajoutée à
+        // « 💭 Mes phrases ».
+        let spokenPhrasesCache = null;
+        async function spokenPhrasesLoad() {
+            await Promise.all([rpLoadPrepKits().catch(() => null), wrkVisible() ? wrkLoad().catch(() => null) : null]);
+            const out = [], seen = new Set();
+            const add = (nl, fr, tag, w) => {
+                nl = String(nl || '').trim(); fr = String(fr || '').trim();
+                if (!nl || !fr || /\.\.\.|…|\[|\]|_{2,}/.test(nl) || nl.split(/\s+/).length < 3) return;
+                const key = normalize(nl);
+                if (!key || seen.has(key)) return;
+                seen.add(key);
+                out.push({ id: 'PH:' + key.slice(0, 80), lkey: 'p:' + key.slice(0, 120), nl, fr, tag, w: w || 1 });
+            };
+            MODRP_IDS.forEach(id => { const m = modRpData[id]; if (m) (m.etapes || []).forEach(e => (e.dialogue || []).forEach(l => add(l.nl, l.fr, '🎓 ' + m.titre))); });
+            Object.entries((rpPrepData && rpPrepData.themes) || {}).forEach(([k, t]) => {
+                if (/^(dom|sit)_ap/.test(k) && !metierVisible('admin_productie')) return;
+                (t.phrases || []).forEach(x => add(x.nl, x.fr, '📚 ' + (t.label || 'Kit')));
+            });
+            if (wrkVisible() && wrkData) wrkData.scenes.forEach(sc => (sc.lignes || []).forEach(l => add(l.nl, l.fr, '📼 ' + sc.titre)));
+            Object.values(scenesCache()).forEach(list => (Array.isArray(list) ? list : []).forEach(sc => ((sc && sc.lines) || []).forEach(l => { if (l.qui !== 'titre') add(l.nl, l.fr, '👂 Scène écoutée'); })));
+            Object.values(radioCache()).forEach(e => ((e && e.sc && e.sc.lines) || []).forEach(l => { if (l.qui !== 'titre') add(l.nl, l.fr, '📻 Radio'); }));
+            const byId = new Map(fullDb.map(i => [i.id, i]));
+            Object.entries(state.customLists || {}).forEach(([name, ids]) => (ids || []).forEach(id => { const i = byId.get(id); if (i) add(i.nl, i.fr, '📋 ' + name, 2); }));
+            spokenPhrasesCache = out;
+            return out;
+        }
+        function phraseInLevel(x, lvl) { const n = x.nl.split(/\s+/).length; return lvl === 'facile' ? n <= 7 : lvl === 'moyen' ? n >= 5 && n <= 14 : n >= 11; }
+        function phraseListenItems(n) {
+            const pool = listenByLevel(spokenPhrasesCache || [], phraseInLevel, 20);
+            const list = listenOrder(pool, x => x.lkey, x => x.w);
+            return (n ? list.slice(0, n) : list).map(x => Object.assign({}, x, { mark: ok => {
+                if (ok) { listenKnownSet(x.lkey, true); return '✅ Comprise : je ne la relis plus.'; }
+                liveSaveWords([{ nl: x.nl, fr: x.fr }], SAY_LIST);
+                return '❌ Ajoutée à « 💭 Mes phrases ».';
+            } }));
+        }
+
         function revoirListenItems(n) {
-            const items = routineRevoirItems();
-            return (n ? items.slice(0, n) : items).map(i => Object.assign({}, i, { tag: '🔁 à revoir · ' + categoryLabel(i.file),
+            const w = i => (state.stats.wrongCount[i.id + '::fr2nl'] || 0) + (state.stats.wrongCount[i.id + '::nl2fr'] || 0);
+            const items = listenOrder(routineRevoirItems(), i => 'r:' + i.id, i => 1 + w(i));
+            return (n ? items.slice(0, n) : items).map(i => Object.assign({}, i, { lkey: 'r:' + i.id, tag: '🔁 à revoir · ' + categoryLabel(i.file),
                 mark: ok => { const msg = wordAudioMarkWord(i, ok); if (ok) state.stats.wrongCount[i.id + '::nl2fr'] = 0; return ok ? `✅ « ${rpEscapeHtml(i.nl)} » : connu, il sort de tes mots à revoir.` : msg; } }));
         }
+        // De / het : ses erreurs (quatre fois plus souvent) mêlées aux noms pas encore acquis du niveau choisi.
         function dehetListenItems(n) {
-            let items = getArticleReviewItems().filter(nounHasArticle), fresh = false;
-            if (!items.length) {
-                items = fullDb.filter(i => i.file === 'NOMS_NL' && nounHasArticle(i) && (state.stats.articleStreak[dirKey(i.id)] || 0) < 2).sort((a, b) => (b.freq || 0) - (a.freq || 0));
-                fresh = true;
-            }
+            const errs = getArticleReviewItems().filter(nounHasArticle), errIds = new Set(errs.map(i => i.id));
+            const fresh = listenByLevel(fullDb.filter(i => i.file === 'NOMS_NL' && nounHasArticle(i) && !errIds.has(i.id) && (state.stats.articleStreak[dirKey(i.id)] || 0) < 2), listenWordInLevel, 20);
+            const items = listenOrder(errs.concat(fresh), i => 'a:' + i.id, i => listenFreqWeight(i.freq) * (errIds.has(i.id) ? 4 : 1));
             return (n ? items.slice(0, n) : items).map(i => {
                 const word = stripArticle(i.nl), art = correctArticleFor(i), key = dirKey(i.id);
-                return { id: 'DEHET:' + i.id, nl: art + ' ' + word, fr: String(i.fr), frSay: String(i.fr).replace(/\([^)]*\)/g, '').split('/').map(x => x.trim()).filter(Boolean).join(', '), tag: '⚖️ ' + (fresh ? 'nom courant' : 'à revoir'),
+                return { id: 'DEHET:' + i.id, lkey: 'a:' + i.id, nl: art + ' ' + word, fr: String(i.fr), frSay: String(i.fr).replace(/\([^)]*\)/g, '').split('/').map(x => x.trim()).filter(Boolean).join(', '), tag: '⚖️ ' + (errIds.has(i.id) ? 'à revoir' : 'nom courant'),
                     mark: ok => {
                         if (ok) { state.stats.articleStreak[key] = Math.max(2, (state.stats.articleStreak[key] || 0) + 1); state.stats.articleMistakes[key] = 0; }
                         else { state.stats.articleStreak[key] = 0; state.stats.articleMistakes[key] = (state.stats.articleMistakes[key] || 0) + 1; }
@@ -6942,9 +7146,10 @@ Reste bref et concret, évite les corrections interminables. Ne remets jamais en
             });
         }
         function numListenItems(n) {
+            const lvl = wordListenLevel();
             return Array.from({ length: n || 20 }, () => {
-                const x = numMakeItem();
-                return { id: 'NUM:' + Math.random().toString(36).slice(2), nl: x.readings[0], fr: x.show, frSay: '', tag: '🔢 ' + x.label,
+                const x = numMakeItem(lvl);
+                return { id: 'NUM:' + Math.random().toString(36).slice(2), lkey: '', nl: x.readings[0], fr: x.show, frSay: '', tag: '🔢 ' + x.label,
                     frHtml: `<span style="font-size:1.4em; letter-spacing:1px;">${escHtml(x.show)}</span>` };
             });
         }
@@ -18509,9 +18714,21 @@ Réponds UNIQUEMENT en JSON : {"nl": "", "nl_fr": "", "morceaux": [], "astuce_fr
         }
         function nlDigitsOneByOne(s) { return s.split('').map(d => NL_UNITS[d]).join(', '); }
         function numSplit(s, sizes) { const out = []; let i = 0; sizes.forEach(n => { out.push(s.slice(i, i + n)); i += n; }); if (i < s.length) out.push(s.slice(i)); return out.filter(Boolean); }
-        function numMakeItem() {
+        function numMakeItem(lvl) {
             const rnd = n => Math.floor(Math.random() * n), digit = () => String(rnd(10)), zeroish = () => (Math.random() < 0.35 ? '0' : digit());
             const x = Math.random();
+            // Écoute en continu, niveau Facile / Difficile (sinon, le mélange habituel).
+            const qty = n => ({ kind: 'quantite', label: 'Quantité', show: n.toLocaleString('nl-BE') + ' stuks', digits: String(n), readings: [nlNumberWords(n) + ' stuks'] });
+            const price = (e, c) => ({ kind: 'prix', label: 'Prix', show: e + ',' + String(c).padStart(2, '0') + ' €', digits: e + String(c).padStart(2, '0'), alts: c < 10 ? [e + String(c)] : [], readings: [nlNumberWords(e) + ' euro ' + nlBelow100(c)] });
+            if (lvl === 'facile') {
+                if (x < 0.45) return qty(rnd(990) + 10);
+                if (x < 0.8) return price(rnd(48) + 2, [50, 25, 75, 99, 10, rnd(98) + 1][rnd(6)]);
+                return qty((rnd(9) + 1) * 1000 + rnd(10) * 100);
+            }
+            if (lvl === 'difficile' && x >= 0.35 && x < 0.85) {
+                if (x < 0.7) return qty([rnd(90000) + 10000, rnd(900000) + 100000, (rnd(9) + 1) * 1e6 + rnd(1000) * 1000 + rnd(1000)][rnd(3)]);
+                return price(rnd(9900) + 100, rnd(99) + 1);
+            }
             if (x < 0.35) {
                 const pre = ['0', '0', '1', '2', '5', '50', '51'][rnd(7)];
                 let s = pre; while (s.length < 7) s += zeroish();
