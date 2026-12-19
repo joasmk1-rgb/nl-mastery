@@ -1745,7 +1745,7 @@ async function adminToggleBeta(uid, newVal) {
 const USAGE_LABELS = {
     'home-view': '🏠 Accueil', 'routine-view': '☀️ Routine / entraînements', 'vocab-view': '📚 Vocabulaire', 'vocabcat-view': '📚 Fiche de catégorie',
     'wordlist-view': '📋 Liste de mots', 'conjugaison-view': '🔤 Conjugaison', 'conj-training-view': '🔤 Entraînement conjugaison', 'separable-training-view': '🔤 Verbes séparables',
-    'memory-view': '🎮 Jeu Memory', 'timeattack-view': '🎮 Rush', 'usine-view': '🏭 Mon usine', 'swipe-view': '🎮 Swipe', 'anagram-view': '🎮 Anagrammes', 'test-view': '📏 Test de vocabulaire',
+    'memory-view': '🎮 Jeu Memory', 'timeattack-view': '🎮 Rush', 'swipe-view': '🎮 Swipe', 'anagram-view': '🎮 Anagrammes', 'test-view': '📏 Test de vocabulaire',
     'apprendre-view': '🎓 Cours (parcours)', 'modguide-view': '🎓 Session guidée (module)', 'modrp-view': '🎓 Module (sommaire)', 'ordre-view': '🧩 Ordre des mots',
     'lesson-view': '📖 Leçon de grammaire', 'exercise-view': '✏️ Exercices', 'comprendre-view': '📖 Comprendre', 'prof-view': '🧑‍🏫 Cours particulier',
     'talk-view': '💬 Discuter', 'roleplay-view': '💼 Jeu de rôle / travail / formation', 'replay-view': '🎬 Rejouer un entretien', 'prep-view': '📚 Kit de préparation',
@@ -3400,7 +3400,6 @@ if (firebaseAvailable) {
                 ${next.k === 'onboarding' ? '' : placementNudgeHtml}
                 ${learnerStage() === 'fondations' && next.k !== 'fond' ? fondCardHtml(true) : ''}
                 ${next.k === 'routine' ? '' : routineHomeHtml()}
-                ${isBrandNew && !state.usine ? '' : usineHomeHtml()}
                 ${homeTilesHtml()}
                 ${homeAdviceHtml()}
                 ${socialHtml}
@@ -5521,7 +5520,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
         // Après chaque élément lu : on le garde, et toutes les 5 à 7 lectures on pose une question sur un
         // élément entendu un peu plus tôt, pas encore demandé ni marqué connu.
         async function listenQuizTick(run, mode, q, elId, rate) {
-            if (!run.stop && !run.skip && !run.sleep) xpGain(2); // écouter compte aussi pour l'usine
+            if (!run.stop && !run.skip && !run.sleep) xpGain(2); // écouter compte aussi
             if (!q || run.stop || run.skip || run.sleep || run.quizOff || mode === 'check' || !listenQuizOn()) return;
             const Q = run.quiz || (run.quiz = { pool: [], n: 0, next: 4 + Math.floor(Math.random() * 3), asked: new Set(), silent: 0 });
             Q.pool.push(q);
@@ -8108,11 +8107,6 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
                     try { history.pushState({ nlm: 1, v: NAV_HISTORY.cur, nav: navMode }, ''); } catch (err) { /* pas grave */ }
                     return;
                 }
-                if (crateIsOpen()) {
-                    crateClose();
-                    try { history.pushState({ nlm: 1, v: NAV_HISTORY.cur, nav: navMode }, ''); } catch (err) { /* pas grave */ }
-                    return;
-                }
                 const st = e.state;
                 if (!st || !st.nlm || !st.v || !document.getElementById(st.v) || st.v === NAV_HISTORY.cur) return;
                 navHistoryLeave(NAV_HISTORY.cur);
@@ -8695,21 +8689,19 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
                 <div class="study-box">
                     <h2>${isNewBest ? '🏆 Nouveau record !' : 'Terminé !'}</h2>
                     <p>${memMoves} coups, ${timeSec} secondes</p>
-                    ${usineRewardHtml()}
                     <button class="btn btn-green" onclick="startMemory()">🔁 REJOUER</button>
                     <button class="btn btn-gray" onclick="showHome()">Retour au menu</button>
                 </div>`;
         }
 
-        // ===== 🎮 Le jeu : combos, Rush, usine (Joas, 19 décembre 2026) =====
-        // « Plus ludique, presque comme un jeu pour enfants, quelque chose d'addictif. » Trois étages :
+        // ===== 🎮 Le jeu : combos et Rush (Joas, 19 décembre 2026) =====
+        // « Plus ludique, presque comme un jeu pour enfants, quelque chose d'addictif. » Deux étages :
         // 1) les COMBOS : toute bonne réponse passe par answerFx → comboHit (son de plus en plus aigu,
         //    éclats, ×2 à 3 d'affilée, ×3 à 6, ×5 à 10). Une erreur casse le combo, une carte devinée
         //    (🎲) ne le fait pas monter, sinon on gagnerait en touchant au hasard ;
         // 2) ⚡ RUSH (à la place du contre-la-montre) : 60 secondes, 3 vies, questions mélangées de plus
-        //    en plus rapides, mots souvent ratés en boss 👾 à battre 3 fois ;
-        // 3) 🏭 l'USINE : les XP l'agrandissent (USINE_STEPS), chaque séance donne une caisse 🎁 à ouvrir
-        //    (USINE_ITEMS : chaque pièce a son nom dans la langue étudiée, dit à voix haute).
+        //    en plus rapides, mots souvent ratés en boss 👾 à battre 3 fois.
+        // (L'usine qui grandit et les caisses à ouvrir ont été retirées le jour même : « un peu trop ».)
         // Jamais de blocage ni de perte : pas de vies à recharger, rien de retiré si on rate un jour.
         const fxCalm = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
         const FX_COLORS = ['#ffc800', '#58cc02', '#1cb0f6', '#ff4b4b', '#b56bff', '#ff9600'];
@@ -8803,14 +8795,11 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             if (combo.n >= 3) fxPop(`🔥 ${combo.n} <small>×${m}</small>`, 'm' + m + (up ? ' up' : ''));
         }
 
-        // XP : compteur général (state.xp) + compteur de l'usine, qui part de zéro. xpEffort = gagné
-        // depuis la dernière caisse (sur cet appareil). Enregistré au fil de l'eau, pas à chaque point.
-        let xpEffort = 0, xpSaveT = null;
+        // XP : enregistrés au fil de l'eau, pas à chaque point.
+        let xpSaveT = null;
         function xpGain(n) {
             if (!n) return;
             state.xp = (state.xp || 0) + n;
-            usineState().xp += n;
-            xpEffort += n;
             const b = document.getElementById('xp-mini-badge');
             if (b) b.innerText = `⭐ ${state.xp} XP`;
             if (!xpSaveT && !rush) xpSaveT = setTimeout(xpFlush, 4000);
@@ -9088,279 +9077,6 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             up();
             if (rec) { fxConfetti(); fxNotes([[523, 0, 0.12], [659, 0.12, 0.12], [784, 0.24, 0.12], [1047, 0.36, 0.4]], 'triangle', 0.08); }
             else fxNotes([[392, 0, 0.12], [330, 0.13, 0.22]], 'triangle', 0.06);
-        }
-
-        // ----- 3. 🏭 Mon usine -----
-        // Étapes de construction (XP de l'usine cumulés) ; au-delà, une étoile et deux caisses par palier.
-        const USINE_STEPS = [[0, 'le hangar vide'], [300, 'les lumières'], [800, 'la cheminée'], [1600, 'les bureaux'], [2800, "l'enseigne"], [4400, 'le deuxième hall'],
-            [6500, 'les panneaux solaires'], [9000, 'le quai de chargement'], [12000, 'le grand magasin'], [15500, 'la grue'], [19500, 'les drapeaux'], [24000, 'la montgolfière']];
-        const USINE_STAR = 5000;
-        const USINE_RARITY = { 1: 'Commun', 2: 'Peu commun', 3: 'Rare', 4: 'Légendaire' };
-        const USINE_CATS = { m: '⚙️ Les machines', v: '🚚 Les véhicules', c: "👷 L'équipe", d: "🌳 Autour de l'usine", r: '💎 Les trésors' };
-        // id, emoji (présent sur Android 10), catégorie, rareté, nom NL / ES / EN / FR, réplique NL / ES / FR.
-        const USINE_ITEMS = [
-            ['pers', '⚙️', 'm', 1, 'de pers', 'la prensa', 'the press', 'la presse'],
-            ['draaibank', '🔩', 'm', 1, 'de draaibank', 'el torno', 'the lathe', 'le tour à métal'],
-            ['labelprinter', '🖨️', 'm', 1, 'de labelprinter', 'la impresora de etiquetas', 'the label printer', "l'imprimante à étiquettes"],
-            ['naaimachine', '🧵', 'm', 1, 'de naaimachine', 'la máquina de coser', 'the sewing machine', 'la machine à coudre'],
-            ['inpakmachine', '📦', 'm', 1, 'de inpakmachine', 'la máquina de embalar', 'the packing machine', "la machine d'emballage"],
-            ['weegschaal', '⚖️', 'm', 1, 'de weegschaal', 'la báscula', 'the scales', 'la balance'],
-            ['scanner', '🔦', 'm', 1, 'de scanner', 'el escáner', 'the scanner', 'le scanner'],
-            ['snijmachine', '✂️', 'm', 2, 'de snijmachine', 'la cortadora', 'the cutting machine', 'la machine de découpe'],
-            ['spuitcabine', '🎨', 'm', 2, 'de spuitcabine', 'la cabina de pintura', 'the paint booth', 'la cabine de peinture'],
-            ['oven', '🔥', 'm', 2, 'de oven', 'el horno', 'the oven', 'le four'],
-            ['controle', '🔬', 'm', 2, 'de kwaliteitscontrole', 'el control de calidad', 'the quality control', 'le contrôle qualité'],
-            ['lasrobot', '🤖', 'm', 3, 'de lasrobot', 'el robot de soldadura', 'the welding robot', 'le robot de soudage'],
-            ['fiets', '🚲', 'v', 1, 'de fiets', 'la bicicleta', 'the bicycle', 'le vélo'],
-            ['scooter', '🛵', 'v', 1, 'de scooter', 'el escúter', 'the scooter', 'le scooter'],
-            ['kar', '🛒', 'v', 1, 'de kar', 'el carrito', 'the trolley', 'le chariot'],
-            ['bestelwagen', '🚐', 'v', 1, 'de bestelwagen', 'la furgoneta', 'the van', 'la camionnette'],
-            ['vrachtwagen', '🚚', 'v', 1, 'de vrachtwagen', 'el camión', 'the lorry', 'le camion'],
-            ['oplegger', '🚛', 'v', 2, 'de oplegger', 'el tráiler', 'the trailer', 'la semi-remorque'],
-            ['tractor', '🚜', 'v', 2, 'de tractor', 'el tractor', 'the tractor', 'le tracteur'],
-            ['brandweer', '🚒', 'v', 2, 'de brandweerwagen', 'el camión de bomberos', 'the fire engine', 'le camion de pompiers'],
-            ['trein', '🚂', 'v', 3, 'de goederentrein', 'el tren de mercancías', 'the goods train', 'le train de marchandises'],
-            ['helikopter', '🚁', 'v', 3, 'de helikopter', 'el helicóptero', 'the helicopter', "l'hélicoptère"],
-            ['vliegtuig', '✈️', 'v', 3, 'het vrachtvliegtuig', 'el avión de carga', 'the cargo plane', "l'avion-cargo"],
-            ['raket', '🚀', 'v', 4, 'de raket', 'el cohete', 'the rocket', 'la fusée'],
-            ['arbeider', '👷', 'c', 1, 'de arbeider', 'el operario', 'the worker', "l'ouvrier", 'Goeiemorgen! Alles goed?', '¡Buenos días! ¿Todo bien?', 'Bonjour ! Tout va bien ?'],
-            ['technieker', '👨‍🔧', 'c', 1, 'de technieker', 'el técnico', 'the technician', 'le technicien', 'Ik kijk er straks naar.', 'Luego le echo un vistazo.', "Je regarde ça tout à l'heure."],
-            ['planner', '👩‍💼', 'c', 1, 'de planner', 'la planificadora', 'the planner', 'la planificatrice', 'Dat staat voor morgen gepland.', 'Está previsto para mañana.', "C'est prévu pour demain."],
-            ['aankoper', '👩‍💻', 'c', 1, 'de aankoper', 'la compradora', 'the buyer', "l'acheteuse", 'De leverancier belt zo terug.', 'El proveedor me llama ahora.', 'Le fournisseur rappelle tout de suite.'],
-            ['ploegbaas', '👷‍♀️', 'c', 2, 'de ploegbaas', 'la jefa de equipo', 'the team leader', "la cheffe d'équipe", 'We beginnen er meteen aan.', 'Empezamos enseguida.', 'On commence tout de suite.'],
-            ['lasser', '👨‍🏭', 'c', 2, 'de lasser', 'el soldador', 'the welder', 'le soudeur', 'Pas op, dat is heet!', '¡Cuidado, que quema!', "Attention, c'est chaud !"],
-            ['kok', '👨‍🍳', 'c', 2, 'de kok', 'el cocinero', 'the cook', 'le cuisinier', 'Vandaag zijn er frietjes!', '¡Hoy hay patatas fritas!', "Aujourd'hui, il y a des frites !"],
-            ['portier', '💂', 'c', 2, 'de portier', 'el portero', 'the gatekeeper', 'le portier', 'Mag ik je badge even zien?', '¿Me enseñas la tarjeta?', 'Je peux voir ton badge ?'],
-            ['schilder', '👩‍🎨', 'c', 2, 'de schilder', 'la pintora', 'the painter', 'la peintre', 'Welke kleur moet het zijn?', '¿De qué color lo quieres?', 'De quelle couleur ?'],
-            ['waakhond', '🐕', 'c', 2, 'de waakhond', 'el perro guardián', 'the guard dog', 'le chien de garde', 'Woef!', '¡Guau!', 'Ouaf !'],
-            ['ingenieur', '👩‍🔬', 'c', 3, 'de ingenieur', 'la ingeniera', 'the engineer', "l'ingénieure", 'Ik heb een beter idee.', 'Tengo una idea mejor.', "J'ai une meilleure idée."],
-            ['kat', '🐈', 'c', 3, 'de fabriekskat', 'el gato de la fábrica', 'the factory cat', "le chat de l'usine", 'Miauw.', 'Miau.', 'Miaou.'],
-            ['baas', '🤵', 'c', 4, 'de grote baas', 'el gran jefe', 'the big boss', 'le grand patron', 'Goed gedaan, iedereen!', '¡Buen trabajo a todos!', 'Bravo tout le monde !'],
-            ['boom', '🌳', 'd', 1, 'de boom', 'el árbol', 'the tree', "l'arbre"],
-            ['tulpen', '🌷', 'd', 1, 'de tulpen', 'los tulipanes', 'the tulips', 'les tulipes'],
-            ['koffie', '☕', 'd', 1, 'het koffieapparaat', 'la máquina de café', 'the coffee machine', 'la machine à café'],
-            ['klok', '⏰', 'd', 1, 'de klok', 'el reloj', 'the clock', "l'horloge"],
-            ['blusser', '🧯', 'd', 1, 'de brandblusser', 'el extintor', 'the fire extinguisher', "l'extincteur"],
-            ['radio', '📻', 'd', 1, 'de radio', 'la radio', 'the radio', 'la radio'],
-            ['parasol', '⛱️', 'd', 1, 'de parasol', 'la sombrilla', 'the parasol', 'le parasol'],
-            ['frietkot', '🍟', 'd', 2, 'het frietkot', 'el puesto de patatas fritas', 'the chip stand', 'la baraque à frites'],
-            ['voetbal', '⚽', 'd', 2, 'het voetbalveld', 'el campo de fútbol', 'the football pitch', 'le terrain de foot'],
-            ['pingpong', '🏓', 'd', 2, 'de pingpongtafel', 'la mesa de ping-pong', 'the ping-pong table', 'la table de ping-pong'],
-            ['fontein', '⛲', 'd', 3, 'de fontein', 'la fuente', 'the fountain', 'la fontaine'],
-            ['regenboog', '🌈', 'd', 3, 'de regenboog', 'el arcoíris', 'the rainbow', "l'arc-en-ciel"],
-            ['vuurwerk', '🎆', 'd', 3, 'het vuurwerk', 'los fuegos artificiales', 'the fireworks', "le feu d'artifice"],
-            ['schroef', '🥇', 'r', 4, 'de gouden schroef', 'el tornillo de oro', 'the golden screw', "la vis d'or"],
-            ['diamant', '💎', 'r', 4, 'de diamant', 'el diamante', 'the diamond', 'le diamant'],
-            ['kroon', '👑', 'r', 4, 'de kroon', 'la corona', 'the crown', 'la couronne'],
-            ['eenhoorn', '🦄', 'r', 4, 'de eenhoorn', 'el unicornio', 'the unicorn', 'la licorne'],
-            ['ufo', '🛸', 'r', 4, 'de ufo', 'el ovni', 'the UFO', "l'ovni"]
-        ].map(([id, e, k, r, nl, es, en, fr, sNl, sEs, sFr]) => {
-            const lang = studyLangCode();
-            return { id, e, k, r, fr, name: lang === 'es' ? es : lang === 'en' ? en : nl, say: lang === 'es' ? sEs : lang === 'en' ? '' : sNl, sayFr: sFr };
-        });
-        const USINE_SKY = ['helikopter', 'vliegtuig', 'raket', 'ufo', 'regenboog', 'vuurwerk']; // flottent dans le ciel
-        const usineFresh = new Set(); // parties construites depuis l'ouverture de l'app : elles « poussent » à l'écran
-
-        function usineState() {
-            const u = state.usine || (state.usine = { xp: 0, got: 1, open: 0, seen: 1, dry: 0, items: {} }); // une caisse de bienvenue
-            if (!u.items) u.items = {};
-            ['xp', 'got', 'open', 'dry'].forEach(k => { u[k] = u[k] || 0; });
-            u.seen = u.seen || 1;
-            return u;
-        }
-        function usineLevel(xp) {
-            const last = USINE_STEPS.length, top = USINE_STEPS[last - 1][0];
-            if (xp >= top) { const s = Math.floor((xp - top) / USINE_STAR); return { n: last + s, stars: s, from: top + s * USINE_STAR, to: top + (s + 1) * USINE_STAR, next: 'une étoile ⭐' }; }
-            let i = 0;
-            while (USINE_STEPS[i + 1][0] <= xp) i++;
-            return { n: i + 1, stars: 0, from: USINE_STEPS[i][0], to: USINE_STEPS[i + 1][0], next: USINE_STEPS[i + 1][1] };
-        }
-        function usineBoxes() { const u = usineState(); return Math.max(0, u.got - u.open); }
-        const usineBoxText = n => `${n} caisse${n > 1 ? 's' : ''} à ouvrir`;
-        // Fin d'une séance (carte « Et maintenant ? ») ou retour à l'accueil : une caisse si on a vraiment
-        // travaillé, plus une par agrandissement.
-        function usineAward() {
-            const u = usineState();
-            let got = 0, built = '';
-            if (xpEffort >= 50) { got = Math.min(3, 1 + Math.floor(xpEffort / 600)); xpEffort = 0; }
-            const n = usineLevel(u.xp).n;
-            if (n > u.seen) {
-                for (let k = u.seen + 1; k <= n; k++) { usineFresh.add(k); got += k > USINE_STEPS.length ? 2 : 1; }
-                built = n <= USINE_STEPS.length ? USINE_STEPS[n - 1][1] : 'une étoile ⭐';
-                u.seen = n;
-            }
-            if (got) { u.got += got; save(); }
-            return { got, built };
-        }
-        function usineRewardHtml(quiet) {
-            const a = usineAward(), n = usineBoxes();
-            if (!n) return '';
-            if (a.got && !quiet) setTimeout(() => fxNotes([[660, 0, 0.08], [990, 0.09, 0.16]], 'triangle', 0.05), 250);
-            return `<button type="button" class="reward" onclick="crateShow()"><span class="reward-box">🎁</span><span><b>${a.got > 1 ? `${a.got} caisses gagnées !` : a.got ? 'Une caisse gagnée !' : usineBoxText(n)}</b><small>${a.built ? `🏗️ Ton usine s'agrandit : ${a.built}` : "Touche pour voir ce qu'il y a dedans"}</small></span></button>`;
-        }
-        function usineOwned(filter) {
-            const u = usineState();
-            return USINE_ITEMS.filter(i => u.items[i.id] && filter(i)).sort((a, b) => (u.items[b.id].at || 0) - (u.items[a.id].at || 0));
-        }
-
-        // Le dessin : bâtiments en SVG selon le niveau, pièces en emojis posés aux bons endroits (les plus
-        // récentes d'abord), ciel selon l'heure.
-        function usineSceneSvg(big) {
-            const lv = Math.min(USINE_STEPS.length, usineLevel(usineState().xp).n), h = new Date().getHours();
-            const when = h >= 21 || h < 7 ? 'nuit' : h >= 18 || h < 8 ? 'soir' : 'jour', night = when === 'nuit';
-            const sky = { nuit: ['#101a3c', '#41437e'], soir: ['#f2875a', '#ffd9a6'], jour: ['#6fc8fb', '#dff4ff'] }[when];
-            const C = night ? { hill: '#27424a', hill2: '#1f363f', floor: '#59617f', road: '#343a4d', wall: '#8c98b8' } : { hill: '#9bd68f', hill2: '#7fc47a', floor: '#cdd4dc', road: '#5d6472', wall: '#dde6f0' };
-            const win = when === 'jour' ? '#bfe6ff' : '#ffe08a', lit = lv >= 2 ? (when === 'jour' ? '#f6f1df' : '#ffe9b0') : night ? '#4a5270' : '#b9c2ce';
-            const part = (n, svg) => lv >= n ? `<g class="us-part${usineFresh.has(n) ? ' us-new' : ''}">${svg}</g>` : '';
-            const em = (i, x, y, size, cls, style) => `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" class="us-it ${cls || ''}" style="${style || ''}" ${big ? `onclick="usineTap('${i.id}')"` : ''}>${i.e}</text>`;
-            const ground = k => i => i.k === k && !USINE_SKY.includes(i.id);
-            const hall = usineOwned(ground('m')), hx = [84, 109, 134, 159, 184].concat(lv >= 6 ? [224, 246, 268, 290] : []);
-            const team = usineOwned(ground('c')), tx = [66, 122, 178, 234, 290, 346];
-            const deco = usineOwned(ground('d')), dx = [20, 94, 150, 206, 262, 318, 378];
-            const road = usineOwned(ground('v')).slice(0, 4);
-            const gold = usineOwned(ground('r')), gx = [lv >= 4 && [35, 61], [190, 72], lv >= 6 && [257, 71], lv >= 9 && [364, 59]].filter(Boolean); // sur les toits
-            const air = usineOwned(i => USINE_SKY.includes(i.id)), ax = [[300, 34], [244, 22], [166, 30], [36, 34], [372, 62], [268, 58]];
-            const list = (items, spots, size, cls, gap) => items.slice(0, spots.length).map((i, k) => em(i, spots[k][0], spots[k][1], i.id === 'regenboog' ? 34 : size, cls, cls ? `animation-delay:-${(k * (gap || 0.4)).toFixed(2)}s` : '')).join('');
-            if (usineFresh.size && /^(home|usine)-view$/.test(navHistoryView() || '')) setTimeout(() => usineFresh.clear(), 1500); // la construction n'est montrée qu'une fois
-            return `<svg viewBox="0 0 400 200" class="us-svg" role="img" aria-label="Ton usine">
-                <defs><linearGradient id="usSky${big ? 'B' : ''}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs>
-                <rect width="400" height="200" fill="url(#usSky${big ? 'B' : ''})"/>
-                ${night ? [[30, 20], [90, 34], [140, 14], [210, 40], [270, 18], [320, 44], [380, 24]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.2" fill="#fff"/>`).join('') + '<circle cx="350" cy="30" r="12" fill="#f5f1d6"/>' : `<circle cx="350" cy="${when === 'soir' ? 52 : 30}" r="14" fill="#ffd54a"/>`}
-                <g class="us-cloud" fill="#fff" opacity="${night ? 0.15 : 0.8}"><ellipse cx="60" cy="30" rx="20" ry="7"/><ellipse cx="74" cy="25" rx="14" ry="8"/></g>
-                <path d="M0 140 Q60 96 130 124 T270 116 T400 120 V150 H0Z" fill="${C.hill}"/><path d="M0 146 Q90 118 180 138 T400 132 V150 H0Z" fill="${C.hill2}"/>
-                ${part(10, '<g stroke="#f5a623" stroke-width="4" fill="none"><path d="M322 140V18M272 24H366"/><path d="M322 18L286 24M322 18L352 24" stroke-width="1.5"/></g><g class="us-hook"><path d="M288 24V46" stroke="#555" stroke-width="1.2"/><rect x="282" y="46" width="12" height="8" fill="#d35445"/></g>')}
-                ${part(3, '<rect x="74" y="34" width="14" height="40" fill="#b5533c"/><rect x="72" y="40" width="18" height="5" fill="#f3e9e2"/><g fill="#fff" opacity=".75"><circle class="us-smoke" cx="81" cy="30" r="5"/><circle class="us-smoke s2" cx="81" cy="30" r="6"/><circle class="us-smoke s3" cx="81" cy="30" r="5"/></g>')}
-                ${part(9, `<rect x="338" y="64" width="52" height="76" fill="${C.wall}"/><rect x="336" y="60" width="56" height="6" fill="#3f5f8a"/>${[78, 94, 110, 126].map((y, j) => `<path d="M343 ${y}H385" stroke="#3f5f8a" stroke-width="2"/>` + [346, 358, 370].map((x, k) => `<rect x="${x}" y="${y - 9}" width="9" height="8" fill="${['#e0a458', '#c98b45', '#eabf84'][(k + j) % 3]}"/>`).join('')).join('')}`)}
-                ${part(8, `<rect x="306" y="100" width="30" height="40" fill="#8fa3bd"/><rect x="310" y="110" width="22" height="30" fill="#f2f5f9"/>${[116, 122, 128, 134].map(y => `<path d="M310 ${y}H332" stroke="#b7c2d0"/>`).join('')}<path d="M304 108H338L334 100H308Z" fill="#e8593f"/>`)}
-                ${part(6, `<rect x="208" y="92" width="98" height="48" fill="${lit}"/><path d="M203 93L257 72L311 93Z" fill="#c7704f"/><path d="M208 92V140M306 92V140" stroke="#8d4a33" stroke-width="4"/>`)}
-                ${part(7, '<g transform="translate(263 73) rotate(21)" fill="#2456a8" stroke="#9cc3ff" stroke-width=".8"><rect width="12" height="5"/><rect x="14" width="12" height="5"/><rect x="28" width="12" height="5"/></g>')}
-                ${part(4, `<rect x="10" y="66" width="50" height="74" fill="${C.wall}"/><rect x="7" y="62" width="56" height="5" fill="#3f5f8a"/>${[74, 92, 110].map(y => [16, 30, 44].map(x => y === 110 && x === 30 ? '' : `<rect x="${x}" y="${y}" width="10" height="11" fill="${win}" stroke="#7f93ad" stroke-width=".8"/>`).join('')).join('')}<rect x="29" y="116" width="12" height="24" fill="#3f5f8a"/>`)}
-                ${part(11, '<path d="M16 62V40M34 62V36M52 62V40" stroke="#777" stroke-width="1.5"/><g class="us-flag"><path d="M16 40l12 4-12 4z" fill="#ffc800"/><path d="M34 36l12 4-12 4z" fill="#ff4b4b"/><path d="M52 40l12 4-12 4z" fill="#1cb0f6"/></g>')}
-                <rect x="64" y="82" width="140" height="58" fill="${lit}"/>
-                ${lv >= 2 ? '' : '<path d="M72 96h30M110 112h40M160 98h30" stroke="#8f9aa8" stroke-width="1.5" stroke-dasharray="4 5"/>'}
-                ${part(2, '<g fill="#ffc93c"><path d="M99 82V90M134 82V90M169 82V90" stroke="#667" stroke-width="1.2"/><circle cx="99" cy="93" r="3.5"/><circle cx="134" cy="93" r="3.5"/><circle cx="169" cy="93" r="3.5"/></g>')}
-                <path d="M60 83V62L95 82V62L130 82V62L165 82V62L208 83Z" fill="#4f74a3"/>${lv >= 2 ? [61, 96, 131, 166].map(x => `<path d="M${x} 66V80H${x + 22}Z" fill="${win}"/>`).join('') : ''}
-                <path d="M64 82V140M204 82V140" stroke="#3c5a80" stroke-width="4"/>
-                ${part(5, `<path d="M110 56V70M162 56V74" stroke="#1d3557" stroke-width="3"/><rect x="98" y="42" width="76" height="17" rx="4" fill="#1d3557"/><text x="136" y="54" font-size="9" font-weight="800" text-anchor="middle" fill="#ffd166" class="us-sign">${studyLangCode() === 'es' ? 'MI FÁBRICA' : studyLangCode() === 'en' ? 'MY FACTORY' : 'MIJN FABRIEK'}</text>`)}
-                ${part(12, '<g class="us-float"><path d="M203 14a18 18 0 1 1 36 0q0 10-12 20h-12q-12-10-12-20z" fill="#ff4b4b"/><path d="M214 14q0-18 7-18t7 18q0 10-5 20h-4q-5-10-5-20z" fill="#ffd54a"/><path d="M216 34v5M226 34v5" stroke="#555" stroke-width=".8"/><rect x="215" y="39" width="12" height="7" rx="1" fill="#8d5a2b"/></g>')}
-                <rect y="140" width="400" height="26" fill="${C.floor}"/><rect y="166" width="400" height="34" fill="${C.road}"/><path d="M0 183H400" stroke="#fff" stroke-width="1.6" stroke-dasharray="14 12" opacity=".7"/>
-                ${list(air, ax, 22, 'us-float', 1.3)}${list(gold, gx, 18, 'us-bob', 0.5)}
-                ${list(hall, hx.map(x => [x, 139]), 22)}${list(deco, dx.map(x => [x, 157]), 17)}${list(team, tx.map(x => [x, 163]), 20, 'us-bob', 0.37)}
-                ${road.map((i, k) => em(i, 0, 192, 25, 'us-drive', `animation-duration:${13 + k * 4}s; animation-delay:-${k * 5 + 4}s`)).join('')}
-            </svg>`;
-        }
-        const usinePct = (u, L) => Math.round((u.xp - L.from) / (L.to - L.from) * 100);
-        // Carte de l'accueil : l'usine, la barre jusqu'à la prochaine construction, la caisse à ouvrir.
-        function usineHomeHtml() {
-            usineAward();
-            const u = usineState(), L = usineLevel(u.xp), n = usineBoxes();
-            return `<div class="usine-card" onclick="showUsine()" role="button">
-                ${usineSceneSvg(false)}
-                <div class="usine-foot">${n ? `<button type="button" class="usine-box" aria-label="${usineBoxText(n)}" onclick="event.stopPropagation(); crateShow()">🎁${n > 1 ? `<i>${n}</i>` : ''}</button>` : ''}<div class="usine-txt"><b>🏭 Mon usine</b> <small>niveau ${L.n}</small>
-                    <div class="usine-bar"><div style="width:${usinePct(u, L)}%"></div></div><small>Encore ${L.to - u.xp} XP : ${L.next}</small></div></div>
-            </div>`;
-        }
-        function showUsine() {
-            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-            document.getElementById('usine-view').classList.add('active');
-            setActiveNav('nav-home');
-            usineRender();
-        }
-        function usineRender() {
-            usineAward();
-            const u = usineState(), L = usineLevel(u.xp), A = arcadeState(), n = usineBoxes(), have = USINE_ITEMS.filter(i => u.items[i.id]).length;
-            document.getElementById('usine-view').innerHTML = `
-                <button class="back-btn" onclick="showHome()">← Accueil</button>
-                <div class="content-col usine-page">
-                    <h2>🏭 Mon usine <small>niveau ${L.n}${L.stars ? ' · ' + '⭐'.repeat(Math.min(5, L.stars)) : ''}</small></h2>
-                    <div class="usine-scene">${usineSceneSvg(true)}</div>
-                    <div class="usine-say" id="usine-say">${have ? 'Touche une machine ou un collègue : il te dit son nom.' : 'Ton hangar est vide. Ouvre ta première caisse !'}</div>
-                    <div class="usine-bar big"><div style="width:${usinePct(u, L)}%"></div></div>
-                    <p class="report-meta">Encore <b>${L.to - u.xp} XP</b> : ${L.next}. Chaque bonne réponse en donne, et plus avec un combo.</p>
-                    ${n ? `<button type="button" class="reward" onclick="crateShow()"><span class="reward-box">🎁</span><span><b>${usineBoxText(n)}</b><small>Touche pour voir ce qu'il y a dedans</small></span></button>` : '<p class="report-meta">🎁 Une caisse t\'attend à la fin de chaque séance et à chaque agrandissement.</p>'}
-                    <button type="button" class="btn btn-green" onclick="startRush()">⚡ Gagner des XP en 60 secondes</button>
-                    <div class="usine-stats"><span>🔥 Meilleur combo : <b>${A.combo || 0}</b></span><span>⚡ Record Rush : <b>${A.best || 0}</b></span></div>
-                    <h3>Ma collection <small>${have} / ${USINE_ITEMS.length}</small></h3>
-                    ${Object.entries(USINE_CATS).map(([k, label]) => `<div class="usine-cat">${label}</div><div class="usine-grid">${USINE_ITEMS.filter(i => i.k === k).map(i => {
-                        const x = u.items[i.id];
-                        return x ? `<button type="button" class="usine-it rar${i.r}" onclick="usineTap('${i.id}')"><span>${i.e}</span><small data-noadapt>${rpEscapeHtml(i.name)}</small>${x.n > 1 ? `<i>×${x.n}</i>` : ''}</button>`
-                            : `<div class="usine-it none rar${i.r}"><span>?</span><small>${USINE_RARITY[i.r]}</small></div>`;
-                    }).join('')}</div>`).join('')}
-                </div>`;
-        }
-        function usineTap(id) {
-            const i = USINE_ITEMS.find(x => x.id === id), el = document.getElementById('usine-say');
-            if (!i) return;
-            if (el) {
-                el.innerHTML = `${i.e} <b data-noadapt>${rpEscapeHtml(i.name)}</b> · ${rpEscapeHtml(i.fr)}${i.say ? `<br>« <span data-noadapt>${rpEscapeHtml(i.say)}</span> » <small>${rpEscapeHtml(i.sayFr)}</small>` : ''}`;
-                if (el.getBoundingClientRect().top < 0) toast(`${i.e} ${i.name} · ${i.fr}`); // plus bas dans la collection
-            }
-            fxNotes([[700, 0, 0.05]]);
-            speakNL(i.name + (i.say ? '. ' + i.say : ''));
-        }
-
-        // La caisse : trois coups pour l'ouvrir, puis la surprise (rareté, nom dit à voix haute).
-        // Au moins une pièce rare toutes les sept caisses. En double : des XP.
-        let crate = null;
-        function crateIsOpen() { const ov = document.getElementById('crate-ov'); return !!(ov && ov.classList.contains('open')); }
-        function crateShow() {
-            if (!usineBoxes()) return;
-            let ov = document.getElementById('crate-ov');
-            if (!ov) { ov = document.createElement('div'); ov.id = 'crate-ov'; document.body.appendChild(ov); }
-            crate = { hits: 0, item: null };
-            ov.className = 'open';
-            ov.innerHTML = `<button type="button" class="crate-x" onclick="crateClose()" aria-label="Fermer">✕</button>
-                <button type="button" class="crate-box" id="crate-box" onclick="crateHit()">📦</button><div class="crate-hint" id="crate-hint">Tape dessus pour l'ouvrir !</div>`;
-        }
-        function crateHit() {
-            if (!crate || crate.item) return;
-            const c0 = crate, b = document.getElementById('crate-box'), box = b.getBoundingClientRect(), at = { x: box.left + box.width / 2, y: box.top + box.height / 2 };
-            crate.hits++;
-            b.classList.remove('hit1', 'hit2', 'hit3');
-            void b.offsetWidth;
-            b.classList.add('hit' + crate.hits);
-            fxBuzz(20 + crate.hits * 15);
-            fxNotes([[140 + crate.hits * 60, 0, 0.09]], 'square', 0.05);
-            fxBurst(6 * crate.hits, { at, far: 90 });
-            document.getElementById('crate-hint').innerText = ['', 'Encore !', 'Encore un coup !', ''][crate.hits];
-            if (crate.hits >= 3) { crate.item = crateDraw(); setTimeout(() => { if (crate === c0) crateReveal(at); }, 350); }
-        }
-        function crateDraw() {
-            const u = usineState(), x = Math.random(), one = l => l[Math.floor(Math.random() * l.length)];
-            let r = x < 0.035 ? 4 : x < 0.14 ? 3 : x < 0.42 ? 2 : 1;
-            if (u.dry >= 6 && r < 3) r = x > 0.85 ? 4 : 3;
-            u.dry = r >= 3 ? 0 : u.dry + 1;
-            const pool = USINE_ITEMS.filter(i => i.r === r), fresh = pool.filter(i => !u.items[i.id]);
-            const item = fresh.length && (Math.random() < 0.85 || !u.open) ? one(fresh) : one(pool), had = u.items[item.id];
-            u.open++;
-            u.items[item.id] = { n: ((had && had.n) || 0) + 1, at: Date.now() };
-            const bonus = had ? 30 * item.r : 0;
-            if (bonus) { xpGain(bonus); xpEffort = Math.max(0, xpEffort - bonus); } // une caisse n'en paie pas une autre
-            save();
-            return Object.assign({ isNew: !had, bonus }, item);
-        }
-        function crateReveal(at) {
-            const i = crate.item, n = usineBoxes(), u = usineState();
-            document.getElementById('crate-ov').innerHTML = `<div class="crate-card rar${i.r}">
-                    <div class="crate-rar">${'★'.repeat(i.r)} ${USINE_RARITY[i.r]}</div><div class="crate-emo">${i.e}</div>
-                    <div class="crate-name"><b data-noadapt>${rpEscapeHtml(i.name)}</b> ${speakBtnHtml(i.name)}</div><div class="crate-fr">${rpEscapeHtml(i.fr)}</div>
-                    <div class="crate-new">${i.isNew ? `✨ Nouveau ! ${USINE_ITEMS.filter(x => u.items[x.id]).length} / ${USINE_ITEMS.length}` : `Tu l'avais déjà : +${i.bonus} XP`}</div>
-                </div>
-                <div class="crate-btns">${n ? `<button type="button" class="btn btn-green" onclick="crateShow()">🎁 La suivante (${n})</button>` : ''}
-                <button type="button" class="btn ${n ? 'btn-gray' : 'btn-green'}" onclick="crateClose(true)">🏭 Voir mon usine</button><button type="button" class="btn btn-gray" onclick="crateClose()">Continuer</button></div>`;
-            fxBurst(18 + i.r * 14, { at, far: 120 + i.r * 30, emoji: i.r >= 3 ? ['✨', '⭐', '💫'] : null });
-            if (i.r >= 3) fxConfetti();
-            fxNotes(i.r >= 3 ? [[523, 0, 0.1], [659, 0.1, 0.1], [784, 0.2, 0.1], [1047, 0.3, 0.14], [1319, 0.44, 0.4]] : [[523, 0, 0.1], [784, 0.1, 0.22]], 'triangle', 0.08);
-            setTimeout(() => { if (crate && crate.item === i) speakNL(i.name); }, 500);
-        }
-        function crateClose(go) {
-            const ov = document.getElementById('crate-ov'), n = usineBoxes(), v = navHistoryView();
-            if (ov) { ov.className = ''; ov.innerHTML = ''; }
-            crate = null;
-            document.querySelectorAll('.reward').forEach(b => { if (!n) b.remove(); else b.querySelector('b').innerText = usineBoxText(n); });
-            if (go && v !== 'usine-view') { navHistoryLeave(v); showUsine(); }
-            else if (v === 'usine-view') usineRender();
-            else if (v === 'home-view' && curriculumLoaded) renderDashboard();
         }
 
         // MOT MÉLANGÉ (anagramme)
@@ -15050,7 +14766,6 @@ Juge d'abord le FOND (décisions, qui fait quoi, pour quand, clair et profession
             const btn = (o, i) => `<button type="button" class="btn ${o.cls || 'btn-gray'}" onclick="nextStepGo(${token}, ${i})">${rpEscapeHtml(o.label)}</button>`;
             setTimeout(() => nextStepAnnounce(token), 300);
             return `<div class="next-step" id="ns-${token}">
-                ${usineRewardHtml(ctx.silent)}
                 <div class="ns-title">🧭 Et maintenant ?</div>
                 <div class="ns-main">${opts.map((o, i) => o.small ? '' : btn(o, i)).join('')}</div>
                 <div class="ns-foot">${window.SpeechRecognition ? `<button type="button" class="btn btn-gray ns-mic" id="ns-mic-${token}" onclick="nextStepMic(${token})">🎤 Dis-le</button>` : ''}${opts.map((o, i) => o.small ? btn(o, i) : '').join('')}</div>
@@ -15122,8 +14837,6 @@ Juge d'abord le FOND (décisions, qui fait quoi, pour quand, clair et profession
             NEXT_STEP_REG.set(token, { opts, ctx, said: true, done: false });
             r.atEnd = true;
             r.answerLang = 'fr';
-            const reward = usineRewardHtml();
-            if (reward) routineBubble('info', reward);
             try {
                 if (ctx.silent) routineBubble('prof guide-voice', `<div>${rpEscapeHtml(nextStepQuestion(ctx, opts))}</div>`);
                 else await routineSay(r, nextStepQuestion(ctx, opts));
@@ -18918,7 +18631,7 @@ Réponds UNIQUEMENT en JSON :
         function usedWordsRecord(text, corr) {
             if (!text || (corr && (corr.tout_fr || corr.fr === true))) return 0;
             if (cardPicked(text)) return 0; // réponse touchée sur une carte : pas dite par lui
-            xpGain(10); // une phrase dite : de quoi agrandir l'usine
+            xpGain(10); // une phrase dite compte aussi
             const fixed = corr && (corr.corrige || corr.natural);
             const okSet = fixed ? new Set(usedTokens(fixed)) : null;
             if (!state.usedWords) state.usedWords = {};
@@ -22266,7 +21979,7 @@ ${fmt}`;
         function buddyPartner() { return TALK_PARTNERS[buddySettings().partner]; }
 
         // Écrans qui ont déjà leur propre micro : le bouton flottant s'y efface.
-        const BUDDY_HIDDEN_VIEWS = ['timeattack-view', 'usine-view', 'car-view', 'routine-view', 'listen-view', 'tutor-view', 'talk-view', 'replay-view', 'prof-view', 'modguide-view', 'roleplay-view', 'scene-view', 'compte-view', 'onboarding-view'];
+        const BUDDY_HIDDEN_VIEWS = ['timeattack-view', 'car-view', 'routine-view', 'listen-view', 'tutor-view', 'talk-view', 'replay-view', 'prof-view', 'modguide-view', 'roleplay-view', 'scene-view', 'compte-view', 'onboarding-view'];
         function buddyRefreshFab() {
             const fab = document.getElementById('buddy-fab');
             if (!fab) return;
@@ -22319,7 +22032,6 @@ ${fmt}`;
             etude_de_cas: { desc: 'étude de cas (business case)', run: () => { showRoleplay('travail'); rpShowCaseHome(); } },
             travail: { desc: 'mises en situation dans mon métier', run: () => { showRoleplay('travail'); rpShowJobHome(); } },
             jeux: { desc: "jeux de vocabulaire ; params.jeu parmi memory, chrono (⚡ Rush, 60 secondes), anagramme, tri", run: p => ({ memory: startMemory, chrono: startRush, anagramme: startAnagram, tri: showSwipeSelect }[p.jeu] || showReviser)() },
-            usine: { desc: "l'usine du jeu (XP, collection de pièces, caisses à ouvrir)", run: () => showUsine() },
             profil: { desc: 'profil, statistiques, carte des compétences', run: () => showProfil() }
         };
         function buddyActionEntries() {
@@ -22367,7 +22079,6 @@ ${fmt}`;
             }
             if (has(/memory/)) return { action: 'jeux', params: { jeu: 'memory' } };
             if (has(/contre la montre|chrono|\brush\b/)) return { action: 'jeux', params: { jeu: 'chrono' } };
-            if (has(/mon usine|(ma|mes|une|la|les) caisses?\b/)) return { action: 'usine' };
             if (has(/anagram|melange/)) return { action: 'jeux', params: { jeu: 'anagramme' } };
             if (has(/ jeu| jeux|jouer/)) return { action: 'jeux' };
             const cat = Object.keys(BUDDY_CATS).find(k => t.includes(' ' + k.replace('-', ' ') + ' ') || t.includes(' ' + k + ' '));
