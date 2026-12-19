@@ -423,6 +423,7 @@ async function accLogout() {
     localStorage.removeItem(STATE_KEY);
     localStorage.removeItem(SYNC_META_KEY);
     localStorage.removeItem(BETA_KEY_STORAGE);
+    await aiWait(aiKeepForgetPrivate(), 2000, null); // textes écrits à partir de ses phrases ou de ses fautes
     location.reload();
 }
 
@@ -2479,15 +2480,10 @@ if (firebaseAvailable) {
         async function translateNLtoFR(text, outId, btnEl) {
             const span = document.getElementById(outId);
             if (!span) return;
-            if (!GeminiService.isAvailable()) {
-                span.innerText = ' (pas de clé API Gemini — ajoute-en une gratuitement dans Profil → 🤖 Intelligence IA)';
-                return;
-            }
             if (btnEl) btnEl.disabled = true;
             span.innerText = ' …';
             try {
-                const fr = await GeminiService.translateToFrench(text);
-                span.innerText = ' → ' + fr.trim();
+                span.innerText = ' → ' + await aiTraduction(text, true, () => GeminiService.translateToFrench(text));
             } catch (e) {
                 span.innerText = ' (traduction indisponible : ' + e.message + ')';
             } finally {
@@ -5974,14 +5970,18 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             if (!ref) return [];
             try { const snap = await ref.get(); return snap.exists && Array.isArray(snap.data().versions) ? snap.data().versions : []; } catch (e) { return []; }
         }
-        async function sharedScenesAdd(key, sc) {
+        function sharedScenesAdd(key, sc) {
+            return sharedVersionAdd(key, Object.assign({ roleA: sc.roleA || '', lignes: sc.lignes, at: sc.at }, sc.roles ? { roles: sc.roles } : {}));
+        }
+        // Même collection (et même règle) pour les autres textes gardés par aiOnce : clé « ia:… ».
+        async function sharedVersionAdd(key, version) {
             const ref = sharedSceneRef(key);
             if (!ref) return;
             try {
                 const have = await sharedScenesGet(key);
                 if (have.length >= SHARED_SCENES_MAX) return;
-                await ref.set({ key, lang: studyLangCode(), versions: firebase.firestore.FieldValue.arrayUnion(Object.assign({ roleA: sc.roleA || '', lignes: sc.lignes, at: sc.at }, sc.roles ? { roles: sc.roles } : {})) }, { merge: true });
-            } catch (e) { console.warn('Bibliothèque de scènes :', e.message); }
+                await ref.set({ key, lang: studyLangCode(), versions: firebase.firestore.FieldValue.arrayUnion(version) }, { merge: true });
+            } catch (e) { console.warn('Bibliothèque commune :', e.message); }
         }
         async function sharedScenesRemove(key, at) {
             const ref = sharedSceneRef(key);
@@ -6815,6 +6815,121 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                     <button class="btn btn-green" style="margin-top:14px;" onclick="startSeparableTrainingSession()">🔁 Nouvelle session</button>
                     <button class="btn btn-gray" style="margin-top:8px;" onclick="showConjugaison()">Retour</button>
                 </div>`;
+        }
+
+        // ===== Gemini crée une fois, l'app garde (Joas, 19 décembre 2026) =====
+        // aiOnce(type, clé, options, generer) : le SEUL chemin pour faire écrire un texte réutilisable par
+        // Gemini. Ordre : cet appareil → la bibliothèque commune (Firestore sharedScenes, clé « ia:type:clé »)
+        // → Gemini ; ce que Gemini écrit est aussitôt rangé. La clé décrit la demande (leçon, thème, niveau),
+        // jamais la consigne ; la langue étudiée en fait partie.
+        // - lire(v) : nettoie une version et renvoie null si elle est incomplète (rien d'incomplet n'est
+        //   gardé ni servi ; sert aussi à ce qui vient de la bibliothèque commune, écrite par d'autres) ;
+        // - prive : vient de ses phrases, de ses fautes, de son profil → cet appareil seulement, effacé à la
+        //   déconnexion ;
+        // - neuf : il en a demandé un autre (« encore une série ») : une version pas encore vue, sinon Gemini
+        //   tant qu'il y en a moins de « versions » (5), puis elles tournent, la plus ancienne d'abord ;
+        // - garde : seulement ce qui existe déjà (null sinon).
+        // Sans « neuf », un texte déjà écrit est resservi sans appel. Gemini en panne : pareil.
+        // generer(dejaEcrits) renvoie l'objet à garder, ou lève une erreur.
+        const AI_KEEP_MAX = 5;
+        const aiKeepMem = new Map(); // secours si IndexedDB est refusé (navigation privée…)
+        const aiOnceRunning = new Map(); // deux touchers rapprochés = un seul appel
+        let aiKeepDbP = null;
+        const aiWait = (p, ms, other) => Promise.race([p, new Promise(r => setTimeout(() => r(other), ms))]);
+        const aiText = x => String(x === null || x === undefined ? '' : x).trim();
+        const aiList = x => Array.isArray(x) ? x.filter(Boolean) : [];
+
+        // Rangement de l'appareil : IndexedDB (localStorage est limité à environ 5 Mo).
+        function aiKeepDb() {
+            if (!aiKeepDbP) aiKeepDbP = aiWait(new Promise(resolve => {
+                try {
+                    const q = indexedDB.open('nl_ia', 1);
+                    q.onupgradeneeded = () => q.result.createObjectStore('textes', { keyPath: 'k' });
+                    q.onsuccess = () => resolve(q.result);
+                    q.onerror = () => resolve(null);
+                } catch (e) { resolve(null); }
+            }), 3000, null);
+            return aiKeepDbP;
+        }
+        async function aiKeepRun(mode, fn) {
+            const base = await aiKeepDb();
+            if (!base) return null;
+            return new Promise(resolve => {
+                try {
+                    const tx = base.transaction('textes', mode), q = fn(tx.objectStore('textes'));
+                    tx.oncomplete = () => resolve(q ? q.result : null);
+                    tx.onerror = tx.onabort = () => resolve(null);
+                } catch (e) { aiKeepDbP = null; resolve(null); }
+            });
+        }
+        async function aiKeepGet(k) { return aiKeepMem.get(k) || (await aiKeepRun('readonly', t => t.get(k))) || null; }
+        async function aiKeepPut(rec) {
+            if (await aiKeepRun('readwrite', t => t.put(rec))) aiKeepMem.delete(rec.k);
+            else aiKeepMem.set(rec.k, rec);
+        }
+        function aiKeepForgetPrivate() {
+            aiKeepMem.clear();
+            return aiKeepRun('readwrite', t => {
+                const q = t.openCursor();
+                q.onsuccess = () => { const c = q.result; if (!c) return; if (c.value.prive) c.delete(); c.continue(); };
+                return null;
+            });
+        }
+
+        function aiOnce(type, cle, opt, generer) {
+            const k = studyLangCode() + '__' + type + ':' + cle;
+            if (!aiOnceRunning.has(k)) aiOnceRunning.set(k, aiOnceFind(k, 'ia:' + type + ':' + cle, opt || {}, generer).finally(() => aiOnceRunning.delete(k)));
+            return aiOnceRunning.get(k);
+        }
+        async function aiOnceFind(k, sharedKey, opt, generer) {
+            const max = opt.versions || AI_KEEP_MAX;
+            const lire = v => {
+                try { const d = v && Number(v.at) ? opt.lire(v) : null; return d ? Object.assign(d, { at: Number(v.at) }) : null; } catch (e) { return null; }
+            };
+            const rec = (await aiKeepGet(k)) || { k, v: [], vu: {}, prive: !!opt.prive };
+            const nouveau = () => rec.v.find(v => !rec.vu[v.at]);
+            const ancien = () => rec.v.slice().sort((a, b) => (rec.vu[a.at] || 0) - (rec.vu[b.at] || 0))[0];
+            const servir = async v => {
+                rec.vu[v.at] = Date.now();
+                await aiKeepPut(rec);
+                return JSON.parse(JSON.stringify(v)); // une copie : l'activité peut y toucher
+            };
+            // Ce qu'un autre appareil ou un autre compte a déjà fait écrire.
+            if (!opt.prive && !nouveau() && rec.v.length < max) {
+                (await aiWait(sharedScenesGet(sharedKey), rec.v.length ? 1500 : 5000, [])).map(lire).forEach(v => {
+                    if (v && !rec.v.some(x => x.at === v.at)) rec.v.push(v);
+                });
+            }
+            const pret = nouveau() || (opt.neuf && !opt.garde && rec.v.length < max && GeminiService.isAvailable() ? null : ancien());
+            if (pret) return servir(pret);
+            if (opt.garde) return null;
+            let err = null;
+            for (let essai = 0; essai < 2; essai++) {
+                let brut = null;
+                try { brut = await generer(rec.v); } catch (e) { err = e; break; }
+                const v = lire(Object.assign({}, brut, { at: Date.now() }));
+                if (v) {
+                    rec.v.push(v);
+                    if (!opt.prive) sharedVersionAdd(sharedKey, JSON.parse(JSON.stringify(v)));
+                    return servir(v);
+                }
+                err = new Error('réponse incomplète'); // illisible ou incomplet : un 2e essai, jamais gardé
+            }
+            if (rec.v.length) return servir(ancien());
+            throw err;
+        }
+        // Pour qu'une nouvelle version soit vraiment différente : ce qui est déjà écrit, dit à Gemini.
+        function aiAutreQue(liste) {
+            const l = liste.map(aiText).filter(Boolean);
+            return l.length ? `\nDéjà écrits, choisis autre chose (autre sujet, autres détails) : ${l.join(' ; ')}.` : '';
+        }
+
+        // Traduction française d'une phrase, écrite une seule fois. partage : phrase des fichiers du site,
+        // pas inventée en direct dans une conversation.
+        async function aiTraduction(text, partage, generer) {
+            const r = await aiOnce('fr', text, { versions: 1, prive: !partage, lire: v => v.nl === text && aiText(v.fr) ? { nl: text, fr: aiText(v.fr) } : null },
+                async () => ({ nl: text, fr: String(await generer()).trim().replace(/^["«»\s]+|["«»\s]+$/g, '') }));
+            return r.fr;
         }
 
         // ===== GeminiService (abstraction IA) =====
@@ -10417,7 +10532,11 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             const first = document.querySelector('#rp-chat-history .rp-message.assistant');
             const nl = rpCurrentScenario.welcome || '';
             rpFrWelcome = nl;
-            try { rpFrWelcome = String(await GeminiService.generate(`Traduis en français naturel, à l'oral, cette première réplique d'un jeu de rôle (situation : ${rpCurrentScenario.label}). Réponds UNIQUEMENT par la traduction.\n\n${nl}`)).trim().replace(/^["«»\s]+|["«»\s]+$/g, ''); } catch (e) { /* on garde l'original */ }
+            const scenario = rpCurrentScenario;
+            let fr = nl;
+            try { fr = await rpFrOf(nl); } catch (e) { /* on garde l'original */ }
+            if (rpCurrentScenario !== scenario || !rpFrMode) return; // parti pendant la traduction
+            rpFrWelcome = fr;
             if (first) {
                 first.dataset.text = rpFrWelcome;
                 const t = first.querySelector('.rp-msg-text');
@@ -10485,22 +10604,27 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             return msgDiv;
         }
 
-        // Traduction française d'une réplique, demandée une fois puis gardée (un toucher la cache).
-        const rpMsgFrCache = new Map();
+        // Traduction d'une réplique. Déjà connue (étude de cas, ouverture de réunion : scenario.frKnown) :
+        // aucun appel. Sinon écrite une fois puis gardée ; seule la première réplique d'une situation du
+        // site est partagée, ce qui est dit en direct reste sur l'appareil.
+        function rpFrOf(text) {
+            const s = rpCurrentScenario || {}, id = String(s.id || '');
+            if (s.frKnown && s.frKnown[text]) return Promise.resolve(s.frKnown[text]);
+            const lib = id.startsWith('lib_') ? rpLibFind(id.slice(4)) : null;
+            const partage = text === s.welcome && (/^(job|mod|form)_/.test(id) || !!(lib && !lib.generated));
+            return aiTraduction(text, partage, () => GeminiService.generate(`Traduis en français naturel, à l'oral, cette réplique d'un jeu de rôle${s.label ? ' (situation : ' + s.label + ')' : ''}. Réponds UNIQUEMENT par la traduction, sans guillemets ni commentaire.\n\n${text}`));
+        }
+        // Sous une bulle : demandée d'un toucher, un autre toucher la cache.
         async function rpMsgTranslate(btn) {
             const msg = btn.closest('.rp-message');
             const box = msg && msg.querySelector('.talk-fr');
             if (!box) return;
             if (box.dataset.done) { box.classList.toggle('show'); return; }
             const text = msg.dataset.text || '';
-            if (rpMsgFrCache.has(text)) { box.textContent = rpMsgFrCache.get(text); box.dataset.done = '1'; box.classList.add('show'); return; }
-            if (!GeminiService.isAvailable()) { alert('La traduction a besoin de Gemini (Profil 👤 → 🤖 Intelligence IA).'); return; }
             box.textContent = '…';
             box.classList.add('show');
             try {
-                const fr = String(await GeminiService.generate(`Traduis en français naturel cette réplique d'un jeu de rôle${rpCurrentScenario ? ' (situation : ' + rpCurrentScenario.label + ')' : ''}. Réponds UNIQUEMENT par la traduction, sans guillemets ni commentaire.\n\n${text}`)).trim().replace(/^["«»\s]+|["«»\s]+$/g, '');
-                rpMsgFrCache.set(text, fr);
-                box.textContent = fr;
+                box.textContent = await rpFrOf(text);
                 box.dataset.done = '1';
             } catch (e) {
                 box.textContent = 'Traduction impossible : ' + e.message;
@@ -14233,8 +14357,8 @@ Réponds UNIQUEMENT en JSON : {"correct": true, "explication_fr": "une phrase co
         // =====================================================================================
         // Étude de cas (business case court) — version simple
         // =====================================================================================
-        // Aucun fichier de contenu : le cas est inventé par Gemini au lancement, à partir d'un
-        // thème et d'une difficulté, et n'est pas stocké. Trois prompts séparés, jamais mélangés :
+        // Aucun fichier de contenu : le cas est inventé par Gemini à partir d'un thème et d'une
+        // difficulté, puis gardé (aiOnce). Trois prompts séparés, jamais mélangés :
         //   - rpCaseGenerate : invente le cas (énoncé, chiffres, question, infos à donner sur demande)
         //   - rpBuildCasePrompt : le recruteur qui fait passer le cas et challenge la réponse
         //   - rpCaseDebrief : bilan après coup (clarté, justification, formulations corrigées)
@@ -14294,8 +14418,11 @@ Réponds UNIQUEMENT en JSON : {"correct": true, "explication_fr": "une phrase co
         let rpCaseLevel = 'simple';
         let rpCaseState = null; // { cas, welcome } pendant une étude de cas, null sinon
 
-        function rpShowCaseHome() {
+        // neuf : « Nouvelle étude de cas » en fin de bilan (sinon, un cas déjà écrit est repris).
+        let rpCaseNeuf = false;
+        function rpShowCaseHome(neuf) {
             rpCurrentCategory = '__case';
+            rpCaseNeuf = !!neuf;
             rpCaseState = null;
             rpHideInterviewer();
             rpJobHideDebrief();
@@ -14303,7 +14430,7 @@ Réponds UNIQUEMENT en JSON : {"correct": true, "explication_fr": "une phrase co
                 `<button type="button" class="conj-filter-chip${active ? ' active' : ''}" onclick="${onclick}">${label}</button>`;
             document.getElementById('rp-scenario-list').innerHTML = `
                 <div class="rp-group-title">💼 Étude de cas</div>
-                <p class="rp-real-hint">Un recruteur te présente un petit problème d'entreprise. Pose-lui des questions, puis explique ce que tu ferais et pourquoi. Un cas différent à chaque fois.</p>
+                <p class="rp-real-hint">Un recruteur te présente un petit problème d'entreprise. Pose-lui des questions, puis explique ce que tu ferais et pourquoi. </p>
                 <div class="rp-job-canal">Métier</div>
                 <div class="conj-filter-chips-row" style="width:100%; max-width:520px;">
                     ${[...new Set(RP_CASE_THEMES.map(t => t.metier))].filter(metierVisible).map(m => chip(rpCaseMetier === m, `rpCaseSet('metier','${m}')`, RP_JOB_METIERS[m] || m)).join('')}
@@ -14327,27 +14454,27 @@ Réponds UNIQUEMENT en JSON : {"correct": true, "explication_fr": "une phrase co
         function rpCaseSet(what, value) {
             if (what === 'metier') { rpCaseMetier = value; rpCaseTheme = 'hasard'; }
             else if (what === 'theme') rpCaseTheme = value; else rpCaseLevel = value;
-            rpShowCaseHome();
+            rpShowCaseHome(rpCaseNeuf);
         }
 
         // Invente le cas. Entreprises et personnes toujours fictives et génériques.
-        async function rpCaseGenerate(theme, levelKey) {
-            const raw = await GeminiService.generate(
+        function rpCaseLire(v) {
+            const paires = l => aiList(l).filter(x => x.nl).map(x => ({ nl: aiText(x.nl), fr: aiText(x.fr) }));
+            const c = { titre_fr: aiText(v.titre_fr), enonce_nl: aiText(v.enonce_nl), enonce_fr: aiText(v.enonce_fr), question_nl: aiText(v.question_nl), question_fr: aiText(v.question_fr),
+                chiffres: paires(v.chiffres), infos_si_demande_nl: aiList(v.infos_si_demande_nl).map(aiText) };
+            return c.enonce_nl && c.enonce_fr && c.question_nl && c.question_fr ? c : null;
+        }
+        function rpCaseGenerate(theme, levelKey, neuf) {
+            return aiOnce('cas', theme.key + ':' + levelKey, { neuf, lire: rpCaseLire }, async deja => rpHelpParseJson(await GeminiService.generate(
                 'Invente une courte étude de cas pour un entretien d\'embauche en ' + RP_METIERS[theme.metier].domaine + ' en Belgique. Thème : ' + theme.sujet + '.\n' +
                 RP_CASE_LEVELS[levelKey].consigne + '\n' +
-                'Donne aux entreprises des noms inventés et crédibles, jamais ceux d\'entreprises réelles (par exemple ' + RP_METIERS[theme.metier].noms + '), et utilise des chiffres ronds et cohérents entre eux. Prévois 2 ou 3 informations supplémentaires que le recruteur ne donnera que si le candidat les demande.\n\n' +
+                'Donne aux entreprises des noms inventés et crédibles, jamais ceux d\'entreprises réelles (par exemple ' + RP_METIERS[theme.metier].noms + '), et utilise des chiffres ronds et cohérents entre eux. Prévois 2 ou 3 informations supplémentaires que le recruteur ne donnera que si le candidat les demande.' + aiAutreQue(deja.map(c => c.titre_fr)) + '\n\n' +
                 'Réponds UNIQUEMENT avec un objet JSON, sans texte autour :\n' +
                 '{"titre_fr": "titre court en français", "enonce_nl": "l\'énoncé en néerlandais", "enonce_fr": "sa traduction française", ' +
                 '"chiffres": [{"nl": "donnée chiffrée en néerlandais", "fr": "traduction"}], ' +
                 '"question_nl": "la question posée au candidat, en néerlandais", "question_fr": "sa traduction", ' +
                 '"infos_si_demande_nl": ["information supplémentaire en néerlandais"]}'
-            );
-            const m = raw.match(/\{[\s\S]*\}/);
-            const cas = JSON.parse(m ? m[0] : raw);
-            if (!cas.enonce_nl || !cas.question_nl) throw new Error('cas incomplet');
-            cas.chiffres = Array.isArray(cas.chiffres) ? cas.chiffres : [];
-            cas.infos_si_demande_nl = Array.isArray(cas.infos_si_demande_nl) ? cas.infos_si_demande_nl : [];
-            return cas;
+            )));
         }
 
         // Prompt du recruteur pour ce cas : il connaît tout le cas, mais pas de "bonne réponse".
@@ -14377,7 +14504,7 @@ Réponds UNIQUEMENT en JSON : {"correct": true, "explication_fr": "une phrase co
             if (status) status.innerText = 'Préparation du cas...';
             let cas;
             try {
-                cas = await rpCaseGenerate(theme, rpCaseLevel);
+                cas = await rpCaseGenerate(theme, rpCaseLevel, rpCaseNeuf);
             } catch (e) {
                 if (btn) btn.disabled = false;
                 if (status) status.innerText = 'Impossible de préparer le cas (' + e.message + '). Réessaie.';
@@ -14386,7 +14513,7 @@ Réponds UNIQUEMENT en JSON : {"correct": true, "explication_fr": "une phrase co
             if (rpCurrentCategory !== '__case') return; // l'utilisateur est parti pendant la préparation
             const welcome = stripMarkdown(cas.enonce_nl + ' ' + cas.question_nl);
             rpDayState = null;
-            rpBeginScenario({ id: 'case_' + Date.now(), lang: 'nl', label: cas.titre_fr || 'Étude de cas', welcome, prompt: rpBuildCasePrompt(cas, welcome) });
+            rpBeginScenario({ id: 'case_' + Date.now(), lang: 'nl', label: cas.titre_fr || 'Étude de cas', welcome, prompt: rpBuildCasePrompt(cas, welcome), frKnown: { [welcome]: cas.enonce_fr + ' ' + cas.question_fr } });
             rpCaseState = { cas, welcome };
             const banner = document.getElementById('rp-mode-banner');
             banner.style.display = '';
@@ -14421,7 +14548,7 @@ Réponds UNIQUEMENT en JSON : {"correct": true, "explication_fr": "une phrase co
             const box = document.getElementById('rp-debrief-content');
             const header = `<div class="conj-verb-title">🏁 Bilan — ${rpEscapeHtml(st.cas.titre_fr || 'Étude de cas')}</div>`;
             const footer = `${usedSessionHtml()}
-                ${nextStepHtml({ kind: 'rp', again: { label: '📊 Nouvelle étude de cas', say: 'une nouvelle étude de cas', run: () => rpShowCaseHome() },
+                ${nextStepHtml({ kind: 'rp', again: { label: '📊 Nouvelle étude de cas', say: 'une nouvelle étude de cas', run: () => rpShowCaseHome(true) },
                     recos: [nextStepTutor('case')], back: { label: '← Jeu de rôle', run: () => rpShowCategoryPicker() } })}`;
             if (!st.turns.some(t => t.qui === 'CANDIDAT')) {
                 box.innerHTML = `<div class="conj-card">${header}<p>Tu n'as pas encore répondu : rien à analyser.</p>${footer}</div>`;
@@ -14542,8 +14669,11 @@ Réponds UNIQUEMENT en JSON : {"correct": true, "explication_fr": "une phrase co
             const mine = (state.settings && state.settings.jobMetier) || rpJobMetier;
             return [...new Set(MEET_THEMES.map(t => t.metier))].filter(metierVisible).sort((a, b) => (b === mine) - (a === mine));
         }
-        function meetShowHome() {
+        // neuf : « Une autre réunion » en fin de bilan (sinon, une réunion déjà préparée est reprise).
+        let meetNeuf = false;
+        function meetShowHome(neuf) {
             rpCurrentCategory = '__meet';
+            meetNeuf = !!neuf;
             rpMeetState = null;
             rpHideInterviewer();
             rpJobHideDebrief();
@@ -14653,24 +14783,27 @@ Réponds UNIQUEMENT en JSON : {"titre_fr":"titre court","roles":{"A":"Prénom ·
         }
 
         // ----- 🎤 Participer -----
-        async function meetGenerate(t) {
-            const c = meetCast(t.metier);
-            const obj = rpHelpParseJson(await GeminiService.generate(`Prépare une RÉUNION DE TRAVAIL réaliste en Flandre, pour un exercice de néerlandais oral (apprenant francophone, niveau ${liveLevel()}).
+        function meetLire(v) {
+            const m = {
+                titre_fr: aiText(v.titre_fr), contexte_fr: aiText(v.contexte_fr),
+                participants: aiList(v.participants).slice(0, 3).map(p => ({ nom: aiText(p.nom).split(/\s+/)[0], fonction_nl: aiText(p.fonction_nl), fonction_fr: aiText(p.fonction_fr), attitude_fr: aiText(p.attitude_fr) })).filter(p => p.nom),
+                faits: aiList(v.faits).filter(f => f.nl).map(f => ({ nl: aiText(f.nl), fr: aiText(f.fr) })),
+                attendu_fr: aiList(v.attendu_fr).map(aiText),
+                ouverture: aiList(v.ouverture).filter(o => o.nl).map(o => ({ nom: aiText(o.nom), nl: aiText(o.nl), fr: aiText(o.fr) })),
+                ecrire_a: aiText(v.ecrire_a)
+            };
+            return m.participants.length >= 2 && m.ouverture.length && m.faits.length >= 2 ? m : null;
+        }
+        function meetGenerate(t, neuf) {
+            const c = meetCast(t.metier), level = liveLevel();
+            return aiOnce('reunion', t.key + ':' + level, { neuf, lire: meetLire }, async deja => rpHelpParseJson(await GeminiService.generate(`Prépare une RÉUNION DE TRAVAIL réaliste en Flandre, pour un exercice de néerlandais oral (apprenant francophone, niveau ${level}).
 Domaine : ${meetDomain(t.metier)}. Entreprise : ${c.firme}.
-Sujet : ${t.sujet}.
+Sujet : ${t.sujet}.${aiAutreQue(deja.map(m => m.titre_fr))}
 L'apprenant y participe en tant que : ${c.toi}.
 Trois participants, joués par l'IA, choisis parmi ${c.gens} selon le sujet ; le premier préside.
 Invente 4 à 6 FAITS précis et cohérents que l'apprenant a sous les yeux et devra donner pendant la réunion (références d'article à 7 chiffres, quantités, stock, consommation par semaine, dates, fournisseur, qui est responsable de quoi). Seulement des noms inventés, jamais de vraie entreprise.
 L'ouverture : 2 ou 3 répliques courtes en néerlandais ; le président ouvre, quelqu'un pose le problème, la dernière demande à l'apprenant (jij) où on en est.
-Réponds UNIQUEMENT en JSON : {"titre_fr":"titre court","contexte_fr":"2 phrases : pourquoi cette réunion","participants":[{"nom":"prénom seul","fonction_nl":"fonction en néerlandais","fonction_fr":"fonction en français","attitude_fr":"son attitude en 3-4 mots"}],"faits":[{"nl":"fait en néerlandais","fr":"traduction"}],"attendu_fr":["ce qu'on attend de l'apprenant : 3 points courts"],"ouverture":[{"nom":"prénom","nl":"réplique"}],"ecrire_a":"prénoms de ceux qui recevront ${MEET_WRITE[t.ecrit].fr}"}`));
-            if (!obj || !Array.isArray(obj.participants) || !Array.isArray(obj.ouverture)) throw new Error('réunion incomplète');
-            obj.participants = obj.participants.slice(0, 3).map(p => ({ nom: String((p && p.nom) || '').trim().split(/\s+/)[0], fonction_nl: String((p && p.fonction_nl) || ''), fonction_fr: String((p && p.fonction_fr) || ''), attitude_fr: String((p && p.attitude_fr) || '') })).filter(p => p.nom);
-            obj.faits = Array.isArray(obj.faits) ? obj.faits.filter(f => f && f.nl) : [];
-            obj.attendu_fr = Array.isArray(obj.attendu_fr) ? obj.attendu_fr.filter(Boolean).map(String) : [];
-            obj.ouverture = obj.ouverture.filter(o => o && o.nl);
-            if (obj.participants.length < 2 || !obj.ouverture.length) throw new Error('réunion incomplète');
-            obj.ecrire_a = String(obj.ecrire_a || '');
-            return obj;
+Réponds UNIQUEMENT en JSON : {"titre_fr":"titre court","contexte_fr":"2 phrases : pourquoi cette réunion","participants":[{"nom":"prénom seul","fonction_nl":"fonction en néerlandais","fonction_fr":"fonction en français","attitude_fr":"son attitude en 3-4 mots"}],"faits":[{"nl":"fait en néerlandais","fr":"traduction"}],"attendu_fr":["ce qu'on attend de l'apprenant : 3 points courts"],"ouverture":[{"nom":"prénom","nl":"réplique","fr":"traduction"}],"ecrire_a":"prénoms de ceux qui recevront ${MEET_WRITE[t.ecrit].fr}"}`)));
         }
         function meetPrompt(t, s) {
             const c = meetCast(t.metier);
@@ -14695,7 +14828,7 @@ Après 8 à 12 échanges, ${s.participants[0].nom} résume les décisions (qui f
             btns.forEach(b => { b.disabled = true; });
             if (status) status.innerText = 'Je prépare la réunion : les participants et tes chiffres…';
             let s;
-            try { s = await meetGenerate(t); }
+            try { s = await meetGenerate(t, meetNeuf); }
             catch (e) {
                 btns.forEach(b => { b.disabled = false; });
                 if (status) status.innerText = 'Impossible de préparer la réunion (' + e.message + '). Réessaie.';
@@ -14705,8 +14838,9 @@ Après 8 à 12 échanges, ${s.participants[0].nom} résume les décisions (qui f
             rpDayState = null;
             rpJobLiveMetier = t.metier;
             const esc = rpEscapeHtml;
-            const welcome = s.ouverture.map(o => (rpMeetPerson(o.nom, s) ? rpMeetPerson(o.nom, s).nom : s.participants[0].nom) + ': ' + o.nl).join('\n');
-            rpBeginScenario({ id: 'meet_' + Date.now(), lang: 'nl', label: s.titre_fr || t.label.replace(/^\S+\s/, ''), welcome, prompt: meetPrompt(t, s), meeting: s });
+            const opening = s.ouverture.map(o => ({ line: (rpMeetPerson(o.nom, s) ? rpMeetPerson(o.nom, s).nom : s.participants[0].nom) + ': ' + o.nl, fr: o.fr }));
+            const welcome = opening.map(o => o.line).join('\n');
+            rpBeginScenario({ id: 'meet_' + Date.now(), lang: 'nl', label: s.titre_fr || t.label.replace(/^\S+\s/, ''), welcome, prompt: meetPrompt(t, s), meeting: s, frKnown: Object.fromEntries(opening.filter(o => o.fr).map(o => [o.line, o.fr])) });
             rpMeetState = { t, s };
             const banner = document.getElementById('rp-mode-banner');
             banner.style.display = '';
@@ -14753,7 +14887,7 @@ Après 8 à 12 échanges, ${s.participants[0].nom} résume les décisions (qui f
                 </div>
                 <div id="meet-write-result"></div>`;
             const footer = `${usedSessionHtml()}
-                ${nextStepHtml({ kind: 'rp', intro: W.label + " : tu peux d'abord l'écrire au-dessus.", again: { label: '🗓️ Une autre réunion', say: 'une autre réunion', run: () => meetShowHome() },
+                ${nextStepHtml({ kind: 'rp', intro: W.label + " : tu peux d'abord l'écrire au-dessus.", again: { label: '🗓️ Une autre réunion', say: 'une autre réunion', run: () => meetShowHome(true) },
                     recos: [nextStepTutor('rp')] })}`;
             if (!st.turns.some(x => x.qui === 'APPRENANT')) {
                 box.innerHTML = `<div class="conj-card">${header}<p>Tu n'as rien dit pendant la réunion : rien à analyser.</p>${footer}</div>`;
@@ -18986,23 +19120,29 @@ Réponds UNIQUEMENT en JSON :
             if (!r) return;
             routineDrill('motif', showProfil, { label: r.label, key: k, rule: r });
         }
+        // Une série de phrases gardée par aiOnce : seulement les phrases complètes, et assez nombreuses.
+        function phrasesLire(v, champs, min, max) {
+            const phrases = aiList(v.phrases).filter(x => champs.every(c => aiText(x[c]))).slice(0, max).map(x => Object.fromEntries(champs.map(c => [c, aiText(x[c])])));
+            return phrases.length >= min ? { phrases } : null;
+        }
         async function routineDrillMotif(r) {
             const rule = r.train && r.train.rule;
             if (!rule) return 'empty';
-            if (!GeminiService.isAvailable()) { await routineSay(r, "Pour préparer les phrases, il me faut la clé Gemini."); return 'empty'; }
-            const ex = (rule.ex || [])[0];
+            const ex = (rule.ex || [])[0], level = liveLevel();
             const wait = routineBubble('info', '<span class="report-meta">🤔</span>');
             let list = [];
             try {
-                const a = rpHelpParseJson(await GeminiService.generate(`Tu es le tuteur de ${studyLang().variante} d'un apprenant francophone de niveau ${liveLevel()}.
+                // Une faute vient de ses propres phrases (privé) ; un point de grammaire, du cours.
+                const a = await aiOnce('faute', (r.train.notion ? 'notion:' + r.train.notion : r.train.key || rule.label) + ':' + level,
+                    { neuf: r.encore, prive: !r.train.notion, lire: v => phrasesLire(v, ['fr', 'nl'], 4, 5) }, async deja => rpHelpParseJson(await GeminiService.generate(`Tu es le tuteur de ${studyLang().variante} d'un apprenant francophone de niveau ${level}.
 Il veut automatiser cette règle, sur laquelle il se trompe souvent : « ${rule.label} »${ex && ex.correct ? ` (exemple : il a dit « ${ex.faux || ''} », il fallait « ${ex.correct} »)` : ''}.
-Écris 5 phrases françaises courtes et naturelles (travail et vie quotidienne) dont la traduction en ${studyLang().nom} OBLIGE à appliquer cette règle, de la plus simple à la plus difficile, avec leur traduction naturelle.
-Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": ""}]}`));
-                list = (a && Array.isArray(a.phrases) ? a.phrases : []).filter(x => x && x.fr && x.nl).slice(0, 5);
+Écris 5 phrases françaises courtes et naturelles (travail et vie quotidienne) dont la traduction en ${studyLang().nom} OBLIGE à appliquer cette règle, de la plus simple à la plus difficile, avec leur traduction naturelle.${aiAutreQue(deja.flatMap(x => x.phrases.map(p => p.fr)))}
+Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": ""}]}`)));
+                list = a.phrases;
             } catch (e) { list = []; }
             if (wait) wait.remove();
             if (!routineActive(r)) return false;
-            if (!list.length) { await routineSay(r, "Je n'ai pas réussi à préparer les phrases, réessaie dans un instant."); return 'empty'; }
+            if (!list.length) { await routineSay(r, GeminiService.isAvailable() ? "Je n'ai pas réussi à préparer les phrases, réessaie dans un instant." : "Pour préparer les phrases, il me faut la clé Gemini."); return 'empty'; }
             let ok = 0, asked = 0;
             for (let i = 0; i < list.length && routineActive(r); i++) {
                 const x = list[i];
@@ -19474,7 +19614,7 @@ Réponds UNIQUEMENT en JSON : {"reponse_fr": "", "exemple_nl": ""}`;
             document.getElementById('listen-content').innerHTML = `
                 <h2 style="margin-bottom:4px;">👂 Écouter</h2>
                 <p class="section-subtitle" style="margin-top:0;">Habituer ton oreille : des conversations à écouter, puis des écoutes avec questions.</p>
-                ${GeminiService.isAvailable() ? '' : '<div class="prof-warn">Il faut une clé Gemini : Profil 👤 → 🤖 Intelligence IA.</div>'}
+                ${GeminiService.isAvailable() ? '' : '<div class="prof-warn">Sans clé Gemini (Profil 👤 → 🤖 Intelligence IA), seules les écoutes déjà écrites s\'ouvrent.</div>'}
                 ${!nl && langFull() ? `<div class="section-title" style="margin-top:6px;">🎧 Des conversations à écouter</div>
                 <button class="btn btn-green" onclick="listenConvRandom()">🎲 Une conversation au hasard</button>
                 <div class="hub-grid" style="margin-top:12px;">
@@ -19498,7 +19638,7 @@ Réponds UNIQUEMENT en JSON : {"reponse_fr": "", "exemple_nl": ""}`;
                 </div>
                 <div class="section-title">🧠 Écouter et répondre</div>
                 <p class="section-subtitle" style="margin-top:0;">Écoute, réponds à 3 questions, résume. Niveau ${listenLevel()}${total ? ` · ${total} écoute${total > 1 ? 's' : ''} faite${total > 1 ? 's' : ''}` : ''}.</p>` : ''}
-                <button class="btn btn-green" onclick="listenStart()" ${GeminiService.isAvailable() ? '' : 'disabled'}>🎲 Une écoute au hasard</button>
+                <button class="btn btn-green" onclick="listenStart()">🎲 Une écoute au hasard</button>
                 <div class="hub-grid" style="margin-top:12px;">${Object.entries(LISTEN_TYPES).map(([k, t]) => `
                     <div class="hub-card" onclick="listenStart('${k}')"><span class="hub-card-icon">${t.icon}</span><div class="hub-card-title">${t.label}</div>${st[k] && st[k].n ? `<div class="hub-card-desc">${st[k].n} faite${st[k].n > 1 ? 's' : ''} · ${Math.round((st[k].ok || 0) / Math.max(1, st[k].q || 0) * 100)} % compris</div>` : ''}</div>`).join('')}</div>`;
         }
@@ -19578,22 +19718,37 @@ Réponds UNIQUEMENT en JSON : {"titre_fr": "", "contexte_fr": "ce que l'apprenan
 ("fausses" : 3 réponses fausses mais crédibles en néerlandais, de même longueur et de même forme que la bonne, avec des éléments entendus dans le texte ; "resumes_faux" : 2 résumés faux de même longueur que le bon, chacun faux sur un point important ; "lignes" : une ligne par prise de parole, "qui" = A ou B ; "mots" : 5 mots ou tournures utiles du texte, avec de/het pour les noms)`;
         }
 
-        async function listenStart(type) {
-            if (!GeminiService.isAvailable()) return;
+        // Une écoute complète : un texte, trois questions avec leur réponse, un résumé modèle.
+        function listenLire(v) {
+            const d = {
+                titre_fr: aiText(v.titre_fr), contexte_fr: aiText(v.contexte_fr),
+                lignes: aiList(v.lignes).filter(x => x.nl).map(x => ({ qui: x.qui === 'B' ? 'B' : 'A', nl: aiText(x.nl) })),
+                questions: aiList(v.questions).filter(q => q.nl && q.reponse).slice(0, 3).map(q => ({ nl: aiText(q.nl), fr: aiText(q.fr), reponse: aiText(q.reponse), reponse_fr: aiText(q.reponse_fr), fausses: aiList(q.fausses).map(aiText) })),
+                resume_modele: aiText(v.resume_modele), resumes_faux: aiList(v.resumes_faux).map(aiText),
+                mots: aiList(v.mots).filter(m => m.nl).map(m => ({ nl: aiText(m.nl), fr: aiText(m.fr) }))
+            };
+            return d.lignes.length && d.questions.length === 3 && d.resume_modele ? d : null;
+        }
+        // neuf : « une autre du même type ». Au hasard, si Gemini ne répond pas : une écoute déjà écrite.
+        async function listenStart(type, neuf) {
             listenStop();
-            const t = type && LISTEN_TYPES[type] ? type : Object.keys(LISTEN_TYPES)[Math.floor(Math.random() * Object.keys(LISTEN_TYPES).length)];
+            const types = type && LISTEN_TYPES[type] ? [type] : cardShuffle(Object.keys(LISTEN_TYPES));
+            let t = types[0];
             const level = listenLevel();
             const l = listen = { type: t, level, data: null, q: 0, answers: [], summary: '', plays: 0, slow: false, phase: 'loading' };
             const box = document.getElementById('listen-content');
             box.innerHTML = `<div class="listen-head">${LISTEN_TYPES[t].icon} ${LISTEN_TYPES[t].label} · ${level}</div><p class="report-meta">Préparation de l'écoute…</p>`;
-            let d = null;
-            try { d = rpHelpParseJson(await GeminiService.generate(listenGenPrompt(t, level))); } catch (e) { d = { error: e.message }; }
-            if (listen !== l) return;
-            if (!d || d.error || !Array.isArray(d.lignes) || !d.lignes.length || !Array.isArray(d.questions) || !d.questions.length) {
-                box.innerHTML = `<p class="prof-warn">L'écoute n'a pas pu être préparée (${rpEscapeHtml((d && d.error) || 'réponse illisible')}).</p><button class="btn btn-green" onclick="listenStart('${t}')">Réessayer</button><button class="btn btn-gray" onclick="showListen()">← Écouter</button>`;
+            let d = null, error = '';
+            for (const x of types) {
+                try { d = await aiOnce('ecoute', x + ':' + level, { neuf, garde: x !== t, lire: listenLire }, async deja => rpHelpParseJson(await GeminiService.generate(listenGenPrompt(x, level) + aiAutreQue(deja.map(v => v.titre_fr))))); }
+                catch (e) { error = e.message; }
+                if (listen !== l) return;
+                if (d) { l.type = t = x; break; }
+            }
+            if (!d) {
+                box.innerHTML = `<p class="prof-warn">L'écoute n'a pas pu être préparée (${rpEscapeHtml(error)}).</p><button class="btn btn-green" onclick="listenStart('${t}')">Réessayer</button><button class="btn btn-gray" onclick="showListen()">← Écouter</button>`;
                 return;
             }
-            d.questions = d.questions.slice(0, 3);
             l.data = d;
             l.phase = 'questions';
             listenRender();
@@ -19764,7 +19919,7 @@ Réponds UNIQUEMENT en JSON : {"questions": [{"verdict": "juste|partiel|faux", "
                 ${r && r.conseil_fr ? `<p>💡 ${rpEscapeHtml(r.conseil_fr)}</p>` : ''}
                 <details class="listen-res"><summary>📄 Le texte entendu</summary>${d.lignes.map(x => `<div class="listen-line"><b>${x.qui}</b> ${rpEscapeHtml(x.nl)} ${speakBtnHtml(x.nl)}</div>`).join('')}</details>
                 ${arr(d.mots).length ? `<details class="listen-res"><summary>📖 Mots utiles</summary>${arr(d.mots).map(m => `<div><b>${rpEscapeHtml(m.nl)}</b> ${speakBtnHtml(m.nl)} = ${rpEscapeHtml(m.fr || '')}</div>`).join('')}</details>` : ''}
-                ${nextStepHtml({ kind: 'listen', again: { label: LISTEN_TYPES[l.type].icon + ' Une autre du même type', say: 'une autre écoute du même type', run: () => listenStart(l.type) },
+                ${nextStepHtml({ kind: 'listen', again: { label: LISTEN_TYPES[l.type].icon + ' Une autre du même type', say: 'une autre écoute du même type', run: () => listenStart(l.type, true) },
                     back: { label: '👂 Autre écoute', run: () => showListen() } })}`;
             l.phase = 'done';
         }
@@ -20012,6 +20167,7 @@ Réponds UNIQUEMENT en JSON : {"questions": [{"verdict": "juste|partiel|faux", "
         }
         async function routineDrillLoop(r, first) {
             const d = ROUTINE_DRILLS[r.drill];
+            r.encore = !first; // « encore une série » : une autre que la précédente (aiOnce, neuf)
             routineFocus(true);
             if (first) await routineSay(r, routinePassive() && d.whyPassive ? d.whyPassive : (r.train && r.train.why) || d.why);
             if (!routineActive(r)) return;
@@ -21612,19 +21768,19 @@ Réponds UNIQUEMENT en JSON : {"sens_ok": true, "juste": true, "sa_version": "",
             routineDrill('ordre', showWordOrder, { label: L.icon + ' ' + L.titre, lesson: id });
         }
 
-        async function woGenerate(L, n) {
-            if (!GeminiService.isAvailable()) return [];
+        async function woGenerate(L, n, neuf) {
+            const level = liveLevel();
             try {
-                const a = rpHelpParseJson(await GeminiService.generate(`Tu prépares un exercice d'ordre des mots en néerlandais (Flandre) pour un apprenant francophone de niveau ${liveLevel()}, sur ce point : « ${L.titre} ». ${L.regle}
-Écris ${n} phrases courtes et naturelles (travail, logistique, bureau, entretien d'embauche, vie quotidienne), de la plus simple à la plus difficile, qui appliquent ce point.
+                const a = await aiOnce('ordre', L.id + ':' + level, { neuf, lire: v => phrasesLire(v, ['fr', 'nl', 'calque'], 5, n) }, async deja => rpHelpParseJson(await GeminiService.generate(`Tu prépares un exercice d'ordre des mots en néerlandais (Flandre) pour un apprenant francophone de niveau ${level}, sur ce point : « ${L.titre} ». ${L.regle}
+Écris ${n} phrases courtes et naturelles (travail, logistique, bureau, entretien d'embauche, vie quotidienne), de la plus simple à la plus difficile, qui appliquent ce point.${aiAutreQue(deja.flatMap(x => x.phrases.map(p => p.fr)))}
 Pour chacune :
 - "fr" : la phrase en français normal ;
 - "nl" : sa traduction néerlandaise naturelle et correcte ;
 - "calque" : la phrase française réécrite mot à mot DANS L'ORDRE NÉERLANDAIS (méthode du décodage), même si ce n'est pas du français correct.
 Dans "nl" et "calque", entoure par [[ ]] le verbe conjugué de la proposition principale quand sa place compte (2e position, inversion), et par {{ }} ce qui part à la fin (verbe de subordonnée, participe, infinitif, particule séparable, niet…). Mêmes marques aux mêmes endroits dans les deux.
 Exemple : {"fr": "Demain, je travaille à la maison.", "nl": "Morgen [[werk]] ik thuis.", "calque": "Demain [[travaille]] je à la maison."}
-Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`));
-                return (a && Array.isArray(a.phrases) ? a.phrases : []).filter(x => x && x.fr && x.nl && x.calque).slice(0, n);
+Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`)));
+                return a.phrases;
             } catch (e) { return []; }
         }
 
@@ -21638,7 +21794,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
                 if (!routineActive(r)) return false;
             }
             const wait = routineBubble('info', '<span class="report-meta">🤔 Je prépare tes phrases…</span>');
-            const gen = await woGenerate(L, 8);
+            const gen = await woGenerate(L, 8, r.encore);
             if (wait) wait.remove();
             if (!routineActive(r)) return false;
             const statics = L.ex.slice().sort(() => Math.random() - 0.5);
