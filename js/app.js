@@ -5147,8 +5147,9 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                 const nlForm = (t, p) => {
                     if (studyLangCode() === 'es') { const f = rows.find(x => x.pronomKey === p.key)[t]; return { form: f, sentence: conjEsPronoun(p.key, t) + ' ' + f }; }
                     const r = rows.find(x => x.pronomKey === (p.plural ? 'wij' : p.key));
-                    const pronoun = CONJ_PRONOUNS.find(x => x.key === p.key);
-                    return { form: r[t], sentence: (pronoun ? pronoun.label : p.key) + ' ' + r[t] };
+                    // Un seul pronom dit (Joas, 19 décembre 2026), jamais l'étiquette du tableau (« jij / u », « hij / zij / het »).
+                    const pronoun = studyLangCode() === 'en' ? ({ ik: 'I', jij: 'you', hij: 'he', wij: 'we', jullie: 'you', zij: 'they' }[p.key] || p.key) : p.key;
+                    return { form: r[t], sentence: pronoun + ' ' + r[t] };
                 };
                 // Temps relus à chaque passage : un temps ajouté pendant l'écoute est joué tout de suite (run.goTense).
                 const doneTenses = new Set();
