@@ -5047,28 +5047,30 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             const boxId = cont ? 'conj-listen-box' : 'conj-exercise-box';
             const setupCall = cont ? 'conjListenRender()' : 'conjAudioRenderSetup()';
             if (!('speechSynthesis' in window)) { alert('Ton navigateur ne sait pas lire à voix haute.'); return; }
-            const s = conjAudioSettings();
+            let s = conjAudioSettings(); // relu en cours de route : sens, temps et verbes se changent pendant l'écoute
             if (s.mode === 'check' && !window.SpeechRecognition) { alert("Ton navigateur ne supporte pas la reconnaissance vocale : choisis « Répète après moi », ou utilise Google Chrome."); return; }
             conjAudioStop();
             let verbs;
-            const tensesKey = s.tenses.slice().sort().join('+');
-            if (cont) {
+            const tensesKey = () => s.tenses.slice().sort().join('+');
+            const pickVerbs = n => {
                 // Joas, 17 décembre 2026 : « je ne fais souvent que les 30 premières minutes » → au hasard, les verbes
                 // pas entendus depuis 2 jours d'abord, les plus courants un peu plus souvent.
-                const top = conjByFrequency().sorted.slice(0, cont.range || 20);
-                verbs = listenOrder(top, v => 'c:' + v.infinitief + '|' + tensesKey, v => 1 / (1 + top.indexOf(v) / 15));
-            }
+                const top = conjByFrequency().sorted.slice(0, n), tk = tensesKey();
+                return listenOrder(top, v => 'c:' + v.infinitief + '|' + tk, v => 1 / (1 + top.indexOf(v) / 15));
+            };
+            if (cont) verbs = pickVerbs(cont.range || 20);
             else {
                 const pos = conjCurrentList.indexOf(first.infinitief);
                 const names = pos >= 0 ? conjCurrentList.slice(pos, pos + s.count) : [first.infinitief];
                 verbs = names.map(n => conjugationData.find(x => x.infinitief === n)).filter(Boolean);
             }
-            const run = { stop: false, paused: false, skip: false, wakeLock: null, ok: 0, ko: 0, viewId: 'conjugaison-view' };
+            const run = { stop: false, paused: false, skip: false, wakeLock: null, ok: 0, ko: 0, viewId: 'conjugaison-view', live: { kind: 'conj', range: !!cont } };
             conjAudioRun = run;
             audioTimerStart(run);
             const mode = run.sleep ? 'listen' : s.mode;
             try { if (navigator.wakeLock) run.wakeLock = await navigator.wakeLock.request('screen'); } catch (e) { /* pas grave */ }
 
+            audioPlayersClear();
             document.getElementById(boxId).innerHTML = `
                 <div class="conj-card conj-audio">
                     <div class="conj-audio-title">🎧 ${cont ? 'Écoute en continu' : 'Écouter et répéter'} <span id="audio-timer" class="audio-timer"></span></div>
@@ -5083,15 +5085,23 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                         <button type="button" class="btn btn-red" onclick="conjAudioMark(false)">❌ À revoir</button>
                     </div>
                     <div id="wa-mark-fb" class="report-meta"></div>
+                    <div id="audio-live" class="audio-live">${audioLiveHtml(run)}</div>
                 </div>`;
             run.known = new Set();
 
             let cycle = 0;
             do {
             if (cycle++ > 0) verbs = verbs.slice().sort(() => Math.random() - 0.5); // les tours suivants dans le désordre
-            for (const v of verbs) {
-                if (run.stop) break;
-                if (cont) listenSeenMark('c:' + v.infinitief + '|' + tensesKey);
+            for (let vi = 0; (vi < verbs.length || run.relist) && !run.stop; vi++) {
+                if (run.relist) { // « les 50 plus courants » touché pendant l'écoute : nouvelle liste tout de suite
+                    run.relist = run.redo = false;
+                    s = conjAudioSettings();
+                    verbs = pickVerbs(s.range);
+                    vi = 0;
+                    await audioLiveBreath();
+                }
+                const v = verbs[vi];
+                if (cont) listenSeenMark('c:' + v.infinitief + '|' + tensesKey());
                 let fr = null;
                 try { fr = await conjFetchFrenchForms(v, true); } catch (e) { fr = null; }
                 if (run.stop) break;
@@ -5101,14 +5111,30 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                     const pronoun = CONJ_PRONOUNS.find(x => x.key === p.key);
                     return { form: r[t], sentence: (pronoun ? pronoun.label : p.key) + ' ' + r[t] };
                 };
-                for (const t of s.tenses) {
-                    if (run.stop) break;
+                // Temps relus à chaque passage : un temps ajouté pendant l'écoute est joué tout de suite (run.goTense).
+                const doneTenses = new Set();
+                while (!run.stop && !run.relist) {
+                    s = conjAudioSettings();
+                    const t = run.goTense && s.tenses.includes(run.goTense) ? run.goTense : s.tenses.find(x => !doneTenses.has(x));
+                    if (!t) break;
+                    if (run.nextTense) await audioLiveBreath();
+                    run.goTense = null;
+                    run.nextTense = run.redo = false;
+                    run.curTense = t;
+                    doneTenses.add(t);
                     conjAudioShow(`<div class="conj-audio-verb">${rpEscapeHtml(v.infinitief)} <span>— ${rpEscapeHtml(v.fr)}</span></div><div class="conj-audio-tense">${CONJ_TENSE_NAMES[t]}</div>`);
                     run.skip = false;
                     await conjAudioSay(v.infinitief, 'nl', s.rate);
                     if (s.order !== 'nlonly') await conjAudioSay(v.fr + '. ' + CONJ_TENSE_NAMES[t] + '.', 'fr', s.rate);
-                    for (const p of CONJ_AUDIO_PERSONS) {
-                        if (run.stop) break;
+                    for (let pi = 0; pi < CONJ_AUDIO_PERSONS.length || run.redo; pi++) {
+                        if (run.stop || run.relist || run.nextTense) break;
+                        if (run.redo) { // sens changé : la forme en cours est relue dans le nouveau sens
+                            run.redo = false;
+                            if (pi > 0) pi--;
+                            await audioLiveBreath();
+                        }
+                        s = conjAudioSettings();
+                        const p = CONJ_AUDIO_PERSONS[pi];
                         run.skip = false;
                         const { form, sentence } = nlForm(t, p);
                         const formKey = v.infinitief + '|' + t + '|' + p.key;
@@ -5174,7 +5200,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                         <div class="conj-card conj-audio">
                             <div class="conj-audio-title">${run.sleep ? '😴 Bonne nuit !' : '🎧 Terminé !'}${stats}</div>
                             ${nextStepHtml({ kind: 'conj', silent: !!run.sleep,
-                                again: { label: '🔁 Recommencer', say: 'on recommence', run: () => conjAudioStart(cont ? { range: cont.range || 20 } : undefined) },
+                                again: { label: '🔁 Recommencer', say: 'on recommence', run: () => conjAudioStart(cont ? { range: conjAudioSettings().range } : undefined) },
                                 recos: [{ id: 'conjtrain', label: "✍️ M'entraîner sur ces verbes", say: "t'entraîner sur ces verbes", keys: /entrain|exerc/, run: () => startConjTrainingSession() }],
                                 back: { label: '⚙️ Réglages', run: () => cont ? conjListenRender() : conjAudioRenderSetup() } })}
                         </div>`;
@@ -5200,6 +5226,63 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             if (!conjAudioRun) return;
             conjAudioRun.skip = true;
             conjAudioRun.paused = false;
+            document.querySelectorAll('[data-audio-pause]').forEach(btn => { btn.innerText = '⏸ Pause'; });
+            window.speechSynthesis.cancel();
+        }
+
+        // ===== Changer le sens et la difficulté PENDANT l'écoute (19 décembre 2026, demande de Joas) =====
+        // Sous le lecteur (mots, blocs, phrases, de / het, nombres, conjugaison) : le sens, et la difficulté
+        // (niveau ; pour la conjugaison, les temps et le nombre de verbes). Le minuteur continue. Sens : l'élément
+        // en cours est relu tout de suite dans le nouveau sens (run.redo). Niveau ou nombre de verbes : nouvelle
+        // liste (run.relist). Temps ajouté : le verbe en cours y passe aussitôt (run.goTense / nextTense). En pause,
+        // on reste en pause ; pendant une question surprise, rien n'est coupé, ça vaut pour la suite. Mêmes
+        // réglages que l'écran d'avant, donc gardés pour la prochaine fois.
+        // Petit blanc entre la voix coupée et la suivante (Chrome Android avale un speak trop proche du cancel).
+        // Un lecteur quitté sans l'arrêter (changement d'écran) reste dans la page avec les mêmes identifiants
+        // (minuteur, message, réglages) : on l'enlève avant d'en ouvrir un autre, sinon c'est lui qu'on met à jour.
+        function audioPlayersClear() { document.querySelectorAll('.conj-audio-now').forEach(el => { const c = el.closest('.conj-card'); if (c) c.remove(); }); }
+        const audioLiveBreath = () => new Promise(r => setTimeout(r, 150));
+        function audioLiveHtml(run) {
+            const L = run && run.live;
+            if (!L) return '';
+            const chip = (active, key, value, label) => `<button type="button" class="conj-filter-chip${active ? ' active' : ''}" aria-pressed="${active}" onclick="audioLiveSet('${key}', ${typeof value === 'number' ? value : `'${value}'`})">${label}</button>`;
+            const row = chips => `<div class="conj-audio-chips">${chips.join('')}</div>`;
+            const s = L.kind === 'conj' ? conjAudioSettings() : wordAudioSettings();
+            const lang = studyLangCode().toUpperCase(), fr = L.fr || 'FR';
+            let html = row([chip(s.order === 'fr', 'order', 'fr', `${fr} → ${lang}`), chip(s.order === 'nl', 'order', 'nl', `${lang} → ${fr}`), chip(s.order === 'nlonly', 'order', 'nlonly', `${lang} seul`)]);
+            if (L.kind === 'conj') {
+                html += row(CONJ_TENSES.map(t => chip(s.tenses.includes(t), 'tense', t, CONJ_TENSE_NAMES[t])));
+                if (L.range) html += row([20, 50, 100].map(n => chip(s.range === n, 'range', n, n + ' verbes')));
+            } else if (L.leveled) html += row(LISTEN_LEVELS.map(([k, l]) => chip(wordListenLevel() === k, 'level', k, l)));
+            return html;
+        }
+        function audioLiveSet(key, value) {
+            const run = conjAudioRun;
+            if (!run || !run.live) return;
+            const conj = run.live.kind === 'conj';
+            const level = wordListenLevel(); // avant de lire les réglages : chaque lecture recrée l'objet
+            const s = conj ? conjAudioSettings() : wordAudioSettings();
+            const now = key === 'level' ? level : s[key];
+            let cut = true;
+            if (key === 'tense') {
+                const i = s.tenses.indexOf(value);
+                if (i >= 0 && s.tenses.length === 1) return; // au moins un temps
+                if (i >= 0) { s.tenses.splice(i, 1); cut = run.curTense === value; }
+                else { s.tenses = CONJ_TENSES.filter(t => t === value || s.tenses.includes(t)); run.goTense = value; }
+                if (cut) run.nextTense = true;
+            } else {
+                if (now === value) return;
+                s[key] = value;
+                if (key === 'order') { if (run.quiz) run.quiz.pool = []; if (!run.asking) run.redo = true; }
+                else run.relist = true;
+            }
+            save();
+            const el = document.getElementById('audio-live');
+            if (el) el.innerHTML = audioLiveHtml(run);
+            const fb = document.getElementById('wa-mark-fb');
+            if (fb) fb.innerHTML = '';
+            if (!cut || run.asking) return;
+            run.skip = true;
             window.speechSynthesis.cancel();
         }
 
@@ -5398,7 +5481,9 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             Q.asked.add(pick.key);
             Q.n = 0;
             Q.next = 5 + Math.floor(Math.random() * 3);
-            const res = await listenQuizAsk(run, pick, elId, rate);
+            run.asking = true;
+            let res = null;
+            try { res = await listenQuizAsk(run, pick, elId, rate); } finally { run.asking = false; }
             if (!res) return;
             if (res === 'ko' && pick.onWrong) pick.onWrong();
             if (res === 'ok' && pick.onRight) pick.onRight();
@@ -5412,16 +5497,18 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
         async function wordAudioStart() {
             if (!('speechSynthesis' in window)) { alert('Ton navigateur ne sait pas lire à voix haute.'); return; }
             const ctx = wordAudioCtx;
-            const items = wordAudioItems();
+            let items = wordAudioItems();
             if (!items.length) { alert(ctx.empty || 'Aucun mot dans la liste affichée.'); return; }
-            const s = wordAudioSettings();
+            let s = wordAudioSettings(); // relu à chaque élément : le sens se change pendant l'écoute
             conjAudioStop();
-            const run = { stop: false, paused: false, skip: false, wakeLock: null, viewId: wordAudioCtx.viewId };
+            const run = { stop: false, paused: false, skip: false, wakeLock: null, viewId: wordAudioCtx.viewId, heard: 0,
+                live: { kind: 'words', leveled: !!ctx.leveled, fr: ctx.liveFr } };
             conjAudioRun = run;
             audioTimerStart(run);
             const mode = run.sleep ? 'listen' : s.mode;
             try { if (navigator.wakeLock) run.wakeLock = await navigator.wakeLock.request('screen'); } catch (e) { /* pas grave */ }
             const box = document.getElementById(wordAudioCtx.boxId);
+            audioPlayersClear();
             box.innerHTML = `
                 <div class="conj-card conj-audio">
                     <div class="conj-audio-title"><span id="audio-timer" class="audio-timer"></span></div>
@@ -5436,6 +5523,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                         <button type="button" class="btn btn-red" onclick="wordAudioMark(false)">❌ À revoir</button>
                     </div>
                     <div id="wa-mark-fb" class="report-meta"></div>`}
+                    <div id="audio-live" class="audio-live">${audioLiveHtml(run)}</div>
                 </div>`;
             run.known = new Set();
             let list = items, cycle = 0;
@@ -5478,7 +5566,21 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             };
             do {
             if (cycle++ > 0) list = ctx.regen ? wordAudioItems() : items.slice().sort(() => Math.random() - 0.5); // tours suivants dans le désordre
-            for (let idx = 0; idx < list.length && !run.stop; idx++) {
+            for (let idx = 0; (idx < list.length || run.relist || run.redo) && !run.stop; idx++) {
+                let again = false;
+                if (run.relist) { // niveau changé pendant l'écoute : nouvelle liste tout de suite
+                    run.relist = run.redo = false;
+                    const fresh = wordAudioItems();
+                    if (fresh.length) items = list = fresh;
+                    idx = 0;
+                    const fb = document.getElementById('wa-mark-fb');
+                    if (fb && listenLevelShort) fb.textContent = 'Trop peu de choix à ce niveau dans cette liste : je garde tous les niveaux.';
+                    await audioLiveBreath();
+                } else if (run.redo) { // sens changé : l'élément en cours est relu dans le nouveau sens
+                    run.redo = false;
+                    if (idx > 0) { idx--; again = true; }
+                    await audioLiveBreath();
+                }
                 const i = list[idx];
                 if (run.known.has(i.id)) continue; // marqué « je le connais » pendant cette écoute
                 if (ctx.prepare) {
@@ -5488,9 +5590,13 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                     if (idx === 0 && el) el.innerHTML = '<p class="conj-audio-hint">✍️ Je prépare des phrases en néerlandais parlé…</p>';
                     await Promise.race([prepWait.get(i), new Promise(res => setTimeout(res, 15000))]);
                     if (run.stop) break;
+                    if (run.relist) continue;
                 }
+                s = wordAudioSettings();
+                run.redo = false;
                 run.curItem = i;
                 run.skip = false;
+                if (!again) run.heard++;
                 if (i.lkey !== '') listenSeenMark(i.lkey || 'w:' + i.id);
                 // Une traduction comme « le fait de / l'acte de » se lit mieux sans les barres obliques.
                 const frSpoken = i.frSay !== undefined ? i.frSay : String(i.fr).replace(/\s*\/\s*/g, ', ');
@@ -5523,7 +5629,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                 if (conjAudioRun === run) conjAudioRun = null;
                 box.innerHTML = `
                     <div class="conj-card conj-audio">
-                        <div class="conj-audio-title">${run.sleep ? '😴 Bonne nuit !' : run.deadline ? '🎧 Minuteur terminé.' : `🎧 Terminé : ${items.length} ${ctx.noun || 'mot'}(s) écouté(s).`}</div>
+                        <div class="conj-audio-title">${run.sleep ? '😴 Bonne nuit !' : run.deadline ? '🎧 Minuteur terminé.' : `🎧 Terminé : ${run.heard} ${ctx.noun || 'mot'}(s) écouté(s).`}</div>
                         ${nextStepHtml({ kind: ctx.nsKind || 'words', silent: !!run.sleep,
                             again: { label: '🔁 Recommencer', say: 'on réécoute', run: () => wordAudioStart() },
                             recos: ctx.trainReco ? [ctx.trainReco] : ctx.boxId === 'vocab-listen-audio' && ['file', 'list'].includes((state.settings.vocabListenSrc || {}).kind) ? [{ id: 'wordtrain', label: "🎯 M'entraîner sur ces mots", say: "t'entraîner sur ces mots", keys: /entrain|exerc|interro/,
@@ -5951,6 +6057,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             try { if (navigator.wakeLock) run.wakeLock = await navigator.wakeLock.request('screen'); } catch (e) { /* pas grave */ }
             const box = document.getElementById(boxId);
             conjHfExit = onExit;
+            audioPlayersClear();
             box.innerHTML = `
                 <div class="conj-card conj-audio">
                     <div class="conj-audio-title">${listenOnly ? '👂 Écoute seule' : '🗣️ Mains libres'} · ${dir === 'fr2nl' ? '🇫🇷 → 🇳🇱' : '🇳🇱 → 🇫🇷'} <span id="audio-timer" class="audio-timer"></span></div>
@@ -7237,7 +7344,7 @@ Reste bref et concret, évite les corrections interminables. Ne remets jamais en
                     frFirst: "🇫🇷 Français d'abord (je cherche l'article)", empty: 'Tous les noms courants sont acquis côté de / het, bravo !',
                     trainReco: { id: 'dehet', label: "⚖️ M'entraîner : de ou het", say: "t'entraîner sur de ou het", keys: /entrain|exerc|article|de ou het/, run: () => { back(); startArticleRevision(); } } });
             } else if (kind === 'nombres') {
-                wordAudioCtx = Object.assign(base, { title: 'Écouter les nombres', gen: numListenItems, regen: true, noMark: true, leveled: true, noun: 'nombre', nsKind: 'drill:nombres',
+                wordAudioCtx = Object.assign(base, { title: 'Écouter les nombres', gen: numListenItems, regen: true, noMark: true, leveled: true, noun: 'nombre', liveFr: 'Nombre', nsKind: 'drill:nombres',
                     label: "des nombres du travail (numéros d'article, quantités, prix, GSM), toujours nouveaux",
                     frFirst: "👀 Le nombre d'abord (je le dis dans ma tête)",
                     trainReco: { id: 'nombres', label: "🔢 M'entraîner aux nombres", say: "t'entraîner aux nombres", keys: /entrain|exerc|nombre/, run: () => showNumbers() } });
@@ -7290,8 +7397,10 @@ Reste bref et concret, évite les corrections interminables. Ne remets jamais en
         function wordListenLevel() { const lv = wordAudioSettings().level; return LISTEN_LEVEL_CECR[lv] ? lv : listenLevelDefault(); }
         function listenWordInLevel(i, lvl) { return LISTEN_LEVEL_CECR[lvl].includes(i.niveauCECR || freqToNiveauCECR(i.freq)); }
         // Filtre par niveau, sauf s'il reste trop peu d'éléments (on garde alors tout).
+        let listenLevelShort = false; // vrai si le dernier filtre a dû garder tous les niveaux
         function listenByLevel(items, inLevel, min) {
             const lvl = wordListenLevel(), f = items.filter(x => inLevel(x, lvl));
+            listenLevelShort = f.length < (min || 12) && f.length < items.length;
             return f.length >= (min || 12) ? f : items;
         }
         // Sans minuteur (« Une fois la liste »), une écoute s'arrête à 100 éléments.
