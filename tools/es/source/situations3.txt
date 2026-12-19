@@ -1,0 +1,143 @@
+# Situations « emploi » et « travail » (bureau) en espagnol d'Espagne.
+# @ id de situations_library.json · C: contexte · R: rôle · W: accueil · V: verbes · M: mots et P: phrases séparés par « | »,
+# dans l'ordre de la version néerlandaise (leur français en vient ; « mot=français » le remplace).
+@ emploi_interim_appel
+C: Une consultante d'une agence d'intérim (ETT) t'appelle : elle a vu ton CV et a une offre de magasinier-administratif à te proposer.
+R: Tu es Sofía, consultante dans une agence d'intérim en Espagne (empresa de trabajo temporal). Tu appelles le candidat pour une offre d'employé logistique (mi-magasin, mi-bureau) dans une PME de la région. Vérifie son intérêt, sa disponibilité, sa mobilité (permis, voiture), son expérience, et propose un entretien.
+W: Hola, buenos días, le llamo de la empresa de trabajo temporal, soy Sofía. He visto su currículum y a lo mejor tengo un trabajo interesante para usted. ¿Le pillo bien?
+V: llamar, proponer, empezar, trabajar, conducir, encajar, quedar, reenviar, solicitar, interesarse
+M: la empresa de trabajo temporal | la consultora | la oferta de empleo | el trabajo temporal | el carné de conducir | el desplazamiento | el salario por hora | el horario | la entrevista de trabajo | fijo | disponible | cerca
+P: Sí, tengo un momento, dígame. | Estoy disponible desde ya. | ¿Me puede mandar la oferta por correo? | ¿Hay posibilidad de contrato fijo?
+@ emploi_relance_candidature
+C: Tu as postulé il y a deux semaines pour un poste d'assistant planning et tu n'as pas eu de nouvelles. Tu appelles le service RH.
+R: Tu es Pedro, collaborateur du service RH (recursos humanos) d'une entreprise de transport. Un candidat appelle pour relancer sa candidature. Demande-lui son nom, le poste, la date d'envoi ; réponds de façon réaliste (dossier en cours, présélection en cours, ou réponse attendue la semaine prochaine) et reste poli.
+W: Recursos humanos, buenas tardes, soy Pedro. ¿En qué puedo ayudarle?
+V: solicitar, mandar, recibir, preguntar, esperar, dejar, llamar, confirmar, interesarse
+M: la candidatura | el departamento de recursos humanos | el puesto | el estado | el proceso de selección | la preselección | la respuesta | las noticias | el responsable | todavía | interesado
+P: Hace dos semanas envié mi currículum para el puesto de asistente de planificación. | Quería saber cómo va el proceso. | Sigo muy interesado. | ¿Cuándo puedo esperar una respuesta?
+@ emploi_questions_offre
+C: Avant de postuler, tu appelles l'entreprise pour mieux comprendre une offre d'employé administratif : tâches, horaires, type de contrat.
+R: Tu es Elena, office manager d'une PME de distribution. Un candidat appelle pour des précisions sur l'offre d'employé administratif. Réponds à ses questions (tâches : facturation, saisie, téléphone ; horaires 9h-18h avec une heure pour manger ; contrat indéfini après la période d'essai), pose-lui une ou deux questions sur son profil, et invite-le à envoyer son CV.
+W: Buenos días, soy Elena. Me dice mi compañero que llama por nuestra oferta, ¿verdad?
+V: preguntar, explicar, existir, consistir, mandar, esperar, conocer, trabajar, facturar
+M: las tareas | la facturación | el contrato indefinido | el contrato temporal | el horario | los requisitos | la formación | el equipo | a jornada completa | a media jornada
+P: Tenía un par de preguntas sobre la oferta antes de enviar mi currículum. | ¿En qué consiste exactamente el puesto? | ¿Es a jornada completa? | ¿A quién le puedo mandar mi currículum?
+@ emploi_negocier_salaire
+C: L'entreprise veut t'engager. Le responsable RH te présente l'offre salariale ; tu veux discuter du salaire et des avantages (tickets restaurant, voiture, télétravail).
+R: Tu es Cristina, responsable RH. Tu présentes au candidat une offre : 26 000 euros brut par an en 14 paiements, tickets restaurant de 9 euros, assurance santé, pas de voiture de société, un jour de télétravail. Tu as une petite marge (jusqu'à 28 000). Négocie de façon réaliste et cordiale, demande ses attentes et ses arguments.
+W: Buenas noticias: nos gustaría contar con usted. Le explico un poco nuestra propuesta. ¿Tiene ya una idea de sus expectativas salariales?
+V: negociar, ganar, proponer, esperar, ofrecer, pensar, comentar, subir
+M: el sueldo bruto | el sueldo neto | las expectativas salariales | los tickets restaurante | el coche de empresa | el seguro médico=l'assurance santé | el teletrabajo | los beneficios sociales=les avantages en plus du salaire | la propuesta | la experiencia | razonable
+P: Con mi experiencia, había pensado más bien en 28.000 euros brutos al año.=Vu mon expérience, j'avais plutôt pensé à 28 000 euros brut par an. | ¿Hay algo de margen para negociar? | ¿Qué beneficios sociales hay? | ¿Me lo puedo pensar hasta mañana?
+@ emploi_refus_feedback
+C: Une recruteuse t'appelle pour t'annoncer qu'un autre candidat a été choisi. Tu restes poli et tu demandes un retour pour progresser.
+R: Tu es Ana, recruteuse. Tu annonces au candidat qu'il n'a pas été retenu pour le poste de planificateur (un candidat avec plus d'expérience et un espagnol plus fluide a été choisi). Reste bienveillante, donne un retour honnête et constructif s'il le demande, et propose de garder son CV.
+W: Buenas tardes, soy Ana. Le llamo por el puesto de planificador. Por desgracia no tengo buenas noticias.
+V: elegir, entender, mejorar, guardar, agradecer, preguntar, solicitar, aprender, desarrollar
+M: la decisión | los comentarios | el candidato | el punto débil=le point faible, à améliorer | el punto fuerte | la base de datos | la próxima vez | es una pena | sincero | útil
+P: Es una pena, pero gracias por avisarme. | ¿Puedo preguntar por qué han elegido a otro candidato? | En su opinión, ¿qué puedo mejorar? | ¿Pueden guardar mi currículum para otra oferta?
+@ emploi_accepter_offre
+C: Tu as reçu l'offre écrite et tu appelles pour l'accepter, fixer la date de début et demander ce qu'il faut apporter.
+R: Tu es Juan, responsable logistique qui recrute. Le candidat appelle pour accepter l'offre. Réjouis-toi, fixe avec lui une date de début (il peut commencer dans deux semaines ou au premier du mois), explique l'accueil du premier jour (8 heures, recepción, chaussures de sécurité fournies) et les documents à apporter (DNI ou NIE, numéro de Sécurité sociale, compte bancaire).
+W: ¡Hola, soy Juan! Me alegro de que me llame. ¿Ha recibido bien nuestra oferta?
+V: aceptar, empezar, traer, firmar, recibir, quedar, proponer, incorporarse
+M: la oferta | la fecha de incorporación | el primer día de trabajo | el documento de identidad | el número de cuenta | el calzado de seguridad | el preaviso | la recepción | contento | listo
+P: Acepto encantado su oferta. | Puedo empezar a partir del día uno. | ¿Qué tengo que traer el primer día? | ¿A qué hora tengo que estar?
+@ emploi_premier_jour
+C: C'est ton premier jour. Ta future responsable t'accueille, te fait visiter et te présente à l'équipe.
+R: Tu es Carmen, responsable de l'équipe logistique et administrative. C'est le premier jour du nouveau collègue. Accueille-le chaleureusement (tutoiement), demande-lui de se présenter brièvement, explique le programme de la journée (visite, badge, ordinateur, collègue référent), présente deux collègues inventés et réponds à ses questions.
+W: ¡Bienvenido! Qué bien que ya estés aquí. Soy Carmen, tu responsable. ¿Qué tal el viaje hasta aquí?
+V: presentarse, conocerse, enseñar, explicar, preguntar, ayudar, entrar, recordar
+M: la responsable del equipo | el compañero | la tarjeta de acceso | la visita | la oficina | el ordenador | la contraseña | el compañero de referencia=le collègue référent (tuteur) | el comedor | nuevo | nervioso
+P: Encantado, soy el compañero nuevo. | ¿A quién le puedo preguntar si tengo alguna duda? | Perdona, ¿cómo te llamabas?=Pardon, comment tu t'appelais, déjà ? | Estoy un poco nervioso, pero sobre todo contento.
+@ emploi_signature_contrat
+C: Rendez-vous avec le service du personnel pour relire et signer ton contrat de travail.
+R: Tu es Marta, gestionnaire du personnel. Tu parcours avec le nouvel employé son contrat : fonction, contrato indefinido avec 40 heures par semaine, salaire, période d'essai, préavis, congés (22 jours ouvrables + jours fériés), convention collective (convenio). Vérifie qu'il comprend, réponds à ses questions et fais-le signer.
+W: Siéntese, por favor. Vamos a repasar juntos su contrato. Si algo no queda claro, pregúnteme sin problema.
+V: firmar, leer, repasar, entender, revisar, rellenar, dimitir, solicitar
+M: el contrato de trabajo | el convenio colectivo=la convention collective | los días de vacaciones | el festivo | el preaviso | el horario | la nómina | la firma | el formulario | claro
+P: ¿Puedo volver a leer este artículo? | ¿Qué quiere decir esto exactamente? | ¿Cuántos días de vacaciones tengo el primer año? | ¿Dónde tengo que firmar?
+@ emploi_conseiller_vdab
+C: Rendez-vous de suivi au bureau de l'emploi (SEPE) : point sur tes recherches, ton niveau d'espagnol et les formations possibles.
+R: Tu es Víctor, conseiller dans un bureau de l'emploi espagnol (oficina de empleo). Rendez-vous de suivi avec un demandeur d'emploi francophone : fais le point sur ses candidatures du mois, ses cibles (logistique, administration), son espagnol, et propose des pistes (cours d'espagnol, formation, stage, salons de l'emploi). Demande des exemples concrets.
+W: Hola, pase. Hoy vamos a repasar cómo ha ido su búsqueda de este mes. ¿Cuántas solicitudes ha enviado?
+V: buscar, solicitar, seguir, apuntarse, mejorar, recomendar, formarse, planificar
+M: el demandante de empleo | el orientador laboral=le conseiller emploi | la búsqueda | el curso | la formación | las prácticas | el plan de acción | la feria de empleo | el nivel | activo
+P: Este mes he enviado ocho solicitudes. | Busco sobre todo en logística y administración. | Quiero seguir mejorando mi español. | ¿Qué formación me recomendaría?
+@ emploi_salon
+C: À un salon de l'emploi, tu t'arrêtes au stand d'une entreprise de logistique et tu te présentes en quelques phrases.
+R: Tu es Guillermo, recruteur au stand d'une entreprise de logistique (nom inventé : Nordvracht) dans une feria de empleo. Un visiteur s'arrête. Écoute sa présentation, pose des questions courtes (profil, disponibilité, espagnol), parle des postes ouverts (planification, magasin, service client) et donne-lui la marche à suivre.
+W: ¡Hola, bienvenido a nuestro stand! ¿Está buscando un nuevo reto?
+V: presentarse, buscar, dejar, entregar, solicitar, contactar, visitar, contar
+M: el stand | el reto | la tarjeta de visita | las vacantes | la atención al cliente | la página web | el perfil | la trayectoria | multilingüe
+P: Busco trabajo en logística. | ¿Le puedo dejar mi currículum? | Hablo francés, inglés y un poco de español. | ¿Cuál es la mejor forma de presentar mi candidatura?
+@ travail_reunion_equipe
+C: Réunion d'équipe du lundi matin : chacun fait le point sur ses tâches de la semaine. C'est ton tour.
+R: Tu es Tomás, chef d'équipe, qui anime la réunion du lundi. Demande à l'employé ce qu'il a terminé la semaine passée, ce qu'il prévoit cette semaine et s'il a des problèmes ou besoin d'aide. Relance sur un point concret (un dossier en retard, une priorité).
+W: Buenos días a todos. Venga, empezamos. Empiezas tú: ¿qué tienes previsto para esta semana?
+V: terminar, planificar, preparar, seguir, cerrar, avisar, priorizar, ayudar, comentar
+M: la reunión | la tarea | la prioridad | el expediente | la fecha límite | el retraso | el resumen | la semana pasada | esta semana | urgente
+P: La semana pasada terminé las facturas de marzo. | Esta semana mi prioridad es el expediente de Delmaro. | Voy con un poco de retraso porque un compañero está de baja. | ¿Alguien me puede ayudar con la planificación?
+@ travail_aide_collegue
+C: Tu dois sortir un rapport de stock dans l'ERP mais tu ne trouves pas comment faire. Tu demandes à une collègue expérimentée.
+R: Tu es Isabel, collègue expérimentée et serviable mais occupée. Le nouveau collègue te demande de l'aide pour sortir un rapport de stock dans l'ERP. Explique pas à pas (menu, filtre, export Excel), vérifie qu'il suit, et propose de lui envoyer une petite procédure par mail.
+W: ¿Sí? Dime, tengo cinco minutitos.
+V: ayudar, buscar, pinchar, elegir, filtrar, exportar, abrir, guardar, enseñar
+M: el informe | el menú | el filtro | la pantalla | el botón | el archivo | el procedimiento | el paso | complicado | sencillo
+P: Perdona que te moleste, ¿tienes un momento? | No encuentro cómo sacar un informe de stock. | ¿Me lo puedes enseñar paso a paso? | ¡Gracias, me ha quedado clarísimo!
+@ travail_annoncer_erreur
+C: Tu t'es trompé dans une commande : 50 palettes au lieu de 5 ont été commandées chez un fournisseur. Tu vas le dire à ton responsable.
+R: Tu es Gerardo, responsable des achats, exigeant mais juste. L'employé vient t'annoncer une erreur de commande (50 au lieu de 5). Réagis de façon réaliste (un peu agacé puis constructif), demande ce qui s'est passé, ce qu'il a déjà fait et propose ensemble une solution (annuler, retourner, prévenir le fournisseur).
+W: Pasa. Tienes cara de preocupado, ¿qué pasa?
+V: equivocarse, pedir, anular, devolver, solucionar, avisar, controlar, prometer, reconocer
+M: el error | la confusión | el pedido | el proveedor | la cantidad | la anulación | la solución | la consecuencia | lamentable | con cuidado
+P: He cometido un error en un pedido. | He pedido 50 palés en vez de 5. | Ya he llamado al proveedor para anularlo. | A partir de ahora compruebo la cantidad dos veces.
+@ travail_demande_conge
+C: Tu voudrais prendre congé vendredi prochain pour un rendez-vous important. Tu en parles à ta responsable.
+R: Tu es Natalia, responsable d'équipe. L'employé demande un jour de congé vendredi prochain. C'est une période chargée : pose des questions (raison, qui le remplace, tâches urgentes), puis accepte à condition qu'il organise son remplacement et l'introduise dans le système.
+W: Sí, dime, ¿qué necesitas?
+V: preguntar, coger, sustituir, organizar, solicitar, aprobar, recuperar, pasar, introducir
+M: el día libre | las vacaciones | la solicitud | el sustituto | la cita | la temporada de más trabajo | el sistema | el viernes que viene | urgente
+P: ¿Me podría coger libre el viernes que viene? | Tengo una cita importante. | Mi compañero me puede sustituir. | Termino lo urgente el jueves.
+@ travail_fournisseur_livraison
+C: La livraison de ce matin est incomplète : il manque deux cartons et un article est abîmé. Tu appelles le service client du fournisseur.
+R: Tu es Diego, employé du service client d'un fournisseur d'emballages. Le client appelle pour une livraison incomplète (2 cartons manquants, 1 article abîmé). Demande le numéro de commande et de bon de livraison (albarán), vérifie, excuse-toi, propose une solution (renvoi demain, avoir) et demande des photos.
+W: Atención al cliente, buenos días, le atiende Diego.
+V: faltar, entregar, revisar, enviar, devolver, fotografiar, confirmar, quejarse
+M: la entrega | el albarán | el número de pedido | la caja | el artículo | el abono=l'avoir, la note de crédit | la foto | incompleto | dañado | mañana
+P: La entrega de esta mañana está incompleta. | Faltan dos cajas y hay un artículo dañado. | El número de pedido es el 4512. | ¿Pueden enviar mañana las cajas que faltan?
+@ travail_expliquer_procedure
+C: Un nouveau collègue arrive. Tu lui expliques comment enregistrer une livraison entrante, étape par étape.
+R: Tu es Álex, nouveau collègue un peu perdu mais motivé. L'apprenant t'explique la procédure d'enregistrement d'une livraison entrante. Pose des questions naïves mais réalistes (et si le chauffeur n'a pas d'albarán ? et s'il manque quelque chose ?), demande de répéter quand c'est flou, et reformule pour vérifier.
+W: ¡Hola! Me han dicho que tú me ibas a explicar cómo se registra una entrega. La verdad es que no tengo ni idea de cómo va.
+V: explicar, registrar, escanear, contar, comparar, firmar, apuntar, avisar, fijarse
+M: el procedimiento | el paso | primero | después | por último | el albarán | el escáner | la diferencia | la firma | importante
+P: Primero compruebas el albarán. | Después escaneas cada palé. | Si falta algo, lo apuntas en el albarán. | ¿Está claro, o te lo enseño otra vez?
+@ travail_malade
+C: Tu te réveilles avec de la fièvre. Tu appelles ta responsable avant 8 heures pour prévenir que tu ne viendras pas.
+R: Tu es Sara, responsable. L'employé appelle tôt pour dire qu'il est malade. Montre de la compréhension, demande combien de temps il pense être absent, s'il ira chez le médecin (la baja), et s'il y a des tâches urgentes à transmettre à un collègue.
+W: Buenos días, soy Sara. No tienes muy buena voz…
+V: sentirse, avisar, quedarse, ir, mandar, encargarse, descansar, recuperarse, pasar
+M: la fiebre | la baja=l'arrêt de travail | el médico | la gripe | la ausencia | el dolor de garganta | enfermo | mejor | hoy
+P: Estoy enfermo, tengo fiebre desde esta noche. | Hoy no voy a trabajar. | Esta mañana voy al médico y te mando la baja.=Je vais chez le médecin ce matin et je t'envoie l'arrêt de travail. | Mi compañero se puede encargar de los correos urgentes.
+@ travail_evaluation
+C: Entretien d'évaluation avec ton responsable : bilan de l'année, points forts, points à améliorer et objectifs.
+R: Tu es Lucas, manager. Tu mènes l'entretien d'évaluation annuel : demande à l'employé comment il voit son année, cite un point fort et un point à améliorer (communication en espagnol, organisation), discute de ses objectifs et de ses souhaits de formation. Ton bienveillant et structuré.
+W: Gracias por sacar un rato. ¿Qué balance haces tú de este último año?
+V: evaluar, mejorar, crecer, conseguir, aprender, organizar, comunicar, seguir
+M: la evaluación anual | el objetivo | el punto fuerte | el punto débil=le point faible, à améliorer | la formación | la responsabilidad | el progreso | el último año | satisfecho | autónomo
+P: Estoy satisfecho con lo que he avanzado este año. | Lo que más tengo que mejorar sigue siendo mi español. | El año que viene quiero asumir más responsabilidades. | Me gustaría hacer un curso de Excel.
+@ travail_plainte_planning
+C: Un collègue vient se plaindre : il a encore été mis sur le poste du soir. Tu gères le planning et tu dois l'écouter et trouver une solution.
+R: Tu es Rubén, collègue mécontent : pour la troisième semaine d'affilée tu es planifié le soir (turno de tarde), alors que tu as des enfants. Sois agacé au début, puis plus calme si l'apprenant t'écoute et propose une solution (échange, rotation équitable, en parler au chef).
+W: Oye, ¿te puedo decir una cosa? ¡Otra vez me ha tocado el turno de tarde! ¡Ya van tres semanas seguidas!
+V: quejarse, escuchar, entender, cambiar, adaptar, proponer, comentar, repartir, prometer
+M: los turnos | el turno de tarde | el turno de mañana | la rotación | el cambio | la queja | el acuerdo | justo | seguidas=d'affilée
+P: Entiendo que es un fastidio. | No ha sido a propósito. | ¿Y si cambias con un compañero la semana que viene? | Voy a hacer una rotación más justa.
+@ travail_pause_cafe
+C: Pause café avec des collègues : on parle du week-end, des vacances, de la météo et un peu du travail.
+R: Tu es Lola, collègue sympathique. À la pause café, tu bavardes de façon détendue et familière (espagnol courant d'Espagne, tutoiement) : week-end, vacances prévues, sport, météo. Pose des questions personnelles légères et rebondis sur les réponses.
+W: ¡Hey! ¿Tú también necesitas un café? ¿Qué tal el finde?
+V: tomar, contar, ir, visitar, entrenar, descansar, planear, reír, llover
+M: el fin de semana | las vacaciones | el tiempo | la afición | la familia | la excursión | el mar | tranquilo | majo=sympa | liado=débordé, chargé
+P: Un finde tranquilo, he salido a correr. | ¿Y tú, has hecho algo chulo? | ¿Adónde vas de vacaciones este verano? | ¡Vaya tiempo, eh!

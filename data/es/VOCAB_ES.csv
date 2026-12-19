@@ -2061,6 +2061,24 @@ ES:verbe:pararse;s'arrêter;pararse;3.91;verbe;Courant;A1;elelex;;
 ES:verbe:romperse;se casser;romperse;4.09;verbe;Courant;A2;elelex;;
 ES:verbe:mejorarse;se remettre (guérir);mejorarse;4.10;verbe;Courant;A1;elelex;;
 ES:verbe:ceder;céder;ceder;3.94;verbe;Courant;A1;elelex;;
+ES:verbe:adaptar;adapter;adaptar;4.72;verbe;Courant;A2;elelex;;
+ES:verbe:configurar;configurer;configurar;3.47;verbe;Courant;B2;elelex;;
+ES:verbe:coordinar;coordonner;coordinar;3.84;verbe;Courant;C1;elelex;;
+ES:verbe:despachar;traiter (un dossier) / expédier;despachar;2.85;verbe;Spécialisé;B1;elelex;;
+ES:verbe:dimitir;démissionner;dimitir;3.46;verbe;Courant;B2;elelex;;
+ES:verbe:encajar;emboîter / convenir (à un poste);encajar;3.76;verbe;Courant;B2;elelex;;
+ES:verbe:filtrar;filtrer;filtrar;3.51;verbe;Courant;B1;estimation;;
+ES:verbe:formarse;se former;formarse;4.10;verbe;Courant;A1;elelex;;
+ES:verbe:fotografiar;photographier;fotografiar;3.85;verbe;Courant;B2;elelex;;
+ES:verbe:incorporarse;rejoindre (un poste) / se redresser;incorporarse;3.52;verbe;Courant;B1;elelex;;
+ES:verbe:interesarse;s'intéresser;interesarse;4.10;verbe;Courant;A1;elelex;;
+ES:verbe:pinchar;crever (un pneu) / piquer;pinchar;3.15;verbe;Spécialisé;B1;elelex;;
+ES:verbe:planear;prévoir / planifier;planear;3.70;verbe;Courant;B2;elelex;;
+ES:verbe:priorizar;donner la priorité;priorizar;3.25;verbe;Spécialisé;B2;elelex;;
+ES:verbe:recuperarse;se remettre / récupérer;recuperarse;4.09;verbe;Courant;A2;elelex;;
+ES:verbe:reenviar;renvoyer / transférer (un message);reenviar;2.55;verbe;Spécialisé;B2;estimation;;
+ES:verbe:registrar;enregistrer;registrar;4.23;verbe;Courant;A2;elelex;;
+ES:verbe:reponer;remplacer / réapprovisionner;reponer;3.31;verbe;Spécialisé;B1;estimation;;
 ES:adjectif:alto;grand (de taille) / haut;alto;5.29;adjectif;Essentiel;A1;elelex;Description physique;manuel
 ES:adjectif:bajo;petit (de taille) / bas;bajo;5.46;adjectif;Essentiel;A2;elelex;Description physique;manuel
 ES:adjectif:gordo;gros;gordo;4.39;adjectif;Courant;A1;elelex;Description physique;manuel

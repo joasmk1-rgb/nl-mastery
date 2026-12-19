@@ -1,6 +1,8 @@
 {
  "_doc": "Situations de la vie courante en Espagne, rédigées par Claude (décembre 2026). Construit par tools/es/build_situations_es.py : ne pas éditer à la main. Le champ « nl » contient la langue étudiée (espagnol).",
  "themes": {
+  "emploi": "💼 Recherche d'emploi",
+  "travail": "🏢 Au bureau",
   "quotidien": "🏠 Vie courante en Espagne"
  },
  "familles": {
@@ -3041,6 +3043,1643 @@
    "contexte": "Un soir, en terrasse, une amie te demande ce qui compte vraiment pour toi dans la vie.",
    "role": "Tu es Elena, une amie réfléchie. Vous parlez de ce qui compte vraiment : la famille, la liberté, le travail, l'argent, l'honnêteté. Demande pourquoi, demande des exemples vécus, donne ton avis, parfois différent, et cherche ce qui vous rapproche.",
    "welcome": "Oye, te hago una pregunta seria: ¿qué es lo más importante para ti en la vida?"
+  },
+  {
+   "id": "es_emploi_interim_appel",
+   "theme": "emploi",
+   "label": "Une agence d'intérim t'appelle",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "llamar",
+     "proponer",
+     "empezar",
+     "trabajar",
+     "conducir",
+     "encajar",
+     "quedar",
+     "reenviar",
+     "solicitar",
+     "interesarse"
+    ],
+    "mots": [
+     {
+      "nl": "la empresa de trabajo temporal",
+      "fr": "l'agence d'intérim"
+     },
+     {
+      "nl": "la consultora",
+      "fr": "le consultant (agence)"
+     },
+     {
+      "nl": "la oferta de empleo",
+      "fr": "l'offre d'emploi"
+     },
+     {
+      "nl": "el trabajo temporal",
+      "fr": "la mission d'intérim"
+     },
+     {
+      "nl": "el carné de conducir",
+      "fr": "le permis de conduire"
+     },
+     {
+      "nl": "el desplazamiento",
+      "fr": "le trajet, le déplacement"
+     },
+     {
+      "nl": "el salario por hora",
+      "fr": "le salaire horaire"
+     },
+     {
+      "nl": "el horario",
+      "fr": "les horaires"
+     },
+     {
+      "nl": "la entrevista de trabajo",
+      "fr": "l'entretien d'embauche"
+     },
+     {
+      "nl": "fijo",
+      "fr": "fixe (contrat)"
+     },
+     {
+      "nl": "disponible",
+      "fr": "disponible"
+     },
+     {
+      "nl": "cerca",
+      "fr": "proche"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Sí, tengo un momento, dígame.",
+      "fr": "Oui, j'ai un moment, je vous écoute."
+     },
+     {
+      "nl": "Estoy disponible desde ya.",
+      "fr": "Je suis disponible immédiatement."
+     },
+     {
+      "nl": "¿Me puede mandar la oferta por correo?",
+      "fr": "Pouvez-vous m'envoyer l'offre par mail ?"
+     },
+     {
+      "nl": "¿Hay posibilidad de contrato fijo?",
+      "fr": "Y a-t-il une chance de contrat fixe ?"
+     }
+    ]
+   },
+   "contexte": "Une consultante d'une agence d'intérim (ETT) t'appelle : elle a vu ton CV et a une offre de magasinier-administratif à te proposer.",
+   "role": "Tu es Sofía, consultante dans une agence d'intérim en Espagne (empresa de trabajo temporal). Tu appelles le candidat pour une offre d'employé logistique (mi-magasin, mi-bureau) dans une PME de la région. Vérifie son intérêt, sa disponibilité, sa mobilité (permis, voiture), son expérience, et propose un entretien.",
+   "welcome": "Hola, buenos días, le llamo de la empresa de trabajo temporal, soy Sofía. He visto su currículum y a lo mejor tengo un trabajo interesante para usted. ¿Le pillo bien?"
+  },
+  {
+   "id": "es_emploi_relance_candidature",
+   "theme": "emploi",
+   "label": "Relancer une candidature",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "solicitar",
+     "mandar",
+     "recibir",
+     "preguntar",
+     "esperar",
+     "dejar",
+     "llamar",
+     "confirmar",
+     "interesarse"
+    ],
+    "mots": [
+     {
+      "nl": "la candidatura",
+      "fr": "la candidature"
+     },
+     {
+      "nl": "el departamento de recursos humanos",
+      "fr": "le service du personnel (RH)"
+     },
+     {
+      "nl": "el puesto",
+      "fr": "le poste"
+     },
+     {
+      "nl": "el estado",
+      "fr": "l'état d'avancement"
+     },
+     {
+      "nl": "el proceso de selección",
+      "fr": "la procédure de sélection"
+     },
+     {
+      "nl": "la preselección",
+      "fr": "la présélection"
+     },
+     {
+      "nl": "la respuesta",
+      "fr": "la réponse"
+     },
+     {
+      "nl": "las noticias",
+      "fr": "les nouvelles"
+     },
+     {
+      "nl": "el responsable",
+      "fr": "le responsable"
+     },
+     {
+      "nl": "todavía",
+      "fr": "toujours (encore)"
+     },
+     {
+      "nl": "interesado",
+      "fr": "intéressé"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Hace dos semanas envié mi currículum para el puesto de asistente de planificación.",
+      "fr": "J'ai postulé il y a deux semaines pour le poste d'assistant planning."
+     },
+     {
+      "nl": "Quería saber cómo va el proceso.",
+      "fr": "Je voulais savoir où en est le dossier."
+     },
+     {
+      "nl": "Sigo muy interesado.",
+      "fr": "Je suis toujours très intéressé."
+     },
+     {
+      "nl": "¿Cuándo puedo esperar una respuesta?",
+      "fr": "Quand puis-je attendre une réponse ?"
+     }
+    ]
+   },
+   "contexte": "Tu as postulé il y a deux semaines pour un poste d'assistant planning et tu n'as pas eu de nouvelles. Tu appelles le service RH.",
+   "role": "Tu es Pedro, collaborateur du service RH (recursos humanos) d'une entreprise de transport. Un candidat appelle pour relancer sa candidature. Demande-lui son nom, le poste, la date d'envoi ; réponds de façon réaliste (dossier en cours, présélection en cours, ou réponse attendue la semaine prochaine) et reste poli.",
+   "welcome": "Recursos humanos, buenas tardes, soy Pedro. ¿En qué puedo ayudarle?"
+  },
+  {
+   "id": "es_emploi_questions_offre",
+   "theme": "emploi",
+   "label": "Poser des questions sur une offre",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "preguntar",
+     "explicar",
+     "existir",
+     "consistir",
+     "mandar",
+     "esperar",
+     "conocer",
+     "trabajar",
+     "facturar"
+    ],
+    "mots": [
+     {
+      "nl": "las tareas",
+      "fr": "les tâches"
+     },
+     {
+      "nl": "la facturación",
+      "fr": "la facturation"
+     },
+     {
+      "nl": "el contrato indefinido",
+      "fr": "le CDI"
+     },
+     {
+      "nl": "el contrato temporal",
+      "fr": "le CDD"
+     },
+     {
+      "nl": "el horario",
+      "fr": "les horaires"
+     },
+     {
+      "nl": "los requisitos",
+      "fr": "les exigences"
+     },
+     {
+      "nl": "la formación",
+      "fr": "la formation"
+     },
+     {
+      "nl": "el equipo",
+      "fr": "l'équipe"
+     },
+     {
+      "nl": "a jornada completa",
+      "fr": "à temps plein"
+     },
+     {
+      "nl": "a media jornada",
+      "fr": "à temps partiel"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Tenía un par de preguntas sobre la oferta antes de enviar mi currículum.",
+      "fr": "J'avais quelques questions sur l'offre avant de postuler."
+     },
+     {
+      "nl": "¿En qué consiste exactamente el puesto?",
+      "fr": "En quoi consiste exactement le poste ?"
+     },
+     {
+      "nl": "¿Es a jornada completa?",
+      "fr": "C'est un temps plein ?"
+     },
+     {
+      "nl": "¿A quién le puedo mandar mi currículum?",
+      "fr": "À qui puis-je envoyer mon CV ?"
+     }
+    ]
+   },
+   "contexte": "Avant de postuler, tu appelles l'entreprise pour mieux comprendre une offre d'employé administratif : tâches, horaires, type de contrat.",
+   "role": "Tu es Elena, office manager d'une PME de distribution. Un candidat appelle pour des précisions sur l'offre d'employé administratif. Réponds à ses questions (tâches : facturation, saisie, téléphone ; horaires 9h-18h avec une heure pour manger ; contrat indéfini après la période d'essai), pose-lui une ou deux questions sur son profil, et invite-le à envoyer son CV.",
+   "welcome": "Buenos días, soy Elena. Me dice mi compañero que llama por nuestra oferta, ¿verdad?"
+  },
+  {
+   "id": "es_emploi_negocier_salaire",
+   "theme": "emploi",
+   "label": "Négocier son salaire",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "negociar",
+     "ganar",
+     "proponer",
+     "esperar",
+     "ofrecer",
+     "pensar",
+     "comentar",
+     "subir"
+    ],
+    "mots": [
+     {
+      "nl": "el sueldo bruto",
+      "fr": "le salaire brut"
+     },
+     {
+      "nl": "el sueldo neto",
+      "fr": "le salaire net"
+     },
+     {
+      "nl": "las expectativas salariales",
+      "fr": "les prétentions salariales"
+     },
+     {
+      "nl": "los tickets restaurante",
+      "fr": "les chèques-repas"
+     },
+     {
+      "nl": "el coche de empresa",
+      "fr": "la voiture de société"
+     },
+     {
+      "nl": "el seguro médico",
+      "fr": "l'assurance santé"
+     },
+     {
+      "nl": "el teletrabajo",
+      "fr": "le télétravail"
+     },
+     {
+      "nl": "los beneficios sociales",
+      "fr": "les avantages en plus du salaire"
+     },
+     {
+      "nl": "la propuesta",
+      "fr": "la proposition"
+     },
+     {
+      "nl": "la experiencia",
+      "fr": "l'expérience"
+     },
+     {
+      "nl": "razonable",
+      "fr": "raisonnable"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Con mi experiencia, había pensado más bien en 28.000 euros brutos al año.",
+      "fr": "Vu mon expérience, j'avais plutôt pensé à 28 000 euros brut par an."
+     },
+     {
+      "nl": "¿Hay algo de margen para negociar?",
+      "fr": "Y a-t-il encore une marge de négociation ?"
+     },
+     {
+      "nl": "¿Qué beneficios sociales hay?",
+      "fr": "Quels avantages extralégaux y a-t-il ?"
+     },
+     {
+      "nl": "¿Me lo puedo pensar hasta mañana?",
+      "fr": "Puis-je y réfléchir jusqu'à demain ?"
+     }
+    ]
+   },
+   "contexte": "L'entreprise veut t'engager. Le responsable RH te présente l'offre salariale ; tu veux discuter du salaire et des avantages (tickets restaurant, voiture, télétravail).",
+   "role": "Tu es Cristina, responsable RH. Tu présentes au candidat une offre : 26 000 euros brut par an en 14 paiements, tickets restaurant de 9 euros, assurance santé, pas de voiture de société, un jour de télétravail. Tu as une petite marge (jusqu'à 28 000). Négocie de façon réaliste et cordiale, demande ses attentes et ses arguments.",
+   "welcome": "Buenas noticias: nos gustaría contar con usted. Le explico un poco nuestra propuesta. ¿Tiene ya una idea de sus expectativas salariales?"
+  },
+  {
+   "id": "es_emploi_refus_feedback",
+   "theme": "emploi",
+   "label": "Un refus : demander un retour",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "elegir",
+     "entender",
+     "mejorar",
+     "guardar",
+     "agradecer",
+     "preguntar",
+     "solicitar",
+     "aprender",
+     "desarrollar"
+    ],
+    "mots": [
+     {
+      "nl": "la decisión",
+      "fr": "la décision"
+     },
+     {
+      "nl": "los comentarios",
+      "fr": "le retour"
+     },
+     {
+      "nl": "el candidato",
+      "fr": "le candidat"
+     },
+     {
+      "nl": "el punto débil",
+      "fr": "le point faible, à améliorer"
+     },
+     {
+      "nl": "el punto fuerte",
+      "fr": "le point fort"
+     },
+     {
+      "nl": "la base de datos",
+      "fr": "la base de données"
+     },
+     {
+      "nl": "la próxima vez",
+      "fr": "la prochaine fois"
+     },
+     {
+      "nl": "es una pena",
+      "fr": "dommage"
+     },
+     {
+      "nl": "sincero",
+      "fr": "honnête"
+     },
+     {
+      "nl": "útil",
+      "fr": "utile"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Es una pena, pero gracias por avisarme.",
+      "fr": "C'est dommage, mais merci de m'avoir prévenu."
+     },
+     {
+      "nl": "¿Puedo preguntar por qué han elegido a otro candidato?",
+      "fr": "Puis-je demander pourquoi vous avez choisi un autre candidat ?"
+     },
+     {
+      "nl": "En su opinión, ¿qué puedo mejorar?",
+      "fr": "Selon vous, quels sont mes points à améliorer ?"
+     },
+     {
+      "nl": "¿Pueden guardar mi currículum para otra oferta?",
+      "fr": "Pouvez-vous garder mon CV pour une prochaine offre ?"
+     }
+    ]
+   },
+   "contexte": "Une recruteuse t'appelle pour t'annoncer qu'un autre candidat a été choisi. Tu restes poli et tu demandes un retour pour progresser.",
+   "role": "Tu es Ana, recruteuse. Tu annonces au candidat qu'il n'a pas été retenu pour le poste de planificateur (un candidat avec plus d'expérience et un espagnol plus fluide a été choisi). Reste bienveillante, donne un retour honnête et constructif s'il le demande, et propose de garder son CV.",
+   "welcome": "Buenas tardes, soy Ana. Le llamo por el puesto de planificador. Por desgracia no tengo buenas noticias."
+  },
+  {
+   "id": "es_emploi_accepter_offre",
+   "theme": "emploi",
+   "label": "Accepter une offre et fixer le début",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "aceptar",
+     "empezar",
+     "traer",
+     "firmar",
+     "recibir",
+     "quedar",
+     "proponer",
+     "incorporarse"
+    ],
+    "mots": [
+     {
+      "nl": "la oferta",
+      "fr": "l'offre"
+     },
+     {
+      "nl": "la fecha de incorporación",
+      "fr": "la date de début"
+     },
+     {
+      "nl": "el primer día de trabajo",
+      "fr": "le premier jour de travail"
+     },
+     {
+      "nl": "el documento de identidad",
+      "fr": "la carte d'identité"
+     },
+     {
+      "nl": "el número de cuenta",
+      "fr": "le numéro de compte"
+     },
+     {
+      "nl": "el calzado de seguridad",
+      "fr": "les chaussures de sécurité"
+     },
+     {
+      "nl": "el preaviso",
+      "fr": "le préavis"
+     },
+     {
+      "nl": "la recepción",
+      "fr": "l'accueil"
+     },
+     {
+      "nl": "contento",
+      "fr": "content"
+     },
+     {
+      "nl": "listo",
+      "fr": "prêt"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Acepto encantado su oferta.",
+      "fr": "J'accepte volontiers votre offre."
+     },
+     {
+      "nl": "Puedo empezar a partir del día uno.",
+      "fr": "Je peux commencer à partir du premier du mois."
+     },
+     {
+      "nl": "¿Qué tengo que traer el primer día?",
+      "fr": "Que dois-je apporter le premier jour ?"
+     },
+     {
+      "nl": "¿A qué hora tengo que estar?",
+      "fr": "À quelle heure suis-je attendu ?"
+     }
+    ]
+   },
+   "contexte": "Tu as reçu l'offre écrite et tu appelles pour l'accepter, fixer la date de début et demander ce qu'il faut apporter.",
+   "role": "Tu es Juan, responsable logistique qui recrute. Le candidat appelle pour accepter l'offre. Réjouis-toi, fixe avec lui une date de début (il peut commencer dans deux semaines ou au premier du mois), explique l'accueil du premier jour (8 heures, recepción, chaussures de sécurité fournies) et les documents à apporter (DNI ou NIE, numéro de Sécurité sociale, compte bancaire).",
+   "welcome": "¡Hola, soy Juan! Me alegro de que me llame. ¿Ha recibido bien nuestra oferta?"
+  },
+  {
+   "id": "es_emploi_premier_jour",
+   "theme": "emploi",
+   "label": "Premier jour : accueil et présentations",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "presentarse",
+     "conocerse",
+     "enseñar",
+     "explicar",
+     "preguntar",
+     "ayudar",
+     "entrar",
+     "recordar"
+    ],
+    "mots": [
+     {
+      "nl": "la responsable del equipo",
+      "fr": "le chef d'équipe"
+     },
+     {
+      "nl": "el compañero",
+      "fr": "le collègue"
+     },
+     {
+      "nl": "la tarjeta de acceso",
+      "fr": "le badge"
+     },
+     {
+      "nl": "la visita",
+      "fr": "la visite (des lieux)"
+     },
+     {
+      "nl": "la oficina",
+      "fr": "le bureau"
+     },
+     {
+      "nl": "el ordenador",
+      "fr": "l'ordinateur"
+     },
+     {
+      "nl": "la contraseña",
+      "fr": "le mot de passe"
+     },
+     {
+      "nl": "el compañero de referencia",
+      "fr": "le collègue référent (tuteur)"
+     },
+     {
+      "nl": "el comedor",
+      "fr": "le réfectoire"
+     },
+     {
+      "nl": "nuevo",
+      "fr": "nouveau"
+     },
+     {
+      "nl": "nervioso",
+      "fr": "nerveux"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Encantado, soy el compañero nuevo.",
+      "fr": "Enchanté, je suis le nouveau collègue."
+     },
+     {
+      "nl": "¿A quién le puedo preguntar si tengo alguna duda?",
+      "fr": "À qui puis-je m'adresser si j'ai une question ?"
+     },
+     {
+      "nl": "Perdona, ¿cómo te llamabas?",
+      "fr": "Pardon, comment tu t'appelais, déjà ?"
+     },
+     {
+      "nl": "Estoy un poco nervioso, pero sobre todo contento.",
+      "fr": "Je suis un peu nerveux, mais surtout content."
+     }
+    ]
+   },
+   "contexte": "C'est ton premier jour. Ta future responsable t'accueille, te fait visiter et te présente à l'équipe.",
+   "role": "Tu es Carmen, responsable de l'équipe logistique et administrative. C'est le premier jour du nouveau collègue. Accueille-le chaleureusement (tutoiement), demande-lui de se présenter brièvement, explique le programme de la journée (visite, badge, ordinateur, collègue référent), présente deux collègues inventés et réponds à ses questions.",
+   "welcome": "¡Bienvenido! Qué bien que ya estés aquí. Soy Carmen, tu responsable. ¿Qué tal el viaje hasta aquí?"
+  },
+  {
+   "id": "es_emploi_signature_contrat",
+   "theme": "emploi",
+   "label": "Signer le contrat avec les RH",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "firmar",
+     "leer",
+     "repasar",
+     "entender",
+     "revisar",
+     "rellenar",
+     "dimitir",
+     "solicitar"
+    ],
+    "mots": [
+     {
+      "nl": "el contrato de trabajo",
+      "fr": "le contrat de travail"
+     },
+     {
+      "nl": "el convenio colectivo",
+      "fr": "la convention collective"
+     },
+     {
+      "nl": "los días de vacaciones",
+      "fr": "les jours de congé"
+     },
+     {
+      "nl": "el festivo",
+      "fr": "le jour férié"
+     },
+     {
+      "nl": "el preaviso",
+      "fr": "le préavis"
+     },
+     {
+      "nl": "el horario",
+      "fr": "l'horaire"
+     },
+     {
+      "nl": "la nómina",
+      "fr": "la fiche de paie"
+     },
+     {
+      "nl": "la firma",
+      "fr": "la signature"
+     },
+     {
+      "nl": "el formulario",
+      "fr": "le formulaire"
+     },
+     {
+      "nl": "claro",
+      "fr": "clair"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "¿Puedo volver a leer este artículo?",
+      "fr": "Puis-je relire cet article ?"
+     },
+     {
+      "nl": "¿Qué quiere decir esto exactamente?",
+      "fr": "Qu'est-ce que ça veut dire exactement ?"
+     },
+     {
+      "nl": "¿Cuántos días de vacaciones tengo el primer año?",
+      "fr": "Combien de jours de congé ai-je la première année ?"
+     },
+     {
+      "nl": "¿Dónde tengo que firmar?",
+      "fr": "Où dois-je signer ?"
+     }
+    ]
+   },
+   "contexte": "Rendez-vous avec le service du personnel pour relire et signer ton contrat de travail.",
+   "role": "Tu es Marta, gestionnaire du personnel. Tu parcours avec le nouvel employé son contrat : fonction, contrato indefinido avec 40 heures par semaine, salaire, période d'essai, préavis, congés (22 jours ouvrables + jours fériés), convention collective (convenio). Vérifie qu'il comprend, réponds à ses questions et fais-le signer.",
+   "welcome": "Siéntese, por favor. Vamos a repasar juntos su contrato. Si algo no queda claro, pregúnteme sin problema."
+  },
+  {
+   "id": "es_emploi_conseiller_vdab",
+   "theme": "emploi",
+   "label": "Rendez-vous avec ton conseiller emploi",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "buscar",
+     "solicitar",
+     "seguir",
+     "apuntarse",
+     "mejorar",
+     "recomendar",
+     "formarse",
+     "planificar"
+    ],
+    "mots": [
+     {
+      "nl": "el demandante de empleo",
+      "fr": "le demandeur d'emploi"
+     },
+     {
+      "nl": "el orientador laboral",
+      "fr": "le conseiller emploi"
+     },
+     {
+      "nl": "la búsqueda",
+      "fr": "la recherche"
+     },
+     {
+      "nl": "el curso",
+      "fr": "le cours"
+     },
+     {
+      "nl": "la formación",
+      "fr": "la formation"
+     },
+     {
+      "nl": "las prácticas",
+      "fr": "le stage"
+     },
+     {
+      "nl": "el plan de acción",
+      "fr": "le plan d'action"
+     },
+     {
+      "nl": "la feria de empleo",
+      "fr": "le salon de l'emploi"
+     },
+     {
+      "nl": "el nivel",
+      "fr": "le niveau"
+     },
+     {
+      "nl": "activo",
+      "fr": "actif"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Este mes he enviado ocho solicitudes.",
+      "fr": "Ce mois-ci, j'ai envoyé huit candidatures."
+     },
+     {
+      "nl": "Busco sobre todo en logística y administración.",
+      "fr": "Je cherche surtout dans la logistique et l'administration."
+     },
+     {
+      "nl": "Quiero seguir mejorando mi español.",
+      "fr": "Je veux continuer à améliorer mon néerlandais."
+     },
+     {
+      "nl": "¿Qué formación me recomendaría?",
+      "fr": "Quelle formation me conseilleriez-vous ?"
+     }
+    ]
+   },
+   "contexte": "Rendez-vous de suivi au bureau de l'emploi (SEPE) : point sur tes recherches, ton niveau d'espagnol et les formations possibles.",
+   "role": "Tu es Víctor, conseiller dans un bureau de l'emploi espagnol (oficina de empleo). Rendez-vous de suivi avec un demandeur d'emploi francophone : fais le point sur ses candidatures du mois, ses cibles (logistique, administration), son espagnol, et propose des pistes (cours d'espagnol, formation, stage, salons de l'emploi). Demande des exemples concrets.",
+   "welcome": "Hola, pase. Hoy vamos a repasar cómo ha ido su búsqueda de este mes. ¿Cuántas solicitudes ha enviado?"
+  },
+  {
+   "id": "es_emploi_salon",
+   "theme": "emploi",
+   "label": "Au salon de l'emploi",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "presentarse",
+     "buscar",
+     "dejar",
+     "entregar",
+     "solicitar",
+     "contactar",
+     "visitar",
+     "contar"
+    ],
+    "mots": [
+     {
+      "nl": "el stand",
+      "fr": "le stand"
+     },
+     {
+      "nl": "el reto",
+      "fr": "le défi"
+     },
+     {
+      "nl": "la tarjeta de visita",
+      "fr": "la carte de visite"
+     },
+     {
+      "nl": "las vacantes",
+      "fr": "les postes ouverts"
+     },
+     {
+      "nl": "la atención al cliente",
+      "fr": "le service client"
+     },
+     {
+      "nl": "la página web",
+      "fr": "le site web"
+     },
+     {
+      "nl": "el perfil",
+      "fr": "le profil"
+     },
+     {
+      "nl": "la trayectoria",
+      "fr": "le parcours"
+     },
+     {
+      "nl": "multilingüe",
+      "fr": "multilingue"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Busco trabajo en logística.",
+      "fr": "Je cherche un emploi dans la logistique."
+     },
+     {
+      "nl": "¿Le puedo dejar mi currículum?",
+      "fr": "Puis-je vous donner mon CV ?"
+     },
+     {
+      "nl": "Hablo francés, inglés y un poco de español.",
+      "fr": "Je parle français, anglais et un peu néerlandais."
+     },
+     {
+      "nl": "¿Cuál es la mejor forma de presentar mi candidatura?",
+      "fr": "Quelle est la meilleure façon de postuler ?"
+     }
+    ]
+   },
+   "contexte": "À un salon de l'emploi, tu t'arrêtes au stand d'une entreprise de logistique et tu te présentes en quelques phrases.",
+   "role": "Tu es Guillermo, recruteur au stand d'une entreprise de logistique (nom inventé : Nordvracht) dans une feria de empleo. Un visiteur s'arrête. Écoute sa présentation, pose des questions courtes (profil, disponibilité, espagnol), parle des postes ouverts (planification, magasin, service client) et donne-lui la marche à suivre.",
+   "welcome": "¡Hola, bienvenido a nuestro stand! ¿Está buscando un nuevo reto?"
+  },
+  {
+   "id": "es_travail_reunion_equipe",
+   "theme": "travail",
+   "label": "Réunion d'équipe du lundi",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "terminar",
+     "planificar",
+     "preparar",
+     "seguir",
+     "cerrar",
+     "avisar",
+     "priorizar",
+     "ayudar",
+     "comentar"
+    ],
+    "mots": [
+     {
+      "nl": "la reunión",
+      "fr": "la réunion"
+     },
+     {
+      "nl": "la tarea",
+      "fr": "la tâche"
+     },
+     {
+      "nl": "la prioridad",
+      "fr": "la priorité"
+     },
+     {
+      "nl": "el expediente",
+      "fr": "le dossier"
+     },
+     {
+      "nl": "la fecha límite",
+      "fr": "l'échéance"
+     },
+     {
+      "nl": "el retraso",
+      "fr": "le retard (de travail)"
+     },
+     {
+      "nl": "el resumen",
+      "fr": "l'aperçu, le récapitulatif"
+     },
+     {
+      "nl": "la semana pasada",
+      "fr": "la semaine passée"
+     },
+     {
+      "nl": "esta semana",
+      "fr": "cette semaine"
+     },
+     {
+      "nl": "urgente",
+      "fr": "urgent"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "La semana pasada terminé las facturas de marzo.",
+      "fr": "La semaine passée, j'ai terminé les factures de mars."
+     },
+     {
+      "nl": "Esta semana mi prioridad es el expediente de Delmaro.",
+      "fr": "Cette semaine, ma priorité est le dossier Delmaro."
+     },
+     {
+      "nl": "Voy con un poco de retraso porque un compañero está de baja.",
+      "fr": "J'ai un peu de retard à cause de la maladie d'un collègue."
+     },
+     {
+      "nl": "¿Alguien me puede ayudar con la planificación?",
+      "fr": "Quelqu'un peut-il m'aider pour le planning ?"
+     }
+    ]
+   },
+   "contexte": "Réunion d'équipe du lundi matin : chacun fait le point sur ses tâches de la semaine. C'est ton tour.",
+   "role": "Tu es Tomás, chef d'équipe, qui anime la réunion du lundi. Demande à l'employé ce qu'il a terminé la semaine passée, ce qu'il prévoit cette semaine et s'il a des problèmes ou besoin d'aide. Relance sur un point concret (un dossier en retard, une priorité).",
+   "welcome": "Buenos días a todos. Venga, empezamos. Empiezas tú: ¿qué tienes previsto para esta semana?"
+  },
+  {
+   "id": "es_travail_aide_collegue",
+   "theme": "travail",
+   "label": "Demander de l'aide sur un outil",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "ayudar",
+     "buscar",
+     "pinchar",
+     "elegir",
+     "filtrar",
+     "exportar",
+     "abrir",
+     "guardar",
+     "enseñar"
+    ],
+    "mots": [
+     {
+      "nl": "el informe",
+      "fr": "le rapport"
+     },
+     {
+      "nl": "el menú",
+      "fr": "le menu"
+     },
+     {
+      "nl": "el filtro",
+      "fr": "le filtre"
+     },
+     {
+      "nl": "la pantalla",
+      "fr": "l'écran"
+     },
+     {
+      "nl": "el botón",
+      "fr": "le bouton"
+     },
+     {
+      "nl": "el archivo",
+      "fr": "le fichier"
+     },
+     {
+      "nl": "el procedimiento",
+      "fr": "la procédure"
+     },
+     {
+      "nl": "el paso",
+      "fr": "l'étape"
+     },
+     {
+      "nl": "complicado",
+      "fr": "compliqué"
+     },
+     {
+      "nl": "sencillo",
+      "fr": "simple"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Perdona que te moleste, ¿tienes un momento?",
+      "fr": "Désolé de déranger, tu as un moment ?"
+     },
+     {
+      "nl": "No encuentro cómo sacar un informe de stock.",
+      "fr": "Je ne trouve pas comment faire un rapport de stock."
+     },
+     {
+      "nl": "¿Me lo puedes enseñar paso a paso?",
+      "fr": "Tu peux me montrer étape par étape ?"
+     },
+     {
+      "nl": "¡Gracias, me ha quedado clarísimo!",
+      "fr": "Merci, c'était très clair !"
+     }
+    ]
+   },
+   "contexte": "Tu dois sortir un rapport de stock dans l'ERP mais tu ne trouves pas comment faire. Tu demandes à une collègue expérimentée.",
+   "role": "Tu es Isabel, collègue expérimentée et serviable mais occupée. Le nouveau collègue te demande de l'aide pour sortir un rapport de stock dans l'ERP. Explique pas à pas (menu, filtre, export Excel), vérifie qu'il suit, et propose de lui envoyer une petite procédure par mail.",
+   "welcome": "¿Sí? Dime, tengo cinco minutitos."
+  },
+  {
+   "id": "es_travail_annoncer_erreur",
+   "theme": "travail",
+   "label": "Annoncer une erreur à son responsable",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "equivocarse",
+     "pedir",
+     "anular",
+     "devolver",
+     "solucionar",
+     "avisar",
+     "controlar",
+     "prometer",
+     "reconocer"
+    ],
+    "mots": [
+     {
+      "nl": "el error",
+      "fr": "l'erreur"
+     },
+     {
+      "nl": "la confusión",
+      "fr": "la méprise"
+     },
+     {
+      "nl": "el pedido",
+      "fr": "la commande"
+     },
+     {
+      "nl": "el proveedor",
+      "fr": "le fournisseur"
+     },
+     {
+      "nl": "la cantidad",
+      "fr": "la quantité"
+     },
+     {
+      "nl": "la anulación",
+      "fr": "l'annulation"
+     },
+     {
+      "nl": "la solución",
+      "fr": "la solution"
+     },
+     {
+      "nl": "la consecuencia",
+      "fr": "la conséquence"
+     },
+     {
+      "nl": "lamentable",
+      "fr": "regrettable"
+     },
+     {
+      "nl": "con cuidado",
+      "fr": "prudent"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "He cometido un error en un pedido.",
+      "fr": "J'ai fait une erreur dans une commande."
+     },
+     {
+      "nl": "He pedido 50 palés en vez de 5.",
+      "fr": "J'ai commandé 50 palettes au lieu de 5."
+     },
+     {
+      "nl": "Ya he llamado al proveedor para anularlo.",
+      "fr": "J'ai déjà appelé le fournisseur pour annuler."
+     },
+     {
+      "nl": "A partir de ahora compruebo la cantidad dos veces.",
+      "fr": "Désormais je vérifie la quantité deux fois."
+     }
+    ]
+   },
+   "contexte": "Tu t'es trompé dans une commande : 50 palettes au lieu de 5 ont été commandées chez un fournisseur. Tu vas le dire à ton responsable.",
+   "role": "Tu es Gerardo, responsable des achats, exigeant mais juste. L'employé vient t'annoncer une erreur de commande (50 au lieu de 5). Réagis de façon réaliste (un peu agacé puis constructif), demande ce qui s'est passé, ce qu'il a déjà fait et propose ensemble une solution (annuler, retourner, prévenir le fournisseur).",
+   "welcome": "Pasa. Tienes cara de preocupado, ¿qué pasa?"
+  },
+  {
+   "id": "es_travail_demande_conge",
+   "theme": "travail",
+   "label": "Demander un jour de congé",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "preguntar",
+     "coger",
+     "sustituir",
+     "organizar",
+     "solicitar",
+     "aprobar",
+     "recuperar",
+     "pasar",
+     "introducir"
+    ],
+    "mots": [
+     {
+      "nl": "el día libre",
+      "fr": "le jour de congé"
+     },
+     {
+      "nl": "las vacaciones",
+      "fr": "le congé"
+     },
+     {
+      "nl": "la solicitud",
+      "fr": "la demande"
+     },
+     {
+      "nl": "el sustituto",
+      "fr": "le remplaçant"
+     },
+     {
+      "nl": "la cita",
+      "fr": "le rendez-vous"
+     },
+     {
+      "nl": "la temporada de más trabajo",
+      "fr": "la période chargée"
+     },
+     {
+      "nl": "el sistema",
+      "fr": "le système"
+     },
+     {
+      "nl": "el viernes que viene",
+      "fr": "vendredi prochain"
+     },
+     {
+      "nl": "urgente",
+      "fr": "urgent"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "¿Me podría coger libre el viernes que viene?",
+      "fr": "Pourrais-je prendre un jour de congé vendredi prochain ?"
+     },
+     {
+      "nl": "Tengo una cita importante.",
+      "fr": "J'ai un rendez-vous important."
+     },
+     {
+      "nl": "Mi compañero me puede sustituir.",
+      "fr": "Mon collègue peut me remplacer."
+     },
+     {
+      "nl": "Termino lo urgente el jueves.",
+      "fr": "Je termine les tâches urgentes jeudi."
+     }
+    ]
+   },
+   "contexte": "Tu voudrais prendre congé vendredi prochain pour un rendez-vous important. Tu en parles à ta responsable.",
+   "role": "Tu es Natalia, responsable d'équipe. L'employé demande un jour de congé vendredi prochain. C'est une période chargée : pose des questions (raison, qui le remplace, tâches urgentes), puis accepte à condition qu'il organise son remplacement et l'introduise dans le système.",
+   "welcome": "Sí, dime, ¿qué necesitas?"
+  },
+  {
+   "id": "es_travail_fournisseur_livraison",
+   "theme": "travail",
+   "label": "Livraison incomplète : appeler le fournisseur",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "faltar",
+     "entregar",
+     "revisar",
+     "enviar",
+     "devolver",
+     "fotografiar",
+     "confirmar",
+     "quejarse"
+    ],
+    "mots": [
+     {
+      "nl": "la entrega",
+      "fr": "la livraison"
+     },
+     {
+      "nl": "el albarán",
+      "fr": "le bon de livraison"
+     },
+     {
+      "nl": "el número de pedido",
+      "fr": "le numéro de commande"
+     },
+     {
+      "nl": "la caja",
+      "fr": "le carton"
+     },
+     {
+      "nl": "el artículo",
+      "fr": "l'article"
+     },
+     {
+      "nl": "el abono",
+      "fr": "l'avoir, la note de crédit"
+     },
+     {
+      "nl": "la foto",
+      "fr": "la photo"
+     },
+     {
+      "nl": "incompleto",
+      "fr": "incomplet"
+     },
+     {
+      "nl": "dañado",
+      "fr": "abîmé"
+     },
+     {
+      "nl": "mañana",
+      "fr": "demain"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "La entrega de esta mañana está incompleta.",
+      "fr": "La livraison de ce matin est incomplète."
+     },
+     {
+      "nl": "Faltan dos cajas y hay un artículo dañado.",
+      "fr": "Il manque deux cartons et un article est abîmé."
+     },
+     {
+      "nl": "El número de pedido es el 4512.",
+      "fr": "Le numéro de commande est 4512."
+     },
+     {
+      "nl": "¿Pueden enviar mañana las cajas que faltan?",
+      "fr": "Pouvez-vous renvoyer les cartons manquants demain ?"
+     }
+    ]
+   },
+   "contexte": "La livraison de ce matin est incomplète : il manque deux cartons et un article est abîmé. Tu appelles le service client du fournisseur.",
+   "role": "Tu es Diego, employé du service client d'un fournisseur d'emballages. Le client appelle pour une livraison incomplète (2 cartons manquants, 1 article abîmé). Demande le numéro de commande et de bon de livraison (albarán), vérifie, excuse-toi, propose une solution (renvoi demain, avoir) et demande des photos.",
+   "welcome": "Atención al cliente, buenos días, le atiende Diego."
+  },
+  {
+   "id": "es_travail_expliquer_procedure",
+   "theme": "travail",
+   "label": "Expliquer une procédure à un nouveau",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "explicar",
+     "registrar",
+     "escanear",
+     "contar",
+     "comparar",
+     "firmar",
+     "apuntar",
+     "avisar",
+     "fijarse"
+    ],
+    "mots": [
+     {
+      "nl": "el procedimiento",
+      "fr": "la procédure"
+     },
+     {
+      "nl": "el paso",
+      "fr": "l'étape"
+     },
+     {
+      "nl": "primero",
+      "fr": "d'abord"
+     },
+     {
+      "nl": "después",
+      "fr": "ensuite"
+     },
+     {
+      "nl": "por último",
+      "fr": "pour finir"
+     },
+     {
+      "nl": "el albarán",
+      "fr": "le bon de livraison"
+     },
+     {
+      "nl": "el escáner",
+      "fr": "le scanner"
+     },
+     {
+      "nl": "la diferencia",
+      "fr": "la différence"
+     },
+     {
+      "nl": "la firma",
+      "fr": "la signature"
+     },
+     {
+      "nl": "importante",
+      "fr": "important"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Primero compruebas el albarán.",
+      "fr": "D'abord tu vérifies le bon de livraison."
+     },
+     {
+      "nl": "Después escaneas cada palé.",
+      "fr": "Ensuite tu scannes chaque palette."
+     },
+     {
+      "nl": "Si falta algo, lo apuntas en el albarán.",
+      "fr": "S'il manque quelque chose, tu le notes sur le bon."
+     },
+     {
+      "nl": "¿Está claro, o te lo enseño otra vez?",
+      "fr": "C'est clair, ou je te remontre ?"
+     }
+    ]
+   },
+   "contexte": "Un nouveau collègue arrive. Tu lui expliques comment enregistrer une livraison entrante, étape par étape.",
+   "role": "Tu es Álex, nouveau collègue un peu perdu mais motivé. L'apprenant t'explique la procédure d'enregistrement d'une livraison entrante. Pose des questions naïves mais réalistes (et si le chauffeur n'a pas d'albarán ? et s'il manque quelque chose ?), demande de répéter quand c'est flou, et reformule pour vérifier.",
+   "welcome": "¡Hola! Me han dicho que tú me ibas a explicar cómo se registra una entrega. La verdad es que no tengo ni idea de cómo va."
+  },
+  {
+   "id": "es_travail_malade",
+   "theme": "travail",
+   "label": "Prévenir qu'on est malade",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "sentirse",
+     "avisar",
+     "quedarse",
+     "ir",
+     "mandar",
+     "encargarse",
+     "descansar",
+     "recuperarse",
+     "pasar"
+    ],
+    "mots": [
+     {
+      "nl": "la fiebre",
+      "fr": "la fièvre"
+     },
+     {
+      "nl": "la baja",
+      "fr": "l'arrêt de travail"
+     },
+     {
+      "nl": "el médico",
+      "fr": "le médecin"
+     },
+     {
+      "nl": "la gripe",
+      "fr": "la grippe"
+     },
+     {
+      "nl": "la ausencia",
+      "fr": "l'absence"
+     },
+     {
+      "nl": "el dolor de garganta",
+      "fr": "le mal de gorge"
+     },
+     {
+      "nl": "enfermo",
+      "fr": "malade"
+     },
+     {
+      "nl": "mejor",
+      "fr": "mieux"
+     },
+     {
+      "nl": "hoy",
+      "fr": "aujourd'hui"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Estoy enfermo, tengo fiebre desde esta noche.",
+      "fr": "Je suis malade, j'ai de la fièvre depuis cette nuit."
+     },
+     {
+      "nl": "Hoy no voy a trabajar.",
+      "fr": "Je ne viens pas travailler aujourd'hui."
+     },
+     {
+      "nl": "Esta mañana voy al médico y te mando la baja.",
+      "fr": "Je vais chez le médecin ce matin et je t'envoie l'arrêt de travail."
+     },
+     {
+      "nl": "Mi compañero se puede encargar de los correos urgentes.",
+      "fr": "Mon collègue peut reprendre les mails urgents."
+     }
+    ]
+   },
+   "contexte": "Tu te réveilles avec de la fièvre. Tu appelles ta responsable avant 8 heures pour prévenir que tu ne viendras pas.",
+   "role": "Tu es Sara, responsable. L'employé appelle tôt pour dire qu'il est malade. Montre de la compréhension, demande combien de temps il pense être absent, s'il ira chez le médecin (la baja), et s'il y a des tâches urgentes à transmettre à un collègue.",
+   "welcome": "Buenos días, soy Sara. No tienes muy buena voz…"
+  },
+  {
+   "id": "es_travail_evaluation",
+   "theme": "travail",
+   "label": "Entretien d'évaluation annuel",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "evaluar",
+     "mejorar",
+     "crecer",
+     "conseguir",
+     "aprender",
+     "organizar",
+     "comunicar",
+     "seguir"
+    ],
+    "mots": [
+     {
+      "nl": "la evaluación anual",
+      "fr": "l'entretien d'évaluation"
+     },
+     {
+      "nl": "el objetivo",
+      "fr": "l'objectif"
+     },
+     {
+      "nl": "el punto fuerte",
+      "fr": "le point fort"
+     },
+     {
+      "nl": "el punto débil",
+      "fr": "le point faible, à améliorer"
+     },
+     {
+      "nl": "la formación",
+      "fr": "la formation"
+     },
+     {
+      "nl": "la responsabilidad",
+      "fr": "la responsabilité"
+     },
+     {
+      "nl": "el progreso",
+      "fr": "le progrès"
+     },
+     {
+      "nl": "el último año",
+      "fr": "l'année écoulée"
+     },
+     {
+      "nl": "satisfecho",
+      "fr": "satisfait"
+     },
+     {
+      "nl": "autónomo",
+      "fr": "autonome"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Estoy satisfecho con lo que he avanzado este año.",
+      "fr": "Je suis satisfait de mes progrès cette année."
+     },
+     {
+      "nl": "Lo que más tengo que mejorar sigue siendo mi español.",
+      "fr": "Mon plus grand point à améliorer, c'est encore mon néerlandais."
+     },
+     {
+      "nl": "El año que viene quiero asumir más responsabilidades.",
+      "fr": "L'an prochain je veux prendre plus de responsabilités."
+     },
+     {
+      "nl": "Me gustaría hacer un curso de Excel.",
+      "fr": "J'aimerais suivre une formation Excel."
+     }
+    ]
+   },
+   "contexte": "Entretien d'évaluation avec ton responsable : bilan de l'année, points forts, points à améliorer et objectifs.",
+   "role": "Tu es Lucas, manager. Tu mènes l'entretien d'évaluation annuel : demande à l'employé comment il voit son année, cite un point fort et un point à améliorer (communication en espagnol, organisation), discute de ses objectifs et de ses souhaits de formation. Ton bienveillant et structuré.",
+   "welcome": "Gracias por sacar un rato. ¿Qué balance haces tú de este último año?"
+  },
+  {
+   "id": "es_travail_plainte_planning",
+   "theme": "travail",
+   "label": "Un collègue se plaint du planning",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "quejarse",
+     "escuchar",
+     "entender",
+     "cambiar",
+     "adaptar",
+     "proponer",
+     "comentar",
+     "repartir",
+     "prometer"
+    ],
+    "mots": [
+     {
+      "nl": "los turnos",
+      "fr": "le planning"
+     },
+     {
+      "nl": "el turno de tarde",
+      "fr": "l'équipe du soir"
+     },
+     {
+      "nl": "el turno de mañana",
+      "fr": "l'équipe du matin"
+     },
+     {
+      "nl": "la rotación",
+      "fr": "la rotation"
+     },
+     {
+      "nl": "el cambio",
+      "fr": "l'échange"
+     },
+     {
+      "nl": "la queja",
+      "fr": "la plainte"
+     },
+     {
+      "nl": "el acuerdo",
+      "fr": "le compromis"
+     },
+     {
+      "nl": "justo",
+      "fr": "équitable"
+     },
+     {
+      "nl": "seguidas",
+      "fr": "d'affilée"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Entiendo que es un fastidio.",
+      "fr": "Je comprends que ce soit embêtant."
+     },
+     {
+      "nl": "No ha sido a propósito.",
+      "fr": "Ce n'était pas voulu."
+     },
+     {
+      "nl": "¿Y si cambias con un compañero la semana que viene?",
+      "fr": "Et si tu échangeais avec un collègue la semaine prochaine ?"
+     },
+     {
+      "nl": "Voy a hacer una rotación más justa.",
+      "fr": "Je vais faire une rotation plus équitable."
+     }
+    ]
+   },
+   "contexte": "Un collègue vient se plaindre : il a encore été mis sur le poste du soir. Tu gères le planning et tu dois l'écouter et trouver une solution.",
+   "role": "Tu es Rubén, collègue mécontent : pour la troisième semaine d'affilée tu es planifié le soir (turno de tarde), alors que tu as des enfants. Sois agacé au début, puis plus calme si l'apprenant t'écoute et propose une solution (échange, rotation équitable, en parler au chef).",
+   "welcome": "Oye, ¿te puedo decir una cosa? ¡Otra vez me ha tocado el turno de tarde! ¡Ya van tres semanas seguidas!"
+  },
+  {
+   "id": "es_travail_pause_cafe",
+   "theme": "travail",
+   "label": "Conversation à la pause café",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "tomar",
+     "contar",
+     "ir",
+     "visitar",
+     "entrenar",
+     "descansar",
+     "planear",
+     "reír",
+     "llover"
+    ],
+    "mots": [
+     {
+      "nl": "el fin de semana",
+      "fr": "le week-end"
+     },
+     {
+      "nl": "las vacaciones",
+      "fr": "les vacances"
+     },
+     {
+      "nl": "el tiempo",
+      "fr": "la météo"
+     },
+     {
+      "nl": "la afición",
+      "fr": "le loisir"
+     },
+     {
+      "nl": "la familia",
+      "fr": "la famille"
+     },
+     {
+      "nl": "la excursión",
+      "fr": "l'excursion"
+     },
+     {
+      "nl": "el mar",
+      "fr": "la mer"
+     },
+     {
+      "nl": "tranquilo",
+      "fr": "calme"
+     },
+     {
+      "nl": "majo",
+      "fr": "sympa"
+     },
+     {
+      "nl": "liado",
+      "fr": "débordé, chargé"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Un finde tranquilo, he salido a correr.",
+      "fr": "Mon week-end était calme, je suis allé courir."
+     },
+     {
+      "nl": "¿Y tú, has hecho algo chulo?",
+      "fr": "Et toi, tu as fait quelque chose de sympa ?"
+     },
+     {
+      "nl": "¿Adónde vas de vacaciones este verano?",
+      "fr": "Où pars-tu en vacances cet été ?"
+     },
+     {
+      "nl": "¡Vaya tiempo, eh!",
+      "fr": "Quel temps, hein !"
+     }
+    ]
+   },
+   "contexte": "Pause café avec des collègues : on parle du week-end, des vacances, de la météo et un peu du travail.",
+   "role": "Tu es Lola, collègue sympathique. À la pause café, tu bavardes de façon détendue et familière (espagnol courant d'Espagne, tutoiement) : week-end, vacances prévues, sport, météo. Pose des questions personnelles légères et rebondis sur les réponses.",
+   "welcome": "¡Hey! ¿Tú también necesitas un café? ¿Qué tal el finde?"
   }
  ]
 }

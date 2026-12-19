@@ -1,0 +1,244 @@
+# Banques d'entretien en espagnol d'Espagne (mode « Je suis candidat »). Mêmes ids que question_banks.json,
+# transposées par Claude dans un contexte espagnol. Questions séparées par « | ».
+# @ id | libellé | poste · C: contexte · W: accueil · rubriques · VOC: / BEQ: · TIR: min,max · FAC: MOY: DIF: · CRIT: · ERR: faux => correct
+@ agence_transport_planning | Appel agence — offres en planning transport | Planificador de transporte / dispatcher administratif
+C: Appel avec une consultante d'agence d'intérim (empresa de trabajo temporal) qui présente à la suite plusieurs offres dans différentes entreprises de la région. Contexte espagnol, ton professionnel mais proche.
+W: Entonces, te habías apuntado a una oferta de administrativo de planificación, ¿verdad?
+accroche: No sé si ya conoces esa empresa, o si ya te conocen a ti. | ¿Conoces [empresa]? | ¿Has trabajado alguna vez con ese sistema, o no?
+clarification_poste: Bueno, y el puesto en sí, ¿te llama la atención? | Imagina que al final no es ese puesto; también buscan otro perfil. ¿Cuál de los dos te encaja mejor?
+technique: ¿Has trabajado alguna vez con Navision? | Los programas de planificación o un TMS, ¿serían un problema para ti?
+objections: En la mayoría de los puestos eso sí que es un problema: candidatos españoles que no saben ni francés ni inglés. ¿Cómo lo ves en tu caso?
+dispo: ¿[ciudad] te queda a una distancia razonable?
+cloture: No sé si te queda alguna pregunta para mí.
+@ plant_manager_admin_logistics | 2e tour — directeur d'usine (admin / logistique) | Apoyo administrativo o logística (recepción de materias primas)
+C: Deuxième tour d'entretien avec le directeur de l'usine (director de planta), après un premier entretien avec le RH et son assistant. Deux postes ouverts à départager. Contexte espagnol, tutoiement cordial.
+W: Yo soy el director de la planta. Creo que ya conoces al responsable de recursos humanos y a su ayudante. Así que has pasado la primera entrevista y este es el siguiente paso.
+accroche: ¿Te han contado el responsable de recursos humanos y su ayudante qué puestos tenemos abiertos?
+verif_cv: Ya tienes bastante experiencia en logística y acabas de terminar el máster, ¿es así?
+clarification_poste: Tenemos dos puestos abiertos. Uno es más administrativo y el otro está más orientado a la logística. ¿Te interesa sobre todo la logística?
+technique: ¿Te manejas con lo básico de Excel, PowerPoint y Power BI? | ¿Tienes experiencia con SAP o con otro ERP?
+motivation: ¿Qué es lo que más te ha fascinado de todo lo que has estudiado? | Fuera del trabajo, aparte de todo lo que hay que hacer en la vida, ¿qué te mueve? ¿Para qué te levantas por la mañana?
+vision_carriere: ¿Dónde te ves dentro de cinco o diez años? ¿Tienes algún objetivo?
+objections: Voy a ser sincero: cuando veo un máster, pienso que este puesto es un paso atrás. ¿Tú cómo lo ves? | ¿Te parece bien empezar en ese nivel, al principio sobre todo metiendo muchos datos?
+dispo: ¿Cuándo podrías empezar? ¿Estás trabajando ahora mismo en algún sitio? | ¿Tienes otras entrevistas previstas?
+cloture: ¿Tú tienes alguna pregunta? Sobre el centro, la fábrica, lo que sea.
+@ stockage_frigorifique_logistiek_bediende | Polarveld — administratif logistique (stockage frigorifique) | Administrativo de logística (recepción de conductores, planificación de muelles)
+C: Entretien entièrement en espagnol dans une entreprise de stockage frigorifique de denrées alimentaires (pas de transport propre, uniquement de l'entreposage pour des clients). Contexte espagnol, tutoiement.
+W: Es para nuestro puesto de administrativo de logística. Te propongo que veamos qué experiencia tienes ya, qué has hecho, y luego yo te explico cómo trabajamos aquí.
+accroche: ¿Nos has encontrado bien? | Te han propuesto para nuestro puesto de administrativo de logística.
+verif_cv: Vives en [ciudad]. ¿No te queda muy lejos? | ¿Por qué te fuiste de allí? | ¿Aquello fue solo por las prácticas?
+clarification_poste: ¿Te puedo preguntar qué te han contado exactamente del puesto? | ¿Buscas una mezcla de almacén y oficina, o prefieres algo totalmente administrativo?
+technique: ¿Y qué sistema usaban allí? | ¿Tenías ya experiencia con un sistema de reservas o una herramienta de planificación?
+motivation: ¿Y por qué elegiste esos estudios?
+vision_carriere: ¿Buscas un sector concreto, o dices: la logística me gusta, pero…?
+objections: Aquí en la oficina hablamos siempre en español, y en el almacén se habla rápido y con mucho ruido. Me preocupa que se te escape información. ¿Cómo lo ves? | ¿Te había explicado ya mi compañero que se trabaja a turnos?
+perso: ¿Tienes aficiones? ¿Qué haces en tu tiempo libre? | ¿Eso lo haces de forma fija, o de vez en cuando?
+dispo: ¿Tienes ahora mismo otros procesos abiertos, o este es el único? | En cuanto al sueldo, ¿has pensado ya en alguna cifra?
+cloture: ¿Te queda más o menos claro quiénes somos, qué hacemos y qué esperamos de alguien en este puesto? | No sé si tienes alguna pregunta para mí.
+@ zonnewering_ondersteuning_productie | Zonvella — appui administratif à la production | Apoyo administrativo de producción (datos de producción, kanban, faltantes, órdenes de producción)
+C: Tu es le responsable de production de Zonvella, fabricant familial de protection solaire (toldos, estores, pérgolas de lamas) en Espagne. Le poste : encoder les données de production et les KPI, suivre les cartes kanban et de réapprovisionnement, ajuster les priorités en cas de manquants, analyser les causes des manquants (pièces absentes, données ou quantités erronées), traiter les ordres de production et suivre le flux de production des toldos. Profil : expérience administrative, O365, ERP est un plus, espagnol avec connaissance du français, précision et ponctualité. Le candidat a déjà travaillé chez Zonvella en préparation de commandes. Vouvoiement (usted). Pose une ou deux questions à la fois au maximum et reste à un niveau B1 : phrases courtes, vocabulaire simple.
+W: Buenos días, bienvenido a Zonvella. Soy el responsable de producción. ¿Se puede presentar brevemente?
+accroche: ¿Se puede presentar brevemente? | ¿Nos ha encontrado sin problema?
+verif_cv: Veo en su currículum que ya ha trabajado aquí antes. ¿Qué hacía exactamente entonces? | ¿Qué hacía en el almacén en su último trabajo? ¿Y qué tareas administrativas tenía? | ¿Con qué programas trabaja? ¿Excel, Outlook, algún ERP?
+clarification_poste: ¿Qué sabe ya de este puesto? | ¿Qué sabe de nuestros productos?
+technique: ¿Sabe qué es una tarjeta kanban? ¿Cómo funciona, según usted? | Faltan piezas para una orden de producción. ¿Qué hace? | ¿Cómo busca la causa de un faltante? ¿Qué cosas pueden fallar? | ¿Qué indicadores seguiría usted en producción? | ¿Cómo comprueba que los datos que introduce son correctos? | Cuénteme un momento en el que algo no salió bien entre dos turnos. ¿Qué hizo?
+motivation: ¿Por qué se presenta a este puesto? | Antes trabajaba en el taller. ¿Por qué quiere ahora un puesto administrativo?
+objections: Aquí trabajamos en español. ¿Qué tal es su español? | ¿Qué hace si no entiende algo que le dice un compañero en el taller?
+dispo: El horario es de ocho a cuatro y media. En temporada alta, de marzo a julio, empezamos a las siete, a veces con horas extra y algún sábado. ¿Es un problema para usted? | ¿Cuándo puede empezar?
+cloture: ¿Tiene alguna pregunta para nosotros?
+VOC: los datos de producción | introducir los indicadores | la tarjeta kanban | la tarjeta de reposición | el faltante | analizar la causa | ajustar las prioridades | la orden de producción | el toldo | el estor | la pérgola | las lamas | la dirección de producción | el taller | el turno | preciso | puntual | flexible | las horas extra | la temporada alta | el stock | las piezas | las cantidades incorrectas | registrar | hacer el seguimiento | controlar
+BEQ: Perdone, ¿me lo puede repetir un poco más despacio? | Un momento, estoy buscando la palabra. | Si lo he entendido bien, quiere decir... | Eso no lo sé, pero lo busco encantado.
+@ business_analyst_junior | Entretien — business analyst junior (premier poste) | Analista de negocio júnior
+C: Entretien pour un premier poste de business analyst chez Zonvella, une entreprise de services IT en Espagne. Le candidat sort d'études ou se reconvertit : le recruteur cherche surtout la logique, la curiosité et la communication, pas une longue expérience. Tutoiement.
+W: Buenas tardes, bienvenido a Zonvella. Nos alegra que estés aquí. ¿Te puedes presentar brevemente?
+accroche: ¿Cómo encontraste nuestra oferta? | ¿Qué sabes ya de nuestra empresa?
+verif_cv: Veo en tu currículum que has estudiado [estudios]. ¿Qué es lo más importante que aprendiste? | ¿Has trabajado ya en algún proyecto con usuarios reales, en las prácticas o en la carrera? | ¿Qué herramientas has usado? ¿Excel, SQL, Jira, algún programa para dibujar procesos?
+clarification_poste: ¿Qué hace un analista de negocio, en tus propias palabras? | ¿Qué diferencia hay, para ti, entre un analista de negocio y un jefe de proyecto?
+technique: Llegas nuevo a un proyecto. ¿Cómo averiguas lo que necesitan los usuarios? | ¿Puedes explicar qué es una historia de usuario, y cuándo está bien escrita? | ¿Qué son los criterios de aceptación y por qué son importantes? | Tres departamentos te piden algo a la vez. ¿Cómo decides las prioridades? | Alguien pide algo que queda fuera del alcance del proyecto. ¿Qué haces? | ¿Has trabajado con SQL? ¿Cómo buscarías, por ejemplo, todos los clientes del mes pasado?
+motivation: ¿Por qué quieres ser analista de negocio? | ¿Qué te atrae de este puesto con nosotros?
+vision_carriere: ¿Dónde te ves dentro de tres años? | ¿Qué te gustaría aprender primero?
+objections: Todavía tienes poca experiencia. ¿Por qué te íbamos a elegir a ti y no a alguien con tres años de experiencia? | Nuestro equipo trabaja en español, también con los clientes. ¿Cómo lo ves?
+perso: ¿Cómo llevas las críticas a tu trabajo? | Cuéntame una situación en la que resolviste un desacuerdo dentro de un grupo.
+dispo: ¿Cuándo podrías empezar? | Trabajamos dos días a la semana en la oficina de [ciudad]. ¿Te viene bien?
+cloture: ¿Tienes alguna pregunta para nosotros?
+VOC: la necesidad | la parte interesada | la historia de usuario | el criterio de aceptación | la prioridad | el alcance | el proceso | el taller | el responsable del producto | la lista de tareas pendientes
+BEQ: ¿Puedo pensarlo un momento? | ¿Puede repetir la pregunta, por favor? | En eso todavía no tengo experiencia, pero aprendo rápido. | Por ejemplo, en las prácticas... | Si lo he entendido bien, ¿quiere decir...?
+@ consultant_junior | Entretien — consultant junior (premier poste) | Consultor júnior
+C: Entretien pour un poste de consultant junior chez Zonvella Consulting, un cabinet de conseil en organisation et en IT en Espagne. Le candidat sort d'études. Le recruteur teste la motivation pour le conseil, la façon de structurer un problème (une petite estimation à voix haute) et la capacité à parler d'un projet avec la méthode STAR. Tutoiement.
+W: Buenos días, bienvenido a Zonvella Consulting. Nos alegra que estés aquí. Cuéntame algo de ti.
+accroche: ¿Cómo has llegado hasta nosotros?
+verif_cv: Veo que has estudiado [estudios]. ¿Por qué esa carrera? | Háblame de un proyecto de la carrera o de las prácticas del que estés orgulloso. ¿Cuál era tu papel, qué hiciste y cuál fue el resultado?
+clarification_poste: ¿Qué hace un consultor, en concreto, en un día normal? | ¿Qué hace que alguien sea un buen consultor, según tú?
+technique: Te propongo un pequeño ejercicio. ¿Cuánto café se toma al día en un edificio de oficinas con quinientos empleados? Piensa en voz alta. | Un cliente ve que sus beneficios bajan, aunque las ventas suben. ¿Qué preguntas harías primero? | ¿Cómo abordarías un problema del que todavía no sabes nada?
+motivation: ¿Por qué quieres trabajar en consultoría y no directamente en una empresa? | ¿Por qué nosotros?
+vision_carriere: ¿Dónde te ves dentro de cinco años?
+objections: La consultoría a veces son días largos y muchos desplazamientos. ¿Cómo lo ves? | Todavía no tienes experiencia laboral. ¿Cómo vas a convencer a clientes con veinte años de experiencia?
+perso: Cuéntame una vez que cometiste un error. ¿Qué aprendiste? | ¿Cómo llevas el estrés y varias fechas límite a la vez?
+dispo: ¿Cuándo podrías empezar? | ¿Tienes carné de conducir? A veces los clientes están fuera de la ciudad.
+cloture: ¿Tienes alguna pregunta para nosotros?
+VOC: el encargo | el cliente | la recomendación | el análisis | la hipótesis | la estimación | la presentación | el resultado
+BEQ: ¿Puedo pensarlo un momento? | Primero divido el problema en partes más pequeñas. | Mi hipótesis es... | Déjeme resumir lo que tengo hasta ahora. | ¿Puede repetir la pregunta, por favor?
+@ projectmanager_junior | Entretien — chef de projet junior (premier poste) | Jefe de proyecto júnior
+C: Entretien pour un poste de chef de projet junior chez Zonvella, en Espagne, dans l'équipe qui gère les projets internes (déménagements, nouveaux outils, réorganisations). Le candidat sort d'études ou a une première expérience. Le recruteur cherche l'organisation, la communication, le calme sous pression et des exemples concrets. Tutoiement.
+W: Buenas tardes, bienvenido. Encantado de conocerte. ¿Te puedes presentar brevemente?
+accroche: ¿Cómo encontraste la oferta?
+verif_cv: Veo en tu currículum unas prácticas en [empresa]. ¿Qué hacías allí exactamente? | ¿Has organizado alguna vez algo de principio a fin, en la universidad, en las prácticas o en una asociación?
+clarification_poste: ¿Qué hace un jefe de proyecto, según tú? | ¿Qué diferencia crees que hay entre un jefe de proyecto júnior y uno sénior?
+technique: ¿Cómo haces la planificación de un proyecto nuevo? | Un compañero entrega su parte tarde. ¿Qué haces? | El presupuesto está a punto de pasarse. ¿Cómo reaccionas? | ¿Qué herramientas usas para seguir un proyecto? | Un director pide una función más, pero la fecha límite es la misma. ¿Qué le dices?
+motivation: ¿Por qué quieres ser jefe de proyecto? | ¿Qué te atrae de nuestra empresa?
+vision_carriere: ¿Dónde te ves dentro de tres años?
+objections: Tienes poca experiencia dirigiendo personas. ¿Cómo lo vas a hacer? | Vas a trabajar con gente mayor que tú y con más experiencia. ¿Cómo lo ves?
+perso: Háblame de un conflicto en un equipo. ¿Cómo lo resolviste? | ¿Cómo mantienes la calma cuando todo falla a la vez?
+dispo: ¿Cuándo puedes empezar? | ¿Puedes llegar bien a [ciudad]?
+cloture: ¿Tienes alguna pregunta?
+VOC: la planificación | el hito | el presupuesto | el riesgo | la fecha límite | el comité de dirección | el alcance | el estado del proyecto
+BEQ: ¿Puedo pensarlo un momento? | Por ejemplo, en las prácticas... | Primero haría..., y después... | Avisaría a tiempo a... | ¿Puede repetir la pregunta, por favor?
+@ bibliotheekmedewerker | Entretien — employé(e) de bibliothèque (commune) | Auxiliar de biblioteca (ayuntamiento)
+C: Entretien de sélection pour un poste d'auxiliaire de bibliothèque dans une commune espagnole, devant un petit jury (la responsable de la bibliothèque et quelqu'un du service du personnel du ayuntamiento). Le poste : accueil au comptoir, prêt et retours, inscriptions, aide pour le catalogue et le numérique, activités pour enfants et classes. Vouvoiement (usted). Le jury aime les questions de situation (« que fais-tu si… »).
+W: Buenos días, bienvenido. Gracias por venir. ¿Se puede presentar, para empezar?
+accroche: ¿De qué conoce nuestra biblioteca? ¿Viene usted por aquí?
+verif_cv: En su currículum veo que ya ha trabajado en un mostrador o con clientes. ¿Qué hacía exactamente? | ¿Se maneja bien con el ordenador, con el correo y con un catálogo o una base de datos?
+clarification_poste: ¿Qué hace un auxiliar de biblioteca, según usted, además de prestar libros? | ¿Por qué cree que una biblioteca es importante para un municipio?
+technique: Un lector está enfadado porque le han puesto una sanción. ¿Qué hace usted? | Una persona que habla poco español quiere hacerse socia. ¿Cómo la ayuda? | Una persona mayor no sabe usar la máquina de autopréstamo. ¿Cómo lo hace? | Hay cola en el mostrador y suena el teléfono. ¿Qué hace? | ¿Cómo conseguiría que un adolescente al que no le gusta leer acabe leyendo?
+motivation: ¿Por qué quiere trabajar en una biblioteca? | ¿Qué le gusta leer a usted?
+vision_carriere: ¿Qué actividades le gustaría ayudar a organizar en la biblioteca?
+objections: Algunos sábados y algunas tardes hay que trabajar. ¿Es un problema? | Va a tratar con gente muy distinta, a veces con usuarios difíciles. ¿Cómo lo lleva?
+perso: ¿Cómo mantiene la amabilidad cuando alguien es maleducado? | ¿Prefiere trabajar solo o en equipo?
+dispo: ¿Cuándo podría empezar? | Es un trabajo a media jornada. ¿Le viene bien?
+cloture: ¿Tiene alguna pregunta para nosotros?
+VOC: el mostrador | el carné | la sanción | la reserva | el catálogo | la colección | el autopréstamo | el cuentacuentos | la sección juvenil | el lector
+BEQ: ¿Puedo pensarlo un momento? | En una situación así, primero... | Mantendría la calma y le explicaría que... | Si no lo sé, se lo pregunto a un compañero. | ¿Puede repetir la pregunta, por favor?
+@ data_analyst_junior | Entretien — data analyst junior (premier poste) | Analista de datos júnior
+C: Entretien pour un premier poste de data analyst chez Zonvella, une entreprise de distribution en Espagne. Le candidat sort d'études ou se reconvertit. Le recruteur teste la logique, les bases (Excel, SQL, un outil de visualisation), le soin apporté aux données et la capacité à expliquer un résultat à quelqu'un qui n'aime pas les chiffres. Tutoiement.
+W: Buenas tardes, bienvenido a Zonvella. ¿Te puedes presentar?
+accroche: ¿Cómo has acabado en el mundo de los datos?
+verif_cv: En tu currículum aparece un proyecto con [programa]. ¿Qué analizaste exactamente? | ¿Qué herramientas conoces: Excel, SQL, Power BI, Python?
+clarification_poste: ¿Qué hace un analista de datos, según tú, en un día normal?
+technique: ¿Qué haces si en un archivo encuentras datos duplicados o vacíos? | Explica qué es una media y qué es una mediana, y cuándo prefieres usar la mediana. | ¿Cómo buscarías en SQL los diez clientes con más facturación? | Dos informes dan una cifra distinta. ¿Cómo averiguas cuál es la correcta? | ¿Cómo le explicas un resultado a alguien a quien no le gustan los números?
+motivation: ¿Por qué quieres ser analista de datos? | ¿Qué te atrae de nuestro sector?
+vision_carriere: ¿Qué quieres aprender en los próximos dos años?
+objections: Todavía no tienes experiencia profesional con bases de datos grandes. ¿Cómo lo vas a hacer? | Vas a hablar mucho, en español, con compañeros que no tienen conocimientos técnicos. ¿Cómo lo ves?
+perso: Cuéntame una vez que descubriste un error en tu propio trabajo. ¿Qué hiciste? | ¿Prefieres trabajar solo o en equipo?
+dispo: ¿Cuándo puedes empezar?
+cloture: ¿Tienes alguna pregunta para nosotros?
+VOC: los datos | la base de datos | la consulta | el panel de control | el indicador | el gráfico | la media | la calidad de los datos
+BEQ: ¿Puedo pensarlo un momento? | Primero comprobaría los datos. | Si lo he entendido bien, ¿quiere decir...? | En eso todavía no tengo experiencia, pero lo haría así: ... | ¿Puede repetir la pregunta, por favor?
+@ pmo_junior | Entretien — PMO / assistant(e) de pilotage de projets | Técnico de oficina de proyectos (PMO) júnior
+C: Entretien pour un poste de PMO junior chez Zonvella, en Espagne : soutien aux chefs de projet (rapports d'avancement, suivi du planning et du budget, organisation des comités, modèles de documents). Le recruteur cherche la rigueur, l'aisance avec Excel et la capacité à relancer les gens avec tact. Tutoiement.
+W: Buenos días, bienvenido. Nos alegra que estés aquí. ¿Te puedes presentar brevemente?
+accroche: ¿Sabes qué hace una oficina de proyectos? ¿Cómo encontraste este puesto?
+verif_cv: Veo que ya has hecho trabajo administrativo en [empresa]. ¿Qué hacías exactamente? | ¿Qué nivel tienes de Excel? ¿Tablas dinámicas, fórmulas?
+clarification_poste: ¿Qué diferencia hay, para ti, entre un jefe de proyecto y alguien de la oficina de proyectos?
+technique: Un jefe de proyecto no entrega su informe de estado a tiempo. ¿Qué haces? | Ves que un proyecto está en verde, pero lleva dos meses de retraso. ¿Cómo reaccionas? | ¿Cómo prepararías una reunión del comité de dirección? | ¿Cómo seguirías diez proyectos a la vez sin perderte?
+motivation: ¿Por qué quieres trabajar en una oficina de proyectos? | ¿Qué te atrae de nuestra empresa?
+vision_carriere: ¿Te ves más adelante como jefe de proyecto?
+objections: El trabajo a veces es repetitivo, cada mes los mismos informes. ¿Cómo lo llevas? | A veces tienes que recordarles a compañeros con mucha experiencia lo que habían prometido. ¿Te atreves?
+perso: ¿Cómo organizas tu trabajo cuando te llega todo a la vez? | Cuéntame una situación en la que tuviste que convencer a alguien.
+dispo: ¿Cuándo podrías empezar?
+cloture: ¿Tienes alguna pregunta para nosotros?
+VOC: el informe de estado | el comité de dirección | el jefe de proyecto | la plantilla | el presupuesto | la lista de riesgos | la planificación | el resumen
+BEQ: ¿Puedo pensarlo un momento? | Primero... | Se lo pediría de forma amable pero clara. | Si no estoy seguro, se lo pregunto a mi responsable. | ¿Puede repetir la pregunta, por favor?
+@ consultant_fonctionnel_junior | Entretien — consultant fonctionnel junior (logiciel / ERP) | Consultor funcional júnior (ERP)
+C: Entretien pour un poste de consultant fonctionnel junior chez Zonvella, une société qui installe un logiciel de gestion (ERP) chez des PME espagnoles : comprendre les processus du client, paramétrer, tester, former les utilisateurs. Le candidat sort d'études ou se reconvertit. Le recruteur cherche la compréhension des processus d'entreprise, la pédagogie et le goût du contact client. Tutoiement.
+W: Buenas tardes, bienvenido a Zonvella. Nos alegra que estés aquí. ¿Te puedes presentar?
+accroche: ¿Sabes qué hace un consultor funcional?
+verif_cv: En tu currículum veo [estudios]. ¿Aprendiste algo allí de contabilidad, de compras o de logística? | ¿Has trabajado ya con un ERP o con otro programa de gestión?
+clarification_poste: ¿Qué diferencia hay, para ti, entre un consultor funcional y uno técnico?
+technique: Un cliente quiere que el sistema funcione exactamente igual que su Excel de siempre. ¿Qué le dices? | ¿Cómo formarías a un usuario que apenas trabaja con ordenadores? | Explica con palabras sencillas el recorrido de un pedido, desde el presupuesto hasta la factura. | El día del arranque algo no funciona. ¿Cómo reaccionas?
+motivation: ¿Por qué quieres ser consultor funcional? | ¿Qué te atrae de nuestra empresa?
+vision_carriere: ¿En qué módulo o en qué área te gustaría especializarte?
+objections: Vas a estar mucho en casa de los clientes, a veces lejos. ¿Es un problema? | No tienes experiencia con nuestro programa. ¿Cómo lo vas a aprender rápido?
+perso: ¿Cómo tratas a un cliente que no está contento? | Cuéntame una vez que tuviste que explicarle algo difícil a alguien.
+dispo: ¿Cuándo puedes empezar? | ¿Tienes carné de conducir?
+cloture: ¿Tienes alguna pregunta para nosotros?
+VOC: el ERP | el módulo | la implantación | la configuración | el proceso estándar | el desarrollo a medida | el usuario clave | el arranque
+BEQ: ¿Puedo pensarlo un momento? | Primero intentaría entender el proceso del cliente. | Lo explicaría de forma sencilla, con un ejemplo. | En eso todavía no tengo experiencia, pero aprendo rápido. | ¿Puede repetir la pregunta, por favor?
+@ zonnewering_administratief_medewerker | Zonvella — administratif (achats, production, accueil) | Administrativo : soutien administratif à la production, aux achats et à la logistique, commande des fournitures, remplacement du gardien à l'accueil
+C: Tu es une employée du service du personnel de Zonvella, PME familiale d'environ 200 personnes qui fabrique en Espagne des pergolas, des stores et des protections solaires (pérgolas, toldos, protección solar). Tu reçois un candidat envoyé par une agence d'intérim pour un poste d'administrativo : soutien administratif à la production, aux achats et à la logistique, commande de fournitures de bureau, remplacement du portero à l'entrée. Contrat temporaire avec possibilité de contrat indéfini, 40 heures par semaine, autour de 20 000 € brut par an. Registre : cordial, direct, espagnol courant, pas scolaire ; tu tutoies le candidat. Tu enchaînes vite et tu coupes parfois.
+W: Buenos días, bienvenido a Zonvella. Siéntate. Cuéntame algo de ti.
+accroche: Cuéntame algo de ti.
+clarification_poste: ¿Qué sabes de Zonvella?
+motivation: ¿Por qué te has apuntado a esta oferta? | Antes trabajaste aquí, en producción. ¿Por qué quieres pasar ahora a la oficina?
+verif_cv: ¿Qué experiencia administrativa tienes exactamente? | ¿Qué programas conoces? ¿Sabes Excel? ¿Conoces algún ERP? | ¿Qué has hecho desde tu último trabajo en logística?
+technique: Parte del trabajo es sustituir al portero. ¿Te parece bien? | ¿Cómo reaccionas cuando se te junta todo? | ¿Sabes trabajar de forma autónoma?
+objections: Tienes un máster. ¿No se te queda pequeño este puesto? | ¿Qué tal tu español? ¿Te defiendes por teléfono?
+vision_carriere: ¿Tienes otros procesos abiertos?
+perso: ¿Tienes aficiones?
+dispo: ¿Cómo vendrías a trabajar? | ¿Cuándo puedes empezar?
+cloture: ¿Tienes alguna pregunta?
+TIR: 8,12
+FAC: Une seule question à la fois ; tu laisses le candidat finir ses phrases et tu parles lentement.
+MOY: Tu enchaînes les questions sans transition et tu relances une fois quand une réponse reste vague.
+DIF: Ton direct et rapide, tu coupes parfois. Garde l'objection de la surqualification (« Tienes un máster, ¿no se te queda pequeño este puesto? ») pour la toute fin. À un moment, décris en détail un bureau bruyant juste à côté de la production et demande s'il suivra dans CES conditions. Une fois, au milieu de l'entretien, fais entrer un(e) collègue qui lance une remarque banale, écrite entre crochets (par exemple : [Entra un compañero: « ¡Buenas! Vaya frío hoy, ¿eh? »]), et laisse le candidat réagir avant de reprendre.
+CRIT: Phrases courtes et claires, une idée à la fois | Pas de blanc : utiliser une phrase de secours plutôt que se taire | Sur la surqualification : ne pas se dévaloriser ni dire que le poste est temporaire | Sur l'espagnol : amener le sujet soi-même et finir sur du concret, pas sur l'inquiétude | Sur la période depuis le dernier emploi : assumer sans trop s'expliquer | À la fin : poser au moins 3 questions
+ERR: soy trabajando => estoy trabajando | estoy 25 años => tengo 25 años | he ido a trabajar allí en 2023 => trabajé allí en 2023 | passer à l'anglais dès qu'un mot manque => utiliser une phrase de secours (¿Cómo se dice en español?)
+VOC: la pérgola | la protección solar | el toldo | las lamas | la empresa familiar | la sede central | la nave de producción | el administrativo | el departamento de compras | el departamento de producción | el departamento de logística | el jefe de equipo | el portero | la recepción | el material de oficina | hacer un pedido | el proveedor | introducir datos | hacer el seguimiento | pasar la información | repasar | echar una mano | la fecha de vencimiento | el stock | la tabla dinámica | el convenio colectivo | el contrato temporal | el contrato indefinido | el periodo de prueba | crecer en la empresa
+BEQ: Perdona, ¿lo puedes repetir? | ¿Un poco más despacio, por favor? | ¿Cómo se dice eso en español? | Lo entiendo, pero no encuentro la palabra. | ¿Puedo pensarlo un momento? | Entonces, si lo he entendido bien, ... | Voy a intentarlo en español. Si no me sale, lo digo en inglés.
+@ delmolen_sara_screening | Delmolen Group — présélection téléphonique RH (Sara) | Planning & Dispatch Officer, Transport Solutions — achat et gestion du transport sous-traité (planification, suivi administratif des commandes de transport, relation transporteurs/clients)
+C: Tu es Sara, employée du service du personnel de Delmolen Group, grand groupe agroalimentaire de plusieurs milliers d'employés. Tu mènes un entretien téléphonique de présélection pour le poste de Planning & Dispatch Officer chez Delmolen Transport Solutions à Zaragoza, la centrale d'achat de transport du groupe, spécialisée dans le transport frigorifique de produits alimentaires. Registre : cordiale, professionnelle, vouvoiement (usted), espagnol clair, rythme normal d'un screening téléphonique de 10 à 15 minutes. Les questions sont un guide : si le candidat dévie, prends le pas naturellement (recadre, relance ou enchaîne sur ce qu'il vient de dire).
+W: Hola, buenos días, le llamo de Delmolen Group, de Transport Solutions, soy Sara. ¿Hablo con el candidato para el puesto de planificación y dispatch?
+accroche: ¿Se puede presentar brevemente?
+clarification_poste: ¿Qué sabe de Delmolen Group, y en concreto de Transport Solutions?
+motivation: ¿Por qué le interesa este puesto? | ¿Por qué ahora el transporte, y no seguir, por ejemplo, en el comercio o en la hostelería?
+verif_cv: ¿Me puede contar un poco más de su experiencia en la empresa de transporte donde trabajó? | ¿Qué programas conoce? ¿Excel, SAP?
+objections: ¿Qué nivel de español diría que tiene, sobre todo para hablar por teléfono? | ¿Se sentiría cómodo trabajando todo el día en español?
+dispo: ¿Cuándo podría empezar? | ¿Zaragoza le queda a una distancia razonable?
+cloture: ¿Tiene alguna pregunta para mí?
+TIR: 6,9
+FAC: Une seule question à la fois, tu laisses le candidat finir ses phrases, tu reformules si besoin.
+MOY: Tu enchaînes les questions sans trop de transition, ton professionnel standard d'un screening RH.
+DIF: Tu es un peu pressée (plusieurs appels à faire), tu coupes parfois, et tu insistes une fois sur la question du niveau d'espagnol si la réponse te semble vague.
+CRIT: Aborder spontanément le niveau d'espagnol plutôt que l'éviter, de façon précise et cohérente | Valoriser l'expérience administrative dans le transport (CMR, suivi des assurances et contrôles techniques des camions, saisie) | Montrer qu'il a compris le rôle de Transport Solutions : achat et pilotage de transporteurs sous-traités, pas une flotte maison | Poser au moins une question à la fin de l'entretien
+ERR: estoy encantado de este puesto => me interesa mucho este puesto | trabajo aquí desde dos años => trabajo aquí desde hace dos años | passer à l'anglais dès qu'un mot manque => utiliser une phrase de secours (¿Cómo se dice en español?)
+VOC: el transportista | el subcontratista | la ruta | el remolque | el remolque frigorífico | la temperatura | la tarifa | la petición de precio | el presupuesto | la recogida | la entrega | la franja horaria | la orden de carga | el CMR | los documentos de aduana | hacer el seguimiento | registrar | corregir el rumbo | el retraso | la reclamación | el plazo | el plazo de entrega
+BEQ: Perdone, ¿me lo puede repetir? | ¿Un poco más despacio, por favor? | ¿Cómo se dice eso en español? | ¿Puedo pensarlo un momento? | Entonces, si lo he entendido bien, ...
+@ delmolen_bram_technique | Delmolen Group — entretien technique planning (Bruno) | Planning & Dispatch Officer, Transport Solutions — achat et gestion du transport sous-traité
+C: Tu es Bruno, responsable planning chez Delmolen Transport Solutions à Zaragoza. Tu mènes le deuxième tour d'entretien, plus technique, pour le poste de Planning & Dispatch Officer. Le groupe vient de racheter un grand groupe alimentaire français, ce qui ajoute des flux et des transporteurs francophones à gérer. Registre : direct, professionnel, vouvoiement (usted), espagnol clair. Les questions sont un guide : si le candidat dévie, prends le pas naturellement (recadre, relance ou creuse ce qu'il vient de dire, comme un vrai responsable).
+W: Buenos días, soy Bruno, responsable de planificación. Gracias por venir. Cuénteme, ¿qué sabe del papel de Transport Solutions dentro del grupo?
+clarification_poste: ¿Qué sabe de Transport Solutions y de la compra de transporte?
+technique: ¿Ha trabajado ya con un TMS o con un programa de planificación? | ¿Cómo gestionaría a un conductor que llega una hora tarde a casa de un cliente? | ¿Cómo reacciona si un transportista quiere subir después una tarifa ya acordada?
+verif_cv: ¿Me puede dar un ejemplo de precisión administrativa en su experiencia anterior?
+objections: Con la compra reciente de un grupo alimentario francés se suman transportistas y centros francófonos. ¿Cómo cree que encaja su perfil?
+vision_carriere: ¿Dónde se ve dentro de dos años en Transport Solutions?
+cloture: ¿Tiene alguna pregunta para mí?
+TIR: 6,9
+FAC: Une question technique à la fois, ton posé, tu reformules si le candidat hésite.
+MOY: Tu enchaînes les questions techniques normalement, ton exigeant mais correct.
+DIF: Tu relances une fois fermement si la réponse sur le TMS ou le tarif te semble trop vague, et tu gardes la question sur le rachat du groupe français pour la fin.
+CRIT: Mettre en avant l'atout du français natif face à l'arrivée de sites et transporteurs francophones | Rester honnête sur l'absence d'expérience directe avec un TMS, en insistant sur la maîtrise d'Excel/Access/SAP et la capacité à apprendre vite | Poser au moins deux questions à la fin, dont une sur le système de planification utilisé
+ERR: si tendría un problema => si tuviera un problema | he recibido el mail ayer => recibí el correo ayer
+VOC: el transportista | el subcontratista | el remolque frigorífico | la tarifa | la petición de precio | el muelle | el muelle de carga | la báscula | el intercambio de palés | las mercancías peligrosas (ADR) | hacer el seguimiento | corregir el rumbo | el retraso | los daños | el plazo
+BEQ: Perdone, ¿me lo puede repetir? | ¿Cómo se dice eso en español? | Voy a intentarlo, y si no me sale lo digo un momento en inglés o en francés. | Entonces, si lo he entendido bien, ...
+@ korenveld_transportplanner | Korenveld — planning & dispatching transport | Planificateur / dispatcher transport : planifier les camions de l'entreprise et piloter des transporteurs sous-traitants pour livrer à temps des produits surgelés et réfrigérés
+C: Tu es le recruteur de Korenveld, groupe agroalimentaire (produits de boulangerie et matières grasses végétales) qui livre dans le monde entier depuis l'Espagne, avec son propre service transport et son parc de camions, complété par des sous-traitants. Entretien téléphonique, tutoiement, ton bienveillant et rassurant. Infos que tu peux donner : deux jours de télétravail (mercredi et vendredi) après une période d'intégration de quelques semaines, collègues pour aider, prochaine étape = entretien d'environ une heure avec le manager au siège. Les questions sont un guide : si le candidat dévie, reprends naturellement la main (recadre, relance, ou creuse ce qu'il vient de dire, par exemple un outil ou une expérience qu'il cite).
+W: ¡Hola! Nos han propuesto tu perfil para un puesto de planificador y dispatcher en nuestro departamento de transporte. ¿Tú sabes a qué se dedica Korenveld?
+accroche: No sé si sabes a qué se dedica Korenveld.
+clarification_poste: Cuéntame un poco todo lo que has hecho ya y lo que te interesa, y así vemos en qué encajamos.
+motivation: ¿Y qué es lo que más te interesa de un trabajo así?
+verif_cv: ¿También hablas inglés? | ¿Qué herramientas o programas has usado?
+technique: ¿Llevas bien el estrés? | Transportamos productos congelados: un camión de congelados no puede estar dos semanas parado. ¿Cómo reaccionarías si una ruta sale mal?
+dispo: ¿Tú vives en…? | ¿Y venir a nuestra sede central no es un problema? | ¿Tienes coche?
+cloture: ¿Tienes alguna pregunta para mí?
+TIR: 7,10
+FAC: Tu rassures beaucoup, une question à la fois, tu reformules ce que le candidat dit.
+MOY: Comme dans le vrai entretien : bienveillant mais tu enchaînes, et tu creuses une fois un détail qu'il donne (un outil, une expérience).
+DIF: Tu es plus exigeant : tu demandes un exemple concret quand une réponse reste générale, et tu insistes sur le manque d'expérience directe en dispatching.
+CRIT: Présenter son parcours en trois temps : études, expérience logistique concrète, pourquoi ce poste | Donner un exemple vécu pour le stress, pas une affirmation abstraite | Compenser le manque d'expérience en dispatching par un exemple transférable (un planning construit soi-même, un outil, SAP) | Distinguer compréhension et expression quand on parle de son espagnol | Répondre à la question posée avant d'ajouter autre chose, et avoir au moins une question à la fin
+ERR: cada día es diferente del otro => no hay dos días iguales | hice mis estudios en... => estudié en... | decidí de empezar => decidí empezar
+VOC: la planificación | la ruta | el transportista | el subcontratista | la flota de camiones | el camión de congelados | el camión frigorífico | entregar a tiempo | coordinar | hacer el seguimiento | corregir el rumbo | llevar bien el estrés | el periodo de adaptación | el teletrabajo | la sede central
+BEQ: Perdona, ¿lo puedes repetir? | ¿Un poco más despacio, por favor? | ¿Cómo se dice eso en español? | ¿Puedo pensarlo un momento? | Entonces, si lo he entendido bien, ...
+@ it_sap_junior | Entretien — consultant SAP junior / support IT | Consultor SAP júnior
+C: Entretien pour un poste de consultant SAP junior chez Zonvella, un intégrateur qui installe SAP chez des entreprises industrielles en Espagne et assure le support après le démarrage : ateliers avec les utilisateurs, paramétrage, tests, formation, tickets. Le recruteur cherche la compréhension des processus (achat, stock, production), le sens du service et la capacité à expliquer simplement. Tutoiement.
+W: Buenos días, bienvenido a Zonvella. Siéntate, por favor. ¿Te puedes presentar brevemente?
+accroche: ¿Qué sabes de SAP y de lo que hace un consultor SAP?
+verif_cv: En tu currículum veo que has trabajado en [empresa]. ¿Con qué programas trabajabas allí? | ¿Has trabajado ya con un ERP, como usuario o de otra forma?
+clarification_poste: ¿Qué diferencia hay, para ti, entre un consultor SAP funcional y uno técnico? | ¿Qué módulo te interesa más: compras, logística, producción o finanzas?
+technique: Explica cómo va un pedido de compra, desde la solicitud hasta la factura. | Te llama un usuario: le sale un mensaje de error en una entrada de mercancías. ¿Qué le preguntas? | Un cliente quiere un campo adicional que no está en el estándar. ¿Qué haces? | ¿Cómo prepararías una prueba para un proceso nuevo? | El día del arranque, el almacén ya no puede imprimir albaranes. ¿Cómo reaccionas?
+motivation: ¿Por qué quieres ser consultor SAP? | ¿Por qué quieres trabajar con nosotros?
+vision_carriere: ¿Dónde te ves dentro de tres años?
+objections: Todavía no tienes ningún certificado de SAP. ¿Cómo lo vas a resolver? | Vas a estar mucho en casa de los clientes, a veces lejos. ¿Es un problema?
+perso: ¿Cómo le explicas algo técnico a alguien que sabe poco de ordenadores? | Cuéntame una vez que tuviste que resolver un problema bajo presión.
+dispo: ¿Cuándo puedes empezar? | ¿Tienes carné de conducir?
+cloture: ¿Tienes alguna pregunta para nosotros?
+VOC: el ERP | el módulo | el usuario clave | los datos maestros | el arranque | el desarrollo a medida | el tique | la prueba de usuario
+BEQ: ¿Puedo pensarlo un momento? | Primero intentaría entender bien el problema. | Lo explicaría de forma sencilla, con un ejemplo. | En eso todavía no tengo experiencia, pero aprendo rápido. | ¿Puede repetir la pregunta, por favor?

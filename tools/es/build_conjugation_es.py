@@ -31,7 +31,8 @@ SKIP = {'gustar', 'encantar', 'doler', 'apetecer', 'llover', 'nevar', 'ocurrir',
 # Plusieurs formes possibles dans UniMorph : celle de l'usage en Espagne
 FIX = {('oír', 'present', 'wij'): 'oímos'}
 PART = {'imprimir': 'impreso', 'freír': 'frito', 'haber': 'habido'}
-EXTRA_FR = {'haber': 'avoir', 'estar': 'être', 'ser': 'être', 'marcharse': 'partir', 'freír': 'faire frire'}
+EXTRA_FR = {'haber': 'avoir', 'estar': 'être', 'ser': 'être', 'marcharse': 'partir', 'freír': 'faire frire',
+            'descargar': 'décharger', 'escanear': 'numériser'}
 
 
 def load_forms(need):
@@ -146,6 +147,9 @@ def main():
     # Verbes des modules guidés (tools/es/source/modules_*.txt, lignes « V: ») : pareil.
     for src in sorted((ROOT / 'tools/es/source').glob('modules_*.txt')):
         kit |= {v.strip() for line in src.read_text(encoding='utf-8').splitlines() if line.startswith('V: ') for v in line[3:].split(' ; ')}
+    # Kits du travail et situations de bureau (tools/es/source/travail_kits.txt, situations3.txt).
+    from travail_commun import kit_verbs
+    kit |= kit_verbs()
     missing_kit = sorted(v for v in kit if v not in verbs and v not in SKIP)
     ordered += sorted((v for v in kit if v in verbs and v not in ordered), key=lambda v: -float(verbs[v]['freq']))
     base = lambda v: v[:-2] if v.endswith('se') else v

@@ -1,0 +1,311 @@
+# Situations de travail en espagnol d'Espagne : logistique. Même id que job_simulations.json.
+# A: première réplique · V: vocabulaire · C: contexte (seulement s'il change) · - phrases de la fiche, dans l'ordre
+@ guichet_chauffeur_doc_manquant
+A: Buenas tardes, vengo de parte de [klant]. Pero no me han dado ningún número de cita y no sé muy bien qué tengo que hacer ahora.
+V: la cita; registrar; revisar la documentación; el cliente
+- Buenas tardes. ¿Para qué cliente viene? ¿Y viene a cargar o a descargar?
+- ¿Me deja el CMR y me dice la matrícula?
+- Un momento, lo busco en el sistema.
+- Ya lo tengo. Puede ir al muelle 4.
+- No encuentro su cita. ¿Puede llamar a su planificador para que le dé el número? Puede esperar ahí mismo.
+@ guichet_chauffeur_rdv_inconnu
+A: Llevo ya diez minutos aquí. Mi jefe me ha dicho que estaba todo arreglado, pero por lo que veo su sistema dice que no.
+V: el sistema; el muelle; esperar; buscar
+- Entiendo que ya lleva un rato esperando. Ahora mismo lo miro.
+- ¿A nombre de quién o para qué día está la cita?
+- ¿Tiene alguna confirmación de la cita?
+- Le puedo dar hueco a las dos. ¿Le viene bien?
+- Puede esperar en el aparcamiento, ya le avisamos nosotros.
+@ guichet_collegue_urgence
+A: ¡Oye! ¿Puedes venir un momento? ¡Hay un problema en el muelle 6 y yo ahora no puedo ir!
+V: echar una mano; el muelle; venir un momento; solucionar el problema
+- ¡Te he oído, dame un segundo!
+- ¿Qué ha pasado exactamente?
+- Perdone, tengo que salir un momento, es urgente. Vuelvo enseguida.
+- Termino esto y voy en dos minutos.
+- Ahora no me puedo mover. ¿Se lo puedes decir al jefe de turno?
+@ guichet_dossier_a_terminer
+A: ¿Puedes terminar tú esto? Al conductor ya lo he registrado, pero me tengo que ir ya.
+V: terminar; hacerse cargo; el expediente; registrar
+- ¿Qué has hecho ya y qué falta por hacer?
+- ¿Ya tiene muelle asignado? ¿Y la documentación está revisada?
+- ¿Había algo especial con este conductor?
+- Sigo yo en lugar de mi compañero. Termino yo su registro.
+@ guichet_bruit_a_faire_repeter
+A: Entonces, como le decía, es el muelle 3, no el 4. ¿Me ha oído bien?
+V: ¿me lo puede repetir?; no le he entendido bien; el ruido
+- Perdone, hay mucho ruido. No le he entendido bien.
+- ¿Me lo puede repetir, por favor? Un poco más despacio.
+- Entonces es el muelle 3, no el 4. ¿Es así?
+- ¿Me puede enseñar el número o apuntármelo aquí?
+@ frost_document_t1
+A: Aquí tiene el T1 de esta carga. Viene de fuera de la Unión Europea.
+V: el depósito aduanero; el documento T1; sin despachar; los aranceles y el IVA
+@ frost_document_t2
+A: Esto es un T2, la mercancía ya tiene estatuto comunitario.
+V: el documento T2; el estatuto comunitario; circular libremente por la UE
+@ frost_document_veterinaire
+A: También traigo el certificado veterinario, es un producto de origen animal.
+V: el certificado veterinario; de origen animal; el control sanitario; el CMR
+@ frost_wms_localisation
+A: ¿Puedes mirar en el SGA dónde está exactamente el palé de [klant]?
+V: buscar en el SGA; localizar el palé; las existencias
+@ frost_tms_planning_transport
+A: ¿Puedes mirar en el TMS a qué hora se espera ese camión?
+V: consultar el TMS; la hora prevista de llegada; hacer el seguimiento
+@ frost_edi_probleme_synchro
+A: El pedido EDI de [klant] no ha entrado bien. ¿Lo puedes revisar?
+V: el pedido EDI; la sincronización; revisar
+@ frost_licence_export_controle
+A: Para esta carga que sale de la UE, ¿tenemos ya la licencia de exportación en regla?
+V: la licencia de exportación; tener en regla; comprobar antes de la salida
+@ retail_pick_ecommerce_client
+A: Según el sistema, aquí tendría que quedar un par de zapatillas del 42, pero no encuentro nada.
+V: comprobar el stock; el artículo que falta; avisar en el sistema; la talla
+@ retail_carton_reassort_magasin
+A: Para esta tienda hay que dejar preparada una caja completa con veinte pares para mañana.
+V: preparar la caja; abastecer la tienda; el volumen; la reposición
+@ retail_retour_client_ecommerce
+A: Aquí hay una devolución de un cliente. En la etiqueta pone «talla equivocada». ¿Qué hago con esto?
+V: tramitar la devolución; la talla equivocada; volver a poner en stock
+@ retail_controle_avant_expedition
+A: ¿Puedes revisar este pedido antes de que lo enviemos? Quiero estar segura de que va la talla correcta.
+V: revisar antes del envío; la talla correcta; listo para enviar
+@ retail_pic_commandes_soldes
+A: Hoy con las rebajas vamos hasta arriba. ¿Puedes echar una mano con el embalaje?
+V: echar una mano; ir hasta arriba; embalar
+@ retail_transporteur_colis
+C: Le transporteur de colis (type Correos ou SEUR) appelle pour un souci d'adresse sur un des colis à enlever aujourd'hui.
+A: Buenos días. Tenemos un problema con la dirección de uno de los paquetes que recogemos hoy. ¿Lo podemos comprobar?
+V: el paquete; comprobar la dirección; recoger
+@ ag_client_reservation
+A: Buenos días, querría reservar un transporte para la semana que viene. ¿Es posible?
+V: reservar un transporte; la disponibilidad; la planificación
+- Buenos días, planificación, dígame. ¿Con quién hablo?
+- ¿Qué hay que transportar, cuántos palés son, y de dónde a dónde?
+- ¿Hay algún requisito especial, por ejemplo trampilla elevadora o transporte frigorífico?
+- Miro un momento si ese día nos queda capacidad.
+- Se lo resumo: diez palés, carga el martes en Zaragoza y entrega el miércoles en Valencia. ¿Es correcto?
+- Hoy mismo le llega la confirmación por correo.
+@ ag_chauffeur_non_nl
+C: Un chauffeur polonais qui ne parle pas espagnol appelle en anglais basique pour une question sur sa tournée.
+T: Un chauffeur qui ne parle pas espagnol est perdu
+A: Hello, I have problem, I don't understand where I go now. Address not clear.
+V: switch to English; repeat the address; next stop
+- No problem, we can speak English. Speak slowly, please.
+- What is your name and your truck number?
+- Where are you now? Which city or which street?
+- The address is: Calle Mayor 12. I spell: M-A-Y-O-R.
+- Can you repeat the address, please?
+- I send you the address by message now.
+@ ag_devis_client
+A: ¿Me podrían hacer un presupuesto para un transporte semanal a Barcelona?
+V: hacer un presupuesto; la tarifa; semanal
+- ¿Cuántos palés serían a la semana, y a partir de cuándo?
+- ¿Hay horarios de entrega fijos o algún requisito especial?
+- Hago el cálculo y le mando el presupuesto mañana como muy tarde.
+- ¿A qué correo le puedo mandar el presupuesto?
+- Le llamo por el presupuesto de la semana pasada.
+@ ag_mailbox_entre_appels
+A: (correo) Buenos días: ¿me podrían confirmar la entrega de mañana? Es urgente. Gracias.
+V: revisar el correo; mandar la confirmación; urgente
+- Buenos días: la entrega de mañana está confirmada, con llegada entre las 8 y las 10.
+- Buenos días: hemos recibido su mensaje. Hoy antes de las 16:00 tendrá una respuesta.
+- He reenviado su consulta a mi compañero de facturación.
+@ usine_chauffeur_quai
+A: Hola, traigo una entrega para recepción de mercancías. ¿Adónde tengo que ir?
+V: el muelle; la recepción de mercancías; las materias primas; ¿qué muelle?
+- ¿Qué trae? ¿Tiene un número de pedido?
+- ¿Me deja ver el albarán?
+- Siga recto y luego a la izquierda. Puede ponerse marcha atrás en el muelle 2.
+- Dentro del recinto el máximo son 10 kilómetros por hora, y el chaleco es obligatorio.
+@ usine_erp_interruption
+A: Oye, una pregunta rápida: ¿has metido ya el envío de esta mañana?
+V: meter en el sistema; el envío; un momentito
+- Un segundo, que termino esta línea.
+- Lo miro… Sí, el envío de esta mañana ya está metido.
+- Todavía no, pero en diez minutos está hecho.
+@ usine_probleme_technique
+A: La báscula vuelve a dar un peso que no es. ¿Puedes avisar tú al responsable?
+V: avisar de un problema; la báscula; el responsable
+- ¿Qué marca la báscula exactamente? ¿Desde cuándo?
+- De momento no la usamos más.
+- La báscula da mal el peso desde esta mañana. Es la segunda vez esta semana.
+- Hay dos camiones esperando.
+- ¿Qué hacemos mientras tanto? ¿Usamos otra báscula?
+@ invente_client_furieux_retard
+A: ¡Es la segunda vez que me llega tarde la entrega! ¿Qué piensan hacer?
+V: avisar del retraso; pedir disculpas; proponer una solución
+- Entiendo que su entrega todavía no ha llegado.
+- Le pido disculpas por las molestias.
+- ¿Me dice el número de pedido?
+- Ahora mismo se lo miro.
+- Le vuelvo a llamar en menos de media hora.
+- Le puedo ofrecer una entrega esta tarde antes de las cuatro.
+@ invente_replanification_incident
+A: Hola, soy el conductor. Me he quedado tirado en la autovía, el camión no anda. ¿Qué hago con la entrega?
+V: replanificar; la avería; proponer una alternativa
+- ¿Estás en un sitio seguro? ¿El camión está en el arcén?
+- ¿Dónde estás exactamente y qué le pasa?
+- Llamo a la asistencia. Quédate cerca del camión, ahora te llamo.
+- Nuestro camión ha tenido una avería. Como muy pronto podemos entregar mañana a las nueve. ¿Le viene bien?
+@ invente_negociation_delai
+A: Vamos con un poco de retraso. ¿Podemos dejar la entrega para medio día más tarde?
+V: aplazar; negociar; el plazo
+- ¿A qué se debe el retraso, y a qué hora podéis entregar como muy pronto?
+- Eso no lo puedo aceptar así sin más. Primero lo tengo que hablar con el cliente.
+- ¿Podéis entregar hoy una parte y el resto mañana a primera hora?
+- Habíamos quedado en que la entrega era hoy. Para el cliente es un problema.
+- Entonces quedamos así: mañana antes de las diez, y sin más retrasos.
+@ invente_rapport_fin_service
+A: Antes de que te vayas: ¿qué tal ha ido el día? ¿Ha pasado algo?
+V: resumir; informar de un incidente; todo ha ido bien
+- En general todo ha ido bien, con un solo incidente.
+- A las once ha venido un conductor sin cita. Después de comprobarlo, le he dado hora para las dos.
+- Queda una cosa pendiente: la entrega del muelle 3 llega mañana.
+- La báscula ha vuelto a dar mal el peso.
+- ¿Hay algo que deba tener en cuenta mañana?
+@ lg_disp_ritten_morgen
+A: Aquí tienes los pedidos de mañana: doce entregas, y solo tenemos nueve camiones propios. ¿Cómo lo harías?
+V: la ruta; la franja horaria; el camión frigorífico; el transportista externo; planificar
+- ¿Qué entregas tienen hora fija y cuáles son de congelado?
+- Primero planifico las rutas con hora fija y las de frío.
+- Junto las entregas por zona.
+- Para las tres entregas que quedan pido precio a un transportista externo.
+@ lg_disp_tijdslot_gemist
+C: Un de tes chauffeurs t'appelle : il est coincé dans un embouteillage et va rater son créneau de livraison de dix heures chez un client. Prends les infos (où il est, heure d'arrivée estimée), puis explique ce que tu fais : prévenir le client, demander un nouveau créneau, revoir la suite de sa tournée.
+A: Estoy en un atasco en la M-40 y no llego ni de broma a la entrega de las diez.
+V: la franja horaria; el atasco; la hora prevista de llegada; avisar; una nueva hora de entrega
+- ¿Por dónde vas exactamente, y a qué hora crees que llegas?
+- Aviso al cliente ahora mismo y pido otra hora.
+- Voy a ver si llegas a las siguientes entregas.
+- Te llamo en cuanto tenga la nueva hora.
+@ lg_disp_charter_prijs
+A: Transvio, planificación, buenos días. ¿En qué le puedo ayudar?
+V: la petición de precio; la tarifa; el hueco de palé; el congelado; disponible
+- Son veintiséis palés de congelado, carga mañana a las seis y entrega en Lyon pasado mañana.
+- ¿Tenéis un camión frigorífico disponible, y cuál es vuestra tarifa?
+- Se nos va de presupuesto. ¿Podéis ajustar un poco el precio?
+- ¿Me confirmáis el precio y la hora de carga por correo?
+@ lg_disp_temperatuur
+A: Hola, el remolque frigorífico me marca ocho grados, y normalmente tiene que estar entre dos y cuatro. ¿Qué hago?
+V: la temperatura; el equipo de frío; la cadena de frío; la desviación; informar
+- ¿Desde cuándo marca ocho grados? ¿El equipo de frío sigue funcionando?
+- Para en un sitio seguro y revisa el equipo de frío. No abras las puertas.
+- Yo aviso a calidad y al cliente.
+- Apunta la temperatura cada cuarto de hora y mándame una foto de la pantalla.
+@ lg_disp_retourvracht
+C: Un de vos camions rentre à vide de Bordeaux demain. Ton responsable trouve que ça coûte trop cher et te demande une idée. Propose de chercher un fret retour (client ou fournisseur dans la région, bourse de fret), avec les avantages et ce qu'il faut vérifier (horaires, température, documents).
+A: Mañana nuestro camión vuelve vacío de Burdeos, y eso nos cuesta dinero. ¿Se te ocurre algo?
+V: la carga de retorno; el viaje en vacío; la bolsa de cargas; el coste; proponer
+- Un viaje en vacío nos cuesta toda la vuelta.
+- Podemos preguntar a un cliente o a un proveedor de la zona, o buscar en una bolsa de cargas.
+- Eso sí, hay que mirar la hora, la temperatura y los documentos.
+- ¿Quieres que lo intente para este viaje?
+@ lg_acc_standaard
+A: Buenos días, ¿puedo hablar con el señor Pérez, de compras?
+V: pasar la llamada; estar reunido; dejar un recado; devolver la llamada; el número de teléfono
+- El señor Pérez está reunido hasta las once.
+- ¿Quiere dejarle un recado o prefiere hablar con otro compañero?
+- ¿Me dice su nombre, su empresa y un teléfono?
+- Le repito el número. Se lo digo y él le llama.
+@ lg_acc_leverancier_zonder_afspraak
+A: Hola, traigo una entrega para el almacén, pero no tengo cita. ¿Me pueden hacer un hueco?
+V: la cita previa; el muelle de carga; completo; esperar; otra franja horaria
+- Aquí solo se descarga con cita.
+- Pregunto un momento al almacén si hay algún muelle libre.
+- Puede descargar a las dos, o le doy hora para mañana.
+- La próxima vez puede pedir cita en este número.
+@ lg_acc_pakjes_post
+A: Paquetes para ustedes, ¿me firma aquí? Son tres, aunque uno creo que es para otra empresa.
+V: el paquete; el repartidor; la dirección; firmar; el destinatario
+- Un momento, que miro las direcciones.
+- Este paquete no es para nosotros, es para otra empresa.
+- Firmo por dos paquetes, no por tres.
+- Aviso a los compañeros de que ha llegado su paquete.
+@ lg_acc_veiligheid_bezoeker
+A: Buenos días, soy el técnico de las carretillas. Me han dicho que puedo pasar directamente al almacén.
+V: la tarjeta de visitante; el calzado de seguridad; el chaleco reflectante; la carretilla elevadora; el paso de peatones
+- ¿Me firma aquí, por favor? Esta es su tarjeta de visitante.
+- En el almacén hay que llevar siempre chaleco y calzado de seguridad.
+- Vaya siempre por el paso de peatones, las carretillas tienen prioridad.
+- Aviso al responsable del almacén y viene a buscarle.
+@ lg_acc_franstalige_bezoeker
+C: Une candidate francophone arrive pour un entretien à 11 h et ne parle pas espagnol. Tu l'accueilles (en français si tu veux), puis tu appelles en espagnol le collègue qui doit la recevoir pour l'annoncer et lui dire qu'elle parle seulement français.
+A: Bonjour, je viens pour un entretien à onze heures, mais je ne parle pas espagnol… Vous pouvez m'aider ?
+V: anunciar; la cita; solo habla francés; esperar un momento; ir a buscar a alguien
+- (en français) Bienvenue, pas de problème, je préviens la personne.
+- Ha llegado una candidata, para la entrevista de las once.
+- Solo habla francés. ¿Quieres que vaya para ayudaros?
+- (en français) Il arrive dans deux minutes, installez-vous.
+@ lg_stock_cyclische_telling
+A: Hoy toca el recuento del pasillo C. ¿Cuentas tú de la C01 a la C05 y me pasas las cantidades?
+V: el recuento cíclico; la ubicación; la cantidad; la diferencia; pasar los datos
+- Vale, cuento de la C01 a la C05. ¿En unidades o en cajas?
+- C01: doce cajas; C02: ocho cajas.
+- En la C03 cuento cuarenta y seis cajas, pero el sistema dice cincuenta.
+- ¿Lo vuelvo a contar antes de corregirlo?
+@ lg_stock_ontvangst_niet_conform
+A: Mira este palé: hay dos cajas mojadas y rotas, y falta una. ¿Aceptamos la entrega o no?
+V: la recepción; dañado; hacer constar una reserva; el CMR; la foto
+- Hay dos cajas dañadas y falta una.
+- Lo hacemos constar en el CMR y que firme el conductor.
+- Hago fotos de las cajas dañadas.
+- Doy entrada solo a lo que está bien y aviso a compras.
+@ lg_stock_locatie_vol
+A: El sistema dice que tengo que poner este palé en la D12, pero ya hay algo. ¿Dónde lo dejo?
+V: la ubicación; el SGA; libre; ocupado; corregir en el sistema
+- Miro en el SGA qué tendría que haber en la D12.
+- Ponlo en la D14, que está libre.
+- Cambio la ubicación en el sistema.
+- Alguien no ha escaneado un palé. Se lo digo al jefe de turno.
+@ lg_stock_houdbaarheid
+A: He encontrado tres cajas de yogures que caducaron ayer. Y tenían delante la entrega nueva. ¿Cómo puede ser?
+V: la fecha de caducidad; caducado; FEFO; sacar del stock; poner delante
+- Sacamos ahora mismo esas tres cajas del stock.
+- Las bloqueo en el sistema para que nadie las coja.
+- Lo que caduca antes tiene que ir siempre delante.
+- Aviso al responsable y revisamos el resto del pasillo.
+@ lg_stock_dubbele_reservatie
+A: Le he prometido ese palé de café a un cliente para mañana, pero el sistema dice que ya está reservado. ¿Es verdad?
+V: reservado; el pedido; el lote; la próxima entrega; decidir
+- Lo miro: está reservado para el pedido 7720 desde ayer.
+- O sea, que ese palé ya es de otro cliente.
+- Tenemos otro lote, o si no, la próxima entrega llega el miércoles.
+- Qué cliente tiene prioridad lo tiene que decidir el responsable.
+@ lg_enc_bestelbon_fout
+A: Departamento de compras de Delmaro, buenos días. ¿Llamaba por nuestro pedido?
+V: la orden de pedido; la cantidad; el número de referencia; confirmar; introducir
+- Le llamo por su pedido de hoy, hay dos cosas que quiero comprobar.
+- Pone quinientos palés. ¿Es correcto, o son cincuenta?
+- Y la referencia 3381 aquí no existe. ¿La puede comprobar?
+- Le repito: cincuenta palés de la referencia 3318. ¿Es así?
+@ lg_enc_dubbel_artikel
+A: En el ERP hay dos artículos con el mismo nombre, pero con distinto número. ¿Cuál uso para este pedido?
+V: la ficha de artículo; el duplicado; los datos maestros; comprobar; avisar
+- Miro cuál de los dos tiene stock y se ha usado hace poco.
+- Usa el artículo 4410: es el que tiene el stock y los últimos pedidos.
+- Aviso del duplicado a quien lleva los datos maestros.
+- Lo pongo también en el procedimiento, para que nadie se equivoque.
+@ lg_enc_excel_vraag
+C: Par Teams, ton responsable te demande d'ajouter l'adresse de chaque client dans la liste Excel des livraisons, en allant la chercher dans la liste des clients. Clarifie ce qu'il veut, explique comment tu vas faire (BUSCARV sur le numéro de client) et quand ce sera prêt.
+A: Hola, ¿puedes poner en el Excel las direcciones de los clientes en la lista de entregas? Usa BUSCARV, que es rápido.
+V: BUSCARV; la columna; el número de cliente; la hoja de cálculo; estar listo para
+- ¿Quieres solo la dirección, o también el código postal y la localidad?
+- Hago un BUSCARV por número de cliente en la lista de clientes.
+- Si algún número no aparece, lo marco en amarillo.
+- A las tres lo tienes.
+@ lg_enc_outlook_bijlage
+A: Buenos días: ¿nos podrían enviar una copia del CMR firmado de la entrega 5531? Un saludo, Contabilidad de Delmaro.
+V: adjunto; el CMR firmado; en copia; un saludo; enviar
+- Buenos días: gracias por su mensaje.
+- Le adjunto el CMR firmado de la entrega 5531.
+- Si necesita algo más, no dude en decírmelo.
+- Un saludo,
+@ lg_enc_teams_vergadering
+A: Todavía no veo tu pantalla. ¿La puedes compartir? Y luego nos explicas las cifras de esta semana.
+V: compartir pantalla; silenciar; las cifras; explicar; bloqueado
+- Un momentito, que comparto pantalla. ¿La veis ya?
+- Primero doy las cifras y luego los problemas.
+- Esta semana hemos metido cuatrocientos doce pedidos y hemos corregido nueve errores.
+- Hay tres pedidos bloqueados por una referencia desconocida. Lo estoy viendo con compras.

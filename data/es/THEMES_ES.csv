@@ -1,0 +1,1215 @@
+id;fr;es;freq;theme
+ES:THEME_MARKETING:el mercado;le marché;el mercado;5.16;THEME_MARKETING
+ES:THEME_MARKETING:el cliente;le client;el cliente;4.60;THEME_MARKETING
+ES:THEME_MARKETING:la marca;la marque;la marca;4.89;THEME_MARKETING
+ES:THEME_MARKETING:el producto;le produit;el producto;4.88;THEME_MARKETING
+ES:THEME_MARKETING:la campaña;la campagne;la campaña;5.10;THEME_MARKETING
+ES:THEME_MARKETING:la publicidad;la publicité;la publicidad;4.68;THEME_MARKETING
+ES:THEME_MARKETING:la estrategia de marketing;la stratégie marketing;la estrategia de marketing;3.67;THEME_MARKETING
+ES:THEME_MARKETING:el posicionamiento;le positionnement;el posicionamiento;3.72;THEME_MARKETING
+ES:THEME_MARKETING:el público objetivo;la cible;el público objetivo;4.50;THEME_MARKETING
+ES:THEME_MARKETING:la segmentación;la segmentation;la segmentación;2.96;THEME_MARKETING
+ES:THEME_MARKETING:la cuota de mercado;la part de marché;la cuota de mercado;3.78;THEME_MARKETING
+ES:THEME_MARKETING:la competencia;la concurrence;la competencia;4.78;THEME_MARKETING
+ES:THEME_MARKETING:el competidor;le concurrent;el competidor;3.45;THEME_MARKETING
+ES:THEME_MARKETING:la notoriedad;la notoriété;la notoriedad;3.42;THEME_MARKETING
+ES:THEME_MARKETING:la fidelización;la fidélisation;la fidelización;2.32;THEME_MARKETING
+ES:THEME_MARKETING:el lanzamiento de producto;le lancement de produit;el lanzamiento de producto;3.95;THEME_MARKETING
+ES:THEME_MARKETING:el estudio de mercado;l'étude de marché;el estudio de mercado;4.47;THEME_MARKETING
+ES:THEME_MARKETING:el precio;le prix;el precio;5.16;THEME_MARKETING
+ES:THEME_MARKETING:la promoción;la promotion;la promoción;4.55;THEME_MARKETING
+ES:THEME_MARKETING:el punto de venta;le point de vente;el punto de venta;4.41;THEME_MARKETING
+ES:THEME_MARKETING:la red social;le réseau social;la red social;4.55;THEME_MARKETING
+ES:THEME_MARKETING:el contenido;le contenu;el contenido;4.99;THEME_MARKETING
+ES:THEME_MARKETING:la imagen de marca;l'image de marque;la imagen de marca;4.32;THEME_MARKETING
+ES:THEME_MARKETING:el retorno de la inversión;le retour sur investissement;el retorno de la inversión;3.68;THEME_MARKETING
+ES:THEME_MARKETING:la tasa de conversión;le taux de conversion;la tasa de conversión;3.50;THEME_MARKETING
+ES:THEME_MARKETING:el perfil de cliente;le persona client;el perfil de cliente;3.96;THEME_MARKETING
+ES:THEME_MARKETING:el embudo de ventas;l'entonnoir de vente;el embudo de ventas;2.70;THEME_MARKETING
+ES:THEME_MARKETING:el posicionamiento web;le référencement;el posicionamiento web;3.31;THEME_MARKETING
+ES:THEME_MARKETING:el influencer;l'influenceur;el influencer;2.80;THEME_MARKETING
+ES:THEME_MARKETING:el community manager;le community manager;el community manager;2.92;THEME_MARKETING
+ES:THEME_MARKETING:el boletín;la newsletter;el boletín;4.09;THEME_MARKETING
+ES:THEME_MARKETING:la tasa de interacción;le taux d'engagement;la tasa de interacción;3.58;THEME_MARKETING
+ES:THEME_MARKETING:el análisis de la competencia;l'analyse de la concurrence;el análisis de la competencia;4.16;THEME_MARKETING
+ES:THEME_MARKETING:el marketing mix;le mix marketing;el marketing mix;3.09;THEME_MARKETING
+ES:THEME_MARKETING:la distribución;la distribution;la distribución;4.72;THEME_MARKETING
+ES:THEME_MARKETING:el envase;le packaging;el envase;3.43;THEME_MARKETING
+ES:THEME_MARKETING:el patrocinio;le sponsoring;el patrocinio;3.61;THEME_MARKETING
+ES:THEME_MARKETING:la organización de eventos;l'événementiel;la organización de eventos;4.16;THEME_MARKETING
+ES:THEME_MARKETING:la relación con el cliente;la relation client;la relación con el cliente;4.11;THEME_MARKETING
+ES:THEME_MARKETING:la comparativa;le benchmark;la comparativa;3.39;THEME_MARKETING
+ES:THEME_FINANCE:el presupuesto;le budget;el presupuesto;4.78;THEME_FINANCE
+ES:THEME_FINANCE:la facturación;le chiffre d'affaires;la facturación;3.35;THEME_FINANCE
+ES:THEME_FINANCE:el beneficio;le profit / bénéfice;el beneficio;4.62;THEME_FINANCE
+ES:THEME_FINANCE:la pérdida;la perte;la pérdida;4.72;THEME_FINANCE
+ES:THEME_FINANCE:el coste;le coût;el coste;4.14;THEME_FINANCE
+ES:THEME_FINANCE:la inversión;l'investissement;la inversión;4.72;THEME_FINANCE
+ES:THEME_FINANCE:el capital;le capital;el capital;5.25;THEME_FINANCE
+ES:THEME_FINANCE:la financiación;le financement;la financiación;4.25;THEME_FINANCE
+ES:THEME_FINANCE:el margen;la marge;el margen;4.47;THEME_FINANCE
+ES:THEME_FINANCE:el crédito;le crédit;el crédito;4.72;THEME_FINANCE
+ES:THEME_FINANCE:la deuda;la dette;la deuda;4.67;THEME_FINANCE
+ES:THEME_FINANCE:el préstamo;le prêt / l'emprunt;el préstamo;4.20;THEME_FINANCE
+ES:THEME_FINANCE:el tipo de interés;le taux d'intérêt;el tipo de interés;4.59;THEME_FINANCE
+ES:THEME_FINANCE:la rentabilidad;la rentabilité;la rentabilidad;3.75;THEME_FINANCE
+ES:THEME_FINANCE:el rendimiento;le rendement;el rendimiento;4.36;THEME_FINANCE
+ES:THEME_FINANCE:el flujo de caja;le flux de trésorerie;el flujo de caja;3.81;THEME_FINANCE
+ES:THEME_FINANCE:la tesorería;la trésorerie;la tesorería;3.33;THEME_FINANCE
+ES:THEME_FINANCE:la acción;l'action (bourse);la acción;5.13;THEME_FINANCE
+ES:THEME_FINANCE:el accionista;l'actionnaire;el accionista;3.46;THEME_FINANCE
+ES:THEME_FINANCE:el inversor;l'investisseur;el inversor;3.46;THEME_FINANCE
+ES:THEME_FINANCE:el balance financiero;le bilan financier;el balance financiero;3.56;THEME_FINANCE
+ES:THEME_FINANCE:el activo;l'actif;el activo;4.54;THEME_FINANCE
+ES:THEME_FINANCE:el pasivo;le passif;el pasivo;3.76;THEME_FINANCE
+ES:THEME_FINANCE:la solvencia;la solvabilité;la solvencia;3.28;THEME_FINANCE
+ES:THEME_FINANCE:la liquidez;la liquidité;la liquidez;3.53;THEME_FINANCE
+ES:THEME_FINANCE:el fondo de maniobra;le fonds de roulement;el fondo de maniobra;3.51;THEME_FINANCE
+ES:THEME_FINANCE:el riesgo financiero;le risque financier;el riesgo financiero;3.87;THEME_FINANCE
+ES:THEME_FINANCE:la valoración;la valorisation;la valoración;4.00;THEME_FINANCE
+ES:THEME_FINANCE:la auditoría financiera;l'audit financier;la auditoría financiera;3.28;THEME_FINANCE
+ES:THEME_FINANCE:el retorno de la inversión;le retour sur investissement;el retorno de la inversión;3.68;THEME_FINANCE
+ES:THEME_FINANCE:el apalancamiento;le levier financier;el apalancamiento;2.46;THEME_FINANCE
+ES:THEME_FINANCE:la previsión presupuestaria;la prévision budgétaire;la previsión presupuestaria;2.80;THEME_FINANCE
+ES:THEME_FINANCE:el tesorero;le trésorier;el tesorero;3.46;THEME_FINANCE
+ES:THEME_FINANCE:la inflación;l'inflation;la inflación;4.30;THEME_FINANCE
+ES:THEME_FINANCE:el tipo de cambio;le taux de change;el tipo de cambio;4.83;THEME_FINANCE
+ES:THEME_FINANCE:la divisa;la devise;la divisa;3.52;THEME_FINANCE
+ES:THEME_FINANCE:el ahorro;l'épargne;el ahorro;4.29;THEME_FINANCE
+ES:THEME_FINANCE:la cartera;le portefeuille (financier);la cartera;4.18;THEME_FINANCE
+ES:THEME_FINANCE:la fusión;la fusion;la fusión;4.06;THEME_FINANCE
+ES:THEME_FINANCE:la adquisición;l'acquisition;la adquisición;4.16;THEME_FINANCE
+ES:THEME_COMPTABILITE:la factura;la facture;la factura;4.10;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:el pago;le paiement;el pago;4.92;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:el iva;la TVA;el IVA;4.11;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:el balance;le bilan;el balance;4.16;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:el saldo;le solde;el saldo;4.07;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:la cuenta de resultados;le compte de résultat;la cuenta de resultados;4.65;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:la contabilidad;la comptabilité;la contabilidad;3.97;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:el asiento contable;l'écriture comptable;el asiento contable;3.17;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:el sueldo bruto;le salaire brut;el sueldo bruto;3.46;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:el sueldo neto;le salaire net;el sueldo neto;3.26;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:el ejercicio contable;l'exercice comptable;el ejercicio contable;3.22;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:la declaración de impuestos;la déclaration fiscale;la declaración de impuestos;4.02;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:el libro mayor;le grand livre;el libro mayor;4.76;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:el libro diario;le journal comptable;el libro diario;4.45;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:el debe;le débit;el debe;5.65;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:el haber;le crédit (comptable);el haber;5.58;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:la amortización;l'amortissement;la amortización;3.11;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:la provisión;la provision;la provisión;3.65;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:el gasto;la charge;el gasto;4.47;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:el ingreso;le produit (comptable);el ingreso;4.60;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:el extracto bancario;le relevé bancaire;el extracto bancario;3.13;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:el cierre de cuentas;la clôture des comptes;el cierre de cuentas;4.02;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:la conciliación bancaria;le rapprochement bancaire;la conciliación bancaria;3.02;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:la nota de gastos;la note de frais;la nota de gastos;4.13;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:el inventario;l'inventaire;el inventario;3.84;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:la contabilidad analítica;la comptabilité analytique;la contabilidad analítica;2.97;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:el plan contable;le plan comptable;el plan contable;3.24;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:el asesor contable;l'expert-comptable;el asesor contable;3.14;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:el auditor;le réviseur d'entreprise;el auditor;3.25;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:la retención;la retenue à la source;la retención;3.78;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:la cotización a la seguridad social;la cotisation sociale;la cotización a la Seguridad Social;3.22;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:la factura de compra;la facture d'achat;la factura de compra;3.62;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:la factura de venta;la facture de vente;la factura de venta;3.64;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:la factura rectificativa;l'avoir (comptable);la factura rectificativa;1.50;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:el pago por adelantado;le paiement anticipé;el pago por adelantado;3.50;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:el vencimiento;l'échéance;el vencimiento;3.63;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:el recordatorio de pago;le rappel de paiement;el recordatorio de pago;3.16;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:la gestión de tesorería;la gestion de trésorerie;la gestión de tesorería;2.91;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:la auditoría interna;l'audit interne;la auditoría interna;3.30;THEME_COMPTABILITE
+ES:THEME_COMPTABILITE:el control de gestión;le contrôle de gestion;el control de gestión;4.25;THEME_COMPTABILITE
+ES:THEME_LOGISTIQUE:el almacén;l'entrepôt;el almacén;3.98;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:el transporte;le transport;el transporte;4.92;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:la entrega;la livraison;la entrega;4.69;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:el transportista;le transporteur;el transportista;2.80;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:el camión;le camion;el camión;4.24;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:el palé;la palette;el palé;1.94;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:el paquete;le colis;el paquete;4.41;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:el envío;l'expédition;el envío;4.26;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:la recepción de mercancías;la réception des marchandises;la recepción de mercancías;3.37;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:el albarán;le bon de livraison;el albarán;1.86;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:la orden de pedido;le bon de commande;la orden de pedido;4.22;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:el preparador de pedidos;le préparateur de commandes;el preparador de pedidos;2.51;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:la preparación de pedidos;la préparation de commande;la preparación de pedidos;3.50;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:la carga;le chargement;la carga;4.77;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:la descarga;le déchargement;la descarga;4.30;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:el muelle de carga;le quai de chargement;el muelle de carga;3.43;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:el mozo de almacén;le magasinier;el mozo de almacén;3.04;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:el código de barras;le code-barres;el código de barras;3.55;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:el escáner;le scanner;el escáner;3.10;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:el inventario;l'inventaire;el inventario;3.84;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:el stock;le stock;el stock;3.78;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:la ubicación;l'emplacement de stockage;la ubicación;4.47;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:la carretilla elevadora;le chariot élévateur;la carretilla elevadora;1.68;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:el transporte por carretera;le transport routier;el transporte por carretera;4.04;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:el transporte marítimo;le transport maritime;el transporte marítimo;3.42;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:el transporte aéreo;le transport aérien;el transporte aéreo;3.65;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:el contenedor;le conteneur;el contenedor;3.60;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:el despacho de aduanas;le dédouanement;el despacho de aduanas;3.25;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:la aduana;la douane;la aduana;3.96;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:el transitario;le transitaire;el transitario;1.50;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:el tiempo de tránsito;le délai de transit;el tiempo de tránsito;4.01;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:el seguimiento de envíos;le suivi de colis;el seguimiento de envíos;3.19;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:el almacenamiento;l'entreposage;el almacenamiento;4.00;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:la zona de almacenamiento;la zone de stockage;la zona de almacenamiento;3.58;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:la última milla;le dernier kilomètre;la última milla;3.23;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:la optimización de rutas;l'optimisation des tournées;la optimización de rutas;2.83;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:el cross-docking;le cross-docking;el cross-docking;1.72;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:la gestión de almacenes;la gestion d'entrepôt;la gestión de almacenes;3.32;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:la huella de carbono;l'empreinte carbone;la huella de carbono;3.39;THEME_LOGISTIQUE
+ES:THEME_LOGISTIQUE:la logística inversa;la logistique inverse;la logística inversa;3.06;THEME_LOGISTIQUE
+ES:THEME_SUPPLYCHAIN:la cadena de suministro;la chaîne d'approvisionnement;la cadena de suministro;3.66;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:la gestión de stocks;la gestion des stocks;la gestión de stocks;2.35;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:la previsión de la demanda;la prévision de la demande;la previsión de la demanda;3.34;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:el aprovisionamiento;l'approvisionnement;el aprovisionamiento;2.98;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:el proveedor;le fournisseur;el proveedor;4.07;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:las compras;les achats;las compras;4.51;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:la búsqueda de proveedores;le sourcing;la búsqueda de proveedores;3.68;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:la planificación;la planification;la planificación;4.25;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:la planificación de la producción;la planification de la production;la planificación de la producción;3.80;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:el plazo de entrega;le délai de livraison;el plazo de entrega;4.07;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:el stock de seguridad;le stock de sécurité;el stock de seguridad;3.37;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:la rotura de stock;la rupture de stock;la rotura de stock;2.92;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:el exceso de stock;le surstock;el exceso de stock;3.26;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:el pedido;la commande;el pedido;4.72;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:el proveedor estratégico;le fournisseur stratégique;el proveedor estratégico;3.26;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:la relación con el proveedor;la relation fournisseur;la relación con el proveedor;3.64;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:la licitación;l'appel d'offres;la licitación;3.87;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:el contrato marco;le contrat-cadre;el contrato marco;4.13;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:el coste de compra;le coût d'achat;el coste de compra;3.65;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:la negociación;la négociation;la negociación;4.20;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:el plan de ventas y operaciones;le plan industriel et commercial;el plan de ventas y operaciones;3.86;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:el indicador de rendimiento;l'indicateur de performance;el indicador de rendimiento;3.36;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:el nivel de servicio;le taux de service;el nivel de servicio;4.66;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:la trazabilidad;la traçabilité;la trazabilidad;2.42;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:el justo a tiempo;le juste-à-temps;el justo a tiempo;4.63;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:el plazo de aprovisionamiento;le délai d'approvisionnement;el plazo de aprovisionamiento;2.57;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:la gestión de la cadena de suministro;la gestion de la chaîne d'approvisionnement;la gestión de la cadena de suministro;3.58;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:el plan de producción;le plan de production;el plan de producción;4.46;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:la demanda del cliente;la demande client;la demanda del cliente;3.98;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:el riesgo de proveedor;le risque fournisseur;el riesgo de proveedor;3.61;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:la diversificación de proveedores;la diversification des fournisseurs;la diversificación de proveedores;2.90;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:la auditoría de proveedores;l'audit fournisseur;la auditoría de proveedores;3.23;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:el pliego de condiciones;le cahier des charges;el pliego de condiciones;2.96;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:la logística de entrada;la logistique amont;la logística de entrada;3.33;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:la logística de salida;la logistique aval;la logística de salida;3.32;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:el coste total de propiedad;le coût total de possession;el coste total de propiedad;3.65;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:la resiliencia de la cadena de suministro;la résilience de la chaîne d'approvisionnement;la resiliencia de la cadena de suministro;2.65;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:el plan de continuidad;le plan de continuité;el plan de continuidad;3.71;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:la externalización;l'externalisation;la externalización;2.49;THEME_SUPPLYCHAIN
+ES:THEME_SUPPLYCHAIN:la relocalización;la relocalisation;la relocalización;2.25;THEME_SUPPLYCHAIN
+ES:THEME_MANAGEMENT:el equipo;l'équipe;el equipo;5.49;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:el responsable;le manager;el responsable;4.80;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:el objetivo;l'objectif;el objetivo;5.10;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:el rendimiento;la performance;el rendimiento;4.36;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:el liderazgo;le leadership;el liderazgo;4.28;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:la motivación;la motivation;la motivación;4.12;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:la delegación;la délégation;la delegación;4.29;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:la reunión;la réunion;la reunión;4.90;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:el colaborador;le collaborateur;el colaborador;3.87;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:la toma de decisiones;la prise de décision;la toma de decisiones;4.17;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:los comentarios;le feedback;los comentarios;4.98;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:la evaluación anual;l'entretien annuel;la evaluación anual;3.79;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:la gestión del tiempo;la gestion du temps;la gestión del tiempo;4.35;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:la gestión de proyectos;la gestion de projet;la gestión de proyectos;4.17;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:la planificación;la planification;la planificación;4.25;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:la estrategia de empresa;la stratégie d'entreprise;la estrategia de empresa;4.20;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:el conflicto laboral;le conflit au travail;el conflicto laboral;3.99;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:la resolución de conflictos;la résolution de conflit;la resolución de conflictos;3.85;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:la comunicación interna;la communication interne;la comunicación interna;4.00;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:la cultura de empresa;la culture d'entreprise;la cultura de empresa;4.56;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:el cambio organizativo;le changement organisationnel;el cambio organizativo;2.72;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:el organigrama;l'organigramme;el organigrama;2.95;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:la jerarquía;la hiérarchie;la jerarquía;3.83;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:la responsabilidad;la responsabilité;la responsabilidad;4.90;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:la priorización;la priorisation;la priorización;2.46;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:la lluvia de ideas;le brainstorming;la lluvia de ideas;4.08;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:la iniciativa;la prise d'initiative;la iniciativa;4.69;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:el seguimiento del proyecto;le suivi de projet;el seguimiento del proyecto;3.90;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:el cuadro de mando;le tableau de bord;el cuadro de mando;3.95;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:la mejora continua;l'amélioration continue;la mejora continua;3.68;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:la gestión del cambio;la gestion du changement;la gestión del cambio;4.29;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:el coaching;le coaching;el coaching;3.13;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:la delegación de tareas;la délégation de tâches;la delegación de tareas;3.68;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:la dirección de equipos;le management d'équipe;la dirección de equipos;4.30;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:la gestión de prioridades;la gestion des priorités;la gestión de prioridades;3.54;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:el reconocimiento en el trabajo;la reconnaissance au travail;el reconocimiento en el trabajo;4.28;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:el espíritu de equipo;l'esprit d'équipe;el espíritu de equipo;4.27;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:la carga de trabajo;la charge de travail;la carga de trabajo;4.33;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:la rotación de personal;le turnover;la rotación de personal;3.34;THEME_MANAGEMENT
+ES:THEME_MANAGEMENT:la gestión de crisis;la gestion de crise;la gestión de crisis;4.18;THEME_MANAGEMENT
+ES:THEME_RH:la contratación;le recrutement;la contratación;4.01;THEME_RH
+ES:THEME_RH:el candidato;le candidat;el candidato;4.78;THEME_RH
+ES:THEME_RH:la entrevista de trabajo;l'entretien d'embauche;la entrevista de trabajo;4.39;THEME_RH
+ES:THEME_RH:el currículum;le CV;el currículum;3.61;THEME_RH
+ES:THEME_RH:la carta de presentación;la lettre de motivation;la carta de presentación;4.13;THEME_RH
+ES:THEME_RH:la oferta de empleo;l'offre d'emploi;la oferta de empleo;4.02;THEME_RH
+ES:THEME_RH:el contrato de trabajo;le contrat de travail;el contrato de trabajo;4.40;THEME_RH
+ES:THEME_RH:el sueldo;le salaire;el sueldo;4.42;THEME_RH
+ES:THEME_RH:la formación profesional;la formation professionnelle;la formación profesional;4.24;THEME_RH
+ES:THEME_RH:la competencia;la compétence;la competencia;4.78;THEME_RH
+ES:THEME_RH:la experiencia profesional;l'expérience professionnelle;la experiencia profesional;4.33;THEME_RH
+ES:THEME_RH:la vacante;le poste à pourvoir;la vacante;3.68;THEME_RH
+ES:THEME_RH:la incorporación;l'embauche;la incorporación;4.06;THEME_RH
+ES:THEME_RH:el periodo de prueba;la période d'essai;el periodo de prueba;4.17;THEME_RH
+ES:THEME_RH:el contrato indefinido;le contrat à durée indéterminée;el contrato indefinido;3.09;THEME_RH
+ES:THEME_RH:el contrato temporal;le contrat à durée déterminée;el contrato temporal;3.90;THEME_RH
+ES:THEME_RH:el trabajo temporal;l'intérim;el trabajo temporal;4.03;THEME_RH
+ES:THEME_RH:la dimisión;la démission;la dimisión;3.79;THEME_RH
+ES:THEME_RH:el despido;le licenciement;el despido;3.99;THEME_RH
+ES:THEME_RH:el preaviso;le préavis;el preaviso;2.85;THEME_RH
+ES:THEME_RH:los beneficios sociales;les avantages sociaux;los beneficios sociales;4.20;THEME_RH
+ES:THEME_RH:la entrevista de evaluación;l'entretien d'évaluation;la entrevista de evaluación;3.86;THEME_RH
+ES:THEME_RH:el plan de carrera;le plan de carrière;el plan de carrera;4.44;THEME_RH
+ES:THEME_RH:la movilidad interna;la mobilité interne;la movilidad interna;3.54;THEME_RH
+ES:THEME_RH:la gestión del talento;la gestion des talents;la gestión del talento;3.93;THEME_RH
+ES:THEME_RH:el proceso de selección;le processus de recrutement;el proceso de selección;4.35;THEME_RH
+ES:THEME_RH:el cazatalentos;le chasseur de têtes;el cazatalentos;2.59;THEME_RH
+ES:THEME_RH:la preselección;la présélection;la preselección;2.68;THEME_RH
+ES:THEME_RH:la acogida de un nuevo empleado;l'intégration d'un nouvel employé;la acogida de un nuevo empleado;3.42;THEME_RH
+ES:THEME_RH:la descripción del puesto;la fiche de poste;la descripción del puesto;4.12;THEME_RH
+ES:THEME_RH:el balance de competencias;le bilan de compétences;el balance de competencias;3.46;THEME_RH
+ES:THEME_RH:la marca empleadora;la marque employeur;la marca empleadora;1.95;THEME_RH
+ES:THEME_RH:la diversidad en la empresa;la diversité en entreprise;la diversidad en la empresa;3.93;THEME_RH
+ES:THEME_RH:el bienestar en el trabajo;le bien-être au travail;el bienestar en el trabajo;4.05;THEME_RH
+ES:THEME_RH:el absentismo;l'absentéisme;el absentismo;2.50;THEME_RH
+ES:THEME_RH:el teletrabajo;le télétravail;el teletrabajo;2.69;THEME_RH
+ES:THEME_RH:la negociación salarial;la négociation salariale;la negociación salarial;3.26;THEME_RH
+ES:THEME_RH:el convenio colectivo;la convention collective;el convenio colectivo;3.70;THEME_RH
+ES:THEME_RH:el sindicato;le syndicat;el sindicato;4.31;THEME_RH
+ES:THEME_RH:el despido de mutuo acuerdo;la rupture à l'amiable;el despido de mutuo acuerdo;3.21;THEME_RH
+ES:THEME_ENTRETIEN:el punto fuerte;le point fort;el punto fuerte;4.65;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:el punto débil;le point faible;el punto débil;3.95;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:la motivación del candidato;la motivation du candidat;la motivación del candidato;3.63;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:las cualidades;les qualités;las cualidades;4.03;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:los defectos;les défauts;los defectos;4.13;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:la expectativa salarial;la prétention salariale;la expectativa salarial;3.12;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:la disponibilidad;la disponibilité;la disponibilidad;3.97;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:la trayectoria profesional;le parcours professionnel;la trayectoria profesional;3.76;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:la pregunta trampa;la question piège;la pregunta trampa;3.75;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:el caso práctico;la mise en situation;el caso práctico;3.68;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:el seleccionador;le recruteur;el seleccionador;3.13;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:el tribunal de la entrevista;le jury d'entretien;el tribunal de la entrevista;4.14;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:la primera impresión;la première impression;la primera impresión;4.09;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:el objetivo profesional;l'objectif professionnel;el objetivo profesional;4.31;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:el valor añadido;la valeur ajoutée;el valor añadido;3.64;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:las habilidades personales;le savoir-être;las habilidades personales;3.86;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:los conocimientos técnicos;le savoir-faire;los conocimientos técnicos;3.75;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:la gestión del estrés;la gestion du stress;la gestión del estrés;3.69;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:el trabajo en equipo;le travail d'équipe;el trabajo en equipo;4.92;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:la autonomía;l'autonomie;la autonomía;4.34;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:la rigurosidad;la rigueur;la rigurosidad;2.77;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:la capacidad de adaptación;l'adaptabilité;la capacidad de adaptación;3.71;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:la capacidad de distanciarse;la prise de recul;la capacidad de distanciarse;2.49;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:la pregunta abierta;la question ouverte;la pregunta abierta;4.19;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:la pregunta cerrada;la question fermée;la pregunta cerrada;3.83;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:el seguimiento de la candidatura;le suivi de candidature;el seguimiento de la candidatura;3.60;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:el recordatorio de la candidatura;la relance de candidature;el recordatorio de la candidatura;3.10;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:el preaviso de salida;le préavis de départ;el preaviso de salida;2.45;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:la fecha de inicio;la date de début;la fecha de inicio;4.25;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:el horario de trabajo;les horaires de travail;el horario de trabajo;4.01;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:el teletrabajo deseado;le télétravail souhaité;el teletrabajo deseado;2.27;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:las responsabilidades;les responsabilités;las responsabilidades;4.24;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:el ambiente de trabajo;l'ambiance de travail;el ambiente de trabajo;4.47;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:la cultura de la empresa;la culture d'entreprise;la cultura de la empresa;4.56;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:la formación continua;la formation continue;la formación continua;3.85;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:las posibilidades de ascenso;les perspectives d'évolution;las posibilidades de ascenso;3.65;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:el contrato ofrecido;le contrat proposé;el contrato ofrecido;3.58;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:el plazo de preaviso;la période de préavis;el plazo de preaviso;2.45;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:la respuesta del seleccionador;le retour du recruteur;la respuesta del seleccionador;2.73;THEME_ENTRETIEN
+ES:THEME_ENTRETIEN:la decisión final;la décision finale;la decisión final;4.47;THEME_ENTRETIEN
+ES:THEME_BUSINESS_ANALYST:el analista de negocio;l'analyste métier;el analista de negocio;3.37;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:la necesidad;le besoin;la necesidad;5.03;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:el requisito;l'exigence;el requisito;4.01;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:la parte interesada;la partie prenante;la parte interesada;3.56;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:el proceso;le processus;el proceso;5.32;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:el pliego de condiciones;le cahier des charges;el pliego de condiciones;2.96;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:la historia de usuario;la user story;la historia de usuario;4.40;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:el criterio de aceptación;le critère d'acceptation;el criterio de aceptación;3.56;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:el taller;l'atelier;el taller;4.51;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:la prioridad;la priorité;la prioridad;4.32;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:el alcance;le périmètre;el alcance;4.62;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:la solicitud de cambio;la demande de changement;la solicitud de cambio;4.01;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:el flujo de trabajo;le flux de travail;el flujo de trabajo;3.92;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:el diagrama del proceso;le schéma de processus;el diagrama del proceso;3.14;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:la situación actual;la situation actuelle;la situación actual;4.56;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:la situación deseada;la situation souhaitée;la situación deseada;3.10;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:la diferencia;l'écart;la diferencia;5.07;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:el caso de uso;le cas d'usage;el caso de uso;4.81;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:el prototipo;le prototype;el prototipo;3.67;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:la prueba de aceptación;le test d'acceptation;la prueba de aceptación;3.74;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:el usuario final;l'utilisateur final;el usuario final;4.37;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:el responsable del producto;le responsable produit;el responsable del producto;4.14;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:el sprint;le sprint;el sprint;3.16;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:la lista de tareas pendientes;le backlog;la lista de tareas pendientes;3.61;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:la base de datos;la base de données;la base de datos;4.60;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:la consulta;la requête;la consulta;4.55;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:el panel de control;le tableau de bord;el panel de control;3.59;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:el indicador clave;l'indicateur clé;el indicador clave;3.43;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:los datos;les données;los datos;5.32;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:el análisis de diferencias;l'analyse d'écart;el análisis de diferencias;4.07;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:la documentación;la documentation;la documentación;4.29;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:la estimación;l'estimation;la estimación;3.79;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:el riesgo;le risque;el riesgo;4.89;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:la aprobación;l'approbation;la aprobación;4.48;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:la conexión entre programas;l'interface entre logiciels;la conexión entre programas;4.01;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:el proveedor de software;le fournisseur de logiciel;el proveedor de software;3.57;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:la puesta en marcha;la mise en production;la puesta en marcha;3.96;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:el mensaje de error;le message d'erreur;el mensaje de error;4.33;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:el acta;le compte rendu;el acta;4.22;THEME_BUSINESS_ANALYST
+ES:THEME_BUSINESS_ANALYST:el malentendido;le malentendu;el malentendido;3.30;THEME_BUSINESS_ANALYST
+ES:THEME_CONSULTANT:el consultor;le consultant;el consultor;3.68;THEME_CONSULTANT
+ES:THEME_CONSULTANT:la consultora;le cabinet de conseil;la consultora;3.52;THEME_CONSULTANT
+ES:THEME_CONSULTANT:el encargo;la mission;el encargo;4.12;THEME_CONSULTANT
+ES:THEME_CONSULTANT:el cliente;le client;el cliente;4.60;THEME_CONSULTANT
+ES:THEME_CONSULTANT:la recomendación;la recommandation;la recomendación;4.04;THEME_CONSULTANT
+ES:THEME_CONSULTANT:el análisis;l'analyse;el análisis;4.97;THEME_CONSULTANT
+ES:THEME_CONSULTANT:la hipótesis;l'hypothèse;la hipótesis;4.16;THEME_CONSULTANT
+ES:THEME_CONSULTANT:la estimación;l'estimation;la estimación;3.79;THEME_CONSULTANT
+ES:THEME_CONSULTANT:el caso práctico;l'étude de cas;el caso práctico;3.68;THEME_CONSULTANT
+ES:THEME_CONSULTANT:la presentación;la présentation;la presentación;4.71;THEME_CONSULTANT
+ES:THEME_CONSULTANT:la diapositiva;la diapositive;la diapositiva;2.71;THEME_CONSULTANT
+ES:THEME_CONSULTANT:el mensaje principal;le message à retenir;el mensaje principal;4.45;THEME_CONSULTANT
+ES:THEME_CONSULTANT:la conclusión;la conclusion;la conclusión;4.44;THEME_CONSULTANT
+ES:THEME_CONSULTANT:la fuente;la source;la fuente;5.05;THEME_CONSULTANT
+ES:THEME_CONSULTANT:la propuesta comercial;la proposition commerciale;la propuesta comercial;4.17;THEME_CONSULTANT
+ES:THEME_CONSULTANT:la dirección;la direction;la dirección;5.17;THEME_CONSULTANT
+ES:THEME_CONSULTANT:el comité de dirección;le comité de pilotage;el comité de dirección;4.18;THEME_CONSULTANT
+ES:THEME_CONSULTANT:la parte interesada;la partie prenante;la parte interesada;3.56;THEME_CONSULTANT
+ES:THEME_CONSULTANT:la entrevista;l'entretien (avec un employé);la entrevista;4.83;THEME_CONSULTANT
+ES:THEME_CONSULTANT:la forma de trabajar;la façon de travailler;la forma de trabajar;4.71;THEME_CONSULTANT
+ES:THEME_CONSULTANT:la mejora;l'amélioration;la mejora;4.43;THEME_CONSULTANT
+ES:THEME_CONSULTANT:el ahorro;l'économie (d'argent);el ahorro;4.29;THEME_CONSULTANT
+ES:THEME_CONSULTANT:el crecimiento;la croissance;el crecimiento;4.87;THEME_CONSULTANT
+ES:THEME_CONSULTANT:la facturación;le chiffre d'affaires;la facturación;3.35;THEME_CONSULTANT
+ES:THEME_CONSULTANT:el margen;la marge;el margen;4.47;THEME_CONSULTANT
+ES:THEME_CONSULTANT:el beneficio;le bénéfice;el beneficio;4.62;THEME_CONSULTANT
+ES:THEME_CONSULTANT:los costes;les coûts;los costes;3.86;THEME_CONSULTANT
+ES:THEME_CONSULTANT:la cuota de mercado;la part de marché;la cuota de mercado;3.78;THEME_CONSULTANT
+ES:THEME_CONSULTANT:el competidor;le concurrent;el competidor;3.45;THEME_CONSULTANT
+ES:THEME_CONSULTANT:la estrategia;la stratégie;la estrategia;4.70;THEME_CONSULTANT
+ES:THEME_CONSULTANT:el cambio;le changement;el cambio;5.43;THEME_CONSULTANT
+ES:THEME_CONSULTANT:la puesta en práctica;la mise en œuvre;la puesta en práctica;3.94;THEME_CONSULTANT
+ES:THEME_CONSULTANT:el plazo;le délai;el plazo;4.87;THEME_CONSULTANT
+ES:THEME_CONSULTANT:el entregable;le livrable;el entregable;1.50;THEME_CONSULTANT
+ES:THEME_CONSULTANT:el taller;l'atelier;el taller;4.51;THEME_CONSULTANT
+ES:THEME_CONSULTANT:el acta;le compte rendu;el acta;4.22;THEME_CONSULTANT
+ES:THEME_CONSULTANT:la tabla;le tableau;la tabla;4.48;THEME_CONSULTANT
+ES:THEME_CONSULTANT:el gráfico;le graphique;el gráfico;4.32;THEME_CONSULTANT
+ES:THEME_CONSULTANT:confidencial;confidentiel;confidencial;3.71;THEME_CONSULTANT
+ES:THEME_CONSULTANT:el desplazamiento;le déplacement;el desplazamiento;3.94;THEME_CONSULTANT
+ES:THEME_PROJET:el jefe de proyecto;le chef de projet;el jefe de proyecto;4.55;THEME_PROJET
+ES:THEME_PROJET:el proyecto;le projet;el proyecto;5.38;THEME_PROJET
+ES:THEME_PROJET:la planificación;le planning;la planificación;4.25;THEME_PROJET
+ES:THEME_PROJET:el hito;le jalon;el hito;3.72;THEME_PROJET
+ES:THEME_PROJET:la fecha límite;l'échéance;la fecha límite;4.07;THEME_PROJET
+ES:THEME_PROJET:el presupuesto;le budget;el presupuesto;4.78;THEME_PROJET
+ES:THEME_PROJET:el riesgo;le risque;el riesgo;4.89;THEME_PROJET
+ES:THEME_PROJET:el patrocinador del proyecto;le sponsor du projet;el patrocinador del proyecto;2.97;THEME_PROJET
+ES:THEME_PROJET:el comité de dirección;le comité de pilotage;el comité de dirección;4.18;THEME_PROJET
+ES:THEME_PROJET:el alcance;le périmètre;el alcance;4.62;THEME_PROJET
+ES:THEME_PROJET:la tarea;la tâche;la tarea;4.73;THEME_PROJET
+ES:THEME_PROJET:las tareas pendientes;les points d'action;las tareas pendientes;3.63;THEME_PROJET
+ES:THEME_PROJET:la responsabilidad;la responsabilité;la responsabilidad;4.90;THEME_PROJET
+ES:THEME_PROJET:el reparto del trabajo;la répartition du travail;el reparto del trabajo;3.72;THEME_PROJET
+ES:THEME_PROJET:el estado del proyecto;l'état d'avancement;el estado del proyecto;4.86;THEME_PROJET
+ES:THEME_PROJET:el informe de estado;le rapport d'avancement;el informe de estado;4.47;THEME_PROJET
+ES:THEME_PROJET:la reunión de arranque;la réunion de lancement;la reunión de arranque;3.51;THEME_PROJET
+ES:THEME_PROJET:la fase;la phase;la fase;4.57;THEME_PROJET
+ES:THEME_PROJET:el recurso;la ressource;el recurso;4.40;THEME_PROJET
+ES:THEME_PROJET:la prioridad;la priorité;la prioridad;4.32;THEME_PROJET
+ES:THEME_PROJET:el imprevisto;l'imprévu;el imprevisto;3.14;THEME_PROJET
+ES:THEME_PROJET:el retraso;le retard;el retraso;4.09;THEME_PROJET
+ES:THEME_PROJET:la entrega;la livraison;la entrega;4.69;THEME_PROJET
+ES:THEME_PROJET:el proveedor;le fournisseur;el proveedor;4.07;THEME_PROJET
+ES:THEME_PROJET:el presupuesto de un proveedor;le devis;el presupuesto de un proveedor;3.59;THEME_PROJET
+ES:THEME_PROJET:el contrato;le contrat;el contrato;4.84;THEME_PROJET
+ES:THEME_PROJET:la alternativa;l'alternative;la alternativa;4.55;THEME_PROJET
+ES:THEME_PROJET:la causa;la cause;la causa;5.12;THEME_PROJET
+ES:THEME_PROJET:la medida;la mesure;la medida;5.08;THEME_PROJET
+ES:THEME_PROJET:el impacto;l'impact;el impacto;4.68;THEME_PROJET
+ES:THEME_PROJET:pasarse;dépasser;pasarse;3.54;THEME_PROJET
+ES:THEME_PROJET:según lo previsto;dans les temps;según lo previsto;3.81;THEME_PROJET
+ES:THEME_PROJET:la decisión;la décision;la decisión;4.99;THEME_PROJET
+ES:THEME_PROJET:el acta;le compte rendu;el acta;4.22;THEME_PROJET
+ES:THEME_PROJET:el orden del día;l'ordre du jour;el orden del día;4.81;THEME_PROJET
+ES:THEME_PROJET:el diagrama de gantt;le diagramme de Gantt;el diagrama de Gantt;1.50;THEME_PROJET
+ES:THEME_PROJET:el equipo del proyecto;l'équipe projet;el equipo del proyecto;4.72;THEME_PROJET
+ES:THEME_PROJET:el cierre del proyecto;la clôture du projet;el cierre del proyecto;4.10;THEME_PROJET
+ES:THEME_PROJET:la lección aprendida;la leçon tirée;la lección aprendida;2.58;THEME_PROJET
+ES:THEME_PROJET:el cambio de alcance;le changement de périmètre;el cambio de alcance;4.16;THEME_PROJET
+ES:THEME_BIBLIOTHEQUE:la biblioteca;la bibliothèque;la biblioteca;4.69;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:el bibliotecario;le/la bibliothécaire;el bibliotecario;3.27;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:el auxiliar de biblioteca;l'employé(e) de bibliothèque;el auxiliar de biblioteca;3.49;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:el mostrador;le comptoir d'accueil;el mostrador;3.57;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:el lector;le lecteur;el lector;4.35;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:el carné de la biblioteca;la carte de lecteur;el carné de la biblioteca;2.88;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:la inscripción;l'inscription, l'abonnement;la inscripción;4.27;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:el plazo de préstamo;la durée de prêt;el plazo de préstamo;3.72;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:el préstamo;le prêt;el préstamo;4.20;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:renovar;prolonger;renovar;3.93;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:la reserva;la réservation;la reserva;4.55;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:la sanción;l'amende;la sanción;4.07;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:el aviso;le rappel;el aviso;4.51;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:la colección;la collection;la colección;4.65;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:el catálogo;le catalogue;el catálogo;4.18;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:la estantería;le rayon;la estantería;3.02;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:la sección juvenil;le rayon jeunesse;la sección juvenil;3.80;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:la novela;le roman;la novela;4.71;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:el libro de no ficción;le livre documentaire;el libro de no ficción;3.92;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:el cómic;la bande dessinée;el cómic;3.77;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:el audiolibro;le livre audio;el audiolibro;2.59;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:el libro electrónico;le livre numérique;el libro electrónico;4.07;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:la revista;le magazine;la revista;4.90;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:el periódico;le journal;el periódico;4.63;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:el autor;l'auteur;el autor;5.07;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:el título;le titre;el título;5.02;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:la portada;la couverture;la portada;4.35;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:el ejemplar;l'exemplaire;el ejemplar;4.06;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:el autopréstamo;la borne de prêt automatique;el autopréstamo;1.50;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:la sala de estudio;la salle d'étude;la sala de estudio;4.33;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:el cuentacuentos;l'heure du conte;el cuentacuentos;2.48;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:la visita escolar;la visite de classe;la visita escolar;3.92;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:la visita guiada;la visite guidée;la visita guiada;2.82;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:el fomento de la lectura;la promotion de la lecture;el fomento de la lectura;3.55;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:la donación;le don;la donación;4.03;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:el punto de intercambio;la boîte à livres;el punto de intercambio;4.02;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:la fotocopiadora;la photocopieuse;la fotocopiadora;2.71;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:la contraseña;le mot de passe;la contraseña;4.00;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:el ayuntamiento;l'administration communale;el ayuntamiento;4.63;THEME_BIBLIOTHEQUE
+ES:THEME_BIBLIOTHEQUE:el turno de mostrador;le service au comptoir;el turno de mostrador;3.12;THEME_BIBLIOTHEQUE
+ES:THEME_DATA:el analista de datos;l'analyste de données;el analista de datos;3.39;THEME_DATA
+ES:THEME_DATA:los datos;les données;los datos;5.32;THEME_DATA
+ES:THEME_DATA:la base de datos;la base de données;la base de datos;4.60;THEME_DATA
+ES:THEME_DATA:la consulta;la requête;la consulta;4.55;THEME_DATA
+ES:THEME_DATA:el panel de control;le tableau de bord;el panel de control;3.59;THEME_DATA
+ES:THEME_DATA:el indicador clave;l'indicateur clé;el indicador clave;3.43;THEME_DATA
+ES:THEME_DATA:el gráfico;le graphique;el gráfico;4.32;THEME_DATA
+ES:THEME_DATA:la tabla;le tableau;la tabla;4.48;THEME_DATA
+ES:THEME_DATA:la columna;la colonne;la columna;4.46;THEME_DATA
+ES:THEME_DATA:la fila;la ligne;la fila;4.30;THEME_DATA
+ES:THEME_DATA:la tendencia;la tendance;la tendencia;4.69;THEME_DATA
+ES:THEME_DATA:la media;la moyenne;la media;5.19;THEME_DATA
+ES:THEME_DATA:la mediana;la médiane;la mediana;3.85;THEME_DATA
+ES:THEME_DATA:el porcentaje;le pourcentage;el porcentaje;4.48;THEME_DATA
+ES:THEME_DATA:la subida;la hausse;la subida;4.11;THEME_DATA
+ES:THEME_DATA:la bajada;la baisse;la bajada;3.78;THEME_DATA
+ES:THEME_DATA:la diferencia;l'écart;la diferencia;5.07;THEME_DATA
+ES:THEME_DATA:la calidad de los datos;la qualité des données;la calidad de los datos;4.50;THEME_DATA
+ES:THEME_DATA:el duplicado;le doublon;el duplicado;3.42;THEME_DATA
+ES:THEME_DATA:el valor vacío;la valeur vide;el valor vacío;4.00;THEME_DATA
+ES:THEME_DATA:el filtro;le filtre;el filtro;4.05;THEME_DATA
+ES:THEME_DATA:la fuente;la source;la fuente;5.05;THEME_DATA
+ES:THEME_DATA:la definición;la définition;la definición;4.56;THEME_DATA
+ES:THEME_DATA:el informe;le rapport;el informe;4.91;THEME_DATA
+ES:THEME_DATA:el periodo;la période;el periodo;4.73;THEME_DATA
+ES:THEME_DATA:la muestra;l'échantillon;la muestra;5.07;THEME_DATA
+ES:THEME_DATA:la correlación;la corrélation;la correlación;3.62;THEME_DATA
+ES:THEME_DATA:la causa;la cause;la causa;5.12;THEME_DATA
+ES:THEME_DATA:la hipótesis;l'hypothèse;la hipótesis;4.16;THEME_DATA
+ES:THEME_DATA:la previsión;la prévision;la previsión;3.78;THEME_DATA
+ES:THEME_DATA:los datos personales;les données personnelles;los datos personales;4.21;THEME_DATA
+ES:THEME_DATA:el consentimiento;le consentement;el consentimiento;4.20;THEME_DATA
+ES:THEME_DATA:la privacidad;la vie privée;la privacidad;4.26;THEME_DATA
+ES:THEME_DATA:la facturación;le chiffre d'affaires;la facturación;3.35;THEME_DATA
+ES:THEME_DATA:el cliente;le client;el cliente;4.60;THEME_DATA
+ES:THEME_DATA:el pedido;la commande;el pedido;4.72;THEME_DATA
+ES:THEME_DATA:cancelado;annulé;cancelado;3.68;THEME_DATA
+ES:THEME_DATA:la hoja de cálculo;le tableur;la hoja de cálculo;3.55;THEME_DATA
+ES:THEME_DATA:la visualización;la visualisation;la visualización;3.59;THEME_DATA
+ES:THEME_DATA:la recomendación;la recommandation;la recomendación;4.04;THEME_DATA
+ES:THEME_PMO:la oficina de proyectos;le PMO (bureau des projets);la oficina de proyectos;4.31;THEME_PMO
+ES:THEME_PMO:la cartera de proyectos;le portefeuille de projets;la cartera de proyectos;3.72;THEME_PMO
+ES:THEME_PMO:el informe de estado;le rapport d'avancement;el informe de estado;4.47;THEME_PMO
+ES:THEME_PMO:el comité de dirección;le comité de pilotage;el comité de dirección;4.18;THEME_PMO
+ES:THEME_PMO:el jefe de proyecto;le chef de projet;el jefe de proyecto;4.55;THEME_PMO
+ES:THEME_PMO:el patrocinador;le sponsor;el patrocinador;3.38;THEME_PMO
+ES:THEME_PMO:la plantilla;le modèle de document;la plantilla;4.00;THEME_PMO
+ES:THEME_PMO:el procedimiento;la procédure;el procedimiento;4.53;THEME_PMO
+ES:THEME_PMO:el método;la méthode;el método;4.65;THEME_PMO
+ES:THEME_PMO:la planificación;le planning;la planificación;4.25;THEME_PMO
+ES:THEME_PMO:el presupuesto;le budget;el presupuesto;4.78;THEME_PMO
+ES:THEME_PMO:el gasto;la dépense;el gasto;4.47;THEME_PMO
+ES:THEME_PMO:la factura;la facture;la factura;4.10;THEME_PMO
+ES:THEME_PMO:la lista de riesgos;le registre des risques;la lista de riesgos;3.93;THEME_PMO
+ES:THEME_PMO:el problema pendiente;le problème ouvert;el problema pendiente;3.94;THEME_PMO
+ES:THEME_PMO:la visión de conjunto;la vue d'ensemble;la visión de conjunto;4.15;THEME_PMO
+ES:THEME_PMO:el estado;le statut;el estado;5.89;THEME_PMO
+ES:THEME_PMO:la fecha de fin;la date de fin;la fecha de fin;4.58;THEME_PMO
+ES:THEME_PMO:el hito;le jalon;el hito;3.72;THEME_PMO
+ES:THEME_PMO:la fecha límite;l'échéance;la fecha límite;4.07;THEME_PMO
+ES:THEME_PMO:la capacidad;la capacité;la capacidad;5.03;THEME_PMO
+ES:THEME_PMO:el recurso;la ressource;el recurso;4.40;THEME_PMO
+ES:THEME_PMO:la prioridad;la priorité;la prioridad;4.32;THEME_PMO
+ES:THEME_PMO:la convocatoria;l'invitation;la convocatoria;4.25;THEME_PMO
+ES:THEME_PMO:el orden del día;l'ordre du jour;el orden del día;4.81;THEME_PMO
+ES:THEME_PMO:el acta;le compte rendu;el acta;4.22;THEME_PMO
+ES:THEME_PMO:la lista de tareas;la liste d'actions;la lista de tareas;4.03;THEME_PMO
+ES:THEME_PMO:la decisión;la décision;la decisión;4.99;THEME_PMO
+ES:THEME_PMO:la carpeta compartida;le dossier partagé;la carpeta compartida;3.13;THEME_PMO
+ES:THEME_PMO:la tabla dinámica;le tableau croisé dynamique;la tabla dinámica;3.66;THEME_PMO
+ES:THEME_PMO:la fórmula;la formule;la fórmula;4.37;THEME_PMO
+ES:THEME_PMO:la herramienta;l'outil;la herramienta;4.56;THEME_PMO
+ES:THEME_PMO:la formación;la formation;la formación;4.96;THEME_PMO
+ES:THEME_PMO:la dirección;la direction;la dirección;5.17;THEME_PMO
+ES:THEME_PMO:a mitad de camino;à mi-parcours;a mitad de camino;4.44;THEME_PMO
+ES:THEME_PMO:la norma;la règle;la norma;4.48;THEME_PMO
+ES:THEME_PMO:el código de colores;le code couleur;el código de colores;4.11;THEME_PMO
+ES:THEME_PMO:el cierre;la clôture;el cierre;4.56;THEME_PMO
+ES:THEME_PMO:la lección aprendida;la leçon tirée;la lección aprendida;2.58;THEME_PMO
+ES:THEME_PMO:la precisión;la rigueur;la precisión;4.15;THEME_PMO
+ES:THEME_ERP:el consultor funcional;le consultant fonctionnel;el consultor funcional;3.12;THEME_ERP
+ES:THEME_ERP:el programa;le logiciel;el programa;5.35;THEME_ERP
+ES:THEME_ERP:el erp;le progiciel de gestion (ERP);el ERP;3.12;THEME_ERP
+ES:THEME_ERP:el módulo;le module;el módulo;3.78;THEME_ERP
+ES:THEME_ERP:la implantación;la mise en place;la implantación;3.76;THEME_ERP
+ES:THEME_ERP:la configuración;le paramétrage;la configuración;4.00;THEME_ERP
+ES:THEME_ERP:configurar;paramétrer;configurar;3.47;THEME_ERP
+ES:THEME_ERP:el proceso estándar;le processus standard;el proceso estándar;3.79;THEME_ERP
+ES:THEME_ERP:el desarrollo a medida;le développement sur mesure;el desarrollo a medida;4.51;THEME_ERP
+ES:THEME_ERP:el usuario;l'utilisateur;el usuario;4.86;THEME_ERP
+ES:THEME_ERP:el usuario clave;l'utilisateur clé;el usuario clave;4.12;THEME_ERP
+ES:THEME_ERP:la formación;la formation;la formación;4.96;THEME_ERP
+ES:THEME_ERP:el manual;le manuel;el manual;4.34;THEME_ERP
+ES:THEME_ERP:el arranque;le démarrage;el arranque;3.96;THEME_ERP
+ES:THEME_ERP:la migración de datos;la reprise des données;la migración de datos;3.66;THEME_ERP
+ES:THEME_ERP:el sistema antiguo;l'ancien système;el sistema antiguo;4.31;THEME_ERP
+ES:THEME_ERP:la prueba;le test;la prueba;5.09;THEME_ERP
+ES:THEME_ERP:el caso de prueba;le scénario de test;el caso de prueba;4.60;THEME_ERP
+ES:THEME_ERP:la aprobación;la validation;la aprobación;4.48;THEME_ERP
+ES:THEME_ERP:el mensaje de error;le message d'erreur;el mensaje de error;4.33;THEME_ERP
+ES:THEME_ERP:la solución provisional;la solution provisoire;la solución provisional;3.57;THEME_ERP
+ES:THEME_ERP:el equipo de soporte;l'équipe de support;el equipo de soporte;3.84;THEME_ERP
+ES:THEME_ERP:el tique;le ticket;el tique;1.99;THEME_ERP
+ES:THEME_ERP:la actualización;la mise à jour;la actualización;4.33;THEME_ERP
+ES:THEME_ERP:el pedido;la commande;el pedido;4.72;THEME_ERP
+ES:THEME_ERP:la factura;la facture;la factura;4.10;THEME_ERP
+ES:THEME_ERP:el presupuesto;le devis;el presupuesto;4.78;THEME_ERP
+ES:THEME_ERP:las compras;les achats;las compras;4.51;THEME_ERP
+ES:THEME_ERP:las ventas;les ventes;las ventas;4.52;THEME_ERP
+ES:THEME_ERP:el stock;le stock;el stock;3.78;THEME_ERP
+ES:THEME_ERP:la contabilidad;la comptabilité;la contabilidad;3.97;THEME_ERP
+ES:THEME_ERP:el artículo;l'article (produit);el artículo;5.37;THEME_ERP
+ES:THEME_ERP:la ficha de cliente;la fiche client;la ficha de cliente;3.57;THEME_ERP
+ES:THEME_ERP:la pantalla;l'écran;la pantalla;4.73;THEME_ERP
+ES:THEME_ERP:el campo;le champ (à remplir);el campo;5.18;THEME_ERP
+ES:THEME_ERP:la excepción;l'exception;la excepción;4.48;THEME_ERP
+ES:THEME_ERP:la costumbre;l'habitude;la costumbre;4.44;THEME_ERP
+ES:THEME_ERP:el jefe de proyecto;le chef de projet;el jefe de proyecto;4.55;THEME_ERP
+ES:THEME_ERP:la fecha de arranque;la date de démarrage;la fecha de arranque;3.53;THEME_ERP
+ES:THEME_ERP:la pyme;la PME;la pyme;3.32;THEME_ERP
+ES:THEME_KANTOORSOFTWARE:el archivo;le fichier;el archivo;4.62;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la carpeta;le dossier (informatique);la carpeta;3.81;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la unidad compartida;le disque partagé;la unidad compartida;3.43;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el acceso directo;le raccourci;el acceso directo;4.21;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:iniciar sesión;se connecter;iniciar sesión;3.80;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:cerrar sesión;se déconnecter;cerrar sesión;3.93;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la contraseña;le mot de passe;la contraseña;4.00;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el nombre de usuario;le nom d'utilisateur;el nombre de usuario;4.39;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:los permisos de acceso;les droits d'accès;los permisos de acceso;3.47;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:no tengo acceso.;Je n'ai pas accès.;No tengo acceso.;4.59;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la impresora;l'imprimante;la impresora;3.59;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:imprimir;imprimer;imprimir;3.93;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:escanear;scanner (un document);escanear;2.99;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el servicio de informática;le service informatique (helpdesk);el servicio de informática;3.77;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el sistema se ha quedado colgado.;Le système bloque.;El sistema se ha quedado colgado.;3.39;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:reiniciar;redémarrer;reiniciar;3.35;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la actualización;la mise à jour;la actualización;4.33;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el mensaje de error;le message d'erreur;el mensaje de error;4.33;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la pantalla;l'écran;la pantalla;4.73;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el teclado;le clavier;el teclado;4.11;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el ratón;la souris;el ratón;3.88;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la pestaña archivo;l'onglet Fichier;la pestaña Archivo;2.83;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la pestaña inicio;l'onglet Accueil;la pestaña Inicio;2.84;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la pestaña insertar;l'onglet Insertion;la pestaña Insertar;2.60;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la pestaña disposición de página;l'onglet Mise en page;la pestaña Disposición de página;2.83;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la pestaña fórmulas;l'onglet Formules;la pestaña Fórmulas;2.72;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la pestaña datos;l'onglet Données;la pestaña Datos;2.85;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la pestaña revisar;l'onglet Révision;la pestaña Revisar;2.82;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la pestaña vista;l'onglet Affichage;la pestaña Vista;2.85;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la cinta de opciones;le ruban (barre de menus);la cinta de opciones;3.74;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la pestaña;l'onglet (d'un menu);la pestaña;3.25;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:guardar;Enregistrer;Guardar;4.31;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:guardar como;Enregistrer sous;Guardar como;3.91;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:abrir;Ouvrir;Abrir;4.77;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:nuevo;Nouveau;Nuevo;5.77;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:compartir;Partager;Compartir;4.79;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:copiar;Copier;Copiar;3.90;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:cortar;Couper;Cortar;4.37;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:pegar;Coller;Pegar;4.06;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:pegado especial;Collage spécial;Pegado especial;3.51;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:deshacer;Annuler (la dernière action);Deshacer;3.50;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:rehacer;Rétablir;Rehacer;3.20;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:buscar y reemplazar;Rechercher et remplacer;Buscar y reemplazar;3.54;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:ordenar y filtrar;Trier et filtrer;Ordenar y filtrar;2.99;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el filtro;le filtre;el filtro;4.05;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:ordenar de a a z;trier de A à Z;ordenar de A a Z;3.43;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el libro de excel;le classeur (Excel);el libro de Excel;3.10;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la hoja de cálculo;la feuille de calcul;la hoja de cálculo;3.55;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la celda;la cellule;la celda;3.96;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la columna;la colonne;la columna;4.46;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la fila;la ligne;la fila;4.30;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el rango de celdas;la plage de cellules;el rango de celdas;3.21;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la barra de fórmulas;la barre de formule;la barra de fórmulas;3.21;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la referencia de celda;la référence de cellule;la referencia de celda;3.51;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la referencia absoluta;la référence absolue ($);la referencia absoluta;3.92;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:insertar una fila;insérer une ligne;insertar una fila;2.92;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:eliminar una columna;supprimer une colonne;eliminar una columna;3.79;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:combinar y centrar;Fusionner et centrer;Combinar y centrar;2.79;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:ajustar texto;Renvoyer à la ligne automatiquement;Ajustar texto;3.36;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:dar formato como tabla;Mettre sous forme de tableau;Dar formato como tabla;3.76;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la tabla dinámica;le tableau croisé dynamique;la tabla dinámica;3.66;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:insertar un gráfico;insérer un graphique;insertar un gráfico;2.92;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el formato condicional;la mise en forme conditionnelle;el formato condicional;3.28;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la validación de datos;la validation des données;la validación de datos;3.01;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la lista desplegable;la liste déroulante;la lista desplegable;2.04;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:quitar duplicados;Supprimer les doublons;Quitar duplicados;2.54;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:texto en columnas;Convertir (texte en colonnes);Texto en columnas;3.62;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:inmovilizar paneles;figer les volets;inmovilizar paneles;2.15;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el área de impresión;la zone d'impression;el área de impresión;4.00;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el comentario;le commentaire (Excel);el comentario;4.78;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:proteger la hoja;protéger la feuille;proteger la hoja;3.76;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:suma;SOMME;SUMA;4.61;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:promedio;MOYENNE;PROMEDIO;4.72;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:contar;NB (nombre de valeurs numériques);CONTAR;4.87;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:contara;NBVAL (cellules non vides);CONTARA;3.26;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:contar.si;NB.SI;CONTAR.SI;1.50;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:sumar.si;SOMME.SI;SUMAR.SI;1.50;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:sumar.si.conjunto;SOMME.SI.ENS;SUMAR.SI.CONJUNTO;1.50;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:si;SI;SI;6.59;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:y;ET;Y;7.44;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:o;OU;O;6.51;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:si.error;SIERREUR;SI.ERROR;1.50;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:buscarv;RECHERCHEV;BUSCARV;1.50;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:buscarx;RECHERCHEX;BUSCARX;1.50;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:indice;INDEX;INDICE;3.54;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:coincidir;EQUIV;COINCIDIR;3.72;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:concatenar;CONCATENER;CONCATENAR;1.65;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:izquierda;GAUCHE;IZQUIERDA;4.97;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:derecha;DROITE;DERECHA;4.95;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:hoy;AUJOURDHUI;HOY;5.74;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:redondear;ARRONDI;REDONDEAR;2.82;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el error #n/d;l'erreur #N/A;el error #N/D;4.28;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el correo electrónico;le mail;el correo electrónico;3.93;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:nuevo mensaje;Nouveau message;Nuevo mensaje;4.62;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:responder;Répondre;Responder;4.66;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:responder a todos;Répondre à tous;Responder a todos;4.25;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:reenviar;Transférer;Reenviar;2.55;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:enviar;Envoyer;Enviar;4.55;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el asunto;l'objet (d'un mail);el asunto;4.94;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el archivo adjunto;la pièce jointe;el archivo adjunto;3.47;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:adjuntar un archivo;joindre un fichier;adjuntar un archivo;2.31;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:adjunto;en pièce jointe;adjunto;3.96;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el destinatario;le destinataire;el destinatario;3.37;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:en copia;en copie (cc);en copia;4.07;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el borrador;le brouillon;el borrador;3.87;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la bandeja de entrada;la boîte de réception;la bandeja de entrada;3.32;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:los elementos enviados;les éléments envoyés;los elementos enviados;3.53;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:los elementos eliminados;les éléments supprimés;los elementos eliminados;3.15;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:marcar como leído;marquer comme lu;marcar como leído;3.58;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el calendario;le calendrier (agenda);el calendario;4.26;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:programar una reunión;planifier une réunion;programar una reunión;3.25;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la convocatoria;l'invitation;la convocatoria;4.25;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:aceptar / rechazar;accepter / refuser;aceptar / rechazar;3.51;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la respuesta automática;la réponse automatique d'absence;la respuesta automática;3.41;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la firma;la signature (d'un mail);la firma;4.66;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:buenos días:;Bonjour (début de mail);Buenos días:;4.85;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:un saludo,;Cordialement;Un saludo,;4.08;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la reunión;la réunion;la reunión;4.90;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:unirse;rejoindre (une réunion);unirse;4.19;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:compartir pantalla;partager l'écran;compartir pantalla;4.06;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:silenciar el micrófono;couper le micro;silenciar el micrófono;2.82;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:encender la cámara;allumer la caméra;encender la cámara;3.34;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el canal;le canal (Teams);el canal;4.95;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:no te oigo bien.;Je ne t'entends pas bien.;No te oigo bien.;3.27;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:se te corta.;Tu coupes.;Se te corta.;4.23;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:¿ves mi pantalla?;Tu vois mon écran ?;¿Ves mi pantalla?;4.11;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el documento;le document;el documento;4.74;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la fuente;la police (de caractères);la fuente;5.05;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:negrita;gras;negrita;3.38;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:cursiva;italique;cursiva;3.06;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:subrayar;souligner;subrayar;3.32;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:alinear;aligner;alinear;2.93;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la lista con viñetas;la liste à puces;la lista con viñetas;2.82;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el encabezado;l'en-tête;el encabezado;3.82;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el pie de página;le pied de page;el pie de página;4.33;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la plantilla;le modèle (de document);la plantilla;4.00;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:guardar como pdf;enregistrer en PDF;guardar como PDF;3.47;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:los datos maestros;les données de base (articles);los datos maestros;4.07;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la ficha de artículo;la fiche article;la ficha de artículo;3.67;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:crear un pedido;créer une commande;crear un pedido;4.15;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:registrar un pedido;valider (comptabiliser) une commande;registrar un pedido;3.51;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la entrada de mercancías;la réception de marchandises;la entrada de mercancías;3.49;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la lista de preparación;la liste de préparation;la lista de preparación;3.97;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:imprimir el albarán;imprimer le bon de livraison;imprimir el albarán;1.50;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el movimiento de stock;le mouvement de stock;el movimiento de stock;3.36;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:la etiqueta del palé;l'étiquette palette;la etiqueta del palé;1.54;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el lector de mano;le scanner à main;el lector de mano;3.91;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:crear una ruta;créer une tournée;crear una ruta;4.13;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el cmr;la lettre de voiture;el CMR;2.51;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el seguimiento de los envíos;le suivi des envois;el seguimiento de los envíos;3.19;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:actualizar el estado;mettre à jour le statut;actualizar el estado;3.43;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el código de cliente;le code client;el código de cliente;4.05;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:el código de proveedor;le code fournisseur;el código de proveedor;3.62;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:¿dónde está ese archivo?;Où se trouve ce fichier ?;¿Dónde está ese archivo?;4.09;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:en la unidad compartida.;Sur le disque partagé.;En la unidad compartida.;3.43;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:te lo reenvío.;Je te le transfère.;Te lo reenvío.;2.16;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:ponme en copia.;Mets-moi en copie.;Ponme en copia.;2.40;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:¿me puedes volver a mandar el adjunto?;Peux-tu renvoyer la pièce jointe ?;¿Me puedes volver a mandar el adjunto?;3.41;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:se me ha quedado la pantalla colgada.;Mon écran est figé.;Se me ha quedado la pantalla colgada.;2.98;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:¿me puedes dar permisos?;Peux-tu me donner les droits ?;¿Me puedes dar permisos?;3.48;THEME_KANTOORSOFTWARE
+ES:THEME_KANTOORSOFTWARE:lo pongo en una tabla dinámica.;Je le mets dans un tableau croisé.;Lo pongo en una tabla dinámica.;3.53;THEME_KANTOORSOFTWARE
+ES:THEME_IT_SAP:el soporte informático;le support informatique;el soporte informático;3.23;THEME_IT_SAP
+ES:THEME_IT_SAP:el departamento de informática;le service informatique;el departamento de informática;3.74;THEME_IT_SAP
+ES:THEME_IT_SAP:el tique;le ticket;el tique;1.99;THEME_IT_SAP
+ES:THEME_IT_SAP:el usuario;l'utilisateur;el usuario;4.86;THEME_IT_SAP
+ES:THEME_IT_SAP:la cuenta de usuario;le compte utilisateur;la cuenta de usuario;4.41;THEME_IT_SAP
+ES:THEME_IT_SAP:el nombre de usuario;le nom d'utilisateur;el nombre de usuario;4.39;THEME_IT_SAP
+ES:THEME_IT_SAP:la contraseña;le mot de passe;la contraseña;4.00;THEME_IT_SAP
+ES:THEME_IT_SAP:restablecer la contraseña;réinitialiser le mot de passe;restablecer la contraseña;3.09;THEME_IT_SAP
+ES:THEME_IT_SAP:bloqueado;bloqué;bloqueado;3.84;THEME_IT_SAP
+ES:THEME_IT_SAP:iniciar sesión;se connecter;iniciar sesión;3.80;THEME_IT_SAP
+ES:THEME_IT_SAP:cerrar sesión;se déconnecter;cerrar sesión;3.93;THEME_IT_SAP
+ES:THEME_IT_SAP:la verificación en dos pasos;la double authentification;la verificación en dos pasos;3.39;THEME_IT_SAP
+ES:THEME_IT_SAP:el portátil;l'ordinateur portable;el portátil;3.78;THEME_IT_SAP
+ES:THEME_IT_SAP:la pantalla;l'écran;la pantalla;4.73;THEME_IT_SAP
+ES:THEME_IT_SAP:la captura de pantalla;la capture d'écran;la captura de pantalla;3.73;THEME_IT_SAP
+ES:THEME_IT_SAP:el mensaje de error;le message d'erreur;el mensaje de error;4.33;THEME_IT_SAP
+ES:THEME_IT_SAP:el fallo del programa;le bug;el fallo del programa;3.93;THEME_IT_SAP
+ES:THEME_IT_SAP:la avería;la panne;la avería;3.28;THEME_IT_SAP
+ES:THEME_IT_SAP:la red;le réseau;la red;5.10;THEME_IT_SAP
+ES:THEME_IT_SAP:el servidor;le serveur;el servidor;4.19;THEME_IT_SAP
+ES:THEME_IT_SAP:la copia de seguridad;la sauvegarde;la copia de seguridad;4.02;THEME_IT_SAP
+ES:THEME_IT_SAP:la actualización;la mise à jour;la actualización;4.33;THEME_IT_SAP
+ES:THEME_IT_SAP:los permisos de acceso;les droits d'accès;los permisos de acceso;3.47;THEME_IT_SAP
+ES:THEME_IT_SAP:la impresora;l'imprimante;la impresora;3.59;THEME_IT_SAP
+ES:THEME_IT_SAP:el correo de phishing;le mail d'hameçonnage;el correo de phishing;2.40;THEME_IT_SAP
+ES:THEME_IT_SAP:la seguridad informática;la sécurité informatique;la seguridad informática;3.77;THEME_IT_SAP
+ES:THEME_IT_SAP:el centro de atención al usuario;le service d'assistance;el centro de atención al usuario;4.24;THEME_IT_SAP
+ES:THEME_IT_SAP:la prioridad;la priorité;la prioridad;4.32;THEME_IT_SAP
+ES:THEME_IT_SAP:urgente;urgent;urgente;4.37;THEME_IT_SAP
+ES:THEME_IT_SAP:la solución provisional;la solution provisoire;la solución provisional;3.57;THEME_IT_SAP
+ES:THEME_IT_SAP:la causa;la cause;la causa;5.12;THEME_IT_SAP
+ES:THEME_IT_SAP:la incidencia;l'incident;la incidencia;3.92;THEME_IT_SAP
+ES:THEME_IT_SAP:resuelto;résolu;resuelto;4.05;THEME_IT_SAP
+ES:THEME_IT_SAP:en curso;en cours de traitement;en curso;4.53;THEME_IT_SAP
+ES:THEME_IT_SAP:el erp;le progiciel de gestion (ERP);el ERP;3.12;THEME_IT_SAP
+ES:THEME_IT_SAP:el consultor sap;le consultant SAP;el consultor SAP;2.71;THEME_IT_SAP
+ES:THEME_IT_SAP:el consultor técnico;le consultant technique;el consultor técnico;3.24;THEME_IT_SAP
+ES:THEME_IT_SAP:el usuario clave;l'utilisateur clé;el usuario clave;4.12;THEME_IT_SAP
+ES:THEME_IT_SAP:el módulo;le module;el módulo;3.78;THEME_IT_SAP
+ES:THEME_IT_SAP:el módulo de compras;le module achats;el módulo de compras;3.31;THEME_IT_SAP
+ES:THEME_IT_SAP:el módulo de ventas;le module ventes;el módulo de ventas;3.31;THEME_IT_SAP
+ES:THEME_IT_SAP:el módulo de finanzas;le module finance;el módulo de finanzas;3.26;THEME_IT_SAP
+ES:THEME_IT_SAP:la planificación de la producción;la planification de la production;la planificación de la producción;3.80;THEME_IT_SAP
+ES:THEME_IT_SAP:la gestión de stocks;la gestion des stocks;la gestión de stocks;2.35;THEME_IT_SAP
+ES:THEME_IT_SAP:los datos maestros;les données de base;los datos maestros;4.07;THEME_IT_SAP
+ES:THEME_IT_SAP:la ficha de artículo;la fiche article;la ficha de artículo;3.67;THEME_IT_SAP
+ES:THEME_IT_SAP:la ficha de proveedor;la fiche fournisseur;la ficha de proveedor;3.38;THEME_IT_SAP
+ES:THEME_IT_SAP:la transacción;la transaction;la transacción;3.74;THEME_IT_SAP
+ES:THEME_IT_SAP:el código de transacción;le code de transaction;el código de transacción;3.32;THEME_IT_SAP
+ES:THEME_IT_SAP:la pantalla de introducción de datos;l'écran de saisie;la pantalla de introducción de datos;3.84;THEME_IT_SAP
+ES:THEME_IT_SAP:el campo;le champ;el campo;5.18;THEME_IT_SAP
+ES:THEME_IT_SAP:el campo obligatorio;le champ obligatoire;el campo obligatorio;3.70;THEME_IT_SAP
+ES:THEME_IT_SAP:la configuración;la configuration;la configuración;4.00;THEME_IT_SAP
+ES:THEME_IT_SAP:el desarrollo a medida;le développement spécifique;el desarrollo a medida;4.51;THEME_IT_SAP
+ES:THEME_IT_SAP:el estándar;le standard;el estándar;4.22;THEME_IT_SAP
+ES:THEME_IT_SAP:el proceso estándar;le processus standard;el proceso estándar;3.79;THEME_IT_SAP
+ES:THEME_IT_SAP:el taller;l'atelier (réunion de travail);el taller;4.51;THEME_IT_SAP
+ES:THEME_IT_SAP:el análisis de diferencias;l'analyse des écarts (fit-gap);el análisis de diferencias;4.07;THEME_IT_SAP
+ES:THEME_IT_SAP:la necesidad;le besoin;la necesidad;5.03;THEME_IT_SAP
+ES:THEME_IT_SAP:el pliego de condiciones;le cahier des charges;el pliego de condiciones;2.96;THEME_IT_SAP
+ES:THEME_IT_SAP:la solicitud de cambio;la demande de changement;la solicitud de cambio;4.01;THEME_IT_SAP
+ES:THEME_IT_SAP:el rol;le rôle (droits);el rol;4.49;THEME_IT_SAP
+ES:THEME_IT_SAP:la autorización;l'autorisation;la autorización;4.39;THEME_IT_SAP
+ES:THEME_IT_SAP:la migración de datos;la migration des données;la migración de datos;3.66;THEME_IT_SAP
+ES:THEME_IT_SAP:el duplicado;le doublon;el duplicado;3.42;THEME_IT_SAP
+ES:THEME_IT_SAP:limpiar los datos;nettoyer les données;limpiar los datos;3.91;THEME_IT_SAP
+ES:THEME_IT_SAP:el archivo de carga;le fichier de chargement;el archivo de carga;3.99;THEME_IT_SAP
+ES:THEME_IT_SAP:la prueba de usuario;le test utilisateur;la prueba de usuario;4.26;THEME_IT_SAP
+ES:THEME_IT_SAP:el caso de prueba;le scénario de test;el caso de prueba;4.60;THEME_IT_SAP
+ES:THEME_IT_SAP:el hallazgo;le constat (de test);el hallazgo;3.82;THEME_IT_SAP
+ES:THEME_IT_SAP:el resultado esperado;le résultat attendu;el resultado esperado;3.73;THEME_IT_SAP
+ES:THEME_IT_SAP:el entorno de pruebas;l'environnement de test;el entorno de pruebas;3.97;THEME_IT_SAP
+ES:THEME_IT_SAP:el entorno de producción;l'environnement de production;el entorno de producción;4.02;THEME_IT_SAP
+ES:THEME_IT_SAP:el arranque;le démarrage (go-live);el arranque;3.96;THEME_IT_SAP
+ES:THEME_IT_SAP:la decisión de arrancar o no;la décision go / no-go;la decisión de arrancar o no;3.51;THEME_IT_SAP
+ES:THEME_IT_SAP:el plan de transición;le plan de bascule;el plan de transición;3.92;THEME_IT_SAP
+ES:THEME_IT_SAP:la formación de los usuarios;la formation des utilisateurs;la formación de los usuarios;4.24;THEME_IT_SAP
+ES:THEME_IT_SAP:el manual de uso;le mode d'emploi;el manual de uso;3.90;THEME_IT_SAP
+ES:THEME_IT_SAP:el pedido de compra;la commande d'achat;el pedido de compra;4.06;THEME_IT_SAP
+ES:THEME_IT_SAP:la solicitud de pedido;la demande d'achat;la solicitud de pedido;3.87;THEME_IT_SAP
+ES:THEME_IT_SAP:la entrada de mercancías;la réception de marchandises;la entrada de mercancías;3.49;THEME_IT_SAP
+ES:THEME_IT_SAP:la salida de mercancías;la sortie de marchandises;la salida de mercancías;3.48;THEME_IT_SAP
+ES:THEME_IT_SAP:el movimiento de stock;le mouvement de stock;el movimiento de stock;3.36;THEME_IT_SAP
+ES:THEME_IT_SAP:la orden de producción;l'ordre de production;la orden de producción;4.52;THEME_IT_SAP
+ES:THEME_IT_SAP:notificar;déclarer (une production) terminée;notificar;3.29;THEME_IT_SAP
+ES:THEME_IT_SAP:la lista de materiales;la nomenclature;la lista de materiales;4.19;THEME_IT_SAP
+ES:THEME_IT_SAP:la hoja de ruta;la gamme opératoire;la hoja de ruta;3.79;THEME_IT_SAP
+ES:THEME_IT_SAP:el albarán;le bon de livraison;el albarán;1.86;THEME_IT_SAP
+ES:THEME_IT_SAP:el cierre del periodo;la clôture de période;el cierre del periodo;3.93;THEME_IT_SAP
+ES:THEME_IT_SAP:el periodo contable;la période comptable;el periodo contable;3.21;THEME_IT_SAP
+ES:THEME_IT_SAP:contabilizar;enregistrer (comptabiliser);contabilizar;2.80;THEME_IT_SAP
+ES:THEME_IT_SAP:el panel de control;le tableau de bord;el panel de control;3.59;THEME_IT_SAP
+ES:THEME_IT_SAP:la interfaz;l'interface (entre deux systèmes);la interfaz;3.81;THEME_IT_SAP
+ES:THEME_IT_SAP:la planificación del proyecto;le planning du projet;la planificación del proyecto;3.82;THEME_IT_SAP
+ES:THEME_IT_SAP:el jefe de proyecto;le chef de projet;el jefe de proyecto;4.55;THEME_IT_SAP
+ES:THEME_IT_SAP:el comité de dirección;le comité de pilotage;el comité de dirección;4.18;THEME_IT_SAP
+ES:THEME_IT_SAP:la reunión diaria;la réunion quotidienne (stand-up);la reunión diaria;3.76;THEME_IT_SAP
+ES:THEME_IT_SAP:el bloqueo;le blocage;el bloqueo;4.23;THEME_IT_SAP
+ES:THEME_IT_SAP:la fecha límite;l'échéance;la fecha límite;4.07;THEME_IT_SAP
+ES:THEME_IT_SAP:la carga de trabajo;la charge de travail;la carga de trabajo;4.33;THEME_IT_SAP
+ES:THEME_IT_SAP:el hito;le jalon;el hito;3.72;THEME_IT_SAP
+ES:THEME_IT_SAP:el riesgo;le risque;el riesgo;4.89;THEME_IT_SAP
+ES:THEME_IT_SAP:la tarea pendiente;l'action à faire;la tarea pendiente;3.81;THEME_IT_SAP
+ES:THEME_IT_SAP:el acta;le compte rendu;el acta;4.22;THEME_IT_SAP
+ES:THEME_IT_SAP:el acta de la reunión;le procès-verbal de réunion;el acta de la reunión;3.74;THEME_IT_SAP
+ES:THEME_IT_SAP:el orden del día;l'ordre du jour;el orden del día;4.81;THEME_IT_SAP
+ES:THEME_IT_SAP:¿me puede mandar una captura de pantalla?;Pouvez-vous envoyer une capture d'écran ?;¿Me puede mandar una captura de pantalla?;3.55;THEME_IT_SAP
+ES:THEME_IT_SAP:abro un tique.;Je crée un ticket.;Abro un tique.;1.58;THEME_IT_SAP
+ES:THEME_IT_SAP:lo miro ahora mismo.;Je vérifie tout de suite.;Lo miro ahora mismo.;3.76;THEME_IT_SAP
+ES:THEME_IT_SAP:¿desde cuándo tiene este problema?;Depuis quand avez-vous ce problème ?;¿Desde cuándo tiene este problema?;4.23;THEME_IT_SAP
+ES:THEME_IT_SAP:pruebe a cerrar la sesión y volver a entrar.;Essayez de vous déconnecter et de vous reconnecter.;Pruebe a cerrar la sesión y volver a entrar.;3.01;THEME_IT_SAP
+ES:THEME_IT_SAP:se lo paso a los compañeros técnicos.;Je transmets aux collègues techniques.;Se lo paso a los compañeros técnicos.;3.83;THEME_IT_SAP
+ES:THEME_IT_SAP:en el estándar funciona así.;Dans le standard, ça fonctionne comme ça.;En el estándar funciona así.;3.72;THEME_IT_SAP
+ES:THEME_IT_SAP:eso sería un desarrollo a medida.;Ce serait du développement spécifique.;Eso sería un desarrollo a medida.;4.36;THEME_IT_SAP
+ES:THEME_IT_SAP:ayer terminé…, hoy sigo con…;Hier j'ai terminé…, aujourd'hui je travaille sur…;Ayer terminé…, hoy sigo con…;3.47;THEME_IT_SAP
+ES:THEME_IT_SAP:estoy bloqueado con…;Je suis bloqué sur…;Estoy bloqueado con…;3.44;THEME_IT_SAP
+ES:THEME_IT_SAP:¿quién se encarga de esto?;Qui prend cette action ?;¿Quién se encarga de esto?;3.56;THEME_IT_SAP
+ES:THEME_IT_SAP:¿para cuándo lo necesita?;Pour quand en avez-vous besoin ?;¿Para cuándo lo necesita?;4.18;THEME_IT_SAP
+ES:THEME_IT_SAP:luego les mando un acta.;J'envoie un compte rendu tout à l'heure.;Luego les mando un acta.;3.71;THEME_IT_SAP
+ES:THEME_ADMIN_PRODUCTIE:el techo de terraza;la toiture de terrasse;el techo de terraza;3.34;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la protección solar;la protection solaire;la protección solar;3.89;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la pérgola;la pergola;la pérgola;2.50;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la pérgola bioclimática;la pergola à lamelles orientables;la pérgola bioclimática;1.50;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la lama;la lamelle;la lama;3.55;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el estor enrollable;le store enrouleur;el estor enrollable;1.50;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el estor vertical;le store vertical (screen);el estor vertical;1.69;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el toldo;le store banne;el toldo;2.84;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la marquesina;la marquise, l'auvent;la marquesina;2.53;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el perfil de aluminio;le profilé en aluminium;el perfil de aluminio;3.44;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el poste;le poteau;el poste;3.62;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el canalón;la gouttière;el canalón;1.94;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el motor;le moteur;el motor;4.60;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el mando a distancia;la télécommande;el mando a distancia;4.16;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el sensor de viento;le capteur de vent;el sensor de viento;3.03;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el sensor de sol;le capteur de soleil;el sensor de sol;3.05;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el sensor de lluvia;le capteur de pluie;el sensor de lluvia;3.03;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la iluminación led;l'éclairage LED;la iluminación led;3.09;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la tira led;la bande LED;la tira led;3.18;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el foco led;le spot LED;el foco led;3.11;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la calefacción de terraza;le chauffage de terrasse;la calefacción de terraza;3.05;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el panel de cristal;le panneau de verre;el panel de cristal;3.43;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la pared corredera de cristal;la paroi coulissante en verre;la pared corredera de cristal;2.42;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la lona;la toile (du store);la lona;3.47;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el color ral;la teinte RAL;el color RAL;2.20;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el lacado en polvo;le thermolaquage;el lacado en polvo;1.50;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el tornillo;la vis;el tornillo;3.45;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el perno;le boulon;el perno;2.70;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el soporte de fijación;le support de fixation;el soporte de fijación;3.16;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el kit de montaje;le kit de montage;el kit de montaje;3.21;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:a medida;sur mesure;a medida;4.68;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el modelo estándar;le modèle standard;el modelo estándar;3.76;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el distribuidor;le revendeur;el distribuidor;3.50;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el instalador;le poseur, l'installateur;el instalador;2.76;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el cliente final;le client final;el cliente final;4.15;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la empresa familiar;l'entreprise familiale;la empresa familiar;4.25;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la nave de producción;le hall de production;la nave de producción;3.92;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el taller;l'atelier;el taller;4.51;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la línea de producción;la ligne de production;la línea de producción;4.50;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el puesto de trabajo;le poste de travail;el puesto de trabajo;4.78;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la oficina;le bureau;la oficina;5.04;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el muelle de carga;le quai de chargement;el muelle de carga;3.43;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la garita;la loge du gardien;la garita;2.92;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la recepción;l'accueil, la réception;la recepción;4.28;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el jefe de equipo;le chef d'équipe;el jefe de equipo;4.59;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el responsable de producción;le responsable de production;el responsable de producción;4.24;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el jefe de producción;le chef de production;el jefe de producción;4.45;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el director de la planta;le directeur d'usine;el director de la planta;4.24;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el departamento de compras;le service achats;el departamento de compras;4.00;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el comprador;l'acheteur;el comprador;3.89;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el departamento de logística;le service logistique;el departamento de logística;3.33;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el mozo de almacén;le magasinier;el mozo de almacén;3.04;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el portero;le gardien, le portier;el portero;4.04;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el formador;le formateur;el formador;2.81;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el proveedor;le fournisseur;el proveedor;4.07;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el transportista;le transporteur;el transportista;2.80;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el visitante;le visiteur;el visitante;3.97;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el responsable directo;le responsable direct;el responsable directo;4.10;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la persona de contacto;la personne de contact;la persona de contacto;4.39;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el trabajador temporal;l'intérimaire;el trabajador temporal;3.75;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el contrato fijo;le contrat fixe;el contrato fijo;3.80;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el turno;l'équipe (de travail posté);el turno;4.49;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el stock;le stock;el stock;3.78;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el análisis del stock;l'analyse de stock;el análisis del stock;3.35;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el punto de pedido;le point de commande;el punto de pedido;4.25;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el stock de seguridad;le stock de sécurité;el stock de seguridad;3.37;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el pedido;la commande;el pedido;4.72;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:hacer un pedido;passer une commande;hacer un pedido;4.30;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el pedido del cliente;la commande client;el pedido del cliente;3.95;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la orden de producción;l'ordre de production;la orden de producción;4.52;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el pedido de compra;la commande fournisseur;el pedido de compra;4.06;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el plazo de entrega;le délai de livraison;el plazo de entrega;4.07;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la fecha de entrega;la date de livraison;la fecha de entrega;4.15;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la entrega;la livraison;la entrega;4.69;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la entrega parcial;la livraison partielle;la entrega parcial;3.78;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la entrega completa;la livraison complète;la entrega completa;4.02;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el retraso;le retard;el retraso;4.09;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:las piezas;les pièces (composants);las piezas;4.57;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la lista de materiales;la nomenclature;la lista de materiales;4.19;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el número de artículo;le numéro d'article;el número de artículo;4.71;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la referencia;la référence;la referencia;4.89;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la cantidad;la quantité;la cantidad;5.20;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:por unidad;par pièce;por unidad;4.56;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la rotura de stock;la rupture de stock;la rotura de stock;2.92;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:agotado;plus en stock, épuisé;agotado;3.74;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el excedente;l'excédent;el excedente;3.32;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el inventario;l'inventaire;el inventario;3.84;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el recuento;le comptage;el recuento;3.82;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la diferencia;l'écart;la diferencia;5.07;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la rotación del stock;la vitesse de rotation du stock;la rotación del stock;3.06;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el stock inmovilizado;le stock dormant;el stock inmovilizado;2.45;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la cobertura;la couverture (en jours);la cobertura;4.39;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el consumo;la consommation;el consumo;4.77;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el consumo medio;la consommation moyenne;el consumo medio;4.31;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la previsión;la prévision;la previsión;3.78;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el stock teórico;le stock théorique;el stock teórico;3.12;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el stock físico;le stock physique;el stock físico;3.31;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la ubicación;l'emplacement;la ubicación;4.47;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el palé;la palette;el palé;1.94;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la caja;le carton, la caisse;la caja;4.82;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la salida de stock;la sortie de stock;la salida de stock;3.35;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la entrada en stock;l'entrée en stock;la entrada en stock;3.35;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la orden de pedido;le bon de commande;la orden de pedido;4.22;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el albarán;le bon de livraison;el albarán;1.86;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la factura;la facture;la factura;4.10;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el cmr;la lettre de voiture CMR;el CMR;2.51;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la confirmación de pedido;la confirmation de commande;la confirmación de pedido;3.48;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el presupuesto;le devis;el presupuesto;4.78;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la firma;la signature;la firma;4.66;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el sello;le cachet, le tampon;el sello;4.24;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el archivador;le classeur;el archivador;2.37;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:introducir datos;saisir des données;introducir datos;3.66;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:hacer el seguimiento;suivre (un dossier);hacer el seguimiento;3.93;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:comprobar;vérifier;comprobar;4.26;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:revisar;revoir, vérifier;revisar;4.38;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:pasar un recado;transmettre un message;pasar un recado;2.69;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:pedir;commander, demander;pedir;4.90;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:reponer;réapprovisionner;reponer;3.31;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:archivar;classer;archivar;2.98;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:repasar;relire;repasar;3.43;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:echar una mano;donner un coup de main;echar una mano;4.05;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:avisar;prévenir, signaler;avisar;3.89;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:coordinarse con;se coordonner avec;coordinarse con;2.17;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:resolver;résoudre;resolver;4.68;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:devolver la llamada;rappeler (au téléphone);devolver la llamada;3.69;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:pasar una llamada;passer un appel;pasar una llamada;4.44;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:dejar un recado;laisser un message;dejar un recado;2.69;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:deletrear;épeler;deletrear;2.49;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:recibir una entrega;réceptionner une livraison;recibir una entrega;4.06;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:descargar;décharger;descargar;4.21;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:firmar la entrega;signer pour réception;firmar la entrega;3.75;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:buscar en el sistema;rechercher dans le système;buscar en el sistema;4.55;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:ajustar;ajuster;ajustar;3.79;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:planificar;planifier;planificar;3.56;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la tarjeta kanban;la carte kanban;la tarjeta kanban;1.50;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la caja vacía;le bac vide;la caja vacía;3.55;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la señal;le signal;la señal;4.66;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el sistema de dos cajas;le système à deux bacs;el sistema de dos cajas;3.91;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la cantidad por caja;la quantité par bac;la cantidad por caja;4.27;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el tiempo de proceso;le délai de traitement;el tiempo de proceso;4.83;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la planificación;le planning;la planificación;4.25;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el cambio;la modification;el cambio;5.43;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la prioridad;la priorité;la prioridad;4.32;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el pedido urgente;la commande urgente;el pedido urgente;3.81;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el cuello de botella;le goulot d'étranglement;el cuello de botella;3.76;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el archivo de excel;le fichier Excel;el archivo de Excel;3.08;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la hoja de cálculo;la feuille de calcul;la hoja de cálculo;3.55;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la celda;la cellule;la celda;3.96;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la columna;la colonne;la columna;4.46;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la fila;la ligne (d'un tableau);la fila;4.30;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la fórmula;la formule;la fórmula;4.37;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:buscarv;RECHERCHEV (Excel);BUSCARV;1.50;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:buscarx;RECHERCHEX (Excel);BUSCARX;1.50;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:sumar.si.conjunto;SOMME.SI.ENS (Excel);SUMAR.SI.CONJUNTO;1.50;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:contar.si;NB.SI (Excel);CONTAR.SI;1.50;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la tabla dinámica;le tableau croisé dynamique;la tabla dinámica;3.66;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el formato condicional;la mise en forme conditionnelle;el formato condicional;3.28;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la validación de datos;la validation des données;la validación de datos;3.01;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:inmovilizar paneles;figer les volets;inmovilizar paneles;2.15;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el filtro;le filtre;el filtro;4.05;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:ordenar;trier, ranger;ordenar;4.02;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la lista desplegable;la liste déroulante;la lista desplegable;2.04;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el gráfico;le graphique;el gráfico;4.32;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el resumen;le récapitulatif;el resumen;4.63;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el análisis abc;l'analyse ABC;el análisis ABC;3.56;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la tendencia;la tendance;la tendencia;4.69;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la subida;la hausse;la subida;4.11;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la bajada;la baisse;la bajada;3.78;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la media;la moyenne;la media;5.19;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la desviación;l'écart par rapport à la norme;la desviación;3.47;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el porcentaje;le pourcentage;el porcentaje;4.48;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la cifra;le chiffre;la cifra;4.40;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:las cifras muestran que;les chiffres montrent que;las cifras muestran que;3.78;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:veo que;je constate que;veo que;4.93;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la conclusión;le constat, la conclusion;la conclusión;4.44;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:según mi análisis;d'après mon analyse;según mi análisis;4.47;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la causa;la cause;la causa;5.12;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la consecuencia;la conséquence;la consecuencia;4.71;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la propuesta;la proposition;la propuesta;4.90;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:propongo que;je propose que;propongo que;3.46;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la mejora;l'amélioration;la mejora;4.43;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el capital inmovilizado;le capital immobilisé;el capital inmovilizado;2.51;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la parada de producción;l'arrêt de production;la parada de producción;3.89;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el riesgo;le risque;el riesgo;4.89;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el valor del stock;la valeur du stock;el valor del stock;3.36;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el panel de control;le tableau de bord;el panel de control;3.59;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el informe;le rapport;el informe;4.91;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el indicador;l'indicateur (KPI);el indicador;3.88;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el material de oficina;les fournitures de bureau;el material de oficina;4.27;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la cita;le rendez-vous;la cita;4.77;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la tarjeta de visitante;le badge visiteur;la tarjeta de visitante;3.49;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el registro de visitas;le registre des visiteurs;el registro de visitas;3.91;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:las normas de seguridad;les consignes de sécurité;las normas de seguridad;4.19;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el calzado de seguridad;les chaussures de sécurité;el calzado de seguridad;3.34;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el chaleco reflectante;le gilet fluo;el chaleco reflectante;2.03;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:¿me lo puede repetir?;Pouvez-vous répéter ?;¿Me lo puede repetir?;3.89;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:¿un poco más despacio, por favor?;Un peu plus lentement, s'il vous plaît ?;¿Un poco más despacio, por favor?;3.45;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:¿me lo puede deletrear?;Pouvez-vous l'épeler ?;¿Me lo puede deletrear?;2.09;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:si lo he entendido bien, ...;Si je comprends bien, ...;Si lo he entendido bien, ...;4.08;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:le repito el número.;Je relis le numéro.;Le repito el número.;3.74;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:¿es así?;C'est bien ça ?;¿Es así?;5.67;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:lo miro y le digo algo.;Je vérifie et je reviens vers vous.;Lo miro y le digo algo.;3.74;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:prefiero preguntar.;Je préfère demander.;Prefiero preguntar.;3.85;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:¿con quién hablo?;Qui est à l'appareil ?;¿Con quién hablo?;4.23;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:¿para quién es?;C'est pour qui ?;¿Para quién es?;4.95;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:le paso con él.;Je vous le passe.;Le paso con él.;4.79;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:le llamamos nosotros.;On vous rappelle.;Le llamamos nosotros.;3.63;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:¿me puedes repasar el correo?;Peux-tu relire mon mail ?;¿Me puedes repasar el correo?;3.01;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:¿cómo va el pedido?;Où en est la commande ?;¿Cómo va el pedido?;4.26;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:¿cuándo llega?;Quand est-ce que ça arrive ?;¿Cuándo llega?;4.16;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:lo necesitamos mañana.;Nous en avons besoin demain.;Lo necesitamos mañana.;4.31;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:es urgente.;C'est urgent.;Es urgente.;3.97;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el techo de lamas;le toit à lamelles;el techo de lamas;2.79;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:las lamas orientables;les lamelles orientables;las lamas orientables;1.50;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el techo de lona;le toit en toile;el techo de lona;3.03;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el techo de cristal;le toit en verre;el techo de cristal;3.66;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el techo fijo;le toit fixe;el techo fijo;3.69;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:los paneles sándwich;les panneaux sandwich;los paneles sándwich;2.80;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:adosado a la pared;adossé au mur;adosado a la pared;2.26;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:autoportante;autoportant;autoportante;1.79;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la pared corredera;la paroi coulissante;la pared corredera;2.43;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el porche para el coche;le carport;el porche para el coche;2.82;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la galería acristalada;la véranda;la galería acristalada;1.83;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el cofre;le caisson (du store);el cofre;3.30;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el brazo articulado;le bras articulé;el brazo articulado;2.89;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el codo;le coude;el codo;3.81;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el faldón;le lambrequin;el faldón;2.21;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:los cables de acero;les câbles en acier;los cables de acero;3.49;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la guía lateral;le guide latéral;la guía lateral;3.56;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el sistema de cremallera;le système à fermeture éclair (ZIP);el sistema de cremallera;2.70;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el cortavientos;le paravent coupe-vent;el cortavientos;1.75;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la lona acrílica;la toile acrylique;la lona acrílica;1.65;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la tela opaca;la toile occultante;la tela opaca;2.62;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el color de la lona;la couleur de la toile;el color de la lona;3.06;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el acabado;la finition;el acabado;4.28;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la estructura de aluminio;la structure en aluminium;la estructura de aluminio;3.45;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el soporte;le support;el soporte;4.26;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:de accionamiento eléctrico;à commande électrique;de accionamiento eléctrico;2.22;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:de accionamiento manual;à commande manuelle;de accionamiento manual;2.22;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el sensor;le capteur;el sensor;3.46;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la automatización;l'automatisation;la automatización;3.38;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el enchufe;la prise de courant;el enchufe;3.34;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la placa solar;le panneau solaire;la placa solar;3.64;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la resistencia al viento;la résistance au vent;la resistencia al viento;3.99;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:las rachas de viento;les rafales de vent;las rachas de viento;2.60;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:resistente al desgaste;résistant à l'usure;resistente al desgaste;2.96;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:resistente a la corrosión;résistant à la corrosion;resistente a la corrosión;2.55;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el desagüe;l'évacuation des eaux;el desagüe;3.43;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la sección de lacado;l'atelier de laquage;la sección de lacado;1.50;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la sección de corte;l'atelier de découpe;la sección de corte;4.21;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la confección;la confection (des toiles);la confección;3.54;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el premontaje;le pré-montage;el premontaje;1.50;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el montaje;le montage;el montaje;4.01;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el almacén automático;le stockage automatique;el almacén automático;3.26;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el montaje en pared;le montage en façade;el montaje en pared;3.49;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el montaje en techo;le montage au plafond;el montaje en techo;3.48;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la instalación;l'installation;la instalación;4.34;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el servicio posventa;le service après-vente;el servicio posventa;1.50;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el distribuidor autorizado;le revendeur agréé;el distribuidor autorizado;2.98;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el presupuesto sin compromiso;le devis sans engagement;el presupuesto sin compromiso;4.01;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la temporada alta;la haute saison;la temporada alta;4.28;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el cierre por vacaciones;la fermeture pour congés;el cierre por vacaciones;3.94;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:personalizable;personnalisable;personalizable;2.33;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la ficha de artículo;la fiche article;la ficha de artículo;3.67;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el movimiento de stock;le mouvement de stock;el movimiento de stock;3.36;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el cambio de sistema;le changement de système;el cambio de sistema;4.79;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:sacar del stock;prélever (en stock);sacar del stock;3.35;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:registrar una entrada;enregistrer une entrée;registrar una entrada;3.54;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la sección;l'atelier, le département;la sección;4.82;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:¿me lo puedes explicar de otra manera?;Peux-tu l'expliquer autrement ?;¿Me lo puedes explicar de otra manera?;4.14;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:entonces, en resumen, ...;Si je résume, ...;Entonces, en resumen, ...;4.19;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:¿a quién tengo que avisar?;Qui dois-je prévenir ?;¿A quién tengo que avisar?;3.47;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:¿dónde encuentro eso en el sistema?;Où est-ce que je trouve ça dans le système ?;¿Dónde encuentro eso en el sistema?;4.28;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:¿qué es lo más urgente?;Qu'est-ce qui a la priorité ?;¿Qué es lo más urgente?;3.96;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el stock disponible;le stock disponible;el stock disponible;3.33;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la configuración;la configuration;la configuración;4.00;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el número de referencia;le numéro de référence;el número de referencia;4.39;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:las observaciones;les remarques;las observaciones;4.10;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la fecha de recepción;la date de réception;la fecha de recepción;3.82;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el estado;le statut;el estado;5.89;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:previsto;prévu;previsto;4.23;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:lanzado;lancé;lanzado;4.31;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:escanear el código de barras;scanner le code-barres;escanear el código de barras;2.54;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:aplazar la fecha de envío;reporter la date d'expédition;aplazar la fecha de envío;2.64;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la fecha de envío;la date d'expédition;la fecha de envío;3.80;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el aplazamiento;le report;el aplazamiento;3.14;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el motivo del retraso;la raison du retard;el motivo del retraso;3.63;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:urgente;urgent;urgente;4.37;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:cerrado;clôturé;cerrado;4.48;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la cantidad mínima;la quantité minimum;la cantidad mínima;3.87;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la reposición;le réapprovisionnement;la reposición;3.38;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la ronda;la tournée (dans l'usine);la ronda;4.41;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la zona de recepción;la zone de réception;la zona de recepción;3.84;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:las piezas pequeñas;les petites pièces;las piezas pequeñas;3.94;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:repartir;répartir;repartir;3.75;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la cantidad pedida;la quantité commandée;la cantidad pedida;2.49;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la cantidad entregada;la quantité livrée;la cantidad entregada;3.23;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la etiqueta;l'étiquette;la etiqueta;4.18;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:dañado;abîmé;dañado;3.69;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:ilegible;illisible;ilegible;2.59;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:empezar de nuevo;recommencer;empezar de nuevo;4.55;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el control de recepción;le contrôle à la réception;el control de recepción;3.83;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:apartar;mettre de côté;apartar;3.38;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:devolver;renvoyer;devolver;4.14;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el carro;le chariot;el carro;4.40;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el brazo;le bras (du store);el brazo;4.53;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el muelle (pieza);le ressort;el muelle (pieza);3.88;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el ancho total;la largeur totale;el ancho total;3.91;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:rechazado;refusé;rechazado;3.92;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la calidad del lacado;la qualité du laquage;la calidad del lacado;1.50;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el carretillero;le cariste;el carretillero;1.73;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la carretilla elevadora;le chariot élévateur;la carretilla elevadora;1.68;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el centro;le site;el centro;5.44;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el cable;le câble;el cable;4.43;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:pagar por adelantado;payer d'avance;pagar por adelantado;3.50;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la factura proforma;la facture pro forma;la factura proforma;1.50;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la reunión de la mañana;le briefing du matin;la reunión de la mañana;4.40;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:los días sin accidentes;les jours sans accident;los días sin accidentes;3.87;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:los ausentes;les absents;los ausentes;3.52;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el artículo bloqueado;l'article bloqué;el artículo bloqueado;3.43;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:desbloquear;débloquer;desbloquear;3.38;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la línea está parada.;La ligne est à l'arrêt.;La línea está parada.;3.89;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:¿es urgente o no?;C'est urgent ou pas ?;¿Es urgente o no?;3.97;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:¿de una vez o en entregas parciales?;En une fois ou en livraisons partielles ?;¿De una vez o en entregas parciales?;3.15;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:¿cuándo se puede desbloquear?;Quand est-ce que ça peut être débloqué ?;¿Cuándo se puede desbloquear?;2.96;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:han llegado 3.900 en vez de 4.000.;Il en est arrivé 3 900 au lieu de 4 000.;Han llegado 3.900 en vez de 4.000.;1.50;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el código de barras no se lee.;Le code-barres est illisible.;El código de barras no se lee.;3.49;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:¿para cuándo esperas la entrega?;Quand attends-tu la livraison ?;¿Para cuándo esperas la entrega?;3.55;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:lo pongo en las observaciones.;Je le mets dans les remarques.;Lo pongo en las observaciones.;3.56;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:el nivel de stock;le niveau de stock;el nivel de stock;3.37;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:tener en cuenta;tenir compte de;tener en cuenta;5.09;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:ser suficiente;suffire;ser suficiente;4.60;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:la reserva;la réserve;la reserva;4.55;THEME_ADMIN_PRODUCTIE
+ES:THEME_ADMIN_PRODUCTIE:colocar la mercancía;ranger la marchandise;colocar la mercancía;3.31;THEME_ADMIN_PRODUCTIE

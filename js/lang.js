@@ -64,7 +64,7 @@ function langFull() { return studyLangCode() === 'nl' || langHas('complet'); }
 
 // Version des données d'une langue : À CHANGER quand ses fichiers changent avec le code, sinon le
 // téléphone sert d'abord les anciens (sw.js garde les données en cache).
-const LANG_DATA_V = { es: '20261219b' };
+const LANG_DATA_V = { es: '20261219c' };
 function langDataV() { return LANG_DATA_V[studyLangCode()] ? '?v=' + LANG_DATA_V[studyLangCode()] : ''; }
 
 // Clé de stockage local propre à la langue (le néerlandais garde ses clés d'origine).
@@ -96,7 +96,7 @@ const LANG_ADAPT = {
             [/néerlandaise(s?)\b/g, 'espagnole$1'],
             [/\b(?!(?:sans|dans|plus|pas|très|toujours|mais|puis|vers|parcours|cours|discours|français)\s)([\wàâéèêëîïôûùç'-]+[sx]) néerlandais\b/g, '$1 espagnols'],
             [/\b([dDlLjJ])e espagnol/g, "$1'espagnol"],
-            [/néerlandais/g, 'espagnol'], [/Néerlandais/g, 'Espagnol'], [/NÉERLANDAIS/g, 'ESPAGNOL'],
+            [/néerlandophone/g, 'hispanophone'], [/néerlandais/g, 'espagnol'], [/Néerlandais/g, 'Espagnol'], [/NÉERLANDAIS/g, 'ESPAGNOL'],
             [/\bNederlands (d'abord|seulement)/g, 'Espagnol $1'], [/\bNederlandse?\b/g, 'español'], [/🇳🇱/g, '🇪🇸'],
             [/\bNL\b(?! Mastery)/g, 'ES'],
             [/\bDe ou het\b/g, 'El ou la'], [/\bde ou het\b/g, 'el ou la'], [/\bDE ou HET\b/g, 'EL ou LA'],
@@ -123,6 +123,12 @@ const LANG_ADAPT = {
             ['le week-end dernier (passé composé)', 'le week-end dernier (pretérito indefinido)'], ['(zullen, gaan)', '(ir a, futuro)'],
             ['(omdat, want, daarom)', '(porque, por eso, aunque)'], ['(als ik … zou …)', '(si tuviera…, haría…)'],
             [/Tu es un Flamand chaleureux/g, 'Tu es un Espagnol chaleureux'],
+            // Travail : entretiens, situations, réunions, mails.
+            ['phrases courtes, verbe à la fin dans les subordonnées, inversion après un élément en tête', 'phrases courtes, temps du passé, ser et estar, subjonctif quand il le faut'],
+            ['« Oké. » ou « Ah ja, ik zie het. »', '« Vale. » ou « Ah, ya veo. »'], ['« Ik bedoel eigenlijk… »', '« Me refería a… »'],
+            ['« Ik zie dat je hier al in de productie gewerkt hebt, hoe was dat? »', '« Veo que ya has trabajado aquí en producción, ¿qué tal fue? »'],
+            ['« wie is daarvoor verantwoordelijk? »', '« ¿quién se encarga de eso? »'], ['« ten vroegste = au plus tôt »', '« como muy pronto = au plus tôt »'],
+            ['[plaats]', '[ciudad]'], ['(uitstel)', '(aplazamiento)'], ['(lakkerij)', '(lacado)'], ['(zagerij)', '(corte)'], [/L'apprenant \(« jij »\)/g, "L'apprenant (« tú »)"], [/à l'apprenant \(jij\)/g, "à l'apprenant (tú)"],
             [/\bBelgique\b/g, 'Espagne'], [/\bbelges?\b/g, 'espagnol'],
             [/(qui vit et travaille|qui vit|qui travaille|comme on la dit vraiment|parlé) en (Flandre|Belgique)/g, '$1 en Espagne'],
             [/\ben Flandre\b/g, 'en Espagne'], [/\bde Flandre\b/g, "d'Espagne"], [/\bla Flandre\b/g, "l'Espagne"], [/\bFlandre\b/g, 'Espagne'],
@@ -135,17 +141,20 @@ const LANG_ADAPT = {
 function langKeep(fr) { return studyLangCode() === 'nl' ? fr : String(fr || '').replace(/([nN]éer)(land)/g, '$1\u200B$2').replace(/([bB]el)(g)/g, '$1\u200B$2'); }
 function langSayText(t) { return studyLangCode() === 'nl' ? t : String(langAdaptText(t)).replace(/\u200B/g, ''); }
 // Dans un prompt, ce que l'apprenant a dit ou ce qu'on sait de lui n'est jamais adapté.
-const LANG_PROMPT_KEEP = /^(?:APPRENANT|Apprenant)(?: \(EN FRANÇAIS\))? : .*$|^(?:Ce que tu sais|Ce dont tu te souviens|Séance précédente|Ce qu'il a dit plus tôt)[^\n]*$/gm;
+const LANG_PROMPT_KEEP = /^(?:APPRENANT|Apprenant|CANDIDAT|Candidat|TOI|Toi)(?: \(EN FRANÇAIS\))? : .*$|^(?:Ce que tu sais|Ce dont tu te souviens|Séance précédente|Ce qu'il a dit plus tôt)[^\n]*$/gm;
+// Un fait sur lui (CV, notes, offre collée, ce qu'il a dicté) mis dans un prompt : encadré par un
+// caractère invisible, jamais adapté (« master en Belgique », « néerlandais B2 » restent vrais).
+function langFact(t) { return studyLangCode() === 'nl' ? t : '\u0002' + t + '\u0002'; }
 function langAdaptText(text, isPrompt) {
     const A = LANG_ADAPT[studyLangCode()];
     if (!A || text == null) return text;
     let s = String(text);
-    if (!A.test.test(s)) return text;
+    if (!A.test.test(s)) return isPrompt ? s.replace(/\u0002/g, '') : text;
     if (!isPrompt && s.trim().toLowerCase() === 'néerlandais') return text; // traduction d'un mot du vocabulaire
     const kept = [];
-    if (isPrompt) s = s.replace(LANG_PROMPT_KEEP, m => '\u0001' + (kept.push(m) - 1) + '\u0001');
+    if (isPrompt) s = s.replace(/\u0002([\s\S]*?)\u0002/g, (m, t) => '\u0001' + (kept.push(t) - 1) + '\u0001').replace(LANG_PROMPT_KEEP, m => '\u0001' + (kept.push(m) - 1) + '\u0001');
     A.rules.forEach(([re, to]) => { s = s.replace(re, to); });
-    if (isPrompt) { A.prompt.forEach(([re, to]) => { s = s.replace(re, to); }); s = s.replace(/\u0001(\d+)\u0001/g, (m, i) => kept[i]); }
+    if (isPrompt) { A.prompt.forEach(([re, to]) => { s = s.replace(re, to); }); while (/\u0001\d+\u0001/.test(s)) s = s.replace(/\u0001(\d+)\u0001/g, (m, i) => kept[i]); }
     return s;
 }
 // Écran : textes, aides de saisie, infobulles. Exclusion : attribut data-noadapt (choix de la langue).

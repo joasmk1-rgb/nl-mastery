@@ -1,0 +1,335 @@
+# Situations de travail en espagnol d'Espagne : business analyst, consultant, projet, bibliothèque, data.
+@ ba_premier_jour
+A: ¡Bienvenido al equipo! Primero te explico un poco el proyecto. ¿O ya tienes alguna pregunta?
+V: el proyecto; la parte interesada; el acceso; la documentación
+- Gracias, me alegro de estar aquí.
+- Si lo he entendido bien, el objetivo del proyecto es…
+- ¿Quiénes son las personas clave, y a quién puedo preguntar si tengo dudas?
+- ¿Qué documentación me conviene leer primero? ¿Y tengo ya acceso a las herramientas?
+- ¿Nos sentamos un rato a final de semana para ver qué tal voy?
+@ ba_standup
+A: Vale, te toca. ¿Qué hiciste ayer, qué haces hoy y hay algo que te bloquee?
+V: la historia de usuario; el análisis; estar bloqueado; terminar
+- Ayer terminé el análisis del registro.
+- Hoy escribo las historias de usuario de la página de pago.
+- Estoy bloqueado: sigo esperando una respuesta de contabilidad.
+- ¿Lo hablamos un momento después de la reunión?
+@ ba_atelier_besoins
+A: Buenos días. Como ya le dije, nuestro sistema no funciona bien. Necesitamos un programa mejor, de verdad.
+V: la necesidad; el proceso; el ejemplo; el problema
+- Gracias por su tiempo. Hoy sobre todo quiero entender bien qué es lo que no funciona.
+- ¿Me puede poner un ejemplo concreto de la última vez que falló?
+- ¿Qué pasa primero? ¿Y después?
+- ¿Cuánto tiempo pierden con eso a la semana, más o menos?
+- Entonces, lo que realmente necesitan es… ¿Es así?
+@ ba_user_story_floue
+A: Oye, ¿tienes un momento? Estoy con tu historia de usuario del registro, pero ¿qué pasa si el cliente no tiene correo electrónico?
+V: la historia de usuario; el criterio de aceptación; la excepción; preguntar
+- Qué bien que lo preguntes.
+- No había caído, es verdad que falta.
+- Lo pregunto en atención al cliente y hoy mismo te digo algo.
+- Añado un criterio de aceptación para los clientes sin correo.
+@ ba_aide_senior
+A: Te veo un poco perdido. ¿Te echo una mano con algo?
+V: el diagrama del proceso; el paso; la situación actual; el consejo
+- ¡Sí, por favor! Tengo que dibujar el proceso de las devoluciones y no sé por dónde empezar.
+- Ya he hablado con dos compañeros y he tomado algunas notas.
+- ¿Tú sueles empezar por la situación actual o por la deseada?
+- Gracias. ¿Te puedo enseñar luego la primera versión?
+@ ba_compte_rendu
+A: Hola, gracias por el taller de esta mañana. ¿Me puedes mandar un acta corta con las decisiones y los próximos pasos?
+V: el acta; la decisión; el próximo paso; la fecha límite
+- Hola: gracias por el taller de esta mañana.
+- Decisiones: …
+- Próximos pasos: … (quién y para cuándo).
+- Preguntas abiertas: …
+- Si me he dejado algo, dímelo.
+@ ba_bug_utilisateur
+A: Hola, desde la actualización de ayer no veo mis facturas. Y hoy tengo que dejar listos unos pagos. ¿Me puedes ayudar?
+V: la actualización; el error; la pantalla; pasar el aviso
+- Qué faena, lo miro ahora mismo.
+- ¿En qué pantalla exactamente? ¿Te sale algún mensaje de error? ¿Me mandas una captura?
+- ¿A tus compañeros les pasa lo mismo?
+- Se lo paso al equipo con prioridad alta.
+- Mientras tanto puedes buscar las facturas en el informe. Antes de comer te digo algo.
+@ ba_hors_scope
+A: Hola, le llamo de contabilidad. Tengo una cosita más: ¿podrían añadir también una exportación a Excel? Tiene que ir sí o sí en la próxima versión.
+V: el alcance; la solicitud de cambio; la prioridad; la puesta en marcha
+- ¿Para qué necesita esa exportación? ¿Qué quiere hacer con ella?
+- El alcance de esta versión ya está cerrado, arrancamos en dos semanas.
+- Lo apunto como solicitud de cambio para la próxima versión.
+- Si de verdad es urgente, lo hablo con la responsable del producto. Las prioridades las decide ella.
+@ ba_retard_analyse
+A: Me han dicho que hay un problema con el análisis de la conexión. ¿Qué pasa?
+V: la conexión; el proveedor; el retraso; la planificación
+- El análisis de la conexión va a estar una semana más tarde de lo previsto.
+- Todavía estamos esperando la documentación técnica del proveedor.
+- Les he escrito dos veces y mañana tenemos una llamada.
+- Mientras tanto puedo terminar las demás historias de usuario.
+@ ba_demo_sprint
+A: Bueno, ya estamos todos. A ver qué habéis hecho en este sprint. Tengo curiosidad.
+V: la demo; la función; los comentarios; el usuario
+- Antes había que abrir tres pantallas para seguir un pedido. Ahora lo ve todo en una sola página.
+- Imagine que un cliente llama por su pedido. Entonces haría esto…
+- Gracias por el comentario. ¿Qué le facilitaría el trabajo?
+- Lo apunto y lo vemos en la próxima planificación.
+@ ba_test_refuse
+A: Perdona, pero esto no es para nada lo que yo había pedido. Así no lo puedo aprobar.
+V: la prueba de aceptación; el requisito; aprobar; el malentendido
+- Lo entiendo. ¿Qué esperabas exactamente?
+- Vamos a ver juntos lo que habíamos acordado en la historia de usuario.
+- Esto es un error y lo arreglamos. Lo otro, en realidad, es una petición nueva.
+- Corrijo los requisitos y volvemos a probar el martes que viene. ¿Te parece bien?
+@ cj_kickoff_client
+A: Bienvenidos. Si les soy sincero, no sé muy bien dónde está el problema. Los costes suben cada año y nadie me sabe decir por qué.
+V: la expectativa; el objetivo; los costes; el calendario
+- Gracias por recibirnos. Soy consultor júnior y colaboro en el análisis.
+- ¿Desde cuándo suben los costes, y de qué costes hablamos sobre todo?
+- ¿Con qué resultado se quedaría satisfecho al final del proyecto?
+- ¿Con quién nos conviene hablar, y qué datos nos pueden pasar?
+- Entonces, en resumen: … El siguiente paso es…
+@ cj_interview_employe
+A: ¿Puedo preguntar yo primero una cosa? ¿Vienen ustedes a recortar personal? Porque es lo que dice todo el mundo en los pasillos.
+V: la entrevista; confidencial; la forma de trabajar; mejorar
+- Entiendo su pregunta. Nosotros miramos la forma de trabajar, no a las personas.
+- Lo que me diga es confidencial. En el informe no ponemos nombres.
+- ¿Me puede contar cómo es un día normal de trabajo?
+- Si pudiera cambiar una sola cosa, ¿cuál sería?
+- Muchas gracias por su tiempo y por su sinceridad.
+@ cj_donnees_manquantes
+A: Hola, te adjunto el archivo con las cifras de ventas. Si necesitas algo más, dime.
+V: el archivo adjunto; faltar; las cifras; para el viernes
+- Hola: gracias por el archivo.
+- Faltan las cifras de marzo a junio y también la columna de la región.
+- Las necesitamos para el primer análisis del viernes.
+- ¿Llamo yo al compañero que lleva las cifras?
+- He pedido las cifras que faltan. Si el jueves no han llegado, te aviso.
+@ cj_retour_manager
+A: He visto tus diapositivas. Hay mucha información, pero ¿cuál es el mensaje para el cliente?
+V: el mensaje; la diapositiva; la conclusión; corregir
+- Tienes razón, el mensaje no queda claro.
+- El mensaje principal es que los costes suben sobre todo por tantos envíos urgentes.
+- Pongo la conclusión arriba en cada diapositiva y las cifras debajo.
+- ¿Te enseño una versión nueva mañana a primera hora?
+@ cj_presentation_resultats
+A: Espere un momento. Ese veinte por ciento no puede ser, ¿no? En mi departamento no vemos eso para nada.
+V: el análisis; la fuente; comprobar; la recomendación
+- Gracias, es un buen apunte.
+- Esa cifra sale de los datos de ventas de los últimos doce meses, de todos los departamentos juntos.
+- Es muy posible que en su departamento sea distinto.
+- ¿Lo comprobamos juntos después de la reunión? Entonces sigo con las recomendaciones.
+@ cj_demande_supplementaire
+A: Hola, tengo otra cosita. ¿Podríais echarle un vistazo también a nuestro departamento de compras? Para vosotros no es nada.
+V: el encargo; el presupuesto; acordar; la jefa
+- Qué interesante. ¿Qué queréis saber exactamente del departamento de compras?
+- Eso no entra en el encargo actual.
+- Lo hablo con mi jefa y ella se pone en contacto contigo para haceros una propuesta.
+- Luego te mando un correo corto para confirmar lo que pides.
+@ cj_atelier_animation
+A: Llevo años diciéndolo: el problema es la dirección. Si nos hicieran caso, estaría todo arreglado. Me puedo tirar horas hablando de esto.
+V: la idea; el turno; todo el mundo; resumir
+- Gracias, lo apunto. Es un punto importante.
+- Nos quedan veinte minutos y me gustaría oír una idea de cada uno.
+- ¿Y usted qué opina?
+- Que cada uno escriba dos ideas en un pósit y luego las comentamos juntos.
+- Resumo lo que hemos oído y lo incluimos en el informe.
+@ cj_staffing
+A: Buenas noticias: hay un proyecto nuevo a partir del lunes, con un cliente de [plaats]. ¿Estás disponible?
+V: el proyecto; disponible; el desplazamiento; la duración
+- Gracias, suena interesante.
+- ¿Qué cliente es, cuánto dura el proyecto y cuál sería mi papel?
+- Esta semana sigo con el proyecto actual. ¿Puedo terminarlo primero?
+- Perfecto, empiezo el lunes. ¿Me pasas la información?
+@ pj_kickoff
+A: Antes de empezar: ¿quién decide en este proyecto? Porque la última vez nadie sabía a quién acudir.
+V: el jefe de proyecto; la responsabilidad; el hito; la planificación
+- Buena pregunta, justo es uno de los objetivos de hoy.
+- El director es quien toma las decisiones importantes. Yo coordino y sigo la planificación.
+- Estos son los hitos principales y sus fechas.
+- Nos vemos todos los lunes media hora, y lo demás va por el canal del proyecto.
+- Hoy mismo os mando un acta con las tareas de cada uno.
+@ pj_suivi_taches
+A: ¿Sí, dígame? Ah, el proyecto. Perdona, es que esta semana voy de cabeza.
+V: la fecha límite; la tarea; hacer el seguimiento; la nueva fecha
+- No pasa nada, ya sé que hay mucho lío.
+- Sin tu lista no podemos hacer el pedido, y entonces se retrasa todo.
+- ¿Te da tiempo para el jueves al mediodía?
+- ¿Te mando una plantilla? Así vas más rápido.
+- Te lo pongo por correo, así lo tenemos los dos.
+@ pj_retard_fournisseur
+A: Hola, le llamo con una mala noticia: las mesas van a llegar dos semanas más tarde. Hemos tenido un problema en el almacén.
+V: la entrega; el retraso; la alternativa; el contrato
+- Gracias por avisar enseguida.
+- ¿A qué se debe, y cuál es la nueva fecha de entrega, segura?
+- ¿Pueden entregar ya una parte en la fecha prevista?
+- En el contrato figura una fecha de entrega. ¿Qué nos proponen para limitar las consecuencias?
+- Lo hablo aquí y mañana le llamo.
+@ pj_budget_depasse
+A: ¿Me querías preguntar algo del presupuesto? Dime, tengo diez minutos.
+V: el presupuesto; pasarse; la causa; la medida
+- Corremos el riesgo de pasarnos del presupuesto un diez por ciento, más o menos.
+- Es sobre todo por los costes extra de la empresa de mudanzas.
+- Podemos comprar parte de los muebles más adelante o pedir otro presupuesto.
+- ¿Tú qué propones? ¿Tenemos que avisar al director?
+@ pj_conflit_equipe
+A: ¿Te puedo ser sincero? Llevo dos semanas haciendo también el trabajo de mi compañero. Así no puedo seguir.
+V: el reparto del trabajo; la conversación; sincero; resolver
+- Gracias por decírmelo. Cuéntame qué está pasando exactamente.
+- ¿Qué tareas has asumido tú, y desde cuándo?
+- También quiero oír su versión. Quedo con él esta semana.
+- Después volvemos a mirar juntos el reparto del trabajo.
+- Nos sentamos un rato el viernes que viene para ver si va mejor.
+@ pj_changement_scope
+A: Le he dado una vuelta: en la planta nueva necesitamos también otra sala de reuniones. Eso cabrá en la misma planificación, ¿no?
+V: el alcance; el impacto; la elección; el presupuesto
+- Entiendo. ¿Para qué se usaría sobre todo esa sala?
+- Una sala más cuesta unos… y supone dos semanas más de trabajo.
+- Podemos mover la fecha, subir el presupuesto o quitar otra cosa. ¿Qué prefiere?
+- Apunto su decisión y cambio la planificación.
+@ pj_statut_comite
+A: Bien, el siguiente punto es la mudanza. ¿Cómo vamos?
+V: el estado del proyecto; el riesgo; los próximos pasos; según lo previsto
+- El proyecto va en general según lo previsto, con un riesgo.
+- Desde la última reunión hemos elegido la empresa de mudanzas y hemos aprobado los planos.
+- Los muebles llegan dos semanas más tarde. Estamos viendo una entrega parcial.
+- Necesitamos que decidan sobre un posible coste extra.
+- Los próximos pasos son…
+@ pj_compte_rendu
+A: Hola, ayer no pude ir. ¿Qué se decidió? ¿Tengo que hacer algo?
+V: las tareas; la decisión; para cuándo; el acta
+- Hola: no pasa nada. Las decisiones principales: …
+- Para ti: la lista del material informático, para el viernes.
+- Te adjunto el acta completa.
+- Si algo no queda claro, llámame sin problema.
+@ bib_inscription
+C: Une personne arrivée récemment en Espagne veut s'inscrire à la bibliothèque ; elle parle encore peu l'espagnol et ne sait pas quels documents il faut.
+T: Inscrire un nouveau membre qui parle peu espagnol
+A: Buenos días. Me gustaría hacerme socio de la biblioteca. ¿Qué tengo que hacer? Todavía no hablo muy bien español.
+V: hacerse socio; el documento de identidad; el carné; gratis
+- ¡Bienvenido! Le ayudo encantado. Hablo despacio.
+- ¿Lleva encima su documento de identidad, el NIE o el pasaporte?
+- Puede llevarse diez libros durante tres semanas. El carné es gratis.
+- Aquí hay libros en español fácil. Allí tiene libros en otros idiomas.
+- Este es su carné. ¿Está todo claro?
+@ bib_retard_amende
+C: Un lecteur rapporte trois livres avec un mois de retard et conteste la sanction (plus d'emprunt pendant quelques semaines) : il dit qu'il n'a jamais reçu de rappel.
+A: ¿Cómo? ¿Una sanción? ¡Si a mí no me ha llegado ningún aviso! No me parece normal.
+V: la sanción; el aviso; con retraso; el plazo de préstamo
+- Entiendo que es molesto.
+- Lo miro en el sistema. El aviso se mandó a este correo. ¿Sigue siendo el suyo?
+- Pasado el plazo de préstamo, no se pueden sacar libros durante unos días. La norma es igual para todos.
+- Su correo estaba mal en el sistema. Le pregunto a mi responsable si le podemos quitar la sanción.
+- ¿Le cambio el correo? Así a partir de ahora le llegan los avisos.
+@ bib_recherche_livre
+A: Estoy buscando un libro, pero no me acuerdo del título. Va de una mujer que abre una librería en un pueblecito de la costa. ¿Sabe cuál es?
+V: el catálogo; el autor; el título; la reserva
+- ¿Recuerda algo de la portada, o dónde vio el libro?
+- Busco en el catálogo con un par de palabras clave.
+- ¿Puede ser este? Aquí tiene el resumen.
+- Ahora mismo está prestado. ¿Se lo reservo? Le llega un aviso cuando lo devuelvan.
+- Ahora no lo encuentro. ¿Me deja su teléfono? Sigo buscando.
+@ bib_livre_perdu
+A: Hola, mi hijo ha perdido un libro de la biblioteca. Hemos buscado por todas partes. ¿Qué hacemos ahora?
+V: perder; reponer; el coste; el ejemplar
+- No se preocupe, pasa a menudo.
+- ¿A nombre de quién está el carné?
+- Le renuevo el libro dos semanas más. A lo mejor todavía aparece.
+- Si está perdido del todo, puede pagar el libro o comprar usted un ejemplar nuevo.
+@ bib_aide_numerique
+A: Esa maquinita de ahí, no entiendo nada. Y en el ordenador, dice mi nieta que hace falta una contraseña. ¿Me puede ayudar?
+V: el autopréstamo; la contraseña; renovar; paso a paso
+- Claro, lo hacemos juntos.
+- Primero ponga aquí el carné. Después deje el libro encima de la placa. ¿Ve?
+- Su usuario es el número del carné. Le creo una contraseña nueva.
+- Le apunto los pasos en un papel. Y si tiene dudas, vuelva cuando quiera.
+@ bib_bruit_salle
+A: Perdone, en la sala de estudio hay unos chicos que no paran de hablar alto y de poner música. Mañana tengo un examen. ¿Puede hacer algo?
+V: la sala de estudio; en silencio; la norma; pedir con educación
+- Gracias por avisar. Voy ahora mismo a ver.
+- Hola, esta es una sala de silencio. ¿Podéis bajar un poco la voz, por favor?
+- Si queréis trabajar juntos, podéis ir a la sala de grupos de la primera planta.
+- Si seguís así, tendré que llamar a mi responsable.
+@ bib_visite_classe
+A: Buenas tardes, soy profesora de cuarto de primaria. Me gustaría ir con mi clase a visitar la biblioteca. ¿Es posible?
+V: la visita escolar; la fecha; la visita guiada; la edad
+- Por supuesto, las visitas de colegios nos encantan.
+- ¿Cuántos alumnos son, y qué les gustaría hacer sobre todo?
+- ¿Podría ser un martes o un jueves por la mañana? La visita dura más o menos una hora.
+- Les enseñamos la biblioteca, les leemos un cuento y los niños se pueden llevar libros con el carné de la clase.
+- Le mando la confirmación por correo.
+@ bib_conseil_lecture
+A: Tiene que leerse un libro para el instituto, pero no lee nunca. ¿Tiene algo que le pueda gustar?
+V: recomendar; el cómic; emocionante; la sección juvenil
+- ¿A ti qué te gusta? ¿Las pelis, los videojuegos, el deporte?
+- Si te gusta el fútbol, a lo mejor este te va. Es corto y engancha.
+- ¿Para el instituto vale también un cómic o una novela gráfica?
+- Elige el que quieras. Y si no te gusta, lo cambias y ya está.
+@ bib_don_livres
+A: Traigo unos libros de mi madre, están en buen estado. Les vendrán bien, ¿no? Se los dejo aquí mismo.
+V: la donación; la colección; el punto de intercambio; por desgracia
+- Muchas gracias, es muy amable.
+- Por desgracia no podemos quedarnos con todo. Solo cogemos libros recientes y en buen estado.
+- Miro si hay alguno que nos sirva. Los demás los puede dejar en el punto de intercambio o llevarlos a una tienda de segunda mano.
+- Aquí no se los puedo guardar, lo siento.
+@ bib_collegue_planning
+A: Oye, ¿me podrías cubrir el turno del mostrador el sábado por la mañana? Tengo una fiesta familiar.
+V: el turno de mostrador; cubrir; el cuentacuentos; cambiar
+- Me gustaría ayudarte.
+- Pero el sábado por la mañana preparo el cuentacuentos.
+- ¿Cambiamos? Yo hago tu turno y tú me ayudas el viernes a prepararlo.
+- Se lo decimos a quien lleva los turnos.
+@ da_demande_floue
+A: Hola, ¿me puedes hacer un informe de ventas para mañana? Es para la dirección.
+V: el informe; el periodo; la región; el objetivo
+- Sin problema. ¿De qué periodo y de qué región?
+- ¿Qué decisión quiere tomar la dirección con esto?
+- ¿Prefieres un par de gráficos o una tabla?
+- Entonces mañana a las diez te mando las ventas por región de este año.
+@ da_chiffres_differents
+A: Tu panel dice 2,3 millones de facturación, pero en mi Excel pone 2,1. ¿Cuál es la cifra buena?
+V: la diferencia; la definición; la fuente; comprobar
+- Buena pregunta. Vamos a ver de dónde sale la diferencia.
+- ¿Tu cifra es con IVA o sin IVA? ¿Y están descontadas las devoluciones?
+- Mi panel usa los datos del ERP, actualizados hasta ayer.
+- ¿Comparamos los dos archivos juntos después de la reunión?
+@ da_donnees_sales
+A: ¿Me querías preguntar algo de los datos de clientes? Pero solo tengo cinco minutos, ¿eh?
+V: el duplicado; el valor vacío; la calidad; limpiar
+- Encuentro muchos clientes duplicados, por ejemplo el mismo nombre con dos números.
+- Es más o menos el cinco por ciento de los clientes, y en el tres por ciento falta la fecha.
+- ¿Tú sabes de dónde viene?
+- Para mi análisis quito los duplicados. ¿Vemos más adelante cómo arreglarlo en origen?
+@ da_presenter_insight
+A: Interesante. Pero ¿qué hacemos nosotros con esto, en concreto?
+V: la tendencia; la causa; la recomendación; probar
+- En resumen: los clientes que compran por internet vuelven menos.
+- Todavía no sabemos por qué. Puede que sea por el plazo de entrega, o porque solo necesitaban algo una vez.
+- Podemos hacer una prueba: un descuento en el segundo pedido, y medir qué pasa.
+- Sigo el resultado en el panel y os informo en un mes.
+@ da_urgence_direction
+A: Hola, soy el director. Dentro de una hora tengo una reunión con un cliente importante. ¿Cuánto nos compraron el año pasado?
+V: urgente; antes de una hora; la prioridad; aproximadamente
+- Entendido. ¿Quiere el total del año pasado con IVA o sin IVA?
+- Lo tiene en media hora.
+- Dejo mi otro análisis para dentro de una hora y aviso a mi compañero.
+- Son 480.000 euros sin IVA, según las facturas. Las devoluciones ya están descontadas.
+@ da_relecture_senior
+A: He mirado tu consulta. Está bien, pero creo que estás contando también los pedidos cancelados. ¿Lo ves?
+V: la consulta; el filtro; cancelado; corregir
+- ¡Bien visto, gracias!
+- Es verdad, tengo que añadir un filtro por el estado del pedido.
+- Miro también si ya le he mandado esa cifra a alguien.
+- ¿Tienes algún truco para ver antes este tipo de errores?
+@ da_vie_privee
+A: Hola, ¿me puedes mandar rápido un Excel con todos los clientes: nombre, dirección y teléfono? Es para una campaña de la semana que viene.
+V: los datos personales; la privacidad; el RGPD; el consentimiento
+- Hola: te ayudo encantado, pero primero tengo un par de preguntas.
+- ¿Para qué necesitas los datos? ¿Los clientes han dado su consentimiento para publicidad?
+- ¿A lo mejor te vale una lista solo con los clientes que dieron su consentimiento, sin el teléfono?
+- Lo pregunto a la persona responsable de protección de datos.
+@ da_standup
+A: Buenos días. ¿Cómo llevas los análisis? ¿Vas bien de tiempo?
+V: el análisis; terminado; el retraso; pedir ayuda
+- El primer análisis está terminado, el segundo va por la mitad y el tercero lo empiezo el miércoles.
+- Para el tercero todavía estoy esperando datos de contabilidad.
+- Si tengo que elegir, ¿cuál es el más importante para ti?

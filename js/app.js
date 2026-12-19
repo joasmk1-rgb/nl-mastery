@@ -2314,7 +2314,7 @@ if (firebaseAvailable) {
             const link = (href, label) => `<a class="btn btn-green" style="display:inline-block; margin:4px 4px 0 0; text-decoration:none;" href="${href}" target="_blank" rel="noopener">${label}</a>`;
             const steps = {
                 android: `${link('intent:#Intent;action=com.android.settings.TTS_SETTINGS;end', '⚙️ Ouvrir la synthèse vocale')}${link('https://play.google.com/store/apps/details?id=com.google.android.tts', '📲 Moteur vocal Google (Play Store)')}
-                    <ol><li>Moteur préféré : <b>Services vocaux Google</b> (à installer avec le 2e bouton s'il manque).</li><li>Touche ⚙️ à côté → <b>Installer les données vocales</b> → <b>${Lc}</b> (Belgique ou Pays-Bas) → télécharge.</li><li>Si le 1er bouton ne fait rien : Paramètres → Accessibilité → Synthèse vocale.</li></ol>`,
+                    <ol><li>Moteur préféré : <b>Services vocaux Google</b> (à installer avec le 2e bouton s'il manque).</li><li>Touche ⚙️ à côté → <b>Installer les données vocales</b> → <b>${Lc}</b> (${langPick('Belgique ou Pays-Bas', 'Espagne')}) → télécharge.</li><li>Si le 1er bouton ne fait rien : Paramètres → Accessibilité → Synthèse vocale.</li></ol>`,
                 ios: `<ol><li>Ouvre <b>Réglages</b> → <b>Accessibilité</b> → <b>Contenu énoncé</b> → <b>Voix</b>.</li><li>Choisis <b>${Lc}</b>, puis télécharge une voix (de préférence « Améliorée » ou « Premium »).</li></ol>`,
                 windows: `${link('ms-settings:speech', '⚙️ Ouvrir les réglages Voix de Windows')}
                     <ol><li><b>Voix</b> → <b>Ajouter des voix</b> → <b>${Lc}</b>.</li><li>Ou plus simple : ouvre l'app dans <b>Microsoft Edge</b>, qui a des voix « Natural » de toutes les langues.</li></ol>`,
@@ -2510,7 +2510,7 @@ if (firebaseAvailable) {
             ];
             // Fichiers de thèmes métier : optionnels. Ajoute simplement un CSV avec un de ces noms
             // (ou un nouveau nom dans cette liste) pour qu'il apparaisse automatiquement dans "Thèmes".
-            const themeCandidates = studyLangCode() !== 'nl' ? [] : [
+            const themeCandidates = studyLangCode() !== 'nl' ? (langHas('complet') ? [`data/${studyLangCode()}/THEMES_${studyLangCode().toUpperCase()}.csv`] : []) : [
                 'THEME_BASE_avec_frequence.csv', 'THEME_MARKETING.csv', 'THEME_FINANCE.csv',
                 'THEME_COMPTABILITE.csv', 'THEME_LOGISTIQUE.csv', 'THEME_SUPPLYCHAIN.csv',
                 'THEME_MANAGEMENT.csv', 'THEME_RH.csv', 'THEME_ENTRETIEN.csv',
@@ -2540,7 +2540,7 @@ if (firebaseAvailable) {
             async function loadFile(f, isCore) {
                 const base = baseName(f);
                 const nlFirst = NL_FIRST_FILES.includes(base);
-                const separateLanguageData = studyLangCode() !== 'nl' && f === `data/${studyLangCode()}/VOCAB_${studyLangCode().toUpperCase()}.csv`;
+                const separateLanguageData = studyLangCode() !== 'nl' && f.startsWith(`data/${studyLangCode()}/`);
                 const frIdx = nlFirst ? 2 : 1;
                 const nlIdx = nlFirst ? 1 : 2;
                 try {
@@ -2575,7 +2575,8 @@ if (firebaseAvailable) {
                             const niveauCECRSource = nlFirst ? '' : get('niveauCECRSource');
                             const sousCategorie = nlFirst ? '' : get('sousCategorie');
                             const sousCategorieSource = nlFirst ? '' : get('sousCategorieSource');
-                            const enCategory = separateLanguageData ? (LANG_CATEGORY_FILES[get('categorie')] || 'NOMS_NL') : base;
+                            // Vocabulaire des métiers d'une autre langue : un seul fichier, colonne « theme » (THEME_...).
+                            const enCategory = separateLanguageData ? (get('theme') || LANG_CATEGORY_FILES[get('categorie')] || 'NOMS_NL') : base;
                             fullDb.push({
                                 // Espagnol : identifiant stable du CSV (ES:<catégorie>:<mot>), indépendant de l'ordre des lignes.
                                 id: separateLanguageData && /^[A-Z]{2}:/.test(c[0]) ? c[0].trim() : (separateLanguageData ? enCategory : f) + '_row' + rowIdx, fr: (c[frIdx] || '').trim(), nl: targetWord.trim(),
@@ -2598,7 +2599,8 @@ if (firebaseAvailable) {
             for (let f of coreFiles) await loadFile(f, true);
             for (let f of themeCandidates) {
                 const count = await loadFile(f, false);
-                if (count > 0) loadedThemes.push({ file: baseName(f), count });
+                if (count > 0 && studyLangCode() !== 'nl') [...new Set(fullDb.map(i => i.file))].filter(t => /^THEME_/.test(t)).forEach(t => loadedThemes.push({ file: t, count: fullDb.filter(i => i.file === t).length }));
+                else if (count > 0) loadedThemes.push({ file: baseName(f), count });
             }
             // Kits de préparation néerlandais : leurs mots n'entrent jamais dans le vocabulaire anglais.
             if (langFull()) {
@@ -5922,8 +5924,8 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                 return { title: b.label, roleA: 'Le recruteur', roleB: profile ? 'Toi (le candidat)' : 'Le candidat', welcome: b.welcome || qs[0] || '',
                     length: '26 à 36', level: b.niveau && !/^(nl|en)$/i.test(b.niveau) ? b.niveau : 'B1',
                     desc: 'Entretien d\'embauche complet, du début à la fin, pour le poste : ' + (b.poste || '') + '. ' + (b.contexte || '') + ' Le recruteur pose ces questions, dans un ordre naturel, en relançant quand il le faut : ' + qs.join(' / ') +
-                        (profile ? '\nLe candidat (B) est une personne réelle qui s\'entraîne : il répond avec SON vrai parcours, sans rien inventer : ' + profile : '') +
-                        (notes ? '\nIl respecte strictement ces points : ' + notes : '') };
+                        (profile ? '\nLe candidat (B) est une personne réelle qui s\'entraîne : il répond avec SON vrai parcours, sans rien inventer : ' + langFact(profile) : '') +
+                        (notes ? '\nIl respecte strictement ces points : ' + langFact(notes) : '') };
             }
             if (launch.type === 'rp') {
                 const s = rpFindScenario(launch.cat, launch.id);
@@ -7994,7 +7996,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             if (studyLangCode() !== 'nl') {
                 const full = langHas('complet');
                 const allowed = full && navMode === 'nav-vocab' ? new Set(['train', 'mots', 'jeux']) : navMode === 'nav-apprendre' ? new Set(full ? ['parcours', 'prof', 'grammaire'] : ['prof'])
-                    : navMode === 'nav-pratiquer' ? new Set(['discuter', 'ecouter', 'dire', 'voiture'])
+                    : navMode === 'nav-pratiquer' ? new Set(full ? ['discuter', 'travail', 'ecouter', 'dire', 'voiture'] : ['discuter', 'ecouter', 'dire', 'voiture'])
                         : new Set();
                 tabs = tabs.filter(t => allowed.has(t.k));
             }
@@ -10239,7 +10241,10 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
                     const languageInstruction = studyLangGeminiInstruction();
                     const frLine = rpFrMode ? "\n\nMODE FRANÇAIS : l'apprenant fait d'abord cette conversation EN FRANÇAIS, pour se concentrer sur ce qu'il veut dire ; il la refera ensuite en néerlandais. Joue ton rôle exactement de la même façon, mais parle UNIQUEMENT en français naturel, même si tes consignes disent de parler néerlandais." : '';
                     const finLine = rpDayState ? "\n\nFIN DE LA SITUATION : quand le but de cette situation est atteint et que l'échange se termine naturellement (tâche réglée, au revoir), termine ta dernière réplique par [FIN]. Jamais avant." : '';
-                    const body = JSON.stringify({ contents: rpConversationHistory, systemInstruction: { parts: [{ text: CONV_NATURAL_RULES + (tutorMemPromptLine() ? '\n\n' + tutorMemPromptLine() : '') + (languageInstruction && !rpFrMode ? '\n\n' + languageInstruction : '') + frLine + finLine }] } });
+                    // Autre langue que le néerlandais : la consigne du personnage (premier message) et les règles
+                    // communes sont adaptées comme partout ; ce que l'apprenant a dit n'est jamais touché.
+                    const contents = rpConversationHistory.map((m, i) => i ? m : { role: m.role, parts: [{ text: langAdaptText(m.parts[0].text, true) }] });
+                    const body = JSON.stringify({ contents, systemInstruction: { parts: [{ text: langAdaptText(CONV_NATURAL_RULES + (tutorMemPromptLine() ? '\n\n' + tutorMemPromptLine() : ''), true) + (languageInstruction && !rpFrMode ? '\n\n' + languageInstruction : '') + langAdaptText(frLine + finLine, true) }] } });
                 let data = null;
                 for (let attempt = 0; attempt < 3; attempt++) {
                     let status = 0;
@@ -10322,7 +10327,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
         // 'quotidien' sont redirigés.
         let rpCurrentGroup = null;
         function showRoleplay(group) {
-            if (studyLangCode() !== 'nl') { showTalk(); return; }
+            if (!langFull()) { showTalk(); return; }
             if (group === 'quotidien') { showTalk(); return; }
             if (group === 'entretiens') group = 'travail';
             const lbl = document.getElementById('rp-metier-label');
@@ -10332,11 +10337,21 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             document.getElementById('roleplay-view').classList.add('active');
             setActiveNav('nav-pratiquer');
             rpCurrentGroup = group || null;
+            rpLangCards();
 
             renderRpGeminiStatus();
             rpCheckDutchVoice();
 
             rpShowCategoryPicker();
+        }
+
+        // Espagnol : les entretiens à rejouer sont des transpositions (pas ses vrais entretiens), et les
+        // anciens « entretiens types » n'existent qu'en néerlandais.
+        function rpLangCards() {
+            if (studyLangCode() === 'nl') return;
+            const t = document.getElementById('rp-types-card'), c = document.getElementById('rp-replay-card');
+            if (t) t.style.display = 'none';
+            if (c) c.innerHTML = '<span class="rp-icon">🎬</span>Rejouer un entretien entier<div class="cat-sub">Réplique par réplique ; le recruteur réagit à ce que tu dis</div>';
         }
 
         // Bouton retour de la liste de scénarios : revient au choix de catégorie du groupe, ou à
@@ -10680,8 +10695,8 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             const canvas = typeof canvasSummary === 'function' ? canvasSummary(2500) : '';
             const o = typeof canvasOffer === 'function' ? canvasOffer() : null;
             if (!profile && !canvas) return '';
-            return (profile ? 'Son profil (CV) : ' + profile.slice(0, 2500) + '\n' : '') +
-                (canvas ? 'Ses réponses préparées (idées) :\n' + canvas + '\n' : '') +
+            return (profile ? 'Son profil (CV) : ' + langFact(profile.slice(0, 2500)) + '\n' : '') +
+                (canvas ? 'Ses réponses préparées (idées) :\n' + langFact(canvas) + '\n' : '') +
                 (o ? 'Offre visée : ' + o.titre + ' — ' + o.texte.slice(0, 800) + '\n' : '');
         }
 
@@ -10800,8 +10815,21 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
         // ----- Chargement des données -----
         let rpRealData = null; // { banks: [...], dialogues: [...] }
 
+        // Travail dans une autre langue que le néerlandais : un seul fichier (situations, fiches, kits,
+        // banques, entretiens, scènes et mails), construit par tools/es/build_travail_es.py.
+        let langWorkData = null;
+        function langWorkLoad() {
+            if (!langWorkData) langWorkData = fetch(`data/${studyLangCode()}/travail_${studyLangCode()}.json${langDataV()}`).then(r => r.ok ? r.json() : {}).catch(() => { langWorkData = null; return {}; });
+            return langWorkData;
+        }
+
         async function rpLoadRealData() {
             if (rpRealData) return rpRealData;
+            if (studyLangCode() !== 'nl') {
+                const w = langHas('complet') ? await langWorkLoad() : {};
+                rpRealData = { banks: w.banques || [], dialogues: w.dialogues || [] };
+                return rpRealData;
+            }
             const load = url => fetch(url).then(r => r.ok ? r.json() : { scenarios: [] }).catch(() => ({ scenarios: [] }));
             const [banks, dialogues] = await Promise.all([
                 load('data/roleplay/question_banks.json'),
@@ -10878,6 +10906,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             document.getElementById('rp-step-scenario').style.display = '';
             document.getElementById('rp-step-chat').style.display = 'none';
             const { banks } = await rpLoadRealData();
+            candidateProfileFromNl();
             listDiv.innerHTML = '<div class="rp-group-title">🎯 Je suis candidat — entretiens</div>' +
                 '<p class="rp-real-hint">Le recruteur pose les questions de vrais entretiens (ou des questions types du métier) et improvise ses relances selon tes réponses.</p>' +
                 `<button class="rp-scenario-btn rp-profile-btn" onclick="rpEditCandidateProfile()">📄 Mon profil de candidat <small>(privé : ${(state.candidateProfile || '').trim() ? 'rempli' : 'à remplir'})</small></button>` +
@@ -10893,6 +10922,16 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
         // jamais dans les fichiers du dépôt public. Le profil est donné au recruteur (il connaît
         // le CV) ; les points de vigilance ne servent qu'au bilan.
         const RP_DIFFICULTY_LABELS = { facile: '🟢 Facile', moyen: '🟡 Moyen', difficile: '🔴 Difficile' };
+
+        // Progressions séparées par langue, mais un seul CV : le profil rempli en néerlandais sur cet
+        // appareil sert de départ dans l'autre langue.
+        function candidateProfileFromNl() {
+            if (studyLangCode() === 'nl' || (state.candidateProfile || '').trim()) return;
+            try {
+                const nl = JSON.parse(localStorage.getItem('nl_platform_v1')) || {};
+                if ((nl.candidateProfile || '').trim()) { state.candidateProfile = nl.candidateProfile; save(); }
+            } catch (e) { /* pas grave : le profil se remplit à la main */ }
+        }
 
         function rpEditCandidateProfile() {
             document.getElementById('rp-scenario-list').innerHTML = `
@@ -10958,6 +10997,18 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             { id: 'loon', g: 'dispo', nl: 'Wat zijn je loonverwachtingen?', fr: 'Quelles sont tes attentes salariales ?' },
             { id: 'vragen', g: 'cloture', nl: 'Heb je nog vragen voor ons?', fr: 'As-tu encore des questions pour nous ?' }
         ];
+        // Les mêmes questions en espagnol d'Espagne (usted).
+        const RH_QUESTIONS_ES = {
+            voorstellen: 'Hábleme un poco de usted.', ervaring: '¿Qué experiencia tiene que sea útil para este puesto?',
+            motivatie_functie: '¿Por qué se ha presentado a este puesto?', motivatie_bedrijf: '¿Por qué quiere trabajar con nosotros? ¿Qué sabe de nuestra empresa?',
+            sterktes: '¿Cuáles son sus puntos fuertes?', werkpunten: '¿Qué cree que debería mejorar?',
+            communicatie: 'Póngame un ejemplo de una situación en la que tuvo que comunicarse bien.', plannen: '¿Cómo organiza su trabajo cuando hay muchas cosas que hacer a la vez?',
+            initiatief: 'Cuénteme alguna vez en la que tomó usted la iniciativa.', stress: '¿Trabaja bien bajo presión? Póngame un ejemplo.',
+            samenwerken: '¿Prefiere trabajar solo o en equipo? Cuénteme un ejemplo de un buen trabajo en equipo.', fout: 'Hábleme de un error que haya cometido. ¿Qué aprendió?',
+            talen: '¿Qué tal es su español? ¿Y qué otros idiomas habla?', toekomst: '¿Dónde se ve dentro de dos años?',
+            praktisch: '¿Cuándo podría empezar? ¿Y cómo vendría a trabajar?', loon: '¿Cuáles son sus expectativas salariales?', vragen: '¿Tiene alguna pregunta para nosotros?'
+        };
+        if (studyLangCode() === 'es') RH_QUESTIONS.forEach(q => { q.nl = RH_QUESTIONS_ES[q.id] || q.nl; });
         function canvasState() {
             if (!state.answerCanvas) state.answerCanvas = {};
             const C = state.answerCanvas;
@@ -11107,8 +11158,8 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
                 a = rpHelpParseJson(await GeminiService.generate(`Un candidat francophone prépare un entretien d'embauche en Flandre (néerlandais ${liveLevel()}, vise un niveau B1 clair).
 Question du recruteur : « ${q.nl} » (${q.fr})
 Ce qu'il veut répondre, dit en FRANÇAIS (peut avoir été dicté : corrige les erreurs de transcription) :
-« ${text.slice(0, 5000)} »
-${o ? `Offre visée : « ${o.titre} » — ${o.texte.slice(0, 2000)}
+« ${langFact(text.slice(0, 5000))} »
+${o ? `Offre visée : « ${o.titre} » — ${langFact(o.texte.slice(0, 2000))}
 Quand c'est naturel, emploie les mots de l'offre.` : ''}
 ${tutorMemPromptLine()}
 Fais-en SA réponse en néerlandais parlé, niveau B1 (phrases courtes, verbe à la fin dans les subordonnées, inversion après un élément en tête), comme en Flandre. Garde TOUT ce qu'il dit : chaque fait, exemple, chiffre, argument et nuance, dans son ordre ; n'ajoute et n'invente rien. Si c'est long, la réponse est longue.
@@ -11136,11 +11187,11 @@ Réponds UNIQUEMENT en JSON : {"idee": "", "rep": ""}`));
             if (list) list.innerHTML = '<p class="report-meta">Je prépare tes réponses… (environ 30 secondes)</p>';
             const prompt = `Tu prépares un candidat francophone (néerlandais ${liveLevel()}, vise un niveau B1 clair) à ses entretiens d'embauche en Flandre.
 SON PROFIL (CV, parcours) — n'invente RIEN au-delà :
-« ${profile.slice(0, 5000)} »
+« ${langFact(profile.slice(0, 5000))} »
 ${(C.textes || '').trim() ? `SES TEXTES (ce qu'il dit de ses compétences, points forts et points à améliorer ; reprends ses idées et corrige leur néerlandais) :
-« ${C.textes.trim().slice(0, 3000)} »` : ''}
+« ${langFact(C.textes.trim().slice(0, 3000))} »` : ''}
 ${o ? `OFFRE VISÉE : « ${o.titre} »
-« ${o.texte.slice(0, 5000)} »
+« ${langFact(o.texte.slice(0, 5000))} »
 Adapte chaque réponse à ce poste : relie son parcours aux missions et au profil demandés, avec les mots de l'offre.` : 'Pas d\'offre précise : réponses valables pour un poste junior en administration, logistique ou supply chain.'}
 ${tutorMemPromptLine()}
 Pour chaque question, donne :
@@ -11237,22 +11288,23 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
                 contexte: "Tu es recruteur(se) au service RH d'une entreprise flamande. Entretien en face à face, vouvoiement (u), ton professionnel et bienveillant, néerlandais clair. Les questions sont un guide : si le candidat dévie, reprends naturellement la main (recadre, relance, ou creuse ce qu'il vient de dire). Pour les questions par compétence, demande un exemple concret s'il reste général.",
                 niveau: 'B1-B2',
                 tirage: { min: 8, max: 11 },
-                welcome: 'Goeiedag, welkom! Fijn dat u er bent. Vertel eens iets over uzelf.',
+                welcome: langPick('Goeiedag, welkom! Fijn dat u er bent. Vertel eens iets over uzelf.', 'Buenos días, bienvenido. Gracias por venir. Hábleme un poco de usted.'),
                 questions: q,
                 difficultes: {
                     facile: 'Une question à la fois, tu laisses le candidat finir, tu reformules si besoin.',
                     moyen: 'Ton professionnel standard ; tu demandes un exemple concret une fois quand une réponse reste générale.',
-                    difficile: 'Tu es exigeant : tu creuses chaque réponse (« Hoe precies? », « Wat was het resultaat? ») et tu poses une question piège sur ses points faibles ou sur son néerlandais.'
+                    difficile: 'Tu es exigeant : tu creuses chaque réponse (' + langPick('« Hoe precies? », « Wat was het resultaat? »', '« ¿Cómo exactamente? », « ¿Y cuál fue el resultado? »') + ') et tu poses une question piège sur ses points faibles ou sur son néerlandais.'
                 },
                 criteres: [
                     'Réponses structurées (situation, action, résultat) pour les questions par compétence',
                     'Faits concrets de son parcours plutôt que des affirmations générales',
                     o ? "Réponses reliées aux missions et au profil de l'offre" : 'Réponses cohérentes avec son profil',
-                    'Néerlandais simple et juste : verbe à la fin dans les subordonnées, inversion après un élément en tête',
+                    langPick('Néerlandais simple et juste : verbe à la fin dans les subordonnées, inversion après un élément en tête', 'Espagnol simple et juste : temps du passé, ser et estar, accords'),
                     'Au moins une question pour le recruteur à la fin'
                 ],
                 vocabulaire: [],
-                bequilles: ['Sorry, kan u dat herhalen?', 'Mag ik even nadenken?', 'Hoe zeg je dat in het Nederlands?', 'Dus als ik het goed begrijp, ...']
+                bequilles: langPick(['Sorry, kan u dat herhalen?', 'Mag ik even nadenken?', 'Hoe zeg je dat in het Nederlands?', 'Dus als ik het goed begrijp, ...'],
+                    ['Perdone, ¿me lo puede repetir?', '¿Me deja pensarlo un momento?', '¿Cómo se dice eso en español?', 'Entonces, si lo he entendido bien, ...'])
             };
         }
         async function rpCanvasInterview() {
@@ -11286,7 +11338,7 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
             const bank = bankOverride || (rpRealData && rpRealData.banks[index]);
             if (!bank) return;
             const firstQuestion = ((bank.questions || {}).accroche || [])[0];
-            const welcome = bank.welcome || firstQuestion || 'Goedendag, fijn dat u er bent. Kunt u zich eerst even kort voorstellen?';
+            const welcome = bank.welcome || firstQuestion || langPick('Goedendag, fijn dat u er bent. Kunt u zich eerst even kort voorstellen?', 'Buenos días, gracias por venir. ¿Se puede presentar brevemente?');
             const diff = bank.difficultes ? ((state.settings.rpDifficulty || {})[bank.id] || 'moyen') : null;
             const profile = (state.candidateProfile || '').trim();
             rpDayState = null;
@@ -11300,7 +11352,7 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
                 prompt: rpBuildRecruiterPrompt(rpSampleBank(bank)) +
                     (bank.tirage ? '\n\nLes questions ci-dessus ont été tirées au hasard pour cet entretien : pose-les dans un ordre naturel, une à la fois.' : '') +
                     (diff ? '\n\nDifficulté de cet entretien : ' + bank.difficultes[diff] : '') +
-                    (profile ? '\n\nCe que tu sais du candidat (son CV et son parcours) : ' + profile + '\nUtilise-le pour poser des questions précises sur son parcours, sans jamais réciter ses réponses à sa place.' : '') +
+                    (profile ? '\n\nCe que tu sais du candidat (son CV et son parcours) : ' + langFact(profile) + '\nUtilise-le pour poser des questions précises sur son parcours, sans jamais réciter ses réponses à sa place.' : '') +
                     '\n\nTu as déjà ouvert l\'entretien en disant : """' + welcome + '""" — enchaîne à partir de la réponse du candidat, sans te présenter à nouveau.'
             });
             rpRealInterview = { index, bank, diff };
@@ -11356,7 +11408,7 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
                     'RECRUTEUR : ' + (rpCurrentScenario && rpCurrentScenario.welcome || '') + '\n' + lines.join('\n') + '\n\n' +
                     (crit.length ? 'Critères à évaluer :\n' + crit.map(x => '- ' + x).join('\n') + '\n\n' : '') +
                     (errs.length ? 'Erreurs que ce candidat a déjà faites en vrai entretien (vérifie s\'il les refait) :\n' + errs.map(x => '- « ' + x.faux + ' » au lieu de « ' + x.correct + ' »').join('\n') + '\n\n' : '') +
-                    (notes ? 'Points de vigilance personnels du candidat (ce qu\'il doit dire ou ne surtout pas dire ; signale toute réplique qui les contredit) :\n' + notes + '\n\n' : '') +
+                    (notes ? 'Points de vigilance personnels du candidat (ce qu\'il doit dire ou ne surtout pas dire ; signale toute réplique qui les contredit) :\n' + langFact(notes) + '\n\n' : '') +
                     'Analyse UNIQUEMENT les répliques du CANDIDAT. Réponds UNIQUEMENT en JSON :\n' +
                     '{"resume": "en français, 2 phrases sur l\'impression générale", "criteres": [{"critere": "", "ok": true, "commentaire": "en français, court"}], ' +
                     '"corrections": [{"phrase": "ce qu\'il a dit", "correction": "la bonne formulation en néerlandais", "explication": "en français, court"}], ' +
@@ -11567,7 +11619,7 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
             business_analyst: { label: '📊 Business analyst', domaine: 'business analysis (analyse des besoins, processus, projets IT)', noms: 'Zonvella pour l\'entreprise du candidat, Delmaro ou Logistiko pour des clients, Transvio pour un éditeur de logiciel' },
             consultant_junior: { label: '💼 Consultant junior', domaine: 'conseil en organisation et en management (consultant junior en cabinet)', noms: 'Zonvella Consulting pour le cabinet du candidat, Delmaro, Logistiko ou Nordvracht pour des clients' },
             projet_junior: { label: '🗂️ Chef de projet junior', domaine: 'gestion de projet (chef de projet junior)', noms: 'Zonvella pour l\'entreprise du candidat, Transvio ou Delmaro pour des fournisseurs' },
-            bibliotheque: { label: '📚 Bibliothèque', domaine: 'bibliothèque publique (employé de bibliothèque d\'une commune)', noms: 'la bibliothèque communale de Zonvelde (commune inventée) pour l\'employeur, Delmaro pour un fournisseur de livres' },
+            bibliotheque: { label: '📚 Bibliothèque', domaine: 'bibliothèque publique (employé de bibliothèque d\'une commune)', noms: langPick('la bibliothèque communale de Zonvelde (commune inventée)', 'la bibliothèque municipale de Villasol (commune inventée)') + ' pour l\'employeur, Delmaro pour un fournisseur de livres' },
             data_analyst: { label: '📈 Data analyst junior', domaine: 'analyse de données (data analyst junior)', noms: 'Zonvella pour l\'entreprise du candidat, Delmaro ou Logistiko pour des clients' },
             pmo: { label: '🧭 PMO (pilotage de projets)', domaine: 'PMO, pilotage de portefeuille de projets (assistant(e) PMO junior)', noms: 'Zonvella pour l\'entreprise du candidat, Transvio ou Delmaro pour des fournisseurs' },
             consultant_fonctionnel: { label: '🧩 Consultant fonctionnel', domaine: 'conseil fonctionnel en logiciel de gestion / ERP (consultant fonctionnel junior)', noms: 'Zonvella pour l\'éditeur ou l\'intégrateur du candidat, Delmaro ou Logistiko pour des clients (PME)' },
@@ -11577,8 +11629,8 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
             // (Joas, octobre 2026 : « un mode accessible que pour moi pour l'instant »). vigilance :
             // fautes fréquentes données au correcteur pendant ses situations (rien de personnel).
             admin_productie: { prive: true, csv: 'THEME_ADMIN_PRODUCTIE',
-                vigilance: "Fautes fréquentes chez cet apprenant, à relever à chaque fois : verbe pas à la fin dans une subordonnée (« dat ik ben stressbestendig » → « dat ik stressbestendig ben », sa faute n° 1) ; pas d'inversion après un élément en tête (« Voor mij, het is… » → « Voor mij is het… ») ; préposition calquée du français (wachten op, praten over) ; « het is … dat » au lieu de « al » ; -e de l'adjectif devant le nom ; « ik voel geen probleem » → « ik heb geen probleem » ; « ik hebt » → « ik heb » ; participe sans ge- des verbes en ont-, be-, ver- (« ontvangen ») ; mot anglais glissé quand un mot manque.",
-                label: '🏭 Soutien administratif production', domaine: 'soutien administratif à la production chez un fabricant (commandes, stock, kanban, analyses, accueil et téléphone ; l\'entreprise change de logiciel de gestion en ce moment, d\'où beaucoup d\'encodage manuel ; la hiérarchie parle néerlandais, l\'atelier souvent français)', noms: 'Zonvella pour l\'entreprise du candidat (fabricant familial de terrasoverkappingen, zonwering et pergola\'s), Delmaro pour un fournisseur de composants, Transvio ou Nordvracht pour des transporteurs' }
+                vigilance: studyLangCode() !== 'nl' ? '' : "Fautes fréquentes chez cet apprenant, à relever à chaque fois : verbe pas à la fin dans une subordonnée (« dat ik ben stressbestendig » → « dat ik stressbestendig ben », sa faute n° 1) ; pas d'inversion après un élément en tête (« Voor mij, het is… » → « Voor mij is het… ») ; préposition calquée du français (wachten op, praten over) ; « het is … dat » au lieu de « al » ; -e de l'adjectif devant le nom ; « ik voel geen probleem » → « ik heb geen probleem » ; « ik hebt » → « ik heb » ; participe sans ge- des verbes en ont-, be-, ver- (« ontvangen ») ; mot anglais glissé quand un mot manque.",
+                label: '🏭 Soutien administratif production', domaine: 'soutien administratif à la production chez un fabricant (commandes, stock, kanban, analyses, accueil et téléphone ; l\'entreprise change de logiciel de gestion en ce moment, d\'où beaucoup d\'encodage manuel' + langPick(' ; la hiérarchie parle néerlandais, l\'atelier souvent français)', ')'), noms: 'Zonvella pour l\'entreprise du candidat (fabricant familial de ' + langPick('terrasoverkappingen, zonwering et pergola\'s', 'pérgolas, toldos et estores') + '), Delmaro pour un fournisseur de composants, Transvio ou Nordvracht pour des transporteurs' }
         };
         function metierVisible(m) {
             const M = RP_METIERS[m];
@@ -11620,7 +11672,7 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
         // Blancs entre crochets dans les amorces ([klant]...) : l'amorce est affichée et lue telle
         // quelle, on les remplace donc par un nom d'entreprise INVENTÉ (jamais une entreprise
         // réelle) — "bedrijf X" faisait bizarre à l'oral.
-        const RP_JOB_BLANKS = { klant: 'Delmaro', bedrijf: 'Transvio', plaats: 'Mechelen' };
+        const RP_JOB_BLANKS = { klant: 'Delmaro', bedrijf: 'Transvio', plaats: langPick('Mechelen', 'Zaragoza') };
 
         let rpJobData = null;      // { situations: [...], journees: [...] }
         let rpJobMetier = null;
@@ -11630,6 +11682,11 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
 
         async function rpLoadJobData() {
             if (rpJobData) return rpJobData;
+            if (studyLangCode() !== 'nl') {
+                const w = langHas('complet') ? await langWorkLoad() : {};
+                rpJobData = { situations: w.situations || [], journees: w.journees || [], fiches: w.fiches || {} };
+                return rpJobData;
+            }
             const load = url => fetch(url).then(r => r.ok ? r.json() : {}).catch(() => ({}));
             const [data, playbooks] = await Promise.all([
                 load('data/roleplay/job_simulations.json'),
@@ -11756,9 +11813,8 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
 
         async function rpLoadPrepKits() {
             if (rpPrepData) return rpPrepData;
-            // Kits métier : néerlandais seulement ; en espagnol, les kits des situations suffisent.
             try {
-                rpPrepData = studyLangCode() === 'nl' ? await fetch('data/roleplay/prep_kits.json').then(r => r.ok ? r.json() : null) : null;
+                rpPrepData = studyLangCode() === 'nl' ? await fetch('data/roleplay/prep_kits.json').then(r => r.ok ? r.json() : null) : langHas('complet') ? (await langWorkLoad()).kits : null;
             } catch (e) { rpPrepData = null; }
             if (!rpPrepData) rpPrepData = { themes: {}, scenarios: {}, situations: {} };
             const idx = rpKitVocabIndex();
@@ -12929,13 +12985,13 @@ Réponds UNIQUEMENT en JSON : {"correct": true, "explication_fr": "une phrase co
                 <details class="rp-more" style="width:100%; max-width:520px;"><summary>Changer de métier</summary>
                     <div class="conj-filter-chips-row">${metiers.map(m => chip(m === rpJobMetier, `rpJobSetMetier('${m}')`, RP_JOB_METIERS[m] || rpEscapeHtml(m))).join('')}</div>
                 </details>
-                ${studyLangCode() === 'nl' && rpJobMetier === 'admin_productie' ? `<div class="rp-group-title">📼 Au boulot, en vrai</div>
+                ${wrkVisible() && rpJobMetier === 'admin_productie' ? `<div class="rp-group-title">📼 Au boulot, en vrai</div>
                 <button class="rp-scenario-btn" onclick="wrkShowHome()">📼 Briefings, consignes, missions <small>(à écouter au débit réel et à traduire)</small></button>
                 <button class="rp-scenario-btn" onclick="wrkMailsHome()">✉️ Mails de travail <small>(écouter, traduire, répondre)</small></button>` : ''}
                 ${studyLangCode() === 'nl' ? `<div class="rp-group-title">🧑‍🏫 Ma formation</div>
                 <button class="rp-scenario-btn" onclick="formationOpen()">🧑‍🏫 Mon inwerkperiode${state.formation && state.formation.pos ? ` <small>(moment ${Math.min(state.formation.pos + 1, formationAllMoments().length)} / ${formationAllMoments().length})</small>` : ''}</button>
-                <button class="rp-scenario-btn" onclick="showNumbers(true)">🔢 Les nombres au travail <small>(numéros d'article, quantités, prix, téléphones)</small></button>` : ''}
-                ${studyLangCode() === 'nl' ? `<div class="rp-group-title">🗓️ Réunions à plusieurs</div>
+                <button class="rp-scenario-btn" onclick="showNumbers(true)">🔢 Les nombres au travail <small>(numéros d'article, quantités, prix, téléphones)</small></button>` : `<button class="rp-scenario-btn" onclick="showNumbers(true)">🔢 Les nombres <small>(quantités, prix, années, téléphones)</small></button>`}
+                ${langFull() ? `<div class="rp-group-title">🗓️ Réunions à plusieurs</div>
                 <button class="rp-scenario-btn" onclick="meetShowHome()">🗓️ Réunions : écouter ou participer <small>(stock, solutions, mails ; IT et SAP)</small></button>` : ''}
                 <div class="rp-group-title">🏢 Au bureau</div>
                 <button class="rp-scenario-btn" onclick="rpShowLibrary('travail')">🏢 Situations de bureau : réunion, collègues, fournisseurs, congé, évaluation…</button>
@@ -13675,7 +13731,7 @@ Réponds UNIQUEMENT en JSON : {"correct": true, "explication_fr": "une phrase co
         // par personne), et finit par [FIN] ; puis bilan (meetDebrief) et ✉️ mail de suivi ou
         // 📝 compte rendu corrigé (meetWriteCheck), deux appels séparés. Pas de mode « d'abord en
         // français » ici (une réplique = plusieurs personnes).
-        const MEET_CAST = {
+        const MEET_CAST_NL = {
             admin_productie: {
                 toi: "l'employé administratif de production (il suit le stock, les cartes kanban, les réceptions et les reports de livraison dans le logiciel de gestion)",
                 gens: 'Geert (plant manager), Jens (productieleider), Sandra et Els (aankoop), Kevin (magazijn en kanban), Nathalie (klein magazijn), Wim (interne logistiek), Filip (lakkerij), Dirk (zagerij), Lien (voormontage)',
@@ -13685,6 +13741,18 @@ Réponds UNIQUEMENT en JSON : {"correct": true, "explication_fr": "une phrase co
                 gens: 'Tom (projectleider bij de klant), Sara (sleutelgebruiker aankoop), Koen (magazijnverantwoordelijke), An (IT-manager), Ruben (technisch consultant), Marieke (financiën), Bram (productieverantwoordelijke)',
                 firme: "Zonvella (l'intégrateur SAP) en projet chez Delmaro, une entreprise industrielle inventée" }
         };
+        // Les mêmes tables de réunion en Espagne (prénoms des scènes et situations espagnoles).
+        const MEET_CAST_ES = {
+            admin_productie: {
+                toi: MEET_CAST_NL.admin_productie.toi,
+                gens: 'Gerardo (director de planta), Javi (jefe de producción), Sandra y Elsa (compras), Nico (almacén y kanban), Natalia (almacén pequeño), Luis (logística interna), Inés (lacado), Diego (corte), Lidia (premontaje)',
+                firme: "Zonvella, fabricant espagnol de protections solaires (toldos, estores, pérgolas) ; fournisseurs inventés : Delmaro (composants), Transvio (transport)" },
+            it_sap: {
+                toi: MEET_CAST_NL.it_sap.toi,
+                gens: 'Tomás (jefe de proyecto del cliente), Sara (usuaria clave de compras), Andrés (responsable de almacén), Ana (directora de informática), Rubén (consultor técnico), Marta (finanzas), Bruno (responsable de producción)',
+                firme: MEET_CAST_NL.it_sap.firme }
+        };
+        const MEET_CAST = langPick(MEET_CAST_NL, MEET_CAST_ES);
         const MEET_THEMES = [
             { key: 'ap_rupture', metier: 'admin_productie', label: '📉 Une pièce en rupture', ecrit: 'mail', sujet: "un composant va manquer pour la production de la semaine prochaine : combien il en reste, ce qui est commandé, qui peut accélérer, et quelles commandes clients passer en priorité" },
             { key: 'ap_retard', metier: 'admin_productie', label: '⏳ Le fournisseur livre en retard', ecrit: 'mail', sujet: "le fournisseur annonce une semaine de retard sur des profils : quelles commandes clients sont touchées, faut-il reporter des livraisons (uitstel) ou trouver une autre solution" },
@@ -13922,7 +13990,7 @@ Après 8 à 12 échanges, ${s.participants[0].nom} résume les décisions (qui f
             const writeBox = `
                 <div class="rp-iv-label">${W.label} — à toi</div>
                 <p class="rp-debrief-sub">Écris-le ou dicte-le en néerlandais${st.s.ecrire_a ? ', pour ' + esc(st.s.ecrire_a) : ''} : les décisions, qui fait quoi, pour quand.</p>
-                <textarea id="meet-write" rows="7" style="width:100%; box-sizing:border-box;" placeholder="${st.t.ecrit === 'mail' ? 'Beste collega’s, …' : 'Verslag van de vergadering van …'}"></textarea>
+                <textarea id="meet-write" rows="7" style="width:100%; box-sizing:border-box;" placeholder="${st.t.ecrit === 'mail' ? langPick('Beste collega’s, …', 'Hola a todos: …') : langPick('Verslag van de vergadering van …', 'Acta de la reunión del …')}"></textarea>
                 <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
                     <button type="button" class="btn btn-gray" id="meet-write-mic" style="margin:0;" onclick="meetWriteMic()">🎤 Dicter</button>
                     <button type="button" class="btn btn-green" style="margin:0;" onclick="meetWriteCheck()">✨ Corriger</button>
@@ -14255,11 +14323,11 @@ Juge d'abord le FOND (décisions, qui fait quoi, pour quand, clair et profession
         let wrkData = null;
         async function wrkLoad() {
             if (wrkData) return wrkData;
-            const d = await fetch('data/roleplay/work_audio.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+            const d = studyLangCode() === 'nl' ? await fetch('data/roleplay/work_audio.json').then(r => r.ok ? r.json() : {}).catch(() => ({})) : (await langWorkLoad()).boulot || {};
             wrkData = { scenes: d.scenes || [], mails: d.mails || [], cats: d.categories_mails || {} };
             return wrkData;
         }
-        function wrkVisible() { return studyLangCode() === 'nl' && metierVisible('admin_productie'); }
+        function wrkVisible() { return langFull() && metierVisible('admin_productie'); }
         function wrkStats() {
             if (!state.workAudio) state.workAudio = {};
             if (!state.workAudio.pos) state.workAudio.pos = {};
@@ -14321,7 +14389,7 @@ Juge d'abord le FOND (décisions, qui fait quoi, pour quand, clair et profession
         // Début de la phrase attendue, en indice (sans la formule de salutation d'un mail).
         function wrkHint(t) {
             const lines = String(t).split('\n');
-            if (lines.length > 1 && /^(dag|hoi|hallo|beste)\b/i.test(lines[0])) lines.shift();
+            if (lines.length > 1 && langPick(/^(dag|hoi|hallo|beste)\b/i, /^(hola|buenos|buenas)\b/i).test(lines[0])) lines.shift();
             const w = lines.join(' ').split(/\s+/).filter(Boolean);
             return w.slice(0, 4).join(' ') + (w.length > 4 ? ' …' : '');
         }
@@ -17179,8 +17247,8 @@ Réponds UNIQUEMENT en JSON : {"memoire": "", "mots": [{"nl": "", "fr": ""}], "t
             const { dialogues } = await rpLoadRealData();
             const list = dialogues.map((d, i) => ({ d, i })).filter(x => (x.d.turns || []).length);
             box.innerHTML = `
-                <h2 style="margin-bottom:4px;">🎬 Rejouer un vrai entretien</h2>
-                <p class="section-subtitle" style="margin-top:0;">Les vraies questions des recruteurs, mot pour mot et à leur vitesse. Tu réponds ce que tu veux : le recruteur réagit, relance comme s'il avait ton CV sous les yeux, et une idée de réponse t'aide si tu bloques.</p>
+                <h2 style="margin-bottom:4px;">🎬 ${langPick('Rejouer un vrai entretien', 'Rejouer un entretien entier')}</h2>
+                <p class="section-subtitle" style="margin-top:0;">${langPick('Les vraies questions des recruteurs, mot pour mot et à leur vitesse.', "Des entretiens complets, du premier bonjour à l'au revoir, à vitesse normale.")} Tu réponds ce que tu veux : le recruteur réagit, relance comme s'il avait ton CV sous les yeux, et une idée de réponse t'aide si tu bloques.</p>
                 ${list.map(x => `<button class="rp-scenario-btn" onclick="rpReplaySetup(${x.i})">${rpEscapeHtml(x.d.label)} <small style="color:var(--text-secondary);">· ${x.d.turns.length} répliques${x.d.turns.some(t => t.suggestion_fr) ? '' : ' · sans idées de réponse'}</small></button>`).join('')}`;
         }
 
@@ -17190,7 +17258,7 @@ Réponds UNIQUEMENT en JSON : {"memoire": "", "mots": [{"nl": "", "fr": ""}], "t
             const chip = (on, click, label) => `<button type="button" class="conj-filter-chip${on ? ' active' : ''}" onclick="${click}">${label}</button>`;
             const set = (k, v) => `replaySettings()['${k}']=${JSON.stringify(v).replace(/"/g, "'")}; save(); rpReplaySetup(${index})`;
             document.getElementById('replay-content').innerHTML = `
-                <button class="back-btn" onclick="rpShowReplayList()">← Entretiens réels</button>
+                <button class="back-btn" onclick="rpShowReplayList()">← ${langPick('Entretiens réels', 'Entretiens')}</button>
                 <h2 style="margin-bottom:4px;">${rpEscapeHtml(d.label)}</h2>
                 ${d.contexte ? `<p class="section-subtitle" style="margin-top:0;">${rpEscapeHtml(d.contexte)}</p>` : ''}
                 <div class="conj-card conj-audio">
@@ -17292,7 +17360,7 @@ Réponds UNIQUEMENT en JSON : {"memoire": "", "mots": [{"nl": "", "fr": ""}], "t
                 <div class="talk-fr">${rpEscapeHtml(t.fr_cue || '')}</div><div class="talk-word"></div>`);
             // Idée de réponse : la piste rédigée + ce qui avait été répondu dans le vrai entretien.
             r.idea = (t.suggestion_fr ? `💡 ${rpEscapeHtml(t.suggestion_fr)}` : '') +
-                (t.candidate_reply ? `<div class="replay-real">🗣️ Ta vraie réponse : « ${rpEscapeHtml(t.candidate_reply)} » ${speakBtnHtml(t.candidate_reply)}</div>` : '');
+                (t.candidate_reply ? `<div class="replay-real">🗣️ ${langPick('Ta vraie réponse', 'Une réponse possible')} : « ${rpEscapeHtml(t.candidate_reply)} » ${speakBtnHtml(t.candidate_reply)}</div>` : '');
             rpReplayRenderIdea();
             const token = r.token;
             await rpReplaySpeak(t.nl_original, t.speaker || 'Le recruteur', t.lang);
@@ -17325,9 +17393,9 @@ Réponds UNIQUEMENT en JSON : {"memoire": "", "mots": [{"nl": "", "fr": ""}], "t
             const profile = (state.candidateProfile || '').trim();
             const real = d.turns.filter(t => t.candidate_reply).map(t => `- « ${t.nl_original.slice(0, 140)} » → « ${t.candidate_reply} »`).join('\n');
             const canvas = typeof canvasSummary === 'function' ? canvasSummary(2000) : '';
-            return (profile ? `Profil (CV) du candidat :\n${profile.slice(0, 2500)}\n\n` : '') +
-                (canvas ? `Ses réponses préparées (idées, en français) :\n${canvas}\n\n` : '') +
-                (real ? `Ce qu'il a répondu lors du vrai entretien (sa situation réelle, que tu connais comme si c'était sur son CV) :\n${real}` : '');
+            return (profile ? `Profil (CV) du candidat :\n${langFact(profile.slice(0, 2500))}\n\n` : '') +
+                (canvas ? `Ses réponses préparées (idées, en français) :\n${langFact(canvas)}\n\n` : '') +
+                (real ? `${langPick("Ce qu'il a répondu lors du vrai entretien (sa situation réelle, que tu connais comme si c'était sur son CV)", "Réponses modèles de cet entretien (des exemples : sa vraie réponse peut être différente)")} :\n${real}` : '');
         }
 
         function rpReplayReactPrompt(r, q, speaker, text, wasRelance) {
@@ -18610,6 +18678,10 @@ Réponds UNIQUEMENT en JSON : {"reponse_fr": "", "exemple_nl": ""}`;
                 <button class="btn btn-green" onclick="listenConvRandom()">🎲 Une conversation au hasard</button>
                 <div class="hub-grid" style="margin-top:12px;">
                     ${conv('quotidien', '💬', 'La vie de tous les jours', 'Au café, au centre de santé, chez le voisin…')}
+                    ${wrkVisible() ? conv('boulot', '📼', "À l'usine", 'Briefings, consignes, mails') : ''}
+                    ${conv('travail', '💼', 'Mon travail', 'Les situations de ton métier')}
+                    ${conv('reunions', '🗓️', 'Réunions', 'À plusieurs : stock, IT, SAP')}
+                    ${conv('entretiens', '🎬', "Entretiens d'embauche", "Du bonjour à l'au revoir")}
                     ${conv('cours', '🎓', 'Mes cours', 'Les dialogues des modules')}
                 </div>` : ''}
                 ${nl ? `<div class="section-title" style="margin-top:6px;">🎧 Des conversations à écouter</div>
@@ -18646,7 +18718,7 @@ Réponds UNIQUEMENT en JSON : {"reponse_fr": "", "exemple_nl": ""}`;
                 const metier = (state.settings && state.settings.jobMetier) || rpJobMetier;
                 const items = ((rpJobData && rpJobData.situations) || []).filter(s => s.metier === metier && rpSitLang(s) === 'nl')
                     .map(s => ({ label: rpSitTitle(s), go: () => rpSceneOpen('sit:' + s.id, { type: 'sit', id: s.id }, false, listenBackFn) }));
-                if (metier === 'admin_productie') items.unshift({ label: '🎧 Visite guidée : le vocabulaire admin et production', go: () => rpSceneOpen('vocabstory:admin', { type: 'vocabstory' }, false, listenBackFn) });
+                if (metier === 'admin_productie' && studyLangCode() === 'nl') items.unshift({ label: '🎧 Visite guidée : le vocabulaire admin et production', go: () => rpSceneOpen('vocabstory:admin', { type: 'vocabstory' }, false, listenBackFn) });
                 const m = RP_METIERS[metier];
                 return { title: '💼 ' + (m ? m.label.replace(/^\S+\s/, '') : 'Mon travail'), items };
             }
@@ -18660,7 +18732,7 @@ Réponds UNIQUEMENT en JSON : {"reponse_fr": "", "exemple_nl": ""}`;
             }
             if (kind === 'entretiens') {
                 const { dialogues } = await rpLoadRealData();
-                return { title: '🎬 Mes vrais entretiens', items: dialogues.map((d, i) => ({ d, i })).filter(x => (x.d.turns || []).length).map(x => ({ label: x.d.label, go: () => rpReplayListen(x.i, listenBackFn) })) };
+                return { title: langPick('🎬 Mes vrais entretiens', "🎬 Entretiens d'embauche"), items: dialogues.map((d, i) => ({ d, i })).filter(x => (x.d.turns || []).length).map(x => ({ label: x.d.label, go: () => rpReplayListen(x.i, listenBackFn) })) };
             }
             if (kind === 'quotidien') {
                 await rpLoadLibrary();
@@ -18686,7 +18758,7 @@ Réponds UNIQUEMENT en JSON : {"reponse_fr": "", "exemple_nl": ""}`;
         }
         function listenConvGo(i) { const x = listenConvCurrent[i]; if (x) x.go(); }
         async function listenConvRandom() {
-            const kinds = studyLangCode() !== 'nl' ? ['quotidien', 'quotidien', 'cours'] : ['travail', 'travail', 'reunions', 'quotidien', 'entretiens'].concat(wrkVisible() ? ['boulot', 'boulot'] : []);
+            const kinds = !langFull() ? ['quotidien', 'quotidien', 'cours'] : studyLangCode() !== 'nl' ? ['quotidien', 'quotidien', 'cours', 'travail', 'entretiens'].concat(wrkVisible() ? ['boulot'] : []) : ['travail', 'travail', 'reunions', 'quotidien', 'entretiens'].concat(wrkVisible() ? ['boulot', 'boulot'] : []);
             const { items } = await listenConvItems(kinds[Math.floor(Math.random() * kinds.length)]);
             if (items.length) items[Math.floor(Math.random() * items.length)].go();
         }
@@ -20320,7 +20392,7 @@ Réponds UNIQUEMENT en JSON : {"sens_ok": true, "juste": true, "sa_version": "",
                 if (document.getElementById('scene-view').classList.contains('active') && sceneCurrent && Array.isArray(sceneCurrent.lines)) scenePlay(0);
                 return true;
             }
-            const v = await routineWait(r, [['situation', `🎭 Une situation${words.length ? ' avec mes mots du jour' : ''}`], ['listen', '👂 Une écoute', 'btn-gray'], ['cours', next ? `📚 Séance : ${rpEscapeHtml(next.s.titre)}` : '📚 Mes cours', 'btn-gray']].concat(studyLangCode() === 'nl' ? [['travail', '💼 Mon travail', 'btn-gray']] : []));
+            const v = await routineWait(r, [['situation', `🎭 Une situation${words.length ? ' avec mes mots du jour' : ''}`], ['listen', '👂 Une écoute', 'btn-gray'], ['cours', next ? `📚 Séance : ${rpEscapeHtml(next.s.titre)}` : '📚 Mes cours', 'btn-gray']].concat(langFull() ? [['travail', '💼 Mon travail', 'btn-gray']] : []));
             if (!routineActive(r) || v === 'quit') return false;
             rs.done.pratique = true;
             save();
@@ -20775,7 +20847,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
         function homeTilesHtml() {
             return `<div class="home-tiles">
                 <div class="home-tile" onclick="showApprendre()" role="button"><span class="ht-icon">🎓</span><b>Cours</b><small>${langFull() ? 'Ton parcours A1 → B2' : 'Cours particulier'}</small></div>
-                <div class="home-tile" onclick="showPratiquer()" role="button"><span class="ht-icon">💬</span><b>Parler</b><small>${studyLangCode() === 'nl' ? 'Discuter, travail, écoute' : 'Discuter, écouter, répéter'}</small></div>
+                <div class="home-tile" onclick="showPratiquer()" role="button"><span class="ht-icon">💬</span><b>Parler</b><small>${langFull() ? 'Discuter, travail, écoute' : 'Discuter, écouter, répéter'}</small></div>
                 ${studyLangCode() === 'nl' || langHas('vocabulaire') ? `<div class="home-tile" onclick="showVocab()" role="button"><span class="ht-icon">📖</span><b>Vocabulaire</b><small>Mots et conjugaison</small></div>` : ''}
             </div>`;
         }
@@ -21111,7 +21183,7 @@ ${fmt}`;
         }
 
         async function carRadioPlaylist() {
-            if (studyLangCode() !== 'nl') await Promise.all([rpLoadLibrary(), modRpLoadAll()]); else await Promise.all([rpLoadRealData(), rpLoadJobData(), rpLoadLibrary(), modRpLoadAll(), wrkLoad()]);
+            if (!langFull()) await Promise.all([rpLoadLibrary(), modRpLoadAll()]); else await Promise.all([rpLoadRealData(), rpLoadJobData(), rpLoadLibrary(), modRpLoadAll(), wrkLoad()]);
             const shuffle = a => a.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
             const scene = (key, launch) => async () => { const f = await sceneFetch(key, launch); return f && f.sc && { title: f.src.title, lines: f.sc.lignes, roleA: f.sc.roleA || f.src.roleA }; };
             const metier = (state.settings && state.settings.jobMetier) || rpJobMetier;
@@ -21126,12 +21198,14 @@ ${fmt}`;
             if (studyLangCode() !== 'nl') {
                 // Espagnol : journal, vie de tous les jours, points de langue, vie en Espagne, tournures.
                 const es = {
-                    actu: [() => radioShow('actu')], quotidien: lists.quotidien, cours: lists.cours,
+                    actu: [() => radioShow('actu')], quotidien: lists.quotidien, cours: lists.cours, entretiens: lists.entretiens,
+                    // Le travail : scènes écrites d'avance si le métier est visible, sinon situations du métier choisi.
+                    travail: wrkVisible() && wrkData ? shuffle(wrkData.scenes).map(s => async () => ({ title: '📼 ' + s.titre, lines: s.lignes })).concat(lists.travail) : lists.travail,
                     savoir: shuffle(RADIO_SAVOIR_ES).map(t => () => radioShow('savoir', t)),
                     langue: shuffle(weak).concat(shuffle(radioLangTopics().filter(t => !weak.includes(t)))).slice(0, 8).map(t => () => radioShow('langue', t)),
                     chunks: shuffle(RADIO_CHUNKS).map(t => () => radioShow('chunks', t))
                 };
-                const ord = ['actu', 'quotidien', 'chunks', 'cours', 'langue', 'quotidien', 'savoir'], out = [];
+                const ord = ['actu', 'quotidien', 'chunks', 'travail', 'cours', 'langue', 'quotidien', 'entretiens', 'savoir', 'travail'], out = [];
                 for (let k = 0; out.length < 60 && ord.some(o => es[o].length); k++) { const l = es[ord[k % ord.length]]; if (l.length) out.push(l.shift()); }
                 return out;
             }
@@ -21318,7 +21392,7 @@ ${fmt}`;
         };
         function buddyActionEntries() {
             const unavailableEnglish = new Set(['boulot', 'mails', 'dehet', 'separables', 'blocs', 'ordre', 'module', 'situation', 'faire_le_point', 'entretiens', 'rejouer', 'etude_de_cas', 'travail', 'progresser']);
-            const unavailableSpanish = new Set(['boulot', 'mails', 'separables', 'ordre', 'entretiens', 'rejouer', 'etude_de_cas', 'travail', 'progresser', 'reunion']);
+            const unavailableSpanish = new Set(['separables', 'ordre', 'progresser']);
             return Object.entries(BUDDY_ACTIONS).filter(([key]) => studyLangCode() === 'nl'
                 || !(studyLangCode() === 'en' ? unavailableEnglish : unavailableSpanish).has(key));
         }

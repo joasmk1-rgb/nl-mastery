@@ -1,0 +1,159 @@
+# Kits de préparation du travail en espagnol d'Espagne. Même thème que prep_kits.json.
+# V: verbes (doivent exister dans VOCAB_ES) · M: mots et P: phrases, séparés par « | », dans l'ordre du néerlandais
+# « mot=français » remplace la traduction d'origine quand le sens a été adapté.
+@ entretien_base
+V: solicitar, trabajar, empezar, aprender, estudiar, presentar, contar, explicar, esperar, ganar, colaborar, adaptarse
+M: la oferta de empleo | la candidatura | la entrevista de trabajo | el currículum | la experiencia | la formación | el título | el puesto | el sueldo | el contrato | la empresa=l'entreprise, l'employeur | la disponibilidad | el horario de trabajo | los puntos fuertes | los puntos débiles=les points faibles, à améliorer | motivado | flexible | con ganas de aprender
+P: Estoy muy motivado para empezar en este puesto. | Tengo experiencia en ... | Mi punto fuerte es que trabajo con precisión. | Puedo empezar en breve. | Mi español todavía no es perfecto, pero aprendo cada día. | ¿Cuáles son los siguientes pasos?
+@ dom_transport
+V: planificar, organizar, seguir, llamar, entregar, recoger, transportar, quedar, gestionar
+M: la planificación | el conductor | el camión | la ruta | la entrega | la carga | el transportista | la franja horaria | el retraso | la distancia | urgente | viable
+P: Planifico las rutas según las prioridades del cliente. | Si hay un retraso, aviso enseguida al cliente. | Esa distancia en coche no es un problema para mí.
+@ dom_supplychain
+V: pedir, prever, reponer, analizar, mejorar, gestionar, controlar, informar
+M: el stock | el proveedor | el pedido | la demanda | el plazo de entrega | la falta | la rotura de stock | la previsión | el proceso | la mejora | los costes | eficaz
+P: Si hay una rotura de stock, primero busco la causa. | Sigo el stock con Excel y el ERP. | Así podemos bajar los costes sin empeorar el servicio.
+@ dom_consult
+V: aconsejar, analizar, presentar, acompañar, resolver, recoger, convencer, viajar
+M: el proyecto | el cliente | el análisis | los datos | el informe | la solución | el enfoque | el encargo | el desplazamiento | el panel de control | analítico | orientado al cliente
+P: Primero recogería los datos e intentaría entender bien el problema. | Presentaría mi enfoque en tres pasos. | Los desplazamientos a casa del cliente no son un problema para mí.
+@ dom_rh
+V: contratar, seleccionar, convencer, aceptar, rechazar, negociar, seguir, llamar
+M: el candidato | el perfil | la contratación | la selección | la conversación | los comentarios | la oferta | el rechazo | el objetivo | la red de contactos | convincente | orientado a resultados
+P: Primero escucharía las dudas del candidato. | Un rechazo también es una respuesta útil. | Busco el perfil que mejor encaja con el cliente.
+@ dom_usine_admin
+V: introducir, recibir, controlar, registrar, apoyar, pesar, descargar, tramitar
+M: las materias primas | la recepción | la fábrica | la producción | la introducción de datos | los datos | el sistema ERP | el centro de trabajo | el almacén | la báscula | el informe | administrativo
+P: No me importa empezar metiendo muchos datos. | Ya he trabajado con SAP durante mi formación. | Veo este puesto como un buen comienzo para conocer la fábrica.
+@ dom_entrepot
+V: guardar, descargar, cargar, registrar, recibir, controlar, buscar, esperar
+M: la cámara frigorífica | el congelado | el almacenamiento | el muelle | el palé | la cita | el CMR | la temperatura | el almacén=l'entrepôt, le terrain | el trabajo a turnos | los alimentos | el compañero extranjero=le collègue étranger
+P: Puedo trabajar tanto en la oficina como en el almacén. | Con los compañeros que hablan francés hablo francés; en la oficina, español. | El trabajo a turnos no es un problema para mí.
+@ dom_production
+V: introducir, seguir, ajustar, analizar, controlar, registrar, tramitar, reponer
+M: los datos de producción | la tarjeta kanban | la tarjeta de reposición | el faltante | la causa | la prioridad | la orden de producción | las piezas | el toldo | la dirección de producción | la temporada alta | las horas extra | puntual | preciso
+P: Si falta algo, primero busco la causa: faltan piezas o las cantidades están mal. | Cambio las prioridades y aviso a la dirección de producción. | Las horas extra en temporada alta no son un problema para mí.
+@ sit_guichet
+V: registrar, controlar, esperar, buscar, repetir, firmar, reenviar, terminar, encargarse
+M: la cita | el número de referencia | el muelle | la matrícula | el documento | el CMR | el sistema | el tiempo de espera | el expediente | el ruido
+P: ¿Tiene cita o un número de referencia? | Un momento, lo miro en el sistema. | Perdone, ¿me lo puede repetir? No le he entendido bien. | Puede ir al muelle cuatro.
+@ sit_douane
+V: declarar, despachar, revisar, guardar, liberar, controlar
+M: la aduana | el depósito aduanero | los aranceles | el IVA | la licencia de exportación | el certificado | el origen | la mercancía | el envío | la hora prevista de llegada | el pedido EDI
+P: ¿Esta mercancía viene de fuera de la Unión Europea? | Compruebo si la licencia de exportación está en regla. | Según el sistema, el camión llega a las diez.
+@ sit_retail
+V: embalar, enviar, devolver, avisar, reponer, ordenar, controlar
+M: el paquete | la caja | la talla | el color | el artículo | la devolución | la etiqueta | la tienda | las rebajas | el jaleo | dañado | listo para enviar
+P: Este artículo no está en la estantería, lo aviso en el sistema. | La devolución no está dañada, puede volver al stock. | Voy a echar una mano con el embalaje.
+@ sit_dispatch
+V: reservar, confirmar, proponer, negociar, aplazar, mover, contestar
+M: el presupuesto | la tarifa | la disponibilidad | el buzón de correo | la confirmación | la avería | la alternativa | la fecha límite | semanal
+P: Hoy mismo le mando un presupuesto. | ¿Podemos pasar la entrega a mañana por la mañana? | Se lo confirmo por correo.
+@ sit_usine
+V: introducir, avisar, pesar, recibir, arreglar, esperar
+M: la recepción de mercancías | las materias primas | la báscula | el responsable | el fallo | el sistema ERP
+P: Un momento, que termino esto en el sistema. | La báscula no funciona, se lo digo al responsable.
+@ sit_incidents
+V: explicar, solucionar, resumir, informar, llamar, prometer, proponer
+M: la reclamación | el incidente | las disculpas | el retraso | la solución | el informe | enfadado | satisfecho | sin problemas
+P: Entiendo que esté enfadado, le pido disculpas por el retraso. | Busco una solución y le llamo en menos de una hora. | Hoy ha ido todo bien, menos un retraso.
+@ dom_ba
+V: analizar, describir, recoger, comentar, priorizar, redactar, proponer, mejorar, comparar, presentar
+M: el analista de negocio | la necesidad | el requisito | la parte interesada | el proceso | la historia de usuario | el criterio de aceptación | el taller | el alcance | el responsable del producto | la lista de tareas pendientes | las prácticas
+P: Como analista de negocio, convierto las necesidades de los usuarios en requisitos claros. | Durante las prácticas preparé talleres con usuarios. | Hago muchas preguntas para entender el problema de verdad. | Todavía tengo poca experiencia, pero aprendo rápido.
+@ sit_ba
+V: explicar, preguntar, apuntar, resumir, seguir, avisar, decidir, aprobar, adaptar, aplazar
+M: la reunión diaria | el sprint | el acta | la decisión | el próximo paso | la solicitud de cambio | la conexión | el mensaje de error | la prueba de aceptación | la puesta en marcha | el retraso | el malentendido
+P: Si lo he entendido bien, quiere decir ... | ¿Me puede poner un ejemplo concreto? | Lo pregunto y le digo algo. | Eso no entra en el alcance de esta versión. | Lo apunto como solicitud de cambio. | Estoy bloqueado, sigo esperando una respuesta.
+@ dom_cj
+V: analizar, aconsejar, recomendar, convencer, presentar, recoger, acompañar, apoyar, preparar, mejorar
+M: el consultor | la consultora | el encargo | el cliente | la recomendación | el análisis | el caso práctico | la estimación | la hipótesis | la presentación | el método STAR | las prácticas
+P: Quiero ser consultor porque me gusta resolver problemas complejos. | Primero dividiría la pregunta en partes más pequeñas. | ¿Puedo hacer un par de preguntas antes de empezar? | Mi hipótesis es que los costes suben sobre todo por el transporte.
+@ sit_cj
+V: preguntar, explicar, resumir, apuntar, comentar, acordar, informar, adaptar, comunicar, seguir
+M: la expectativa | el objetivo | la entrevista | confidencial | la forma de trabajar | el archivo adjunto | las cifras | el mensaje | la diapositiva | la fuente | la propuesta | la dirección
+P: ¿Con qué resultado se quedaría satisfecho al final del proyecto? | Lo que me diga es confidencial. | Esa cifra sale de los datos de ventas del año pasado. | Eso no entra en el encargo actual. | Lo hablo con mi jefa. | ¿Lo comprobamos juntos después de la reunión?
+@ dom_pj
+V: planificar, organizar, seguir, informar, comunicar, ajustar, preparar, arrancar, cerrar, coordinar
+M: el jefe de proyecto | el responsable de proyecto | la planificación | el hito | el presupuesto | el riesgo | el patrocinador del proyecto | el comité de dirección | el alcance | la fecha límite | el estado del proyecto | las prácticas
+P: Me gusta organizar cosas y juntar a la gente. | Sigo la planificación y aviso a tiempo si hay un riesgo. | Durante las prácticas organicé un evento de principio a fin. | Me gusta trabajar con herramientas como Excel, MS Project o Trello.
+@ sit_pj
+V: preguntar, explicar, acordar, comentar, decidir, avisar, resolver, proponer, aplazar, negociar
+M: la tarea | las tareas pendientes | la responsabilidad | el reparto del trabajo | la entrega | el retraso | la alternativa | pasarse | la causa | la medida | el impacto | según lo previsto
+P: ¿Te da tiempo para el jueves? | Te lo pongo por correo, así lo tenemos los dos. | Corremos el riesgo de pasarnos del presupuesto. | El proyecto va en general según lo previsto, con un riesgo. | ¿Qué prefiere? | También quiero oír su versión.
+@ dom_bib
+V: prestar, devolver, renovar, reservar, inscribirse, buscar, recomendar, acompañar, informar, ordenar
+M: la biblioteca | el auxiliar de biblioteca | el bibliotecario | el mostrador | la colección | el catálogo | el lector | la sección juvenil | el fomento de la lectura | el cuentacuentos | el ayuntamiento | la atención al público
+P: Me gusta ayudar a la gente y yo también leo mucho. | Una biblioteca es un lugar para todos. | Sé explicar con paciencia cómo funciona algo. | Tengo experiencia de cara al público.
+@ sit_bib
+V: ayudar, explicar, buscar, encontrar, pagar, reponer, perder, olvidar, molestar, enseñar
+M: la inscripción | el carné de la biblioteca | el plazo de préstamo | la sanción=la sanction, la pénalité | el aviso | la reserva | el autopréstamo | la contraseña | la sala de estudio | el ejemplar | la donación | el turno de mostrador
+P: ¿Lleva el carné de la biblioteca? | Puede tener los libros tres semanas. | Un momento, lo miro en el sistema. | El libro está prestado. ¿Se lo reservo? | Esta es una sala de silencio. | Lo hacemos juntos, paso a paso.
+@ dom_da
+V: analizar, recoger, filtrar, medir, contar, comparar, informar, controlar, presentar, mejorar
+M: el analista de datos | los datos | la base de datos | la consulta | el panel de control | el indicador clave | el gráfico | la tendencia | la media | el porcentaje | la calidad de los datos | las prácticas
+P: Me gusta trabajar con cifras y buscar lo que hay detrás. | Tengo experiencia con Excel, SQL y un poco de Power BI. | Siempre compruebo primero la calidad de los datos. | Intento explicar mis resultados de forma sencilla.
+@ sit_da
+V: preguntar, explicar, adaptar, seguir, introducir, exportar, comentar, informar, resumir, proponer
+M: el informe | el periodo | la diferencia | la definición | la fuente | el duplicado | el valor vacío | el filtro | cancelado | los datos personales | el consentimiento | el IVA
+P: ¿De qué periodo? | Vamos a ver de dónde sale la diferencia. | ¿Esa cifra es con IVA o sin IVA? | Todavía no sabemos por qué. | Lo tiene en media hora. | ¡Bien visto, gracias!
+@ dom_pmo
+V: seguir, informar, planificar, organizar, controlar, recoger, comparar, apoyar, coordinar, preparar
+M: la oficina de proyectos | el técnico de la oficina de proyectos | la cartera de proyectos | el informe de estado | el comité de dirección | el jefe de proyecto | la plantilla | el procedimiento | el presupuesto | la lista de riesgos | la visión de conjunto | las prácticas
+P: Soy de los que siempre quieren tener una visión de conjunto. | Trabajo con precisión y controlo bien las fechas límite. | Ayudo a los jefes de proyecto con la planificación y los informes. | Me manejo bien con Excel y con herramientas de planificación.
+@ sit_pmo
+V: preguntar, explicar, introducir, adaptar, acordar, comentar, resumir, apuntar, avisar, proponer
+M: el estado | verde, naranja, rojo | la fecha de fin | la convocatoria | el orden del día | el acta | la lista de tareas | la capacidad | la carpeta compartida | la factura | a mitad de camino | la formación
+P: El informe va mañana a la dirección. | ¿Lo rellenamos ahora juntos? | ¿Le vendría bien el 18 de marzo? | Según nuestras normas, el proyecto pasa a naranja. | Le adjunto el acta. | Al final decide el comité de dirección.
+@ dom_cf
+V: configurar, analizar, acompañar, apoyar, explicar, adaptar, introducir, controlar, aconsejar, arrancar
+M: el consultor funcional | el ERP | el programa | el módulo | la implantación | la configuración | el proceso estándar | el desarrollo a medida | el usuario clave | el arranque | la migración de datos | las prácticas
+P: Soy el puente entre el cliente y la parte técnica. | Primero intento entender el proceso del cliente. | Me gusta explicar cómo funciona algo. | Durante las prácticas formé a usuarios.
+@ sit_cf
+V: preguntar, enseñar, aprender, resolver, avisar, quedar, aprobar, comentar, apuntar, informar
+M: el pedido | la factura | la excepción | la costumbre | la formación | el mensaje de error | la solución provisional | el equipo de soporte | el caso de prueba | el artículo | la aprobación | la fecha de arranque
+P: ¿Me puede enseñar un pedido de principio a fin? | Se puede hacer con el estándar, sin desarrollo a medida. | Las primeras semanas cuesta acostumbrarse. | Le llamo en menos de media hora. | Solo usted conoce los casos reales. | Esa regla la ha pedido su dirección.
+@ dom_zonnewering_admin
+V: pedir, seguir, controlar, introducir, ordenar, informar, ayudar, entregar
+M: el techo de terraza | la protección solar | las lamas | la empresa familiar | la sede central | la nave de producción | el departamento de compras | el jefe de equipo | el portero | la recepción | el material de oficina | el proveedor | la fecha de vencimiento | la tabla dinámica | el convenio colectivo=la convention collective | el periodo de adaptación=la période d'intégration | los tickets restaurante | el cierre por vacaciones
+P: Prefiero trabajar despacio y bien que rápido y mal. | Pasar la información es lo más importante. | Ya conozco la empresa por dentro. | Me gusta, me llama la atención. | Prefiero preguntar dos veces que cometer un error. | Prefiero que me lo repasen antes de mandarlo.
+@ dom_ap
+V: introducir, seguir, revisar, controlar, pasar, pedir, reponer, avisar, resolver, comprobar
+M: el techo de terraza | la protección solar | la pérgola | la lama | el estor enrollable | el perfil | el jefe de equipo | el departamento de compras | el mozo de almacén | el stock | el punto de pedido | el plazo de entrega | el número de artículo | el albarán=le bon de livraison | la tarjeta kanban
+P: Lo miro y te digo algo. | Te repito el número. ¿Es así? | No quiero cometer un error, así que prefiero preguntar. | Entonces, si lo he entendido bien, ...
+@ dom_ap_analyse
+V: analizar, comparar, contar, proponer, adaptar, subir, reducir, enseñar
+M: el análisis del stock | el análisis ABC | el consumo | la cobertura | la rotura de stock | el stock inmovilizado | la diferencia | la tendencia | la tabla dinámica | BUSCARV | SUMAR.SI.CONJUNTO | CONTAR.SI
+P: Las cifras muestran que ... | Tengo tres conclusiones y una propuesta. | Propongo subir el punto de pedido. | Eso inmoviliza dinero y ocupa sitio.
+@ sit_ap
+V: llamar, apuntar, deletrear, repetir, pasar, descargar, firmar, recibir, entregar, avisar
+M: el pedido | la entrega | la entrega parcial | el retraso | la orden de pedido | el albarán | la confirmación de pedido | la garita | la recepción | la tarjeta de visitante | la lista de materiales | la planificación
+P: Perdone, ¿me lo puede repetir? | ¿Un poco más despacio, por favor? | ¿Quiere dejar un recado? | Se lo paso y le llamamos. | ¿Me puedes repasar el correo?
+@ dom_kantoor
+V: guardar, abrir, compartir, crear, pegar, mandar, reenviar, introducir, buscar, ordenar
+M: el archivo | la carpeta | la unidad compartida | el archivo adjunto | la hoja de cálculo | la columna | la fila | la tabla dinámica | BUSCARV | la contraseña
+P: ¿Dónde está ese archivo? | Te lo reenvío. | ¿Me puedes poner en copia? | No tengo acceso a esa carpeta.
+@ sit_lg_disp
+V: planificar, gestionar, avisar, llamar, entregar, cargar, descargar, quedar, informar, controlar
+M: la ruta | la franja horaria | el transportista externo | la petición de precio | la tarifa | el remolque frigorífico | el equipo de frío | la carga de retorno | el viaje en vacío | el atasco
+P: ¿A qué hora crees que llegas? | Aviso al cliente ahora mismo. | ¿Me puede confirmar el precio por correo?
+@ sit_lg_acc
+V: pasar, llamar, apuntar, deletrear, firmar, esperar, avisar, recibir, recoger, ayudar
+M: la recepción | la cita | la tarjeta de visitante | el paquete | el repartidor | el muelle de carga | el chaleco reflectante | el calzado de seguridad
+P: Está reunido hasta las once. | ¿Quiere dejar un recado? | Aquí solo se descarga con cita.
+@ sit_lg_stock
+V: contar, escanear, controlar, registrar, quitar, avisar, buscar, adaptar, reservar, revisar
+M: el recuento cíclico | la ubicación | la diferencia | la recepción | la reserva | la fecha de caducidad | FEFO | el lote
+P: El sistema dice 50, pero yo cuento 46. | ¿Lo vuelvo a contar? | Lo hacemos constar en el CMR.
+@ sit_lg_enc
+V: introducir, confirmar, revisar, corregir, seguir, avisar, mandar, compartir, explicar, comprobar
+M: la orden de pedido | la ficha de artículo | los datos maestros | el número de cliente | adjunto | en copia | compartir pantalla | bloqueado
+P: Le adjunto ... | Se lo repito: ... ¿Es así? | ¿Veis ya mi pantalla?
+@ dom_sap
+V: configurar, analizar, apoyar, acompañar, explicar, adaptar, introducir, controlar, arrancar, resolver
+M: el ERP | el módulo | el usuario clave | los datos maestros | la transacción | el campo | el desarrollo a medida | el proceso estándar | la migración de datos | la prueba de usuario | el arranque | la autorización | la interfaz | el jefe de proyecto
+P: En el estándar funciona así. | Eso sería un desarrollo a medida, y lleva tiempo. | Lo resumo un momento. | ¿Para usted es correcto? | ¿Quién se encarga de esto? | ¿Para cuándo lo necesitas? | Luego os mando un acta. | Estoy bloqueado en este punto.
+@ sit_sap
+V: avisar, entrar, registrar, guardar, revisar, reenviar, confirmar, priorizar, apuntar, seguir
+M: el tique | el mensaje de error | la captura de pantalla | la contraseña | el usuario | la avería | la solución provisional | la entrada de mercancías | la orden de producción | el albarán | la solicitud de cambio | la tarea pendiente | el acta | la prioridad
+P: ¿Me puede mandar una captura de pantalla? | Abro un tique. | Lo miro ahora mismo. | ¿Desde cuándo tiene este problema? | Pruebe a cerrar la sesión y volver a entrar. | Se lo paso a los compañeros técnicos. | Le llamo en media hora. | ¿Ahora funciona?

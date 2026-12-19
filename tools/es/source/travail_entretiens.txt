@@ -1,0 +1,307 @@
+# Entretiens complets en espagnol d'Espagne (Rejouer / Traduction guidée), transposés par Claude d'après les
+# entretiens anonymisés de scripted_dialogues.json : même déroulé, entreprises et prénoms inventés, aucun détail personnel.
+# @ id | libellé | mots par minute · C: contexte · puis par réplique : [qui] texte · F: traduction · R: réponse du candidat · I: idée en français
+@ es_korenveld_planificacion_sede | Korenveld — planification transport (2e entretien, au siège) | 150
+C: Deuxième entretien chez Korenveld, un groupe agroalimentaire avec des camions propres et des transporteurs sous-traitants. Tu es reçu au siège par Sofía, responsable du service planification. Elle explique le poste, teste ton rapport au stress et parle du télétravail.
+[Sofía] Perdona, es que mi compañero ha cogido el teléfono y me dice: «Hay alguien en el mostrador». Y yo: «Ah, pues será para mí». Pasa, pasa. Nos sentamos aquí. ¿Quieres un poco de agua?
+F: Pardon, mon collègue a pris le téléphone et il me dit : « Il y a quelqu'un au comptoir. » Et moi : « Ah, ça doit être pour moi. » Entre, entre. On s'assoit ici. Tu veux un peu d'eau ?
+R: No, gracias, así estoy bien. Por cierto, ya hablé con el consultor de la empresa de trabajo temporal.
+I: Refuse poliment l'eau et dis que tu as déjà parlé avec le consultant de l'agence d'intérim.
+[Sofía] Sí, con Bruno. Bueno, te cuento quién soy yo. Me llamo Sofía y soy la responsable de planificación. En realidad tenemos dos equipos de planificación: uno para nuestros propios camiones y otro, el mío, para los transportistas externos. Y tú eres… ¿Joas, verdad?
+F: Oui, avec Bruno. Bon, je te dis qui je suis. Je m'appelle Sofía et je suis la responsable de la planification. En fait, on a deux équipes de planification : une pour nos propres camions et une autre, la mienne, pour les transporteurs externes. Et toi tu es… Joas, c'est ça ?
+R: Sí, Joas. Encantado.
+I: Confirme ton prénom et dis « enchanté ».
+[Sofía] Perfecto. ¿Me puedes resumir un poco tu currículum? Los estudios y demás.
+F: Parfait. Tu peux me résumer un peu ton CV ? Les études et tout ça.
+R: He estudiado ingeniería de gestión en una universidad de Bélgica. Ahora estoy terminando un máster en logística y cadena de suministro: solo me queda una asignatura, dieciocho horas en junio. Y las prácticas las hice en una empresa de transporte, en la parte de planificación.
+I: Ingénieur de gestion en Belgique, master en logistique et supply chain presque fini (un cours en juin), stage dans une entreprise de transport, au planning.
+[Sofía] ¿Y no había posibilidad de quedarte allí después de las prácticas?
+F: Et il n'y avait pas de possibilité de rester là-bas après le stage ?
+R: No, porque la empresa estaba en plena reestructuración. Pero me venía bien, porque todavía me quedaban dos años de estudios. De todas formas, sigo en contacto con mi tutor.
+I: Non, l'entreprise se restructurait, et il te restait deux ans d'études ; tu es encore en contact avec ton tuteur.
+[Sofía] Vale. Veo también preparación de pedidos y embalaje. Eso es algo muy distinto de un puesto de planificador, ¿no?
+F: D'accord. Je vois aussi de la préparation de commandes et de l'emballage. C'est très différent d'un poste de planificateur, non ?
+R: Sí, exacto. La experiencia con la planificación viene de las prácticas. Mi tutor lo hacía todo, siempre estaba liado, y aprendí mucho de él, sobre todo a trabajar de forma ordenada.
+I: Oui, l'expérience du planning vient du stage ; ton tuteur faisait tout et tu as appris de lui à travailler de façon structurée.
+[Sofía] Es un trabajo con bastante estrés: cada día hay una hora límite y todo tiene que estar cerrado. ¿A ti ese estrés te da energía, o te saca de tu zona de confort? ¿Cómo reaccionas?
+F: C'est un travail assez stressant : chaque jour il y a une heure limite et tout doit être bouclé. Toi, ce stress te donne de l'énergie ou te sort de ta zone de confort ? Comment tu réagis ?
+R: Llevo bien el estrés. En las prácticas a veces tenía que atender a conductores que no hablaban ni español ni inglés, y algunos se enfadaban. Ahí sé que tengo que mantener la calma, explicarlo otra vez y buscar una solución.
+I: Tu gères bien le stress : exemple des chauffeurs qui ne parlaient pas la langue et s'énervaient ; rester calme, réexpliquer, chercher une solution.
+[Sofía] Y cuando se junta todo, ¿eres capaz de meter una marcha más, o prefieres ir terminando las cosas una por una?
+F: Et quand tout arrive en même temps, tu es capable de passer la vitesse supérieure, ou tu préfères finir les choses une par une ?
+R: Si se me junta demasiado, pongo prioridades. A lo mejor no lo puedo resolver todo a la vez, pero sé lo que va primero, y lo voy sacando paso a paso.
+I: Tu mets des priorités : tu sais ce qui passe d'abord et tu avances pas à pas.
+[Sofía] ¿Y la distancia? ¿Vienes en coche o en tren? Estamos justo al lado de la estación.
+F: Et la distance ? Tu viens en voiture ou en train ? On est juste à côté de la gare.
+R: Hoy he venido en coche, unos veinticinco minutos, así que muy bien. Antes, para un trabajo de estudiante, hacía una hora en tren todos los días.
+I: En voiture aujourd'hui, environ 25 minutes ; avant, pour un job étudiant, tu faisais une heure de train.
+[Sofía] Una cosa: tu lengua materna es el francés, ¿no?
+F: Une chose : ta langue maternelle, c'est le français, non ?
+R: Sí, se me nota en el acento.
+I: Oui, ça s'entend à l'accent.
+[Sofía] Pero te defiendes muy bien en español. ¿Y eso?
+F: Mais tu te débrouilles très bien en espagnol. Comment ça se fait ?
+R: Es un poco mi forma de ser: siempre busco retos. Lo he aprendido en el trabajo, con los compañeros y viendo series. En el instituto di muy poco.
+I: Tu cherches toujours des défis : tu l'as appris au travail, avec les collègues et en regardant des séries ; très peu à l'école.
+[Sofía] Te lo pregunto por una razón. Una vez contraté a alguien que solo hablaba francés e inglés. Nos parecía una ventaja, pero a los pocos meses vimos que las reuniones internas iban mucho más lentas, porque ya no las podíamos hacer en español. Por eso insisto. ¿Tú te ves en una reunión entera en español?
+F: Je te le demande pour une raison. Une fois, j'ai embauché quelqu'un qui parlait seulement français et anglais. Ça nous semblait un avantage, mais au bout de quelques mois on a vu que les réunions internes étaient bien plus lentes, parce qu'on ne pouvait plus les faire en espagnol. C'est pour ça que j'insiste. Tu te vois dans une réunion entière en espagnol ?
+R: Lo entiendo perfectamente. Sí, me veo. Solo cuando dos personas hablan muy rápido entre ellas me cuesta un poco seguir, pero me adapto enseguida. Y si no entiendo algo, pregunto.
+I: Tu comprends son inquiétude ; oui, tu te vois ; seulement quand deux personnes parlent très vite c'est plus dur, mais tu t'adaptes et tu demandes.
+[Sofía] Muy bien, me vale. Y la oferta en sí, ¿la tienes clara?
+F: Très bien, ça me va. Et l'offre en elle-même, elle est claire pour toi ?
+R: En general sí: sé lo que hace un dispatcher. Pero me gustaría saber cómo lo organizáis aquí, en concreto.
+I: En général oui, tu sais ce que fait un dispatcher, mais tu aimerais savoir comment ils s'organisent concrètement.
+[Sofía] Pues mira, nosotros creemos que un cliente o un proveedor tiene que tener una sola persona de contacto. O sea, que cada planificador se encarga de un pedido de transporte de principio a fin: en cuanto entra en el sistema, busca el transportista adecuado, acuerda el precio, reserva la hora de carga, sigue el camión y, si hay un problema, lo resuelve también. Trabajamos con un ERP y con un programa de transporte. ¿Te suenan?
+F: Eh bien, nous, on croit qu'un client ou un fournisseur doit avoir une seule personne de contact. Donc chaque planificateur s'occupe d'une commande de transport du début à la fin : dès qu'elle entre dans le système, il cherche le bon transporteur, convient du prix, réserve l'heure de chargement, suit le camion et, s'il y a un problème, il le résout aussi. On travaille avec un ERP et un logiciel de transport. Ça te dit quelque chose ?
+R: SAP lo conozco, hice una formación. El programa de transporte me suena, pero todavía no lo he usado de verdad.
+I: Tu connais SAP (une formation) ; le logiciel de transport te dit quelque chose mais tu ne l'as pas vraiment utilisé.
+[Sofía] No pasa nada. Aquí siempre empezamos desde cero, tanto con el sistema como con el puesto y con toda la red. Somos muy grandes, muchos países, muchas fábricas y muchos almacenes. Es mucha información, pero no soltamos a nadie sin ayuda: los primeros meses te forma un compañero.
+F: Ce n'est pas grave. Ici on commence toujours de zéro, aussi bien avec le système qu'avec le poste et tout le réseau. On est très grands, beaucoup de pays, d'usines et d'entrepôts. Ça fait beaucoup d'informations, mais on ne lâche personne sans aide : les premiers mois, un collègue te forme.
+R: Me parece perfecto. A mí me gusta aprender, y ahora lo más importante para mí es coger experiencia para mejorar.
+I: Ça te convient : tu aimes apprendre, et le plus important est de prendre de l'expérience.
+[Sofía] ¿Tienes más procesos abiertos ahora mismo?
+F: Tu as d'autres candidatures en cours en ce moment ?
+R: Sí, uno más, en una empresa de protección solar. Prefiero no tener demasiados a la vez. Los dos puestos me interesan mucho, y quiero decidir bien.
+I: Oui, une autre, chez un fabricant de protection solaire ; tu préfères ne pas en avoir trop ; les deux t'intéressent beaucoup.
+[Sofía] Lo entiendo. Una cosa que me preocupa: tú tienes un máster y nosotros pedimos un grado. ¿No te vas a aburrir?
+F: Je comprends. Une chose m'inquiète : tu as un master et nous demandons une licence. Tu ne vas pas t'ennuyer ?
+R: Para mí es un doble reto. Quiero perfeccionar mi español y conocer la logística de verdad, desde dentro. Si en dos o tres años domino el puesto, ya veremos qué más puedo aportar.
+I: C'est un double défi : perfectionner ton espagnol et connaître la logistique de l'intérieur ; dans deux ou trois ans, tu verras ce que tu peux apporter de plus.
+[Sofía] Eso me gusta, porque aquí nadie aprende la red entera en menos de dos años. ¿Tú tienes alguna pregunta para mí?
+F: Ça me plaît, parce qu'ici personne n'apprend le réseau entier en moins de deux ans. Tu as une question pour moi ?
+R: Sí. Bruno me habló del teletrabajo. Me interesa, aunque es un poco raro teletrabajar cuando acabas de conocer a los compañeros. ¿Cómo funciona aquí exactamente?
+I: Oui : Bruno t'a parlé du télétravail ; ça t'intéresse, même si c'est bizarre quand on connaît à peine ses collègues. Comment ça marche ici ?
+[Sofía] Puedes trabajar desde casa dos días a la semana, pero no es obligatorio. Son días fijos, miércoles y viernes, para coincidir todos el lunes, el martes y el jueves. Eso sí, durante la formación vienes todos los días, porque el compañero que te forma también está en la oficina.
+F: Tu peux travailler de chez toi deux jours par semaine, mais ce n'est pas obligatoire. Ce sont des jours fixes, le mercredi et le vendredi, pour qu'on soit tous là le lundi, le mardi et le jeudi. Par contre, pendant la formation tu viens tous les jours, parce que le collègue qui te forme est aussi au bureau.
+R: Me parece lógico. Al principio prefiero estar con el equipo.
+I: C'est logique ; au début tu préfères être avec l'équipe.
+[Sofía] El siguiente paso son unas pruebas por internet. Mañana hablo con recursos humanos para que te lleguen antes del fin de semana. Y si mientras tanto aceptas otra oferta, avísanos, por teléfono o por correo, ¿vale?
+F: L'étape suivante, ce sont des tests en ligne. Demain je parle avec les RH pour que tu les reçoives avant le week-end. Et si entre-temps tu acceptes une autre offre, préviens-nous, par téléphone ou par mail, d'accord ?
+R: Vale, sin problema. Sigo muy interesado en el puesto y en la empresa.
+I: D'accord, sans problème ; tu restes très intéressé par le poste et l'entreprise.
+[Sofía] Pues te decimos algo pronto. Y si se te ocurre alguna pregunta más, mándame un correo o llámame. Gracias por venir.
+F: On te dit quelque chose bientôt. Et si tu penses à une autre question, envoie-moi un mail ou appelle-moi. Merci d'être venu.
+R: Muchas gracias a ti. ¡Hasta luego!
+I: Remercie et dis au revoir.
+@ es_agencia_varias_ofertas | Agence d'intérim — plusieurs offres au téléphone | 155
+C: Une consultante d'agence d'intérim passe en revue avec toi plusieurs offres de planning transport : chaque fois une entreprise, les tâches, les horaires, et ton avis. À toi de réagir vite et d'être honnête.
+[La consultora] Vale, entonces te habías apuntado a una oferta de administrativo de planificación, ¿no? Eso es para Transvio. No sé si los conoces, o si ya has trabajado con ellos.
+F: Bon, alors tu avais postulé à une offre d'administratif planning, c'est ça ? C'est pour Transvio. Je ne sais pas si tu les connais, ou si tu as déjà travaillé avec eux.
+R: ¿Transvio? No, no los conozco.
+I: Dis que tu ne connais pas l'entreprise.
+[La consultora] Es una empresa de transporte, nacional e internacional, sobre todo de alimentación. Están en el polígono industrial, en las afueras. El trabajo es reservar las cargas con los clientes por teléfono, por correo y en la web de reservas, y ser la persona de contacto para clientes y conductores. Usan Navision. ¿Has trabajado alguna vez con Navision?
+F: C'est une entreprise de transport, national et international, surtout alimentaire. Ils sont dans la zone industrielle, en périphérie. Le travail, c'est réserver les chargements avec les clients par téléphone, par mail et sur le site de réservation, et être la personne de contact des clients et des chauffeurs. Ils utilisent Navision. Tu as déjà travaillé avec Navision ?
+R: Con Navision no, pero he trabajado con programas parecidos y he hecho una formación de SAP. Los programas no son un problema para mí. Lo único, mi español: lo entiendo muy bien, pero a veces me falta una palabra.
+I: Pas Navision, mais des logiciels semblables et une formation SAP ; sois honnête sur ton espagnol : tu comprends très bien, il te manque parfois un mot.
+[La consultora] Eso tiene arreglo. Mira, en planificación de transporte el problema suele ser al revés: tenemos candidatos españoles que no hablan ni francés ni inglés, y muchos conductores solo hablan francés, o un poco de inglés. Así que tu perfil les puede venir muy bien. ¿Te llama la atención el puesto?
+F: Ça s'arrange. Tu vois, en planning transport le problème est souvent l'inverse : on a des candidats espagnols qui ne parlent ni français ni anglais, et beaucoup de chauffeurs ne parlent que français, ou un peu anglais. Donc ton profil peut très bien leur convenir. Le poste t'attire ?
+R: Sí, mucho. Es justo lo que quiero hacer.
+I: Montre ton enthousiasme : c'est exactement ce que tu veux faire.
+[La consultora] Genial. Si al final no fuera ese, allí buscan también un planificador de rutas, así que pueden ver en qué puesto encajas mejor. Luego tengo otra empresa, Transportes Nordvracht, en un pueblo de la sierra. Es un equipo muy pequeño, creo que son tres. Buscan un dispatcher: planificar el día a día, hablar con los conductores, resolver problemas. ¿Conoces la zona?
+F: Super. Si finalement ce n'était pas celui-là, ils cherchent aussi un planificateur de tournées, donc ils peuvent voir quel poste te convient le mieux. Ensuite j'ai une autre entreprise, Transportes Nordvracht, dans un village de montagne. C'est une toute petite équipe, je crois qu'ils sont trois. Ils cherchent un dispatcher : planifier le quotidien, parler avec les chauffeurs, résoudre les problèmes. Tu connais le coin ?
+R: Sí, un poco, he estado de excursión por allí. En coche llego sin problema.
+I: Oui, un peu, tu y es allé en excursion ; en voiture, c'est faisable.
+[La consultora] Perfecto. Otra distinta: Ecovaart, una empresa de residuos, los camiones de la basura, para que te hagas una idea. Es un puesto de planificación con una parte administrativa: preparar la facturación, llevar la báscula, hablar con los conductores. ¿Sabes cómo funciona una báscula de camiones?
+F: Parfait. Une autre, différente : Ecovaart, une entreprise de déchets, les camions-poubelles, pour te donner une idée. C'est un poste de planning avec une partie administrative : préparer la facturation, gérer le pont-bascule, parler avec les chauffeurs. Tu sais comment marche un pont-bascule ?
+R: Más o menos. El camión se pesa al entrar y al salir, ¿no?
+I: À peu près : le camion est pesé à l'entrée et à la sortie, non ?
+[La consultora] Eso es. Y hay que dejar la documentación en regla. Son cuarenta horas a la semana, con horario de siete y media a cuatro. ¿Te interesa también?
+F: C'est ça. Et il faut mettre les papiers en règle. C'est quarante heures par semaine, de sept heures et demie à seize heures. Ça t'intéresse aussi ?
+R: También, sí. ¿Es a jornada partida o continua?
+I: Oui aussi ; demande si la journée est continue ou coupée.
+[La consultora] Jornada continua, con media hora para comer. Luego tengo Delmaro, que está en el polígono del aeropuerto. ¿La conoces?
+F: Journée continue, avec une demi-heure pour manger. Ensuite j'ai Delmaro, dans la zone de l'aéroport. Tu connais ?
+R: Sí. De hecho, ayer tuve una entrevista allí.
+I: Oui : en fait, tu y as eu un entretien hier.
+[La consultora] Anda, ¿y qué tal?
+F: Tiens, et comment ça s'est passé ?
+R: Bien. Para ser sincero, ahora mismo tengo dos procesos abiertos: uno en Delmaro y otro en Zonvella. Los dos me contestan esta semana. Pero un puesto de planificador me llama más que uno administrativo.
+I: Bien ; sois transparent : deux candidatures en cours (Delmaro et Zonvella), réponses cette semaine ; mais un poste de planning te parle plus.
+[La consultora] Te agradezco la sinceridad, así sé por dónde ir. Otra cosa: hay un puesto parecido, pero a turnos. A veces entras muy temprano y a veces sales tarde: de cinco a una, o de una a nueve. ¿Es viable para ti?
+F: Merci pour ta franchise, comme ça je sais où aller. Autre chose : il y a un poste semblable, mais en équipes. Parfois tu commences très tôt et parfois tu finis tard : de cinq heures à treize heures, ou de treize à vingt et une heures. C'est faisable pour toi ?
+R: No es problema. Ya he trabajado a turnos, de noche y de tarde.
+I: Pas de problème : tu as déjà travaillé en équipes, de nuit et d'après-midi.
+[La consultora] Estupendo. Ahí el francés es muy importante, y buscan a alguien resolutivo. Además del sueldo tienes tickets restaurante y seguro médico. ¿Te lo paso por correo con la web de la empresa?
+F: Super. Là, le français est très important, et ils cherchent quelqu'un qui sait résoudre les problèmes. En plus du salaire tu as des tickets restaurant et une assurance santé. Je te l'envoie par mail avec le site de l'entreprise ?
+R: Sí, por favor. Así lo leo con calma.
+I: Oui, s'il te plaît : tu le liras tranquillement.
+[La consultora] Vale. La siguiente es Nordtex, que fabrica ropa de trabajo. Buscan un asistente de expedición: preparas la documentación de los envíos con el almacén, sigues los pedidos hasta que salen y avisas si algo se retrasa. ¿Cómo lo ves?
+F: D'accord. La suivante, c'est Nordtex, qui fabrique des vêtements de travail. Ils cherchent un assistant expédition : tu prépares les documents des envois avec l'entrepôt, tu suis les commandes jusqu'au départ et tu préviens si quelque chose prend du retard. Qu'est-ce que tu en penses ?
+R: La planificación me va más. Pero algo así ya lo hice en las prácticas, así que no me importaría.
+I: Tu préfères le planning, mais tu as déjà fait ça en stage, donc ça ne te dérangerait pas.
+[La consultora] Y la última, que es un poco distinta: una empresa de construcción. Hay que planificar el transporte de los materiales y del hormigón a las obras, hablar con los conductores y con los clientes, y hacer presupuestos. No hace falta conocer el sector, pero tienes que tener ganas. ¿Qué te parece?
+F: Et la dernière, un peu différente : une entreprise de construction. Il faut planifier le transport des matériaux et du béton vers les chantiers, parler avec les chauffeurs et les clients, et faire des devis. Pas besoin de connaître le secteur, mais il faut en avoir envie. Qu'est-ce que tu en dis ?
+R: Si para ellos no es un inconveniente que no conozca la construcción, para mí tampoco. Me gusta aprender cosas nuevas.
+I: Si ça ne les gêne pas que tu ne connaisses pas la construction, ça ne te gêne pas : tu aimes apprendre.
+[La consultora] Muy buena actitud. Pues esas son las ofertas que te puedo proponer de momento. Envío tu perfil a todas, y en cuanto me digan algo te llamo, sea bueno o malo. ¿Tienes alguna pregunta?
+F: Très bonne attitude. Voilà les offres que je peux te proposer pour l'instant. J'envoie ton profil à toutes, et dès qu'on me répond je t'appelle, que ce soit bon ou mauvais. Tu as une question ?
+R: Solo una: ¿usted cree que mi nivel de español es suficiente? Es lo que más me preocupa, aunque sé que trabajando aquí voy a mejorar rápido.
+I: Une seule : demande si ton niveau d'espagnol suffit ; c'est ce qui t'inquiète le plus, mais tu progresseras vite en travaillant ici.
+[La consultora] Llevamos veinte minutos hablando y te he entendido todo. Y sobre todo, tú me has entendido a mí. Así que tranquilo. Te propongo y te mantengo informado.
+F: Ça fait vingt minutes qu'on parle et j'ai tout compris. Et surtout, toi, tu m'as comprise. Alors ne t'en fais pas. Je te propose et je te tiens au courant.
+R: ¡Qué bien, muchas gracias!
+I: Réjouis-toi et remercie.
+[La consultora] Gracias a ti. ¡Hablamos pronto, hasta luego!
+F: Merci à toi. On se reparle bientôt, au revoir !
+R: ¡Hasta luego, buen día!
+I: Dis au revoir et souhaite une bonne journée.
+@ es_zonvella_administrativo_tres | Zonvella — administratif de production (entretien à trois) | 145
+C: Entretien chez Zonvella, fabricant familial de pergolas et de stores, pour un poste administratif d'appui à la production. Trois interlocuteurs : la consultante de l'agence d'intérim, le responsable RH et le directeur de l'usine. Tu y as déjà travaillé à la production.
+[La consultora] Bueno, ya estamos todos. Yo ya conozco a Joas, así que os dejo hablar a vosotros. Solo una pregunta de mi parte: ¿todavía eres estudiante?
+F: Bon, on est tous là. Moi je connais déjà Joas, donc je vous laisse parler. Juste une question de ma part : tu es encore étudiant ?
+R: Me queda una asignatura del máster, pero son pocas horas. No me quita tiempo para trabajar.
+I: Il te reste un cours du master, mais peu d'heures ; ça ne prend pas sur le travail.
+[El responsable de RR. HH.] Pues empiezo yo. ¿Por qué crees que este puesto es interesante para ti?
+F: Alors je commence. Pourquoi penses-tu que ce poste est intéressant pour toi ?
+R: Porque hasta ahora casi toda mi experiencia ha sido en el almacén y en producción, y no iba en la línea de mis estudios. Aquí puedo hacer un trabajo administrativo y conocer la producción a la vez.
+I: Jusqu'ici ton expérience était au magasin et en production, pas dans la ligne de tes études ; ici tu fais de l'administratif tout en connaissant la production.
+[El responsable de RR. HH.] ¿Y cómo has llegado hasta nosotros? ¿Conoces a alguien aquí?
+F: Et comment es-tu arrivé chez nous ? Tu connais quelqu'un ici ?
+R: No, fue casualidad. Me llamaron de la empresa de trabajo temporal y me dijeron: «Hay algo en Zonvella». Y yo: «¡Pero si a Zonvella la conozco!»
+I: Non, un hasard : l'agence t'a parlé de Zonvella et tu connaissais déjà.
+[El responsable de RR. HH.] Te voy a ser muy claro. Con un máster, ¿por qué te interesa un puesto así?
+F: Je vais être très clair. Avec un master, pourquoi un poste comme celui-ci t'intéresse ?
+R: Porque por algún sitio hay que empezar. El primer trabajo no siempre coincide con el título. Si aprendo bien cómo funciona la producción por dentro, luego podré aportar mucho más.
+I: Il faut bien commencer quelque part ; le premier emploi ne correspond pas toujours au diplôme ; en apprenant la production de l'intérieur, tu apporteras plus ensuite.
+[El responsable de RR. HH.] Me gusta la respuesta. Y por cierto, no hace falta que pidas perdón por tu español. No buscas las palabras, y eso es buena señal.
+F: La réponse me plaît. Et au fait, pas besoin de t'excuser pour ton espagnol. Tu ne cherches pas tes mots, et c'est bon signe.
+R: Gracias. Creo que simplemente no lo practico lo suficiente.
+I: Remercie ; tu crois que tu ne le pratiques simplement pas assez.
+[El responsable de RR. HH.] ¿Y con esos estudios qué querías conseguir?
+F: Et avec ces études, qu'est-ce que tu voulais atteindre ?
+R: Sobre todo no cerrarme ninguna puerta: con ingeniería de gestión puedes trabajar en finanzas, en marketing o en logística. Al final me especialicé en cadena de suministro, porque me gusta ver cómo encajan todas las piezas.
+I: Surtout ne te fermer aucune porte ; finalement tu t'es spécialisé en supply chain parce que tu aimes voir comment tout s'emboîte.
+[El responsable de RR. HH.] ¿Qué tal te manejas con Excel?
+F: Comment tu te débrouilles avec Excel ?
+R: No diría que soy un experto, pero me defiendo: fórmulas, filtros y un poco de tablas dinámicas.
+I: Pas un expert, mais tu te débrouilles : formules, filtres et un peu de tableaux croisés dynamiques.
+[El responsable de RR. HH.] A ver, si te pido una tabla dinámica, ¿qué haces, paso a paso?
+F: Voyons, si je te demande un tableau croisé dynamique, tu fais quoi, étape par étape ?
+R: Selecciono los datos, inserto la tabla dinámica y elijo qué va en las filas, qué va en las columnas y qué valores quiero sumar. Y si hace falta, añado un filtro, por ejemplo por semana.
+I: Tu sélectionnes les données, insères le tableau, choisis lignes, colonnes et valeurs ; au besoin un filtre, par semaine par exemple.
+[El responsable de RR. HH.] Perfecto. Aquí ya habías estado antes. ¿Qué hacías?
+F: Parfait. Tu avais déjà été ici. Tu faisais quoi ?
+R: Trabajaba en los almacenes pequeños. Llevaba material a las secciones y registraba las salidas en el sistema. Hubo un problema con el escáner, así que durante un tiempo lo hice todo a mano, en el ordenador.
+I: Tu travaillais dans les petits magasins : tu apportais le matériel aux ateliers et enregistrais les sorties ; à cause d'un problème de scanner, tu as tout fait à la main sur l'ordinateur.
+[El responsable de RR. HH.] Y fuera del trabajo, ¿qué te gusta hacer?
+F: Et en dehors du travail, qu'est-ce que tu aimes faire ?
+R: El fútbol ha sido siempre mi pasión. Ahora juego más al pádel, y con los amigos, sin competir. Y me gusta trastear con datos.
+I: Le foot a toujours été ta passion ; maintenant plutôt le padel, entre amis ; et tu aimes bidouiller des données.
+[El director de la planta] Yo soy el director de la planta, así que conmigo vas a tratar todos los días. Todos tus trabajos anteriores eran a turnos, ¿no? De noche, fines de semana…
+F: Moi je suis le directeur de l'usine, donc tu auras affaire à moi tous les jours. Tous tes emplois précédents étaient en équipes, non ? De nuit, le week-end…
+R: Sí, casi todos. Y sin problema.
+I: Oui, presque tous, et sans problème.
+[El director de la planta] Pues aquí es siempre de día. Lo único, que en temporada alta a veces se trabaja el sábado. Se paga aparte, claro.
+F: Ici c'est toujours en journée. Seulement, en haute saison, on travaille parfois le samedi. C'est payé à part, bien sûr.
+R: No me importa. En temporada alta es normal.
+I: Ça ne te dérange pas ; c'est normal en haute saison.
+[El director de la planta] ¿Cómo llevas el estrés?
+F: Comment tu gères le stress ?
+R: Bien, la verdad. Trabajé en hostelería, y los fines de semana se llenaba todo. Aprendí a ir por orden: primero lo urgente, luego lo demás.
+I: Bien : en hôtellerie-restauration, le week-end c'était plein ; tu as appris à procéder dans l'ordre, l'urgent d'abord.
+[El director de la planta] Imagínate que estamos en junio, en plena temporada, y alguien te contesta mal en el taller. ¿Qué haces?
+F: Imagine qu'on est en juin, en pleine saison, et quelqu'un te répond mal à l'atelier. Tu fais quoi ?
+R: No me lo tomo como algo personal. He trabajado mucho en el taller y sé cómo se pone la gente cuando hay prisa. Espero a que se calme, y después le pregunto qué ha pasado y cómo lo arreglamos.
+I: Tu ne le prends pas personnellement ; tu connais la pression de l'atelier ; tu attends que ça se calme, puis tu demandes ce qui s'est passé et comment arranger ça.
+[El director de la planta] Bien. Te cuento un caso de todos los días. Tenemos cuatro motores en stock y tres secciones me piden cuatro cada una. ¿Cómo lo haces?
+F: Bien. Je te raconte un cas de tous les jours. On a quatre moteurs en stock et trois ateliers m'en demandent quatre chacun. Comment tu fais ?
+R: Primero miraría qué sección los necesita con más urgencia, es decir, qué pedido tiene que salir antes. Después lo hablaría con planificación y avisaría a las otras dos de cuándo llega la próxima entrega.
+I: D'abord voir quel atelier en a le plus besoin (la commande qui part en premier), en parler au planning, puis prévenir les deux autres de la date de la prochaine livraison.
+[El director de la planta] Eso es exactamente lo que hacemos aquí. Nada más que decir.
+F: C'est exactement ce qu'on fait ici. Rien à ajouter.
+R: Me alegro. Es la parte que más me gusta.
+I: Tu t'en réjouis : c'est la partie qui te plaît le plus.
+[El responsable de RR. HH.] Una última cosa: en la oficina se habla español, pero en el taller oirás de todo. ¿Es un problema para ti?
+F: Une dernière chose : au bureau on parle espagnol, mais à l'atelier tu entendras de tout. C'est un problème pour toi ?
+R: Al contrario. Con los que hablan francés puedo ayudar, y el español lo quiero practicar todos los días.
+I: Au contraire : tu peux aider avec ceux qui parlent français, et tu veux pratiquer l'espagnol tous les jours.
+[El responsable de RR. HH.] ¿Tienes alguna pregunta para nosotros?
+F: Tu as une question pour nous ?
+R: Sí, dos. ¿Cómo es la formación al principio? ¿Y con quién trabajaría más?
+I: Oui, deux : comment se passe la formation au début, et avec qui tu travaillerais le plus ?
+[El responsable de RR. HH.] Las dos primeras semanas las pasas con un compañero: te enseña el sistema, el almacén y cómo se reparte el material. Después trabajarás sobre todo con producción y con compras. Te decimos algo antes del viernes, ¿vale?
+F: Les deux premières semaines, tu les passes avec un collègue : il te montre le système, le magasin et comment le matériel est réparti. Ensuite tu travailleras surtout avec la production et les achats. On te dit quelque chose avant vendredi, d'accord ?
+R: Perfecto. Muchas gracias por su tiempo. ¡Hasta luego!
+I: Parfait ; remercie pour leur temps et dis au revoir.
+@ es_polarveld_logistica | Polarveld — administratif logistique (stockage frigorifique) | 150
+C: Entretien chez Polarveld, une entreprise qui stocke des palettes alimentaires sous froid. Le recruteur parcourt ton CV en détail (études, intérim, stage, systèmes), puis présente l'entreprise et le travail en équipes.
+[El responsable] Hola, ¿qué tal? ¿Cómo te llamabas?
+F: Bonjour, ça va ? Comment tu t'appelles, déjà ?
+R: Hola, soy Joas. Encantado.
+I: Présente-toi.
+[El responsable] ¿Nos has encontrado bien?
+F: Tu nous as trouvés facilement ?
+R: Sí, sin problema. Hay aparcamiento justo delante.
+I: Oui, sans problème ; il y a un parking juste devant.
+[El responsable] Muy bien. Te han propuesto para nuestro puesto de administrativo de logística. Si te parece, primero vemos qué experiencia tienes, y luego te explico yo cómo trabajamos aquí y qué esperamos, para que te hagas una idea. ¿Vives cerca?
+F: Très bien. On t'a proposé pour notre poste d'administratif logistique. Si ça te va, on voit d'abord ton expérience, puis je t'explique comment on travaille ici et ce qu'on attend, pour que tu te fasses une idée. Tu habites près d'ici ?
+R: Sí, a quince o veinte minutos en coche.
+I: Oui, à quinze ou vingt minutes en voiture.
+[El responsable] Perfecto. A ver, estudios: aquí pone ingeniería de gestión.
+F: Parfait. Voyons, les études : ici il est écrit ingénieur de gestion.
+R: Sí, en una universidad belga. Y ahora estoy terminando un máster. Solo me queda una asignatura en junio, y se acabó.
+I: Oui, dans une université belge, et un master presque fini : un seul cours en juin.
+[El responsable] ¿Y por qué elegiste esa carrera?
+F: Et pourquoi as-tu choisi ces études ?
+R: Porque con esa carrera puedo hacer casi de todo: logística, marketing, finanzas. Para mí era importante no cerrarme ninguna puerta.
+I: Parce qu'avec ça tu peux presque tout faire ; c'était important de ne fermer aucune porte.
+[El responsable] Pero entonces, ¿puedes trabajar a jornada completa y terminar el máster a la vez?
+F: Mais alors, tu peux travailler à temps plein et finir ton master en même temps ?
+R: Sí, claro. El trabajo final ya está entregado. La asignatura son dieciocho horas en total, por la tarde.
+I: Oui : le mémoire est déjà rendu ; le cours fait dix-huit heures au total, le soir.
+[El responsable] Vale. Después veo una agencia de marketing, como comercial. ¿Cuánto tiempo estuviste?
+F: D'accord. Ensuite je vois une agence de marketing, comme commercial. Combien de temps tu y es resté ?
+R: Seis meses. Llevaba equipos de promoción, muchas veces con estudiantes, y les enseñaba cómo se hacía el trabajo.
+I: Six mois : tu encadrais des équipes de promotion, souvent des étudiants, et tu leur montrais le travail.
+[El responsable] ¿Y por qué lo dejaste?
+F: Et pourquoi as-tu arrêté ?
+R: Porque no era lo mío. Ya lo habíamos hablado desde el principio: era para coger algo de experiencia.
+I: Ce n'était pas ta voie ; c'était convenu dès le début, pour prendre un peu d'expérience.
+[El responsable] Después, una tienda de deportes. ¿Ahí qué hacías?
+F: Ensuite, un magasin de sport. Tu y faisais quoi ?
+R: De todo un poco: atender a los clientes, reponer y la caja. Era para ganar algo de dinero mientras buscaba otra cosa.
+I: Un peu de tout : clients, mise en rayon, caisse ; pour gagner un peu d'argent en cherchant autre chose.
+[El responsable] Y luego Logistiko, que es lo que más me interesa. ¿Qué hacías exactamente?
+F: Et ensuite Logistiko, ce qui m'intéresse le plus. Que faisais-tu exactement ?
+R: Al principio, en el almacén: embalar, cargar y descargar camiones, y rellenar los CMR. Más tarde hice allí las prácticas, y eso ya era trabajo de oficina: Excel, los datos de los pedidos y los seguros de los camiones.
+I: Au début au magasin (emballer, charger, décharger, remplir les CMR), puis ton stage, au bureau : Excel, données des commandes, assurances des camions.
+[El responsable] O sea, ¿las prácticas en la misma empresa donde habías trabajado antes?
+F: Donc le stage dans la même entreprise où tu avais déjà travaillé ?
+R: Sí. Como ya me conocían, les pregunté si podía hacer allí las prácticas, y me dijeron que sí.
+I: Oui : ils te connaissaient, tu leur as demandé si tu pouvais y faire ton stage et ils ont dit oui.
+[El responsable] ¿Con qué sistema trabajaban?
+F: Avec quel système travaillaient-ils ?
+R: Con un programa propio de la empresa. Además, en los estudios hice una formación de SAP, con los módulos de compras y de ventas.
+I: Un programme maison ; et pendant tes études, une formation SAP, modules achats et ventes.
+[El responsable] ¿Buscas algo mixto, almacén y oficina, o con tus estudios prefieres solo oficina?
+F: Tu cherches quelque chose de mixte, magasin et bureau, ou avec tes études tu préfères seulement le bureau ?
+R: Ahora mismo busco sobre todo experiencia. Lo mixto me gusta mucho, porque ves el trabajo entero. Pero un puesto solo administrativo también me va bien.
+I: Surtout de l'expérience ; le mixte te plaît parce qu'on voit tout le travail, mais l'administratif pur te va aussi.
+[El responsable] ¿Y qué te han contado de este puesto?
+F: Et qu'est-ce qu'on t'a raconté de ce poste ?
+R: Sinceramente, no mucho. Que es un centro logístico grande y que se parece a lo que he hecho antes.
+I: Sincèrement, pas grand-chose : un grand site logistique, proche de ce que tu as déjà fait.
+[El responsable] Pues te lo explico. Nosotros no transportamos nada: guardamos palés en frío, congelado y refrigerado, para otras empresas. Todo es alimentación: queso, aceite, dónuts, lo que quieras. Los camiones vienen a traer y a recoger, siempre con cita. Tú estarías en la ventanilla: recibes a los conductores, compruebas los papeles, les das un muelle y lo registras todo. ¿Más o menos claro?
+F: Eh bien je t'explique. Nous, on ne transporte rien : on garde des palettes au froid, surgelé et réfrigéré, pour d'autres entreprises. Tout est alimentaire : fromage, huile, donuts, tout ce que tu veux. Les camions viennent livrer et enlever, toujours sur rendez-vous. Toi, tu serais au guichet : tu reçois les chauffeurs, tu vérifies les papiers, tu leur donnes un quai et tu enregistres tout. À peu près clair ?
+R: Muy claro. ¿Y qué hacéis cuando llega un conductor sin cita?
+I: Très clair ; demande ce qu'ils font quand un chauffeur arrive sans rendez-vous.
+[El responsable] Buena pregunta. Pues le buscamos un hueco, y si no hay, espera. Y a veces se enfada, claro. Una cosa importante: trabajamos a turnos, de seis a dos y de dos a diez. ¿Te lo habían dicho?
+F: Bonne question. On lui cherche un créneau, et s'il n'y en a pas, il attend. Et parfois il se fâche, évidemment. Une chose importante : on travaille en équipes, de six heures à quatorze heures et de quatorze à vingt-deux heures. On te l'avait dit ?
+R: No, pero no es un problema. Ya he trabajado a turnos.
+I: Non, mais ce n'est pas un problème : tu as déjà travaillé en équipes.
+[El responsable] Aquí en la oficina hablamos todos español, y en la ventanilla hay ruido y prisas. Me da miedo que se te escape algo. ¿Cómo lo ves?
+F: Ici au bureau on parle tous espagnol, et au guichet il y a du bruit et de l'urgence. J'ai peur que quelque chose t'échappe. Comment tu vois ça ?
+R: Lo entiendo. Cuando no oigo bien algo, lo repito: «Entonces, muelle tres, ¿verdad?». Así no hay errores. Y con los conductores franceses les puedo echar una mano.
+I: Tu comprends : quand tu n'entends pas bien, tu répètes pour vérifier ; et avec les chauffeurs français, tu peux donner un coup de main.
+[El responsable] Esa es la mejor respuesta que me podías dar. En cuanto al sueldo, ¿tienes una idea?
+F: C'est la meilleure réponse que tu pouvais me donner. Côté salaire, tu as une idée ?
+R: Sinceramente, para un primer puesto administrativo prefiero oír primero su propuesta.
+I: Pour un premier poste administratif, tu préfères d'abord entendre leur proposition.
+[El responsable] Me parece justo. Lo hablo con la dirección y te digo algo la semana que viene. ¿Alguna pregunta más?
+F: Ça me semble juste. J'en parle avec la direction et je te dis quelque chose la semaine prochaine. Une autre question ?
+R: Sí: ¿quién me formaría al principio?
+I: Oui : qui te formerait au début ?
+[El responsable] Pues yo mismo, la primera semana, y luego una compañera que lleva aquí diez años. Venga, te acompaño a la puerta y de paso te enseño los muelles.
+F: Moi-même, la première semaine, puis une collègue qui est là depuis dix ans. Allez, je te raccompagne et je te montre les quais au passage.
+R: ¡Genial, muchas gracias!
+I: Super, merci beaucoup.

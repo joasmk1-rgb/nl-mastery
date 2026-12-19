@@ -1,0 +1,224 @@
+# 📼 Au boulot en espagnol d'Espagne : scènes et mails écrits par Claude (usine de pergolas Zonvella, noms inventés).
+# Scène : @ id | titre · C: contexte · rôles « A = Prénom · fonction » (B = Toi) · répliques « A> espagnol || français ».
+# Mail : & id | catégorie | de | à | sujet es | sujet fr · N: espagnol · F: français · RN: / RF: réponse modèle (mails reçus). « \n » = retour à la ligne. « jij » = l'apprenant (repère de l'app).
+@ es_wrk_lunes | La réunion du lundi, 9 h
+C: Lundi, 9 h, devant le tableau : sécurité, absents, commandes en danger, puis les articles bloqués. C'est toi qui tiens la liste.
+A = Gerardo · director de planta
+B = Toi
+C = Javi · jefe de producción
+D = Inés · lacado
+A> Buenos días a todos. Son las nueve, empezamos. Vamos rápido, que la producción no espera. Primero, seguridad: ¿cuántos días llevamos sin accidentes? || Bonjour à tous. Il est neuf heures, on commence. On fait vite, la production n'attend pas. D'abord la sécurité : ça fait combien de jours qu'on n'a pas eu d'accident ?
+C> Cuarenta y dos. Pero el viernes hubo un susto en la sierra: se cayó un perfil de la mesa. Nadie se hizo daño, pero lo he apuntado. || Quarante-deux. Mais vendredi, il y a eu une frayeur à la scie : un profilé est tombé de la table. Personne ne s'est fait mal, mais je l'ai noté.
+A> Bien hecho. Ponlo en el tablón y háblalo luego con el equipo. ¿Faltas? || Bien joué. Mets-le au tableau et parles-en ensuite avec l'équipe. Des absents ?
+C> Tres en montaje y uno en confección. He pasado a dos de premontaje a montaje, porque si no, no llegamos a los pedidos del miércoles. || Trois au montage et un à la confection. J'ai fait passer deux personnes du pré-montage au montage, parce que sinon on n'arrive pas à faire les commandes de mercredi.
+A> Vale. ¿Y lacado, cómo va? || D'accord. Et le laquage, ça va ?
+D> Vamos con medio día de retraso. La cabina estuvo parada el viernes por la tarde. Si no entra nada urgente, lo recuperamos mañana. || On a une demi-journée de retard. La cabine a été à l'arrêt vendredi après-midi. S'il n'arrive rien d'urgent, on rattrape ça demain.
+A> Pues hoy no te meto nada urgente, te lo prometo. A ver, los artículos bloqueados. ¿Tienes la lista? || Alors aujourd'hui je ne te mets rien d'urgent, promis. Voyons, les articles bloqués. Tu as la liste ?
+B> Sí, aquí está. Hay siete artículos bloqueados, y tres afectan a pedidos de esta semana. Lo más urgente son los motores. || Oui, la voilà. Il y a sept articles bloqués, et trois touchent des commandes de cette semaine. Le plus urgent, ce sont les moteurs.
+A> ¿Qué pasa con los motores? || Qu'est-ce qui se passe avec les moteurs ?
+B> Quedan ocho y necesitamos veinte para el jueves. El proveedor dice que llegan mañana por la tarde, pero todavía no tengo la confirmación por escrito. || Il en reste huit et il nous en faut vingt pour jeudi. Le fournisseur dit qu'ils arrivent demain après-midi, mais je n'ai pas encore de confirmation écrite.
+A> Llámales otra vez, y que te lo manden por correo. Si a las doce no sabes nada, me avisas. || Rappelle-les, et qu'ils te l'envoient par mail. Si à midi tu n'as pas de nouvelles, tu me préviens.
+B> De acuerdo. Los llamo en cuanto acabemos. || D'accord. Je les appelle dès qu'on a fini.
+C> Una cosa más: si los motores no llegan, puedo empezar por los pedidos sin motor, los manuales. Así no paramos la línea. || Encore une chose : si les moteurs n'arrivent pas, je peux commencer par les commandes sans moteur, les manuelles. Comme ça on n'arrête pas la ligne.
+A> Buena idea. Preparadlo así por si acaso. ¿Algo más? Pues venga, a trabajar. || Bonne idée. Préparez ça comme ça au cas où. Autre chose ? Allez, au travail.
+@ es_wrk_encargo | Une mission de Nico : vérifier un stock
+C: Nico, du magasin, te confie une vérification : le système dit une chose, le rayon en dit une autre. Il t'explique pas à pas.
+A = Nico · almacén y kanban
+B = Toi
+A> Oye, ¿tienes un momento? Necesito que me mires una cosa. || Dis, tu as un moment ? J'ai besoin que tu me regardes quelque chose.
+B> Claro, dime. || Bien sûr, dis-moi.
+A> Es la referencia 5002552, los soportes de pared. En el sistema pone que hay ciento veinte, pero en la estantería yo no veo ni la mitad. || C'est la référence 5002552, les supports muraux. Dans le système il est marqué qu'il y en a cent vingt, mais sur l'étagère je n'en vois même pas la moitié.
+B> ¿Los has contado? || Tu les as comptés ?
+A> Por encima. Por eso te lo pido: cuéntalos bien, y mira también si hay algo en la zona de recepción, que a veces se queda ahí sin registrar. || Vite fait. C'est pour ça que je te le demande : compte-les bien, et regarde aussi s'il y a quelque chose dans la zone de réception, parce que parfois ça reste là sans être enregistré.
+B> Vale. Entonces cuento la estantería, miro en recepción y comparo con el sistema. || D'accord. Donc je compte l'étagère, je regarde à la réception et je compare avec le système.
+A> Eso es. Y mira los movimientos de la última semana: quién ha sacado y cuánto. Si alguien cogió material sin escanearlo, ahí lo vas a ver. || C'est ça. Et regarde les mouvements de la semaine passée : qui a sorti et combien. Si quelqu'un a pris du matériel sans le scanner, tu le verras là.
+B> ¿Y si la diferencia es real, la corrijo yo? || Et si l'écart est réel, je le corrige moi-même ?
+A> No, no, tú no toques el stock todavía. Me lo dices a mí, lo contamos otra vez entre los dos y luego lo ajusto yo. || Non, non, toi ne touche pas encore au stock. Tu me le dis, on recompte à deux et ensuite c'est moi qui ajuste.
+B> Perfecto. ¿Para cuándo lo necesitas? || Parfait. Pour quand tu en as besoin ?
+A> Antes de comer, si puede ser. A las dos viene Javi a preguntarme, seguro. || Avant manger, si possible. À quatorze heures Javi vient me demander, c'est sûr.
+B> Me pongo con ello ahora mismo. || Je m'y mets tout de suite.
+A> Gracias, me haces un favor. Y apunta la hora del recuento, que si no, luego nadie se aclara. || Merci, tu me rends service. Et note l'heure du comptage, sinon après plus personne ne s'y retrouve.
+@ es_wrk_resultado | Le résultat du comptage
+C: Une heure plus tard, tu reviens voir Nico avec ce que tu as trouvé : des supports jamais enregistrés et une sortie oubliée.
+A = Nico · almacén y kanban
+B = Toi
+B> Nico, ya tengo lo de los soportes. || Nico, j'ai ce qu'il faut pour les supports.
+A> A ver, cuéntame. || Vas-y, raconte.
+B> En la estantería hay cincuenta y cuatro. Y en recepción he encontrado un palé con cuarenta más, sin registrar. || Sur l'étagère il y en a cinquante-quatre. Et à la réception j'ai trouvé une palette avec quarante de plus, pas enregistrée.
+A> ¡Lo sabía! Entonces son noventa y cuatro. Nos faltan veintiséis. || Je le savais ! Donc ça fait quatre-vingt-quatorze. Il nous en manque vingt-six.
+B> Creo que sé dónde están. El jueves montaje se llevó una caja entera para un pedido urgente, pero en el sistema no aparece ninguna salida. || Je crois que je sais où ils sont. Jeudi, le montage a emporté un carton entier pour une commande urgente, mais dans le système aucune sortie n'apparaît.
+A> ¿Y cuántos van en una caja? || Et combien il y en a par carton ?
+B> Veinticinco. Así que solo nos queda uno por explicar. || Vingt-cinq. Donc il n'en reste qu'un à expliquer.
+A> Por uno no me voy a pelear. Muy buen trabajo, de verdad. || Pour un, je ne vais pas me battre. Très bon travail, vraiment.
+B> ¿Qué hago con el palé de recepción? || Qu'est-ce que je fais de la palette de la réception ?
+A> Regístralo tú, pero con el albarán delante. Comprueba que la referencia es la misma y que no hay nada roto. || Enregistre-la toi, mais avec le bon de livraison sous les yeux. Vérifie que la référence est la même et qu'il n'y a rien de cassé.
+B> Y a montaje, ¿les digo algo? || Et au montage, je leur dis quelque chose ?
+A> Sí, pero con buenas palabras, que iban con prisa. Diles que la próxima vez lo escaneen, o que nos dejen una nota. || Oui, mais gentiment, ils étaient pressés. Dis-leur que la prochaine fois ils le scannent, ou qu'ils nous laissent un mot.
+B> Hecho. Luego te mando un resumen por correo, para que quede por escrito. || C'est noté. Je t'envoie ensuite un résumé par mail, pour que ça reste écrit.
+@ es_wrk_compras | Au téléphone avec le fournisseur
+C: Tu appelles Delmaro : les moteurs doivent arriver demain et tu veux une confirmation écrite. Il n'y en aura pas assez : il faut négocier une livraison partielle.
+A = Marta · atención al cliente, Delmaro
+B = Toi
+A> Delmaro, buenos días, le atiende Marta. || Delmaro, bonjour, Marta à votre service.
+B> Buenos días, le llamo de Zonvella. Es por el pedido de motores que tenía que llegar mañana. || Bonjour, je vous appelle de Zonvella. C'est pour la commande de moteurs qui devait arriver demain.
+A> Un segundo, que lo busco. ¿Me dice el número de pedido, por favor? || Une seconde, je le cherche. Vous me donnez le numéro de commande, s'il vous plaît ?
+B> Sí: cuarenta y cinco, doce, guion, tres. || Oui : quarante-cinq, douze, tiret, trois.
+A> Aquí lo tengo. Sale esta tarde del almacén, pero le tengo que decir una cosa: solo salen doce, no veinte. || Je l'ai. Elle part cet après-midi de l'entrepôt, mais je dois vous dire une chose : il n'en part que douze, pas vingt.
+B> ¿Doce? Necesitamos veinte para el jueves. ¿Qué ha pasado con los otros ocho? || Douze ? Il nous en faut vingt pour jeudi. Qu'est-ce qui s'est passé avec les huit autres ?
+A> Están en control de calidad. Me dicen que salen el lunes. || Ils sont au contrôle qualité. On me dit qu'ils partent lundi.
+B> Entiendo. El problema es que sin esos motores se nos para la línea. ¿No hay otra solución? ¿Otro almacén, por ejemplo? || Je comprends. Le problème, c'est que sans ces moteurs notre ligne s'arrête. Il n'y a pas d'autre solution ? Un autre entrepôt, par exemple ?
+A> Déjeme que lo pregunte… Mire, en Zaragoza quedan seis. Se los puedo mandar por mensajería, pero el transporte urgente va aparte. || Laissez-moi demander… Voilà, à Saragosse il en reste six. Je peux vous les envoyer par coursier, mais le transport urgent est en plus.
+B> El retraso es suyo, así que, sinceramente, el transporte lo tendrían que pagar ustedes. || Le retard vient de vous, donc, sincèrement, c'est à vous de payer le transport.
+A> Tiene razón. Lo consulto con mi jefe, pero no creo que haya problema. || Vous avez raison. Je vois avec mon chef, mais je ne pense pas qu'il y ait de problème.
+B> Muchas gracias. ¿Me lo puede confirmar por correo antes de las doce? Doce mañana y seis el miércoles. || Merci beaucoup. Vous pouvez me le confirmer par mail avant midi ? Douze demain et six mercredi.
+A> Doce mañana, seis el miércoles y los dos últimos el lunes. Se lo mando ahora mismo. || Douze demain, six mercredi et les deux derniers lundi. Je vous l'envoie tout de suite.
+B> Perfecto, Marta. Gracias por la ayuda. ¡Hasta luego! || Parfait, Marta. Merci pour votre aide. Au revoir !
+@ es_wrk_equipo | Javi donne ses consignes à l'équipe
+C: Début de poste à l'atelier de montage. Javi répartit le travail de la journée ; tu es là pour noter ce qui manque.
+A = Javi · jefe de producción
+B = Toi
+C = Yusuf · montaje
+D = Kim · montaje
+A> Buenos días, equipo. Hoy tenemos once pedidos, y dos van con prisa: el 4512 y el 4530. Esos tienen que estar en el muelle antes de las tres. || Bonjour l'équipe. Aujourd'hui on a onze commandes, et deux sont pressées : la 4512 et la 4530. Celles-là doivent être au quai avant quinze heures.
+C> ¿El 4512 es la pérgola grande, la de seis metros? || La 4512, c'est la grande pergola, celle de six mètres ?
+A> Esa misma. Yusuf, tú la haces con Kim. Los perfiles ya están lacados, los tenéis en el carro azul. || Celle-là même. Yusuf, tu la fais avec Kim. Les profilés sont déjà laqués, vous les avez sur le chariot bleu.
+D> Yo ayer miré y faltaban las tapas laterales. || Moi hier j'ai regardé et il manquait les caches latéraux.
+A> ¿Sabemos algo de las tapas? || On a des nouvelles des caches ?
+B> Llegaron ayer por la tarde. Están en recepción, las registro y os las traigo en diez minutos. || Ils sont arrivés hier après-midi. Ils sont à la réception, je les enregistre et je vous les apporte dans dix minutes.
+A> Estupendo. Mientras tanto, id montando la estructura. Y por favor, mirad bien las medidas: la semana pasada tuvimos que desmontar una entera. || Super. En attendant, commencez à monter la structure. Et s'il vous plaît, regardez bien les mesures : la semaine dernière, on a dû en démonter une entière.
+C> Sí, tranquilo, esta vez la medimos dos veces. || Oui, t'inquiète, cette fois on la mesure deux fois.
+A> Otra cosa: el suelo. Ayer había tornillos por todas partes. Cada uno recoge su puesto antes de irse, ¿de acuerdo? || Autre chose : le sol. Hier il y avait des vis partout. Chacun range son poste avant de partir, d'accord ?
+D> De acuerdo. ¿Y los guantes nuevos? Los míos ya no valen. || D'accord. Et les nouveaux gants ? Les miens ne valent plus rien.
+A> Pídeselos a Natalia, en el almacén pequeño. Y si no quedan de tu talla, me lo dices. || Demande-les à Natalia, au petit magasin. Et s'il n'en reste pas à ta taille, tu me le dis.
+B> ¿Necesitáis algo más para hoy? Así lo busco todo de una vez. || Vous avez besoin d'autre chose pour aujourd'hui ? Comme ça je cherche tout en une fois.
+C> Cinta de doble cara, que se nos está acabando. || Du ruban double face, on arrive au bout.
+A> Pues ya está. Si se para algo, me llamáis enseguida, no a las tres menos cinco. ¡Venga, vamos! || Voilà. Si quelque chose bloque, vous m'appelez tout de suite, pas à trois heures moins cinq. Allez, on y va !
+@ es_wrk_retraso | Faut-il reporter la commande ?
+C: Le laquage a du retard et une commande ne sera pas prête vendredi. Tu en parles avec Sandra (achats) et Gerardo : report complet ou livraison partielle ?
+A = Gerardo · director de planta
+B = Toi
+C = Sandra · compras
+B> Gerardo, ¿tienes un minuto? Es por el pedido 4530, el de las tres pérgolas. || Gerardo, tu as une minute ? C'est pour la commande 4530, celle des trois pergolas.
+A> Dime que no hay otro problema. || Dis-moi qu'il n'y a pas encore un problème.
+B> Pues sí. Dos pérgolas están listas, pero a la tercera le faltan las lamas. Lacado dice que no las tiene antes del lunes. || Eh bien si. Deux pergolas sont prêtes, mais il manque les lamelles de la troisième. Le laquage dit qu'il ne les aura pas avant lundi.
+A> ¿Y cuándo las espera el cliente? || Et le client les attend quand ?
+B> El viernes, las tres. || Vendredi, les trois.
+C> Yo he hablado con él otras veces, es un hotel. Si se lo explicas bien, se puede negociar. Lo que no soporta es enterarse tarde. || Moi je lui ai déjà parlé d'autres fois, c'est un hôtel. Si tu lui expliques bien, ça se négocie. Ce qu'il ne supporte pas, c'est de l'apprendre tard.
+A> Entonces, ¿qué proponéis? ¿Lo aplazamos todo, o entregamos dos ahora y una después? || Alors, qu'est-ce que vous proposez ? On reporte tout, ou on en livre deux maintenant et une après ?
+B> Yo haría una entrega parcial: dos el viernes y la tercera el miércoles. Así el hotel puede abrir la terraza el fin de semana. || Moi je ferais une livraison partielle : deux vendredi et la troisième mercredi. Comme ça l'hôtel peut ouvrir la terrasse ce week-end.
+C> Estoy de acuerdo. Pero son dos transportes. ¿Quién paga el segundo? || Je suis d'accord. Mais ça fait deux transports. Qui paie le deuxième ?
+A> Lo pagamos nosotros, el fallo es nuestro. Prefiero pagar un camión que perder a un cliente. || On le paie nous, l'erreur vient de nous. Je préfère payer un camion que perdre un client.
+B> ¿Llamo yo al cliente, o prefieres hacerlo tú? || J'appelle le client, ou tu préfères le faire toi-même ?
+A> Llámalo tú, y luego lo confirmas por correo, con las dos fechas bien claras. Y ponme en copia. || Appelle-le toi, puis tu le confirmes par mail, avec les deux dates bien claires. Et mets-moi en copie.
+B> Vale. Y cambio la fecha en el sistema, para que transporte lo vea. || D'accord. Et je change la date dans le système, pour que le transport la voie.
+A> Perfecto. Y en las observaciones pon el motivo, que luego todo el mundo pregunta. || Parfait. Et dans les remarques mets le motif, après tout le monde demande.
+@ es_wrk_kanban | Le kanban expliqué au petit magasin
+C: Natalia, du petit magasin, te montre comment marchent les deux bacs et les cartes, et pourquoi il manque toujours des vis.
+A = Natalia · almacén pequeño
+B = Toi
+A> Ven, que te enseño cómo va esto. ¿Ves que cada tornillo tiene dos cajas? || Viens, je te montre comment ça marche. Tu vois que chaque vis a deux bacs ?
+B> Sí, una delante y otra detrás. || Oui, un devant et un derrière.
+A> Pues se gasta primero la de delante. Cuando está vacía, pasas la de atrás hacia delante, y la tarjeta de la caja vacía va a este buzón. || On utilise d'abord celui de devant. Quand il est vide, tu fais passer celui de derrière devant, et la carte du bac vide va dans cette boîte.
+B> Y la tarjeta es la señal de que hay que pedir más. || Et la carte, c'est le signal qu'il faut en recommander.
+A> Exacto. Tú recoges las tarjetas por la mañana, las escaneas y haces el pedido. La tarjeta ya dice cuánto y a quién. || Exactement. Toi tu ramasses les cartes le matin, tu les scannes et tu passes la commande. La carte dit déjà combien et à qui.
+B> Entonces, ¿por qué nos quedamos sin tornillos del seis cada dos por tres? || Alors pourquoi on tombe en panne de vis de six tous les quatre matins ?
+A> Buena pregunta. Porque la cantidad es de hace tres años. Antes gastábamos una caja en dos semanas, y ahora en cuatro días. || Bonne question. Parce que la quantité date d'il y a trois ans. Avant on utilisait un bac en deux semaines, et maintenant en quatre jours.
+B> Y el proveedor tarda una semana en entregar. || Et le fournisseur met une semaine à livrer.
+A> Ahí lo tienes. La segunda caja se acaba antes de que llegue el pedido. || Voilà. Le deuxième bac se termine avant que la commande arrive.
+B> Entonces habría que poner más tornillos en cada caja, o pedir antes. || Donc il faudrait mettre plus de vis dans chaque bac, ou commander plus tôt.
+A> Yo pondría cajas más grandes. Pero eso lo tiene que decidir Gerardo, y quiere ver números. || Moi je mettrais des bacs plus grands. Mais ça, c'est Gerardo qui doit le décider, et il veut voir des chiffres.
+B> Puedo sacar el consumo de los últimos tres meses y enseñárselo. || Je peux sortir la consommation des trois derniers mois et la lui montrer.
+A> ¡Eso estaría genial! Yo llevo un año diciéndolo, pero sin tabla nadie me hace caso. || Ce serait génial ! Moi ça fait un an que je le dis, mais sans tableau personne ne m'écoute.
+@ es_wrk_cierre | Fin de journée : on fait le point
+C: Dix-sept heures. Gerardo passe au bureau : qu'est-ce qui est réglé, qu'est-ce qui reste pour demain ?
+A = Gerardo · director de planta
+B = Toi
+A> ¿Qué tal el día? ¿Cómo lo hemos dejado? || Alors, cette journée ? On en est où ?
+B> Bastante bien. De los siete artículos bloqueados, hemos desbloqueado cuatro. || Plutôt bien. Sur les sept articles bloqués, on en a débloqué quatre.
+A> ¿Y los motores? || Et les moteurs ?
+B> Llegan doce mañana y seis el miércoles. Tengo la confirmación por escrito, y el transporte urgente lo paga Delmaro. || Il en arrive douze demain et six mercredi. J'ai la confirmation écrite, et c'est Delmaro qui paie le transport urgent.
+A> Muy bien negociado. ¿Qué queda pendiente? || Très bien négocié. Qu'est-ce qui reste en suspens ?
+B> Tres cosas. Las lamas del pedido 4530, que dependen de lacado; un artículo que nadie sabe quién lleva; y el hotel, que todavía no me ha contestado. || Trois choses. Les lamelles de la commande 4530, qui dépendent du laquage ; un article dont personne ne sait qui s'occupe ; et l'hôtel, qui ne m'a pas encore répondu.
+A> El artículo ese, ¿qué número es? || Cet article, c'est quel numéro ?
+B> El 5101889. Es una pieza de recambio. || Le 5101889. C'est une pièce de rechange.
+A> Eso lo lleva Elsa. Mándale un correo, pero mañana, que hoy ya se ha ido. || Ça, c'est Elsa qui s'en occupe. Envoie-lui un mail, mais demain, aujourd'hui elle est déjà partie.
+B> Vale. Y mañana a primera hora llamo otra vez al hotel. || D'accord. Et demain à la première heure je rappelle l'hôtel.
+A> Perfecto. Déjalo todo apuntado, que si un día no vienes, los demás sepamos por dónde ibas. || Parfait. Laisse tout noté, comme ça si un jour tu n'es pas là, nous autres on sait où tu en étais.
+B> Ya está en el archivo compartido, con fecha y con el nombre de cada responsable. || C'est déjà dans le fichier partagé, avec la date et le nom de chaque responsable.
+A> Así da gusto. Anda, vete a casa, que mañana hay más. || Ça fait plaisir. Allez, rentre chez toi, demain ça recommence.
+B> Hasta mañana, Gerardo. || À demain, Gerardo.
+& v_lista | vragen | jij | Nico | ¿Cuándo relleno la lista? | Quand est-ce que je remplis la liste ?
+N: Hola, Nico:\n¿Cuándo tengo que rellenar la lista de artículos bloqueados: todos los días o solo después de la reunión del lunes?\nGracias de antemano.\nUn saludo,
+F: Bonjour Nico,\nQuand dois-je remplir la liste des articles bloqués : tous les jours ou seulement après la réunion du lundi ?\nMerci d'avance.\nCordialement,
+& v_archivo | vragen | jij | Nico | No encuentro el archivo kanban | Je ne trouve pas le fichier kanban
+N: Hola, Nico:\n¿En qué carpeta está el archivo kanban? Desde la actualización de esta mañana no lo encuentro en la unidad compartida.\nGracias,
+F: Bonjour Nico,\nDans quel dossier se trouve le fichier kanban ? Depuis la mise à jour de ce matin, je ne le trouve pas sur le lecteur partagé.\nMerci,
+& v_responsable | vragen | jij | Sandra | ¿Quién lleva este artículo? | Qui suit cet article ?
+N: Hola, Sandra:\n¿Sabes quién es el responsable del artículo 5101889? En el sistema aparece un código que no conozco.\nGracias por tu ayuda.
+F: Bonjour Sandra,\nSais-tu qui est responsable de l'article 5101889 ? Dans le système apparaît un code que je ne connais pas.\nMerci pour ton aide.
+& v_llamada | vragen | jij | Javi | ¿Te puedo llamar por lo del jueves? | Je peux t'appeler pour jeudi ?
+N: Hola, Javi:\n¿Te puedo llamar luego por los pedidos del jueves? Es por los soportes, y por teléfono acabamos antes.\n¿A qué hora te viene bien?
+F: Bonjour Javi,\nJe peux t'appeler tout à l'heure pour les commandes de jeudi ? C'est au sujet des supports, et par téléphone on ira plus vite.\nÀ quelle heure ça t'arrange ?
+& n_stock | nakijken | jij | Javi | Re: Soportes para el jueves | Re : Supports pour jeudi
+N: Hola, Javi:\nAhora mismo lo miro. Primero cuento lo que hay en la estantería y luego te digo algo, antes de las once.\nUn saludo,
+F: Bonjour Javi,\nJe regarde ça tout de suite. Je compte d'abord ce qu'il y a sur l'étagère, puis je te dis quelque chose avant onze heures.\nCordialement,
+& n_diferencia | nakijken | jij | Nico | Diferencia en el artículo 5002552 | Écart sur l'article 5002552
+N: Hola, Nico:\nHe contado los soportes: hay 94 y en el sistema pone 120. Falta registrar una salida de montaje, de una caja de 25.\n¿Lo corriges tú o lo hago yo?\nGracias,
+F: Bonjour Nico,\nJ'ai compté les supports : il y en a 94 et dans le système il est marqué 120. Il manque l'enregistrement d'une sortie du montage, d'un carton de 25.\nTu le corriges ou je le fais ?\nMerci,
+& n_todavia_no | nakijken | jij | Gerardo | Motores: aún sin confirmación | Moteurs : pas encore de confirmation
+N: Hola, Gerardo:\nTodavía no tengo la confirmación del proveedor. He llamado dos veces y me devuelven la llamada antes de las doce.\nEn cuanto sepa algo, te aviso.
+F: Bonjour Gerardo,\nJe n'ai pas encore la confirmation du fournisseur. J'ai appelé deux fois et ils me rappellent avant midi.\nDès que je sais quelque chose, je te préviens.
+& d_proveedor | deblokkeren | jij | Delmaro | Pedido 4512-3: confirmación urgente | Commande 4512-3 : confirmation urgente
+N: Buenos días:\nNecesitamos con urgencia la confirmación de la entrega de los motores del pedido 4512-3. Sin ellos se nos para la línea el jueves.\n¿Me puede decir hoy mismo la fecha exacta y la cantidad?\nMuchas gracias.\nUn saludo,
+F: Bonjour,\nNous avons besoin d'urgence de la confirmation de la livraison des moteurs de la commande 4512-3. Sans eux, notre ligne s'arrête jeudi.\nPouvez-vous me dire aujourd'hui même la date exacte et la quantité ?\nMerci beaucoup.\nCordialement,
+& d_lacado | deblokkeren | jij | Inés | Lamas del pedido 4530 | Lamelles de la commande 4530
+N: Hola, Inés:\nEl pedido 4530 está parado porque le faltan las lamas de la tercera pérgola. ¿Podéis pasarlas por la cabina antes del lunes?\nSi no es posible, dime qué día y aviso al cliente.\nGracias,
+F: Bonjour Inés,\nLa commande 4530 est bloquée parce qu'il manque les lamelles de la troisième pergola. Vous pouvez les passer en cabine avant lundi ?\nSi ce n'est pas possible, dis-moi quel jour et je préviens le client.\nMerci,
+& d_alternativa | deblokkeren | jij | Sandra | Alternativa para los motores | Solution de rechange pour les moteurs
+N: Hola, Sandra:\nDelmaro entrega solo doce motores de veinte. ¿Tenemos otro proveedor para los ocho que faltan, o los pedimos a Zaragoza con transporte urgente?\nHay que decidirlo hoy.
+F: Bonjour Sandra,\nDelmaro ne livre que douze moteurs sur vingt. Avons-nous un autre fournisseur pour les huit qui manquent, ou les commande-t-on à Saragosse en transport urgent ?\nIl faut le décider aujourd'hui.
+& p_parcial | planning | jij | Hotel Bellavista | Su pedido: entrega en dos partes | Votre commande : livraison en deux fois
+N: Buenos días:\nLe escribo por su pedido de tres pérgolas. Dos salen el viernes, como estaba previsto, y la tercera se la entregamos el miércoles siguiente, sin ningún coste para usted.\nSentimos las molestias. ¿Le va bien así?\nUn saludo,
+F: Bonjour,\nJe vous écris au sujet de votre commande de trois pergolas. Deux partent vendredi, comme prévu, et nous vous livrons la troisième le mercredi suivant, sans aucun frais pour vous.\nNous sommes désolés pour le dérangement. Cela vous convient-il ?\nCordialement,
+& p_fecha | planning | jij | Javi, Inés, Sandra | Pedido 4530: nueva fecha | Commande 4530 : nouvelle date
+N: Hola a todos:\nEl cliente está de acuerdo: dos pérgolas el viernes y la tercera el miércoles. Ya he cambiado la fecha en el sistema.\nInés, entonces necesitamos las lamas el lunes a más tardar.\nGracias,
+F: Bonjour à tous,\nLe client est d'accord : deux pergolas vendredi et la troisième mercredi. J'ai déjà changé la date dans le système.\nInés, il nous faut donc les lamelles lundi au plus tard.\nMerci,
+& k_gracias | kort | jij | Nico | Gracias | Merci
+N: Hola, Nico:\nYa lo he encontrado, muchas gracias. Me has ahorrado una hora de trabajo.\n¡Hasta luego!
+F: Bonjour Nico,\nJe l'ai trouvé, merci beaucoup. Tu m'as fait gagner une heure de travail.\nÀ plus tard !
+& k_tarde | kort | jij | Javi | Llego diez minutos tarde | J'arrive avec dix minutes de retard
+N: Hola, Javi:\nEstoy en un atasco y llego unos diez minutos tarde a la reunión. Empezad sin mí.\nPerdona,
+F: Bonjour Javi,\nJe suis dans un embouteillage et j'arrive avec une dizaine de minutes de retard à la réunion. Commencez sans moi.\nDésolé,
+& k_recibido | kort | jij | Sandra | Re: Tarifas nuevas | Re : Nouveaux tarifs
+N: Hola, Sandra:\nRecibido, gracias. Lo miro esta tarde y, si veo algo raro, te lo digo.\nUn saludo,
+F: Bonjour Sandra,\nBien reçu, merci. Je le regarde cet après-midi et, si je vois quelque chose de bizarre, je te le dis.\nCordialement,
+& o_lista | ontvangen | Nico | jij | Lista de hoy | Liste d'aujourd'hui
+N: Hola:\n¿Puedes rellenar hoy la lista con los artículos de la reunión? Yo ya he puesto dos, como ejemplo.\nSi tienes dudas, dime.\nNico
+F: Salut,\nPeux-tu remplir aujourd'hui la liste avec les articles de la réunion ? J'en ai déjà mis deux, comme exemple.\nSi tu as des doutes, dis-moi.\nNico
+RN: Hola, Nico:\nVale, lo hago esta tarde. Primero miro tus dos ejemplos y, si tengo alguna duda, me paso a verte.\n¡Gracias!
+RF: Bonjour Nico,\nD'accord, je le fais cet après-midi. Je regarde d'abord tes deux exemples et, si j'ai un doute, je passe te voir.\nMerci !
+& o_gerardo | ontvangen | Gerardo | jij | ¿Y el pedido 4530? | Et la commande 4530 ?
+N: Hola:\nVeo que el pedido 4530 sigue con la fecha antigua, y te pedí el lunes que la cambiaras. ¿Qué ha pasado?\nGerardo
+F: Bonjour,\nJe vois que la commande 4530 a toujours l'ancienne date, alors que je t'ai demandé lundi de la changer. Que s'est-il passé ?\nGerardo
+RN: Hola, Gerardo:\nPerdona, ha sido culpa mía: cambié la fecha en una sola línea del pedido, no en las tres. Ya está corregido y el cliente tiene la confirmación.\nNo volverá a pasar.\nUn saludo,
+RF: Bonjour Gerardo,\nDésolé, c'est ma faute : j'ai changé la date sur une seule ligne de la commande, pas sur les trois. C'est corrigé et le client a la confirmation.\nÇa ne se reproduira pas.\nCordialement,
+& o_soportes | ontvangen | Javi | jij | Soportes para el jueves | Supports pour jeudi
+N: Hola:\nNos faltan soportes para tres pedidos del jueves. ¿Puedes mirar si queda algo en algún sitio?\nJavi
+F: Salut,\nIl nous manque des supports pour trois commandes de jeudi. Tu peux regarder s'il en reste quelque part ?\nJavi
+RN: Hola, Javi:\nHe encontrado cuarenta en recepción, sin registrar. Los registro ahora y te los llevo antes de comer. ¿Te llega con eso?\nUn saludo,
+RF: Bonjour Javi,\nJ'en ai trouvé quarante à la réception, pas enregistrés. Je les enregistre maintenant et je te les apporte avant midi. Ça te suffit ?\nCordialement,
+& o_natalia | ontvangen | Natalia | jij | Guantes | Gants
+N: Hola:\nYa no me quedan guantes de la talla nueve y montaje me los pide todos los días. ¿Los has pedido?\nNatalia
+F: Salut,\nJe n'ai plus de gants en taille neuf et le montage m'en demande tous les jours. Tu les as commandés ?\nNatalia
+RN: Hola, Natalia:\nSí, los pedí ayer, cien pares. Llegan el miércoles. Si hace falta antes, quedan algunos en el muelle: pregunta allí.\nUn saludo,
+RF: Bonjour Natalia,\nOui, je les ai commandés hier, cent paires. Ils arrivent mercredi. S'il en faut avant, il en reste quelques-uns au quai : demande là-bas.\nCordialement,
+& o_rrhh | ontvangen | Recursos Humanos | jij | Vacaciones de verano | Congés d'été
+N: Buenos días:\nTe recordamos que hay que pedir las vacaciones de verano antes del día 15. La fábrica cierra las tres primeras semanas de agosto.\n¿Nos dices tus fechas?\nUn saludo,\nRecursos Humanos
+F: Bonjour,\nNous te rappelons qu'il faut demander les congés d'été avant le 15. L'usine ferme les trois premières semaines d'août.\nTu nous donnes tes dates ?\nCordialement,\nRessources humaines
+RN: Buenos días:\nMe cojo las tres semanas del cierre, y me gustaría añadir el viernes 31 de julio, si es posible.\n¿Me lo podéis confirmar?\nMuchas gracias,
+RF: Bonjour,\nJe prends les trois semaines de fermeture, et j'aimerais ajouter le vendredi 31 juillet, si c'est possible.\nVous pouvez me le confirmer ?\nMerci beaucoup,
+& o_informatica | ontvangen | Informática | jij | Tu tique: la impresora de etiquetas | Ton ticket : l'imprimante d'étiquettes
+N: Hola:\nHemos recibido tu tique sobre la impresora de etiquetas. ¿Qué mensaje sale en la pantalla? ¿Y desde cuándo no imprime?\nInformática
+F: Bonjour,\nNous avons reçu ton ticket sur l'imprimante d'étiquettes. Quel message s'affiche à l'écran ? Et depuis quand n'imprime-t-elle plus ?\nInformatique
+RN: Hola:\nPone «sin conexión», y no imprime desde las ocho de esta mañana. Ya la he apagado y encendido dos veces.\nOs mando una foto de la pantalla.\nGracias,
+RF: Bonjour,\nIl est écrit « pas de connexion », et elle n'imprime plus depuis huit heures ce matin. Je l'ai déjà éteinte et rallumée deux fois.\nJe vous envoie une photo de l'écran.\nMerci,

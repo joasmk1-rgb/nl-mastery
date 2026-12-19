@@ -16,7 +16,7 @@
     <!-- Version du code : À CHANGER À CHAQUE COMMIT qui touche js/ ou css/ (date-heure). Une
          nouvelle version = nouvelle adresse = les téléphones prennent le nouveau code ; sinon tout
          vient du cache (sw.js), sans rien retélécharger. -->
-    <script>window.NLM_V = '202612192100'; document.write('<link rel="stylesheet" href="css/styles.css?v=' + NLM_V + '">');</script>
+    <script>window.NLM_V = '202612192330'; document.write('<link rel="stylesheet" href="css/styles.css?v=' + NLM_V + '">');</script>
     <noscript><link rel="stylesheet" href="css/styles.css"></noscript>
 
     <!-- Firebase (comptes + synchro cloud) -->
@@ -384,7 +384,7 @@
                 <div class="rp-group-title">🎯 Entretiens</div>
                 <div class="rp-category-grid" style="margin-top:0;">
                     <div class="rp-cat-btn rp-cat-real" onclick="rpShowRealCandidateList()"><span class="rp-icon">🎯</span>Je suis candidat<div class="cat-sub">De vraies questions d'entretien, le recruteur improvise</div></div>
-                    <div class="rp-cat-btn rp-cat-real" onclick="rpShowReplayList()"><span class="rp-icon">🎬</span>Rejouer un vrai entretien<div class="cat-sub">Les vraies questions, mot pour mot ; le recruteur réagit</div></div>
+                    <div class="rp-cat-btn rp-cat-real" id="rp-replay-card" onclick="rpShowReplayList()"><span class="rp-icon">🎬</span>Rejouer un vrai entretien<div class="cat-sub">Les vraies questions, mot pour mot ; le recruteur réagit</div></div>
                     <div class="rp-cat-btn rp-cat-real" onclick="rpShowCaseHome()"><span class="rp-icon">📊</span>Étude de cas<div class="cat-sub">Un petit problème d'entreprise à résoudre et à défendre</div></div>
                     <div class="rp-cat-btn rp-cat-real" onclick="rpShowLibrary('emploi')"><span class="rp-icon">💼</span>Recherche d'emploi<div class="cat-sub">Agence d'intérim, relance, salaire, contrat, premier jour…</div></div>
                 </div>
@@ -392,7 +392,7 @@
                     <summary>Plus d'entraînements d'entretien</summary>
                     <div class="rp-category-grid">
                         <div class="rp-cat-btn rp-cat-real" onclick="rpShowInterviewerList()"><span class="rp-icon">🇫🇷</span>Traduction guidée<div class="cat-sub">On te donne la phrase en français, tu la dis en néerlandais (tu joues le recruteur)</div></div>
-                        <div class="rp-cat-btn" onclick="rpShowCategory('entretiens')"><span class="rp-icon">🧑‍💼</span>Entretiens types<div class="cat-sub">Présélection, technique, final</div></div>
+                        <div class="rp-cat-btn" id="rp-types-card" onclick="rpShowCategory('entretiens')"><span class="rp-icon">🧑‍💼</span>Entretiens types<div class="cat-sub">Présélection, technique, final</div></div>
                     </div>
                 </details>
             </div>

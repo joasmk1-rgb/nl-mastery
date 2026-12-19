@@ -1,0 +1,292 @@
+# Situations de travail en espagnol d'Espagne : PMO, consultant fonctionnel, admin production, IT / SAP.
+@ pmo_rapport_manquant
+A: ¿Sí? Ah, el informe de estado… Se me ha olvidado por completo. ¿De verdad hace falta este mes?
+V: el informe de estado; la fecha límite; la dirección; rellenar
+- No pasa nada. El informe va mañana a la dirección.
+- Sin tus datos, tu proyecto no sale en el resumen.
+- ¿Lo rellenamos ahora juntos? Son solo diez minutos.
+- ¿Te da tiempo hoy antes de las cuatro?
+@ pmo_planning_comite
+A: Hola, por desgracia el 14 de marzo no puedo. ¿Buscamos otra fecha? Quiero estar sí o sí.
+V: el comité de dirección; la fecha; el orden del día; disponible
+- Gracias por avisar enseguida.
+- ¿Le vendría bien el 18 o el 20 de marzo por la mañana?
+- Cambio la convocatoria en cuanto tengamos fecha.
+- Los documentos los mando una semana antes.
+@ pmo_donnees_incoherentes
+A: ¿Tenías una pregunta sobre mi proyecto? Yo pensaba que estaba todo en orden.
+V: el estado; en verde; la fecha de fin; retrasarse
+- Veo que la fecha de fin se ha retrasado dos meses, pero el estado sigue en verde.
+- Según nuestras normas, un proyecto pasa a naranja a partir de un mes de retraso.
+- ¿Hay algo que yo no sepa?
+- ¿Lo pones en naranja, con una explicación corta y un plan?
+@ pmo_outil_nouveau
+A: ¿Otra herramienta más? Ya tenemos bastante papeleo. ¿Qué ganamos nosotros con esto?
+V: la herramienta; la ventaja; el ahorro de tiempo; la formación
+- Lo entiendo, nadie quiere más papeleo.
+- Con esta herramienta rellenas el estado una sola vez y el informe se hace solo.
+- Os enseño cómo funciona con un proyecto de verdad.
+- Organizo una formación corta, y vuestros comentarios son bienvenidos.
+@ pmo_budget_suivi
+A: ¿Decías que habías visto algo raro en las cifras?
+V: el presupuesto; gastar; a mitad de camino; el riesgo
+- El proyecto ya ha gastado el ochenta por ciento del presupuesto y solo va por la mitad.
+- He revisado las facturas, son sobre todo consultores externos.
+- ¿Lo hablo con el jefe de proyecto y lo pongo en el orden del día del comité?
+@ pmo_compte_rendu_comite
+A: Gracias por organizarlo todo hoy. ¿Puedes mandar a todos el acta con las decisiones y las tareas para mañana?
+V: el acta; la decisión; la lista de tareas; enviar a todos
+- Hola a todos: os adjunto el acta del comité de ayer.
+- Decisiones: …
+- Tareas: … (quién y para cuándo).
+- Si algo no es correcto, decídmelo.
+@ pmo_demande_template
+A: ¡Hola! La semana que viene empiezo mi primer proyecto aquí. ¿Qué documentos tengo que preparar?
+V: la plantilla; el plan de proyecto; la lista de riesgos; el procedimiento
+- ¡Bienvenida! Qué bien tenerte aquí.
+- Necesitas un plan de proyecto, una planificación y una lista de riesgos. Las plantillas están en la carpeta compartida.
+- Cada mes rellenas un estado corto, antes del día veinticinco.
+- ¿Nos sentamos media hora la semana que viene y lo repasamos todo?
+@ pmo_priorites_conflit
+A: O sea, dos proyectos quieren a la misma persona la misma semana. ¿Cuáles son los datos? ¿Qué propones?
+V: la capacidad; la prioridad; el impacto; proponer
+- El proyecto A lo necesita para el arranque, y el proyecto B para una prueba.
+- Si espera A, el arranque se retrasa una semana. Si espera B, el cliente no nota nada.
+- Mi propuesta: esta semana trabaja para A, y B lo tiene la semana que viene.
+- Al final decides tú, o el comité.
+@ cf_atelier_processus
+A: Buenos días. Aquí trabajamos de una forma un poco especial, ya verá. Cada cliente tiene sus precios y algunos pedidos todavía llegan por fax.
+V: el pedido; la forma de trabajar; la excepción; el proceso estándar
+- ¿Me puede contar el recorrido de un pedido, desde que llama el cliente hasta la factura?
+- ¿Cada cuánto llega un pedido por fax? ¿Un par de veces a la semana o todos los días?
+- En el sistema, lo estándar es así. ¿Les serviría?
+- Apunto los precios especiales por cliente como punto importante. ¿Es correcto?
+@ cf_demande_specifique
+A: ¿No pueden hacer la pantalla igual que nuestro Excel de siempre? Mi gente está acostumbrada.
+V: el estándar; el desarrollo a medida; el coste; la costumbre
+- ¿Qué es lo que su gente ve tan práctico en el archivo antiguo?
+- Con un filtro y una vista propia tienen casi lo mismo, sin desarrollo a medida.
+- Un desarrollo a medida cuesta más y complica cada actualización.
+- ¿Probamos primero el estándar y luego lo decidimos con el jefe de proyecto?
+@ cf_formation_utilisateurs
+A: Llevo veinte años trabajando con el sistema antiguo. ¿Por qué hay que cambiarlo todo ahora? Esto es mucho más lento.
+V: la formación; el usuario; la ventaja; acostumbrarse
+- Usted conoce muy bien el trabajo, y su experiencia nos importa.
+- Las primeras semanas cuesta acostumbrarse, es normal.
+- Mire: ya no tiene que contar el stock a mano, lo hace el sistema.
+- ¿Nos dirá lo que no funcione bien? Donde se pueda, lo cambiamos.
+@ cf_bug_go_live
+A: ¡Hola, esto es un caos! Desde esta mañana no podemos imprimir facturas y los conductores están esperando.
+V: el arranque; el error; la solución provisional; el equipo de soporte
+- Lo entiendo, lo solucionamos juntos.
+- ¿Pasa con todas las facturas o solo con algunos clientes? ¿Le sale algún mensaje de error?
+- ¿Puede guardar la factura en PDF mientras tanto y dársela? Así los conductores pueden salir.
+- Se lo paso a soporte con prioridad alta y le llamo en media hora.
+@ cf_test_scenarios
+A: Hola, esta semana no tengo tiempo para hacer pruebas, de verdad. ¿No lo podéis hacer vosotros?
+V: la prueba; el usuario clave; el caso de prueba; aprobar
+- Entiendo que vas muy liada.
+- Solo tú conoces los casos reales. Si no lo probamos bien, lo vais a notar después del arranque.
+- Los casos de prueba están listos, son unas dos horas, y yo estoy contigo.
+- ¿Te viene bien el jueves de diez a doce?
+@ cf_migration_donnees
+A: ¿Dices que hay un problema con los datos de la migración? ¿Qué has visto exactamente?
+V: la migración; el artículo; el precio; faltar
+- Hay unos trescientos artículos sin precio, por ejemplo en los recambios.
+- Sin precio, el sistema no puede facturar esos artículos.
+- Le mando la lista al cliente y le pido los precios para el viernes.
+- Si se retrasa, aviso al jefe de proyecto.
+@ cf_parametrage_explication
+A: ¿Por qué tengo que pedir ahora autorización para cada pedido de más de 5.000 euros? Antes no hacía falta y ahora todo tarda más.
+V: la autorización; la regla; el control; configurar
+- Entiendo que le lleva más tiempo.
+- Esa regla la ha pedido su dirección, para controlar mejor las compras grandes.
+- A su responsable le llega un aviso al momento y lo autoriza con un clic.
+- Si de verdad va muy lento, hablo con el jefe de proyecto para ver si se puede cambiar el límite.
+@ cf_point_chef_projet
+A: ¿Cómo va el módulo de compras? ¿Llegamos a la fecha de arranque?
+V: el módulo; la configuración; la fecha de arranque; el riesgo
+- El módulo de compras está configurado al ochenta por ciento.
+- Lo que falta son las reglas de autorización. El riesgo es que el cliente retrase las pruebas.
+- Si las pruebas se hacen la semana que viene, llegamos a la fecha.
+- ¿Le puedes pedir tú al cliente que nos dé los datos de prueba?
+@ ap_eerste_dag_vragen
+C: Premier jour chez Zonvella, fabricant familial de pergolas, de stores et de toiles. Ta formatrice t'accueille au bureau de production : c'est le moment de poser tes questions (logiciel de gestion, trajet d'une commande, kanban, analyses attendues, personnes de contact).
+A: ¡Bienvenido a Zonvella! Las primeras semanas te voy a formar yo. Antes de empezar, ¿tienes alguna pregunta?
+V: el ERP; el pedido; el sistema kanban; el análisis; la persona de contacto
+- Gracias, me alegro de estar aquí. Quiero poder trabajar solo lo antes posible.
+- ¿Cómo va un pedido aquí de principio a fin, desde el cliente hasta la factura?
+- ¿Qué ERP usáis, y qué informes hay ya?
+- ¿Qué análisis esperáis de mí? ¿Y qué es lo que más falla aquí?
+@ ap_status_bestelling
+A: Oye, ¿tú sabes qué pasa con las lamas del pedido 4512? Las necesitamos mañana para producción.
+V: la lama; la entrega; el proveedor; comprobar; decir algo
+- Entonces buscas las lamas del pedido 4512 y las necesitas mañana. ¿Es así?
+- Todavía no lo sé. Miro el pedido de compra y llamo al proveedor.
+- Antes de las once te digo algo.
+- La entrega llega mañana por la mañana. Si es demasiado tarde, podemos pedir una entrega parcial.
+@ ap_leverancier_vertraging
+A: Buenas tardes, le llamo de Delmaro, del departamento de ventas. Es por su pedido de motores: por desgracia la entrega va a llegar una semana más tarde.
+V: el retraso; la entrega parcial; la fecha de entrega; avisar; el motor
+- ¿De qué pedido se trata exactamente, y cuál es la nueva fecha?
+- ¿Es posible una entrega parcial? Necesitamos al menos veinte con urgencia.
+- ¿Me puede confirmar esa nueva fecha por correo?
+- Aviso ahora mismo a producción y a compras.
+@ ap_chauffeur_loge
+C: Tu remplaces le gardien à la loge. Un chauffeur de Transvio livre des profilés en aluminium. Son bon de livraison (albarán) indique 40 profilés, mais le bon de commande en prévoyait 60. Tu dois vérifier, noter l'écart sur les documents et prévenir les achats avant de signer.
+A: Hola, traigo perfiles de aluminio para ustedes. ¿Dónde descargo? ¿Y me firma aquí?
+V: el albarán; la orden de pedido; la diferencia; descargar; firmar
+- ¡Hola! ¿Me deja ver el albarán y el CMR?
+- En el albarán pone cuarenta perfiles, pero habíamos pedido sesenta.
+- Apunto la diferencia en el albarán antes de firmar.
+- Se lo digo a compras y ellos se ponen en contacto con ustedes.
+@ ap_kanban_lege_bak
+A: La caja de los tornillos M6 está vacía otra vez. Aquí tienes la tarjeta kanban. ¿Qué haces tú ahora con esto?
+V: la tarjeta kanban; la caja; pedir; el plazo de entrega; el consumo
+- Gracias. Tornillos M6, quinientas unidades por caja. ¿Es así?
+- Hago el pedido ahora mismo. El plazo de entrega es de tres días.
+- ¿Queda otra caja, o vais a quedaros cortos antes de la entrega?
+- Ya es la segunda vez este mes. Lo apunto para el análisis del kanban.
+@ ap_telefoon_bericht
+A: Buenos días, ¿me pasa con compras? Es por la referencia 2479-B, necesito una confirmación urgente.
+V: la referencia; deletrear; apuntar; devolver la llamada; el departamento de compras
+- La persona de compras no está en este momento. ¿Quiere dejar un recado?
+- ¿Con quién hablo? ¿Me puede deletrear su apellido, por favor?
+- Le repito el número: dos, cuatro, siete, nueve, B. ¿Es así?
+- Se lo paso y hoy mismo le llamamos.
+@ ap_mail_nalezen
+C: Tu as écrit en espagnol un mail à un fournisseur pour réclamer une confirmation de livraison. Avant de l'envoyer, tu demandes à une collègue de le relire, et tu lui expliques ce que tu veux dire si elle ne comprend pas une phrase.
+T: Faire relire un mail en espagnol
+A: Sí, dime, tengo un momento. ¿Qué pasa?
+V: repasar; el correo; la confirmación de pedido; el error; corregir
+- ¿Te puedo pedir una cosa? ¿Tienes dos minutos?
+- He escrito un correo a un proveedor para pedirle la confirmación de un pedido.
+- ¿Me lo puedes repasar? Mi español todavía no es perfecto.
+- ¡Gracias! Me lo apunto y así no vuelvo a cometer ese error.
+@ ap_voorraadanalyse_presentatie
+A: Habías hecho un análisis del stock, ¿verdad? Cuéntanos: ¿qué ves en las cifras?
+V: el análisis del stock; el análisis ABC; la rotura de stock; el stock inmovilizado; propongo que
+- Tengo tres conclusiones y una propuesta.
+- Las cifras muestran que el veinte por ciento de las referencias representa el ochenta por ciento del valor.
+- Tres referencias se agotan a menudo, y los toldos antiguos llevan nueve meses parados.
+- Propongo que revisemos esas tres referencias cada semana y que subamos el punto de pedido.
+@ ap_inventarisverschil
+A: En el recuento hemos contado 104 motores, pero el sistema dice 120. ¿A ti qué te parece que ha pasado?
+V: el recuento; la diferencia; el stock teórico; introducir; la causa
+- O sea, que tenemos dieciséis motores menos de lo que dice el sistema.
+- Puede que no se hayan metido algunas salidas, o que una entrega parcial se haya registrado como completa.
+- Puedo revisar los movimientos del último mes y compararlos con los albaranes.
+- Te digo algo cuando tenga la causa y una propuesta.
+@ ap_bestelpunt_voorstel
+A: ¿Querías proponer algo sobre el kanban de las tiras led? Te escucho.
+V: el punto de pedido; el consumo; la cantidad por caja; el plazo de entrega; ajustar
+- El consumo de tiras led se ha duplicado desde la primavera.
+- La caja se vacía antes de que llegue la nueva entrega, así que producción tiene que esperar.
+- Propongo subir el punto de pedido y cambiar la cantidad por caja.
+- Lo podemos probar un mes y luego lo volvemos a mirar.
+@ ap_onthaal_bezoeker
+A: Buenos días, tengo una cita a las diez con el responsable de producción.
+V: la recepción; la cita; la tarjeta de visitante; las normas de seguridad; avisar
+- ¡Buenos días! ¿Me dice su nombre y con quién tiene la cita?
+- ¿Me firma aquí, por favor? Esta es su tarjeta de visitante.
+- En la nave de producción hay que llevar siempre chaleco.
+- Le aviso y viene a buscarle enseguida. Siéntese, por favor.
+@ ap_dringende_wijziging
+A: Hay que darle la vuelta a la planificación: un cliente importante quiere sus pérgolas una semana antes. ¿Puedes mirar si tenemos suficientes piezas?
+V: la planificación; el cambio; las piezas; la lista de materiales; urgente
+- ¿Qué pedido es, cuántas pérgolas son y para qué fecha?
+- Miro la lista de materiales y la comparo con el stock.
+- En una hora te digo lo que falta.
+- Faltan cuarenta postes. Le pregunto al proveedor si puede entregar antes.
+@ ap_draaitabel_vraag
+C: Par la messagerie interne, une collègue des achats te demande un tableau de la consommation par semaine des cinq références les plus utilisées. Tu dois clarifier la période, les références et le format, puis expliquer comment tu vas le faire (tabla dinámica, SUMAR.SI.CONJUNTO).
+A: ¡Hola! ¿Puedes hacerme un resumen del consumo semanal de nuestras cinco referencias principales? Si puede ser, para el viernes.
+V: la tabla dinámica; el consumo; por semana; el resumen; SUMAR.SI.CONJUNTO
+- ¿De qué periodo? ¿Los últimos tres meses o todo el año?
+- ¿Quieres una tabla por semana, o también un gráfico?
+- Hago una tabla dinámica a partir de las salidas, con el consumo por semana.
+- Lo tienes el jueves, así te da tiempo a revisarlo.
+@ ap_stock_arbitrage
+A: Solo nos quedan cuatro motores en stock y tres secciones piden cuatro cada una. ¿Cómo los vas a repartir?
+V: repartir; la prioridad; la sección; el pedido del cliente; la próxima entrega
+- Tenemos cuatro unidades y nos piden doce.
+- Primero miro la fecha de entrega de los pedidos y qué es lo que para de verdad la producción.
+- Propongo darle los cuatro motores a montaje, porque ese pedido tiene que salir el viernes.
+- Para las otras secciones le pregunto al proveedor si puede adelantar la próxima entrega.
+@ ap_uitleg_proces
+A: Te explico un momento cómo pasa un perfil por la producción. Primero va a pintura, luego a premontaje… ¿Me sigues?
+V: la pintura; el premontaje; el montaje; el paso; si lo he entendido bien
+- Sí, te sigo. Lo voy apuntando.
+- Perdona, ¿qué pasa después del premontaje?
+- Entonces, si lo he entendido bien: pintura, premontaje, montaje y después el almacén. ¿Es así?
+- ¿Y en qué momento tengo que meter algo en el sistema?
+@ sap_standup
+A: Buenos días a todos, empezamos. ¿Qué hiciste ayer y qué tienes previsto para hoy?
+V: la reunión diaria; el bloqueo; la planificación; la tarea
+- Ayer terminé los casos de prueba de compras.
+- Hoy sigo con los datos maestros de los artículos.
+- Estoy bloqueado: todavía espero el archivo de proveedores. ¿Quién me puede ayudar?
+- ¿Lo vemos aparte después de la reunión?
+@ sap_wachtwoord
+A: Hola, soy Andrés, del almacén. No puedo entrar en SAP. Dice que mi usuario está bloqueado.
+V: el usuario; la contraseña; bloqueado; el tique
+- ¿Cuál es su usuario, y en qué departamento trabaja?
+- Después de tres contraseñas incorrectas, el usuario se bloquea automáticamente.
+- Ya he desbloqueado su usuario. Le llega una contraseña temporal por SMS.
+- Cámbiela en cuanto entre. Si funciona, cierro el tique.
+@ sap_foutmelding
+A: Hola, me sale un mensaje de error cuando quiero registrar la entrada de mercancías. Pone algo de «periodo cerrado». ¿Qué hago?
+V: el mensaje de error; la entrada de mercancías; registrar; la captura de pantalla
+- ¿Me mandas una captura del mensaje de error?
+- ¿Qué transacción has usado, y para qué artículo?
+- El periodo del mes pasado ya está cerrado. Tienes que registrarlo con la fecha de hoy.
+- ¿Ahora te deja? Si no, se lo paso a los compañeros de finanzas.
+@ sap_fitgap
+A: Pues hoy por hoy hago los pedidos en Excel y luego se los mando al proveedor por correo. ¿Cómo sería en SAP?
+V: el usuario clave; el proceso estándar; la solicitud de pedido; la aprobación
+- ¿Me puede enseñar cómo hace un pedido ahora, de principio a fin?
+- En el estándar, primero crea una solicitud de pedido y su responsable la aprueba.
+- Esto es una diferencia con el estándar. ¿Es imprescindible para usted, o es más bien práctico?
+- Lo resumo y me dice si es correcto.
+@ sap_testdefect
+A: Mire, sigo el caso de prueba paso a paso, pero en el paso cuatro me sale un precio distinto del que esperaba.
+V: el caso de prueba; la incidencia; el paso; el resultado esperado
+- ¿Me enseña otra vez los pasos? Lo voy apuntando.
+- Esperado: el precio del contrato. Resultado: el precio antiguo.
+- ¿Esto bloquea el arranque, o hay otra forma de hacerlo?
+- Abro una incidencia para el compañero técnico. Lo volvemos a probar el jueves.
+@ sap_stamgegevens
+A: Hola, he leído tu pregunta sobre el archivo de artículos para la migración. ¿A qué te refieres exactamente con «artículos duplicados»?
+V: los datos maestros; la migración de datos; el duplicado; la fecha límite
+- El mismo artículo aparece dos veces, con un número distinto.
+- Si migramos artículos duplicados, el stock de SAP no va a cuadrar.
+- Te mando una lista con los duplicados. ¿Me dices antes del viernes cuáles nos quedamos?
+- Te lo confirmo también por correo.
+@ sap_golive_printer
+A: Llamo del almacén. Desde esta mañana la impresora no saca ni un albarán, ¡y ya hay dos camiones esperando!
+V: el arranque; el albarán; la impresora; la solución provisional
+- Lo entiendo, lo solucionamos juntos. ¿Desde cuándo pasa y con qué impresora?
+- Mientras tanto, imprima los albaranes en la impresora de la oficina.
+- Aviso ahora mismo al consultor técnico y al jefe de proyecto.
+- En media hora le llamo y le cuento.
+@ sap_uitleg_terugmelden
+A: Dicen que ahora tengo que notificar yo mismo mis órdenes de producción en SAP. No lo he hecho nunca. ¿Cómo va?
+V: la orden de producción; notificar; la cantidad; el manual
+- Ahora rellena un papel cuando termina una orden, ¿verdad?
+- Primero escanea el número de orden y luego pone la cantidad.
+- Pruebe usted mismo con esta orden. Yo miro.
+- Le doy un manual corto. Si tiene algún problema, llame a soporte.
+@ sap_wijziging
+A: Queremos un campo más en SAP para el color de la lona. Tiene que estar la semana que viene. ¿Puede ser?
+V: la solicitud de cambio; el campo adicional; la prioridad; el comité de dirección
+- ¿Para qué necesita ese campo exactamente, y quién lo usa?
+- A lo mejor ya se puede hacer con un campo que existe. Lo miro.
+- Un campo nuevo es un desarrollo a medida: son unos tres días y hay que volver a hacer pruebas.
+- Presento una solicitud de cambio. El comité lo decide la semana que viene.
+@ sap_nieuwe_collega
+A: Buenos días, soy Lucía, empiezo hoy en contabilidad. Me han dicho que podía recoger el portátil aquí, en informática.
+V: el portátil; la cuenta; la verificación en dos pasos; el correo de phishing
+- ¡Bienvenida! ¿Me dices tu nombre completo? Así busco tu portátil.
+- Entras con esta contraseña temporal y luego pones una tuya.
+- Ahora activamos la verificación en dos pasos en tu móvil.
+- No pinches nunca en el enlace de un correo sospechoso. Si tienes dudas, reenvíalo a informática.
