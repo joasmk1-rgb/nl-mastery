@@ -16,7 +16,52 @@
     <!-- Version du code : À CHANGER À CHAQUE COMMIT qui touche js/ ou css/ (date-heure). Une
          nouvelle version = nouvelle adresse = les téléphones prennent le nouveau code ; sinon tout
          vient du cache (sw.js), sans rien retélécharger. -->
-    <script>window.NLM_V = '202612200200'; document.write('<link rel="stylesheet" href="css/styles.css?v=' + NLM_V + '">');</script>
+    <script>
+        // Réparation automatique : pendant une mise en ligne, GitHub peut servir l'ancien code avec la
+        // nouvelle page (voir sw.js), et l'app plante dès l'ouverture. Si js/app.js ou js/lang.js échoue
+        // au démarrage : on vide le cache et on recharge, tout de suite puis toutes les 30 s (20 fois au plus).
+        (function () {
+            var boot = true, failed = false, KEY = 'nlm_repair';
+            function count() { try { return +sessionStorage.getItem(KEY) || 0; } catch (e) { return 99; } }
+            function repair() {
+                if (failed) return;
+                failed = true;
+                var n = count(), end = n >= 20, reload = function () { location.reload(); };
+                try { sessionStorage.setItem(KEY, n + 1); } catch (e) { end = true; }
+                var clean = window.caches ? caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }) : Promise.resolve();
+                var show = function () {
+                    var d = document.createElement('div');
+                    d.id = 'nlm-repair';
+                    d.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;padding:24px;text-align:center;background:#0f1419;color:#fff;font:600 1.1rem system-ui,sans-serif';
+                    d.innerHTML = end ? "⚠️ L'app n'arrive pas à s'ouvrir. Réessaie dans quelques minutes." : "🔄 Mise à jour en cours… l'app revient toute seule.";
+                    var b = document.createElement('button');
+                    b.textContent = 'Recharger maintenant';
+                    b.style.cssText = 'padding:12px 20px;border:0;border-radius:12px;background:#2563eb;color:#fff;font:inherit;cursor:pointer';
+                    b.onclick = reload;
+                    d.appendChild(b);
+                    document.body.appendChild(d);
+                };
+                if (n || end) { if (document.body) show(); else addEventListener('DOMContentLoaded', show); }
+                clean.catch(function () {}).then(function () { if (!end) setTimeout(reload, n ? 30000 : 100); });
+            }
+            addEventListener('error', function (e) {
+                var src = e.filename || (e.target && e.target.tagName === 'SCRIPT' && e.target.src) || '';
+                if (boot && /\/(app|lang)\.js(\?|$)/.test(src)) repair();
+            }, true);
+            addEventListener('load', function () { boot = false; if (!failed) try { sessionStorage.removeItem(KEY); } catch (e) { /* pas grave */ } });
+            // Le cache contenait un code différent du vrai : recharger, sauf si l'app est déjà utilisée
+            // (la bonne version est rangée, elle servira à la prochaine ouverture).
+            var touched = false;
+            addEventListener('pointerdown', function () { touched = true; }, true);
+            addEventListener('keydown', function () { touched = true; }, true);
+            if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (e) {
+                if (!e.data || e.data.type !== 'nlm-code-changed' || touched) return;
+                try { if (Date.now() - (+sessionStorage.getItem('nlm_fresh') || 0) < 60000) return; sessionStorage.setItem('nlm_fresh', Date.now()); } catch (err) { return; }
+                location.reload();
+            });
+        })();
+    </script>
+    <script>window.NLM_V = '202612200250'; document.write('<link rel="stylesheet" href="css/styles.css?v=' + NLM_V + '">');</script>
     <noscript><link rel="stylesheet" href="css/styles.css"></noscript>
 
     <!-- Firebase (comptes + synchro cloud) -->

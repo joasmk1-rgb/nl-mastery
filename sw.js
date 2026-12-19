@@ -2,12 +2,15 @@
 // s'ouvre sans tout retélécharger.
 // - La page (index.html) : toujours le réseau d'abord (revalidation), le cache seulement hors
 //   ligne. C'est elle qui porte le numéro de version (NLM_V) du code.
-// - Le code et les styles versionnés (?v=) : le cache d'abord ; une nouvelle version = une
-//   nouvelle adresse, l'ancienne est retirée du cache.
+// - Le code et les styles versionnés (?v=) : le cache d'abord, revérifié à chaque ouverture ; une
+//   nouvelle version = une nouvelle adresse, l'ancienne est retirée du cache. La vérification est
+//   indispensable : le CDN de GitHub Pages IGNORE « ?v= ». Pendant une mise en ligne, il peut donner
+//   l'ancien app.js à la nouvelle adresse ; gardé tel quel, il bloquait l'app pour de bon sur cet
+//   appareil (19 décembre 2026, vu sur le PC de Joas). Si le contenu a changé, la page est prévenue.
 // - Les données du même site (CSV, JSON, icônes) : le cache tout de suite, mise à jour en
 //   arrière-plan pour la fois suivante.
 // - Tout le reste (Firebase, Gemini, polices) : jamais touché.
-const CACHE = 'nlm-v1';
+const CACHE = 'nlm-v2'; // changer le nom vide les anciens caches sur tous les appareils
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => {
@@ -19,6 +22,15 @@ async function putVersioned(cache, req, res) {
     const old = await cache.keys();
     await Promise.all(old.filter(k => { const u = new URL(k.url); return u.pathname === url.pathname && u.search !== url.search; }).map(k => cache.delete(k)));
     await cache.put(req, res);
+}
+
+// Le fichier gardé est-il toujours le bon ? (réponse « inchangé » de quelques octets, en général)
+async function recheck(cache, req, kept) {
+    const res = await fetch(req, { cache: 'no-cache' });
+    if (res.status !== 200 || (res.headers.get('etag') && res.headers.get('etag') === kept.headers.get('etag'))) return;
+    const same = (await res.clone().text()) === (await kept.text());
+    await cache.put(req, res);
+    if (!same) (await self.clients.matchAll({ type: 'window' })).forEach(c => c.postMessage({ type: 'nlm-code-changed' }));
 }
 
 self.addEventListener('fetch', e => {
@@ -44,8 +56,8 @@ self.addEventListener('fetch', e => {
         e.respondWith((async () => {
             const cache = await caches.open(CACHE);
             const hit = await cache.match(req);
-            if (hit) return hit;
-            const res = await fetch(req);
+            if (hit) { e.waitUntil(recheck(cache, req, hit.clone()).catch(() => {})); return hit; }
+            const res = await fetch(req, { cache: 'no-cache' });
             if (res.status === 200) putVersioned(cache, req, res.clone()).catch(() => {});
             return res;
         })());
