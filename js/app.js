@@ -6897,7 +6897,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             // Ce qu'un autre appareil ou un autre compte a déjà fait écrire.
             if (!opt.prive && !nouveau() && rec.v.length < max) {
                 (await aiWait(sharedScenesGet(sharedKey), rec.v.length ? 1500 : 5000, [])).map(lire).forEach(v => {
-                    if (v && !rec.v.some(x => x.at === v.at)) rec.v.push(v);
+                    if (v && rec.v.length < max && !rec.v.some(x => x.at === v.at)) rec.v.push(v);
                 });
             }
             const pret = nouveau() || (opt.neuf && !opt.garde && rec.v.length < max && GeminiService.isAvailable() ? null : ancien());
@@ -10970,12 +10970,196 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
         // suivante » passe en vert (Joas : on ne savait pas quand un moment était fini).
         function rpSituationDone() {
             const h = document.getElementById('rp-chat-history');
+            if (h && !rpDayState) {
+                const sc = rpCurrentScenario;
+                h.insertAdjacentHTML('beforeend', rpFrMode
+                    ? '<div class="rp-done">✅ La situation est réglée. Touche « 🏁 J\'ai fini » pour la voir en néerlandais.</div>'
+                    : `<div class="rp-done">✅ La situation est réglée.</div>${nextStepHtml({ kind: 'rp', silent: true,
+                        again: sc.refaire && { label: '🔁 La refaire', say: 'la refaire', run: sc.refaire },
+                        recos: [rpTree && rpTree.dit ? nextStepTutor('rp') : null],
+                        back: { label: '← Mon travail', run: () => showRoleplay('travail') } })}`);
+                h.scrollTop = h.scrollHeight;
+                return;
+            }
             if (h) { h.insertAdjacentHTML('beforeend', `<div class="rp-done">✅ Ce moment est terminé.${rpFrMode ? ' Touche « 🏁 J\'ai fini » pour le voir en néerlandais, ou passe' : ' Passe'} à la suite quand tu veux.</div>`); h.scrollTop = h.scrollHeight; }
             const btn = document.querySelector('#rp-day-nav button');
             if (btn) { btn.classList.remove('btn-gray'); btn.classList.add('btn-green'); }
         }
 
+        // ===== Une situation = une conversation qui se remplit (Joas, 19 décembre 2026) =====
+        // Chaque réplique de l'interlocuteur est gardée avec sa traduction et ses 3 cartes (aiOnce
+        // « jeu »). Une carte dont la suite existe : réponse immédiate, sans Gemini. Sinon UN appel écrit
+        // la réplique, la traduction et les 3 cartes suivantes, gardées pour la prochaine fois. La clé d'une
+        // réplique vient de la précédente et de la carte choisie (de / par : de quoi refaire l'arbre).
+        // Une réplique gardée ne dépend QUE du chemin de cartes : ni profil, ni fautes, ni mots du jour,
+        // ni ce qu'il a vraiment dit. Phrase libre : Gemini en direct ; il répond [CARTE n] si elle dit la
+        // même chose qu'une carte (on reprend le chemin), sinon la suite reste en direct, non gardée.
+        // Branché : situations et journées de Mon travail (rpTree), « Une situation » de Discuter (talk.tree).
+        const RP_TREE_MAX = 10; // réponses de l'apprenant, au plus
+        let rpTree = null;      // celui du jeu de rôle ouvert
+        function rpTreeHash(str) {
+            let a = 0xdeadbeef, b = 0x41c6ce57;
+            for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+            a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+            b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+            return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
+        }
+        // o = { id, debut (première réplique), sel (ce qui rend le chemin périmé s'il change), niveau,
+        //       prive, consigne (le personnage) }
+        function rpTreeNew(o) {
+            return Object.assign({ on: true, cur: null, path: [], fr: {}, dit: false, racine: rpTreeHash(o.debut + '|' + (o.sel || '')) }, o);
+        }
+        // Encore sur un chemin gardé (et pas arrivé à la fin) ?
+        function rpTreeOn(t) { return !!(t && t.on && !(t.cur && t.cur.node.fin)); }
+        function rpTreeOffer(t) { return rpTreeOn(t) && t.cur ? t.cur.choix : []; }
+
+        const rpTreeNet = x => stripMarkdown(aiText(x)).replace(/\s*\[[^\]]*\]\s*/g, ' ').trim();
+        function rpTreeChoix(list) {
+            const vus = new Set();
+            return aiList(list).map(c => ({ nl: stripMarkdown(aiText(c.nl)), fr: aiText(c.fr) })).filter(c => {
+                const k = cardKey(c.nl);
+                if (!k || !c.fr || c.nl.length > 400 || /[\[\]{}]|__/.test(c.nl) || vus.has(k)) return false;
+                vus.add(k);
+                return true;
+            }).slice(0, 3);
+        }
+        function rpTreeLire(v, n) {
+            const nl = rpTreeNet(v.nl), fr = aiText(v.fr), fin = n > 0 && (v.fin === true || n >= RP_TREE_MAX);
+            const choix = fin ? [] : rpTreeChoix(v.choix);
+            return nl && fr && nl.length <= 900 && (fin || choix.length >= 2) ? { nl, fr, choix, fin, n, de: aiText(v.de), par: aiText(v.par) } : null;
+        }
+
+        const rpTreeRecit = path => path.map(p => (p.moi ? 'Apprenant : ' : 'Toi : ') + p.t).join('\n');
+        const RP_TREE_CARTES = niveau => `3 réponses qu'IL pourrait te dire maintenant, vraiment différentes par leur contenu (une autre décision, une autre information, une question en retour), jamais trois façons de dire la même chose. 1 ou 2 phrases courtes, comme à l'oral, niveau ${niveau}, qui collent à la situation et à ce qui est déjà dit. Rien sur sa vie privée, aucun nom d'entreprise réelle, ni blanc ni crochets : il les dit telles quelles. Chacune avec sa traduction française.`;
+        function rpTreePrompt(t, path, n, deja) {
+            return `${t.consigne}
+
+L'apprenant répond ici avec des CARTES : des réponses toutes prêtes, parmi lesquelles il choisit.
+${path.length ? `Conversation jusqu'ici :\n${rpTreeRecit(path)}\n` : ''}
+${deja ? `Ta réplique est déjà dite : « ${deja} ». Recopie-la telle quelle dans "nl", puis écris les cartes qui y répondent.` : 'Écris ta réplique suivante, puis les cartes qu\'il aura pour y répondre.'}
+- "nl" : ta réplique, en néerlandais parlé de Flandre, naturelle et directe, jamais de langue de livre ; 1 ou 2 phrases courtes, niveau ${t.niveau}. Elle répond PRÉCISÉMENT à ce qu'il vient de dire, ne redemande jamais ce qui est déjà dit et fait avancer la situation.
+- "fr" : sa traduction, en français parlé.
+- "choix" : ${RP_TREE_CARTES(t.niveau)}
+- "fin" : ${!n ? 'false.' : n >= RP_TREE_MAX ? 'true. C\'est ta DERNIÈRE réplique : conclus naturellement, SANS question ; "choix" est vide.'
+                : `${n >= 7 ? `la conversation est déjà longue (${n} réponses) : règle ce qui reste et conclus en une ou deux répliques. ` : ''}true quand la situation est vraiment réglée : ta réplique conclut alors, SANS question, et "choix" est vide ; sinon false.`}
+Réponds UNIQUEMENT en JSON, dans cet ordre : {"nl": "", "fr": "", "choix": [{"nl": "", "fr": ""}], "fin": false}`;
+        }
+
+        // Une réplique du chemin : gardée, sinon écrite. say(nl) : dès qu'elle est arrivée, avant les cartes.
+        function rpTreeNode(t, cle, path, opt) {
+            const n = path.filter(p => p.moi).length;
+            let dit = n ? '' : t.debut;
+            return aiOnce('jeu', t.id + ':' + cle, { versions: 1, prive: t.prive, garde: opt.garde, lire: v => rpTreeLire(v, n) }, async () => {
+                const deja = dit;
+                const v = rpHelpParseJson(await GeminiService.stream(rpTreePrompt(t, path, n, deja), recu => {
+                    const nl = dit || !opt.say ? '' : rpTreeNet(jsonTopStrings(recu).nl);
+                    if (nl) { dit = nl; opt.say(nl); }
+                })) || {};
+                if (deja) v.nl = deja;
+                else if (dit && rpTreeNet(v.nl) !== dit) return {}; // coupure après la réplique : 2e essai, qui la reprend
+                return Object.assign(v, { de: opt.de || '', par: opt.par || '' });
+            });
+        }
+        // Avance d'une réponse (choix = une carte), ou ouvre la situation (choix = null).
+        async function rpTreeStep(t, choix, opt) {
+            opt = opt || {};
+            const cle = choix ? rpTreeHash(t.cur.cle + '|' + cardKey(choix.nl)) : t.racine;
+            const path = choix ? t.path.concat({ moi: true, t: choix.nl }) : [];
+            const o = Object.assign({}, opt, choix ? { de: t.cur.cle, par: choix.nl } : {});
+            let node = await rpTreeNode(t, cle, path, o);
+            if (!node && !opt.garde) node = await rpTreeNode(t, cle, path, o); // une simple recherche était en cours
+            if (!node) return null;
+            if (!choix && t.cur) return t.cur.node; // déjà ouverte entre-temps
+            t.path = path.concat({ t: node.nl });
+            t.cur = { cle, node, choix: node.choix, autres: 0, vu: false };
+            t.fr[node.nl] = node.fr;
+            return node;
+        }
+        // Les cartes de la réplique en cours ; autres = trois cartes différentes (gardées elles aussi).
+        async function rpTreeCards(t, autres) {
+            if (!t.cur) await rpTreeStep(t, null);
+            const c = t.cur;
+            if (autres) {
+                const v = await aiOnce('cartes', t.id + ':' + c.cle, { prive: t.prive, neuf: c.autres > 0, lire: x => { const l = rpTreeChoix(x.choix); return l.length >= 2 ? { choix: l } : null; } }, async ecrits =>
+                    rpHelpParseJson(await GeminiService.generate(`${t.consigne}
+
+L'apprenant répond ici avec des CARTES : des réponses toutes prêtes, parmi lesquelles il choisit. Conversation jusqu'ici :
+${rpTreeRecit(t.path)}
+
+Les cartes proposées ne lui conviennent pas : ${c.node.choix.concat(...ecrits.map(e => e.choix)).map(x => x.nl).join(' / ')}
+Écris-en d'autres, vraiment différentes de celles-là. "choix" : ${RP_TREE_CARTES(t.niveau)}
+Réponds UNIQUEMENT en JSON : {"choix": [{"nl": "", "fr": ""}]}`)));
+                c.autres++;
+                c.choix = v.choix;
+            }
+            c.vu = true;
+            return c.choix;
+        }
+
+        // A-t-il dit une carte, (presque) mot pour mot ? Mêmes mots importants, dans le même ordre : seuls
+        // les petits mots (article, « ja », « even »…), le tutoiement et la terminaison peuvent changer. Un
+        // « niet », un chiffre ou un jour différent = une autre réponse (Gemini tranche).
+        const RP_TREE_ORAL = new Set(['ja', 'hoor', 'euh', 'eh', 'uh', 'uhm', 'ehm', 'hm', 'oke', 'ok', 'nou', 'dus', 'even', 'eens', 'bueno', 'pues', 'vale']);
+        const RP_TREE_ART = new Set(['de', 'het', 'een', "'t", '1', 'el', 'la', 'los', 'las', 'un', 'una']);
+        const RP_TREE_PRON = { jij: 'je', jou: 'je', u: 'je', jouw: 'je', uw: 'je', wij: 'we', zij: 'ze', mij: 'me' };
+        function rpTreeMots(text, large) {
+            const nl = studyLangCode() === 'nl';
+            return (normalize(String(text || '')).replace(/(\d)\.(?=\d{3}(?!\d))/g, '$1').match(/\d+(?:[.,:]\d+)?|[a-z'-]+/g) || []).map(w => {
+                const v = nl && w !== 'een' && !/^\d/.test(w) ? nlWordValue(w) : null;
+                return v !== null ? String(v) : (nl && RP_TREE_PRON[w]) || w;
+            }).filter(w => /[a-z0-9]/.test(w) && !RP_TREE_ORAL.has(w) && !(large && RP_TREE_ART.has(w)))
+                .map(w => large && w.length >= 5 && !/^\d/.test(w) ? w.replace(nl ? /(en|e|t|s|n)$/ : /s$/, '') : w).join(' ');
+        }
+        function rpTreeHit(t, text) {
+            if (!text) return null;
+            const list = rpTreeOffer(t).concat(rpTreeOn(t) && t.cur ? t.cur.node.choix : []);
+            const m = rpTreeMots(text, true);
+            return list.find(c => c.nl === text) || (m && list.find(c => rpTreeMots(c.nl, true) === m)) || null;
+        }
+        // La carte dite au micro sert de corrigé : pas d'appel.
+        function rpTreeCorr(text, carte) {
+            return { ok: rpTreeMots(text) === rpTreeMots(carte.nl), corrige: carte.nl, francais: [], erreurs: [] };
+        }
+
+        // Réponse de l'interlocuteur dans un jeu de rôle, le long du chemin. deja : sa phrase est déjà dans
+        // l'historique (Gemini vient d'y reconnaître une carte).
+        async function rpTreeAnswer(text, choix, deja) {
+            const t = rpTree, sc = rpCurrentScenario;
+            const ici = () => rpCurrentScenario === sc && rpTree === t;
+            if (!deja) rpConversationHistory.push({ role: 'user', parts: [{ text }] });
+            if (!cardPicked(text)) t.dit = true;
+            document.getElementById('rp-status').innerText = '';
+            rpAnsBusy();
+            rpTyping(true);
+            let dit = false;
+            const say = nl => {
+                if (dit || !ici()) return;
+                dit = true;
+                rpTyping(false);
+                rpConversationHistory.push({ role: 'model', parts: [{ text: nl }] });
+                rpAppendMessage(nl, 'assistant');
+                if (document.getElementById('roleplay-view').classList.contains('active')) rpSpeakText(nl);
+            };
+            try {
+                const node = await rpTreeStep(t, choix, { say });
+                if (!ici()) return;
+                say(node.nl);
+                if (node.fin) rpSituationDone(); else rpAnsIdeas();
+            } catch (e) {
+                console.error(e);
+                if (!ici()) return;
+                rpTyping(false);
+                if (dit) { t.on = false; rpAnsIdeas(); return; } // réplique dite, cartes perdues : on continue en direct
+                rpAnsRestore();
+                rpConversationHistory.pop();
+                document.getElementById('rp-status').innerText = `Erreur : ${e.message}`;
+            }
+        }
+
         async function rpSendToGemini(userText) {
+            const carte = rpFrMode ? null : rpTreeHit(rpTree, userText);
+            if (carte) return rpTreeAnswer(userText, carte);
+            const cartes = rpFrMode ? [] : rpTreeOffer(rpTree), sc = rpCurrentScenario;
             const apiKey = GeminiService.getKey();
             const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`;
 
@@ -10989,11 +11173,12 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
                 // Gemini est surchargé (comme GeminiService.generate).
                     const languageInstruction = studyLangGeminiInstruction();
                     const frLine = rpFrMode ? "\n\nMODE FRANÇAIS : l'apprenant fait d'abord cette conversation EN FRANÇAIS, pour se concentrer sur ce qu'il veut dire ; il la refera ensuite en néerlandais. Joue ton rôle exactement de la même façon, mais parle UNIQUEMENT en français naturel, même si tes consignes disent de parler néerlandais." : '';
-                    const finLine = rpDayState ? "\n\nFIN DE LA SITUATION : quand le but de cette situation est atteint et que l'échange se termine naturellement (tâche réglée, au revoir), termine ta dernière réplique par [FIN]. Jamais avant." : '';
+                    const finLine = rpDayState || rpTree ? "\n\nFIN DE LA SITUATION : quand le but de cette situation est atteint et que l'échange se termine naturellement (tâche réglée, au revoir), termine ta dernière réplique par [FIN]. Jamais avant." : '';
+                    const carteLine = cartes.length ? "\n\nCARTES : l'apprenant avait ces réponses toutes prêtes :\n" + cartes.map((c, i) => (i + 1) + ') ' + c.nl).join('\n') + "\nSi sa DERNIÈRE réponse dit la même chose que l'une d'elles (même décision, mêmes faits, mêmes chiffres, rien d'important en plus ou en moins), réponds UNIQUEMENT [CARTE 1], [CARTE 2] ou [CARTE 3], sans rien d'autre. Sinon, réponds normalement, sans jamais parler de ces cartes." : '';
                     // Autre langue que le néerlandais : la consigne du personnage (premier message) et les règles
                     // communes sont adaptées comme partout ; ce que l'apprenant a dit n'est jamais touché.
                     const contents = rpConversationHistory.map((m, i) => i ? m : { role: m.role, parts: [{ text: langAdaptText(m.parts[0].text, true) }] });
-                    const body = JSON.stringify({ contents, systemInstruction: { parts: [{ text: langAdaptText(CONV_NATURAL_RULES + (tutorMemPromptLine() ? '\n\n' + tutorMemPromptLine() : ''), true) + (languageInstruction && !rpFrMode ? '\n\n' + languageInstruction : '') + langAdaptText(frLine + finLine, true) }] } });
+                    const body = JSON.stringify({ contents, systemInstruction: { parts: [{ text: langAdaptText(CONV_NATURAL_RULES + (tutorMemPromptLine() ? '\n\n' + tutorMemPromptLine() : ''), true) + (languageInstruction && !rpFrMode ? '\n\n' + languageInstruction : '') + langAdaptText(frLine + finLine, true) + carteLine }] } });
                 let data = null;
                 for (let attempt = 0; attempt < 3; attempt++) {
                     let status = 0;
@@ -11008,6 +11193,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
                 }
 
                 usageCount(data.error ? 'ge' : 'g');
+                if (rpCurrentScenario !== sc) return; // une autre situation a été ouverte entre-temps
                 rpTyping(false);
                 if (data.error) {
                     throw new Error(data.error.message || "Erreur API inconnue");
@@ -11016,6 +11202,14 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
                 if (data.candidates && data.candidates[0].content) {
                     // Un interlocuteur à l'oral ne parle pas en gras ni en listes à puces.
                     let aiResponse = stripMarkdown(data.candidates[0].content.parts[0].text);
+                    if (rpTree) {
+                        const m = aiResponse.match(/\[\s*CARTE\s*([1-3])\s*\]/i), c = m && cartes[m[1] - 1];
+                        if (c) return rpTreeAnswer(userText, c, true);
+                        aiResponse = aiResponse.replace(/\[\s*CARTE[^\]]*\]/gi, ' ').trim();
+                        if (!aiResponse) throw new Error('réponse vide');
+                        rpTree.on = false; // phrase libre : la suite reste en direct
+                        rpTree.dit = true;
+                    }
                     const fin = /\[\s*FIN\s*\]/i.test(aiResponse);
                     aiResponse = aiResponse.replace(/\s*\[\s*FIN\s*\]\s*/gi, ' ').trim();
                     rpConversationHistory.push({ role: "model", parts: [{ text: aiResponse }] });
@@ -11190,6 +11384,8 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
         // logique de démarrage ni créer un second moteur de conversation.
         function rpBeginScenario(scenario) {
             rpCurrentScenario = scenario;
+            rpTree = scenario.arbre ? rpTreeNew(scenario.arbre) : null;
+            if (rpTree) scenario.frKnown = rpTree.fr; // traductions écrites avec les répliques
             rpWordSessionStart(scenario);
             rpConversationHistory = [{ role: "model", parts: [{ text: scenario.prompt }] }];
 
@@ -11268,6 +11464,13 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             const historyDiv = document.getElementById('rp-chat-history');
             // Correction active (néerlandais seulement) : sous la bulle ; sinon bouton « Corrige-moi ».
             if (liveCorrectOn() && GeminiService.isAvailable() && !(rpCurrentScenario && rpCurrentScenario.lang === 'en')) {
+                const carte = cardPicked(text) ? null : rpTreeHit(rpTree, text);
+                if (carte) {
+                    const c = rpTreeCorr(text, carte);
+                    msgDiv.insertAdjacentHTML('beforeend', liveCorrectHtml(c, text));
+                    usedWordsRecord(text, c);
+                    return;
+                }
                 const prevMsgs = historyDiv.querySelectorAll('.rp-message.assistant');
                 const prevMsg = prevMsgs.length ? prevMsgs[prevMsgs.length - 1] : null;
                 liveCorrectUnder(msgDiv, text, null, prevMsg ? (prevMsg.dataset.text || prevMsg.innerText) : '').then(c => { usedWordsRecord(text, c); historyDiv.scrollTop = historyDiv.scrollHeight; });
@@ -11521,11 +11724,19 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             z.classList.toggle('busy', cards);
             rpIdeaList = [];
             box.innerHTML = cards ? '<div class="sugg-title">💭 Je prépare tes cartes…</div>' : '';
-            if (!cards) return;
+            const tree = !rpFrMode && rpTreeOn(rpTree) ? rpTree : null;
+            if (!cards) { // au micro : les cartes déjà écrites servent à reconnaître ce qu'il dit, sans appel
+                if (tree && !tree.cur) rpTreeStep(tree, null, { garde: true }).catch(() => {});
+                return;
+            }
             let list = null;
-            try { list = rpHelpParseJson(await rpHelpIdeas(seen)); } catch (e) { console.warn('Cartes du jeu de rôle :', e); }
+            try {
+                list = tree ? await rpTreeCards(tree, !!other)
+                    : aiList(rpHelpParseJson(await rpHelpIdeas(seen))).filter(s => s.phrase).map(s => ({ nl: String(s.phrase), fr: String(s.fr || '') }));
+            } catch (e) { console.warn('Cartes du jeu de rôle :', e); }
             if (tok !== rpIdeasTok) return;
-            rpIdeaList = (Array.isArray(list) ? list : []).filter(s => s && s.phrase).slice(0, 3).map(s => ({ nl: String(s.phrase), fr: String(s.fr || '') }));
+            if (!list && tree && tree.cur) list = tree.cur.choix; // « autres cartes » impossible : on garde celles-ci
+            rpIdeaList = aiList(list).slice(0, 3);
             rpAnsRestore();
             if (!rpIdeaList.length) box.innerHTML = '<div class="sugg-title">Pas de cartes cette fois : réponds au micro.</div>';
             // Au début il lit encore la situation : on ne fait pas bouger la page.
@@ -11533,7 +11744,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
         }
         function rpIdeaUse(i) {
             const s = rpIdeaList[i];
-            if (!s) return;
+            if (!s || document.getElementById('rp-typing')) return; // déjà répondu
             ansStopMics();
             document.getElementById('rp-text-input').value = s.nl;
             cardSaid = s.nl;
@@ -11561,8 +11772,9 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             body.innerText = 'Je cherche des idées...';
             const langName = RP_LANG_NAMES[rpCurrentScenario.lang || 'nl'];
             try {
-                const raw = await rpHelpIdeas();
-                const list = rpHelpParseJson(raw);
+                const tree = !rpFrMode && rpTreeOn(rpTree) ? rpTree : null;
+                const raw = tree ? '' : await rpHelpIdeas();
+                const list = tree ? (await rpTreeCards(tree, !!(tree.cur && tree.cur.vu))).map(c => ({ phrase: c.nl, fr: c.fr })) : rpHelpParseJson(raw);
                 body.innerHTML = '';
                 if (Array.isArray(list) && list.length) {
                     list.slice(0, 3).forEach(s => { if (s && s.phrase) body.appendChild(rpHelpPhraseCard(String(s.phrase), s.fr ? String(s.fr) : '')); });
@@ -12744,11 +12956,11 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
         const RP_LIB_THEMES_FALLBACK = { emploi: "💼 Recherche d'emploi", travail: '🏢 Au bureau', quotidien: '🏠 Vie courante en Belgique' };
         function rpLibThemeLabel(t) { return (rpLibData && rpLibData.themes && rpLibData.themes[t]) || RP_LIB_THEMES_FALLBACK[t] || t; }
 
-        function rpBuildLibPrompt(e) {
+        function rpBuildLibPrompt(e, niveau) {
             const words = (e.kit.verbes || []).concat((e.kit.mots || []).map(m => m.nl)).join(', ');
             return 'Tu joues un rôle dans un jeu de rôle avec un apprenant francophone de néerlandais qui vit en Belgique.\n' +
                 'Ton rôle : ' + e.role + '\nLa situation, vue par l\'apprenant : ' + e.contexte + '\n\n' +
-                'Parle exclusivement en néerlandais de Flandre courant, niveau B1 : phrases courtes, mots courants, une question ou une idée à la fois, comme à l\'oral. ' +
+                'Parle exclusivement en néerlandais de Flandre courant, niveau ' + (niveau || 'B1') + ' : phrases courtes, mots courants, une question ou une idée à la fois, comme à l\'oral. ' +
                 'Réagis à ce que dit réellement l\'apprenant, ne corrige jamais sa langue et ne sors jamais de ton rôle. ' +
                 'Pour qu\'il pratique son vocabulaire, emploie naturellement certains de ces mots quand c\'est pertinent : ' + words + '. ' +
                 'Quand la situation est réglée, conclus naturellement.\n\n' +
@@ -12787,7 +12999,10 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
             if (e.theme === 'quotidien') { talkOpenSituation(id); return; }
             if (!GeminiService.getKey()) { alert("La conversation a besoin de ta clé Gemini (Profil → 🤖 Intelligence IA). Tu peux déjà préparer les mots avec 📚."); return; }
             rpDayState = null;
-            rpBeginScenario({ id: 'lib_' + e.id, lang: 'nl', label: e.label, welcome: e.welcome, prompt: rpBuildLibPrompt(e) });
+            rpBeginScenario({ id: 'lib_' + e.id, lang: 'nl', label: e.label, welcome: e.welcome, prompt: rpBuildLibPrompt(e),
+                // Recherche d'emploi : il y parle de lui, en direct.
+                arbre: e.theme === 'emploi' ? null : { id: 'lib_' + e.id, debut: e.welcome, sel: e.contexte, niveau: 'A2-B1', prive: !!e.generated, consigne: rpBuildLibPrompt(e) },
+                refaire: () => { showRoleplay('travail'); rpStartLib(id); } });
             const banner = document.getElementById('rp-mode-banner');
             banner.style.display = '';
             banner.innerHTML = `
@@ -13901,7 +14116,13 @@ Réponds UNIQUEMENT en JSON : {"correct": true, "explication_fr": "une phrase co
         // Démarre la conversation d'une situation dans l'écran de dialogue existant.
         function rpJobBeginSituation(s) {
             rpJobSeen.add(s.id);
+            // Échange écrit ou en anglais : en direct. Moment de formation : le dossier privé « Mon
+            // entreprise » entre dans la consigne, alors rien ne quitte cet appareil.
+            const dossier = s._prompt ? (state.companyDossier || '').trim() : '';
+            const parle = rpSitLang(s) !== 'en' && s.canal !== 'email' && s.canal !== 'chat';
             rpBeginScenario({
+                arbre: parle ? { id: 'job_' + s.id, debut: rpSitAmorce(s), sel: s._prompt ? dossier : s.contexte, niveau: 'A2-B1', prive: !!dossier, consigne: s._prompt || rpBuildSituationPrompt(s) } : null,
+                refaire: rpDayState ? null : () => { showRoleplay('travail'); rpDayState = null; rpJobBeginSituation(s); },
                 id: 'job_' + s.id,
                 lang: rpSitLang(s),
                 label: rpSitTitle(s),
@@ -17699,6 +17920,8 @@ Réponds UNIQUEMENT en JSON : {"ok": true, "explication_fr": "une phrase courte"
             talk = { partner: s.partner, p: TALK_PARTNERS[s.partner], sit, topic, level: s.level, handsfree: s.handsfree, history: [], log: [], suggestions: [], busy: false, ended: false, userCount: 0, extraWords: routineWordsForTalk.splice(0), wordTarget: talkWordTargetNext };
             talkWordTargetNext = null;
             if (talk.wordTarget) talk.extraWords = talk.wordTarget.items.map(w => w.nl);
+            // Situation sans mots à placer : la conversation gardée (voir « une conversation qui se remplit »).
+            if (sit && sit.welcome && langFull() && !talk.extraWords.length) talk.tree = rpTreeNew({ id: 'talk_' + sit.id + '_' + s.level, debut: String(sit.welcome).trim(), sel: sit.contexte, niveau: PROF_LEVEL_DESC[s.level] || s.level, prive: !!sit.generated, consigne: rpBuildLibPrompt(sit, s.level) });
             talkRenderChat();
             if (sit) talkAppend({ who: 'info', html: `<div class="talk-sit-card"><b>🎭 ${rpEscapeHtml(sit.label)}</b><div>${rpEscapeHtml(sit.contexte)}</div>
                 ${langFull() && (sit.kit && sit.kit.phrases || []).length ? `<details><summary>💬 Phrases utiles</summary>${sit.kit.phrases.map(x => `<div class="talk-sit-ph">${rpEscapeHtml(x.nl)} ${speakBtnHtml(x.nl)}<br><small>${rpEscapeHtml(x.fr)}</small></div>`).join('')}</details>` : ''}
@@ -17843,6 +18066,7 @@ Une vraie conversation : réagis à sa réponse, raconte aussi un peu de toi et 
 ${hist ? `Historique :\n${hist}` : (talk.sit ? `Ouvre directement la scène en ${target}, par une réplique naturelle et adaptée à la situation.` : 'Commence par une salutation et une question simple.')}
 Réponds UNIQUEMENT en JSON, dans cet ordre : {"fr_help":"aide en français ou chaîne vide","reply_nl":"réplique en ${target}","reply_fr":"traduction française","correction":null,"suggestions":[{"nl":"réponse possible en ${target}","fr":"traduction"}],"notions_ok":[],"notions_ko":[],"fin":false}`;
             }
+            const cartes = rpTreeOffer(talk.tree);
             return `${p.base} Tu parles avec un(e) apprenant(e) francophone de néerlandais, niveau ${PROF_LEVEL_DESC[talk.level]}.
 ${talk.point ? talkPointPrompt() : talk.lesson ? convPrompt() : talk.sit ? `Aujourd'hui, vous jouez une SITUATION de la vie courante en Flandre. Tu restes ${p.name} (même voix, même caractère), mais tu joues ce rôle : ${talk.sit.role}
 La situation, vue par l'apprenant : ${talk.sit.contexte}
@@ -17864,8 +18088,8 @@ Règles :
 - ${talk.lesson ? `FIN : quand toutes les tâches sont validées (✓) ou abandonnées (✗), conclus la séance chaleureusement, sans question, avec "fin": true ; sinon "fin": false.` : ''}${talk.lesson ? '' : talk.point ? `FIN : quand tu connais son plafond (ou qu'il a montré le niveau B2), au plus tard vers 25 échanges (il en a fait ${talk.userCount}), annonce gentiment que tu vas faire le point : "reply_nl" sans question et "fin": true ; sinon "fin": false.` : `FIN NATURELLE (l'apprenant a déjà fait ${talk.userCount} échange${talk.userCount > 1 ? 's' : ''}${talk.extra ? `, dont ${talk.userCount - talk.extra} depuis qu'il a voulu continuer` : ''}) : une vraie conversation a une fin. ${talk.sit ? `Ici, la situation se termine quand elle est réglée (achat fait, rendez-vous fixé, problème résolu…) : conclus alors poliment, comme dans la vraie vie.` : `Avant ${8 + (talk.extra || 0)} échanges, fais vivre la conversation. Vers ${10 + (talk.extra || 0)} à ${12 + (talk.extra || 0)}, cherche une sortie naturelle (tu dois y aller, ton train, un rendez-vous…). Au plus tard à ${16 + (talk.extra || 0)}, conclus.`} Si la conversation tourne en rond, relance UNE fois sur un autre sujet ; si ça ne prend pas, conclus. S'il dit au revoir (« ik moet gaan », « tot later »…), dis-lui au revoir chaleureusement au lieu de relancer. Quand tu conclus : "reply_nl" = une réplique de fin, SANS question, et "fin": true ; sinon "fin": false.`}
 - "notions_ok" / "notions_ko" : à propos de SA DERNIÈRE phrase en néerlandais.${notionPromptPart()}
 - "suggestions" : 3 réponses courtes QU'IL pourrait te dire maintenant, à son niveau et variées (répondre, donner une raison ou un détail, te poser une question en retour), avec leur traduction.
-${hist ? "Conversation jusqu'ici :\n" + hist : (talk.sit ? `Commence la situation par cette réplique, telle quelle ou presque : « ${talk.sit.welcome} »` : "Commence la conversation : salue-le naturellement et pose une première question simple sur le sujet.")}
-Réponds UNIQUEMENT en JSON, dans cet ordre : {"fr_help": "", "reply_nl": "", "reply_fr": "traduction française de reply_nl", "correction": null, "suggestions": [{"nl": "", "fr": ""}], "notions_ok": [], "notions_ko": [], "fin": false${talk.lesson ? ', "tache": "", "validee": null, "ratee": null, "a_enseigner": null' : ''}}`;
+${cartes.length ? `- "carte" : il avait ces réponses toutes prêtes : ${cartes.map((c, i) => (i + 1) + ') ' + c.nl).join(' ')}. Si sa DERNIÈRE phrase dit la même chose que l'une d'elles (même décision, mêmes faits, mêmes chiffres, rien d'important en plus ou en moins), mets son numéro ("1", "2" ou "3"), laisse "reply_nl" et "suggestions" vides et remplis seulement "correction" et les notions ; sinon "0", et réponds normalement sans parler de ces réponses.\n` : ''}${hist ? "Conversation jusqu'ici :\n" + hist : (talk.sit ? `Commence la situation par cette réplique, telle quelle ou presque : « ${talk.sit.welcome} »` : "Commence la conversation : salue-le naturellement et pose une première question simple sur le sujet.")}
+Réponds UNIQUEMENT en JSON, dans cet ordre : {${cartes.length ? '"carte": "0", ' : ''}"fr_help": "", "reply_nl": "", "reply_fr": "traduction française de reply_nl", "correction": null, "suggestions": [{"nl": "", "fr": ""}], "notions_ok": [], "notions_ko": [], "fin": false${talk.lesson ? ', "tache": "", "validee": null, "ratee": null, "a_enseigner": null' : ''}}`;
         }
 
         function talkThinking(on) {
@@ -17894,15 +18118,35 @@ Réponds UNIQUEMENT en JSON, dans cet ordre : {"fr_help": "", "reply_nl": "", "r
             const t0 = talk;
             const prompt = () => talk.frMode ? talkFrPrompt() : talkPrompt();
             let early = null;
-            const ready = f => typeof f.reply_nl === 'string' && f.reply_nl.trim() && (t0.frMode || typeof f.fr_help === 'string');
-            const onText = txt => {
-                if (early || talk !== t0 || t0.ended) return;
-                const f = jsonTopStrings(txt);
-                if (ready(f)) early = talkPresent(f.reply_nl, f.fr_help);
+            // Situation : l'ouverture et les cartes suivent la conversation gardée, sans Gemini si la suite existe.
+            const tree = !t0.frMode && rpTreeOn(t0.tree) ? t0.tree : null, der = t0.history[t0.history.length - 1];
+            const choix = tree && der && der.who === 'me' && !der.isFr ? rpTreeHit(tree, der.text) : null;
+            const suivre = async c => {
+                try {
+                    const n = await rpTreeStep(tree, c, { say: nl => { if (!early && talk === t0 && !t0.ended) early = talkPresent(nl, ''); } });
+                    return { reply_nl: n.nl, reply_fr: n.fr, suggestions: n.choix, fin: n.fin };
+                } catch (e) { if (early) tree.on = false; return { error: e.message }; }
             };
-            try { r = rpHelpParseJson(await GeminiService.stream(prompt(), onText)); } catch (e) { r = { error: e.message }; }
-            if (!early && talk && !talk.ended && (!r || r.error || !r.reply_nl)) {
-                try { r = rpHelpParseJson(await GeminiService.generate(prompt())); } catch (e) { r = { error: e.message }; }
+            if (tree && (choix || !der)) {
+                r = await suivre(choix);
+                if (choix && lastMsg && !cardPicked(lastMsg.text) && !rpTreeCorr(lastMsg.text, choix).ok) r.correction = { natural: choix.nl };
+            } else {
+                const cartes = t0.frMode ? [] : rpTreeOffer(t0.tree);
+                const carteDe = x => { const m = String((x && x.carte) || '').match(/[1-3]/); return (m && cartes[m[0] - 1]) || null; };
+                const ready = f => typeof f.reply_nl === 'string' && f.reply_nl.trim() && (t0.frMode || typeof f.fr_help === 'string') && (!cartes.length || (typeof f.carte === 'string' && !carteDe(f)));
+                const onText = txt => {
+                    if (early || talk !== t0 || t0.ended) return;
+                    const f = jsonTopStrings(txt);
+                    if (ready(f)) early = talkPresent(f.reply_nl, f.fr_help);
+                };
+                try { r = rpHelpParseJson(await GeminiService.stream(prompt(), onText)); } catch (e) { r = { error: e.message }; }
+                if (!early && talk && !talk.ended && (!r || r.error || !(r.reply_nl || carteDe(r)))) {
+                    try { r = rpHelpParseJson(await GeminiService.generate(prompt())); } catch (e) { r = { error: e.message }; }
+                }
+                if (talk !== t0 || t0.ended) return;
+                const c = early ? null : carteDe(r);
+                if (c) r = Object.assign({}, r, { fr_help: '' }, await suivre(c)); // même sens qu'une carte : on reprend le chemin
+                else if (tree && (early || (r && r.reply_nl))) tree.on = false;    // phrase libre : la suite reste en direct
             }
             if (!talk || talk.ended || talk !== t0) return;
             if (!early && (!r || r.error || !r.reply_nl)) {
@@ -18056,8 +18300,17 @@ Réponds UNIQUEMENT en JSON, dans cet ordre : {"fr_help": "", "reply_nl": "", "r
             const mem = talkState().memory[t.partner] || '';
             const hist = t.history.map(h => h.who === 'them' ? t.p.name + ' : ' + h.nl : 'Apprenant : ' + h.text).join('\n');
             let r = null;
+            const tree = t.tree && t.tree.on && t.tree.cur ? t.tree : null;
             try {
-                r = rpHelpParseJson(await GeminiService.generate(`Voici une conversation en ${studyLang().nom} entre ${t.p.name} et un apprenant francophone (niveau ${t.level}).
+                r = tree ? await aiOnce('recap', tree.id + ':' + tree.cur.cle, { versions: 1, prive: tree.prive, lire: v => {
+                    const mots = aiList(v.mots).map(m => ({ nl: aiText(m.nl), fr: aiText(m.fr) })).filter(m => m.nl && m.fr).slice(0, 3), x = v.tournure || {};
+                    return mots.length ? { mots, tournure: { nl: aiText(x.nl), fr: aiText(x.fr) } } : null;
+                } }, async () => rpHelpParseJson(await GeminiService.generate(`Voici un jeu de rôle en ${studyLang().nom} pour un apprenant francophone (niveau ${t.level}).
+${rpTreeRecit(tree.path)}
+Produis en JSON :
+- "mots" : 3 mots ou tournures de cette conversation, utiles à retenir en ${studyLang().nom}, avec leur traduction française ;
+- "tournure" : une phrase de cette conversation, utile à retenir telle quelle, avec sa traduction.
+Réponds UNIQUEMENT en JSON : {"mots": [{"nl": "", "fr": ""}], "tournure": {"nl": "", "fr": ""}}`))) : rpHelpParseJson(await GeminiService.generate(`Voici une conversation en ${studyLang().nom} entre ${t.p.name} et un apprenant francophone (niveau ${t.level}).
 ${hist}
 Mémoire actuelle de ${t.p.name} sur l'apprenant : ${mem || '(vide)'}
 Produis en JSON :
