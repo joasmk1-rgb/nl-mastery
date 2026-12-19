@@ -1,1115 +1,2109 @@
 {
-  "modules": [
-    {
-      "id": "a1-m1",
-      "level": "A1",
-      "order": 1,
-      "label": "Premiers contacts",
-      "notions": [
-        "es_a1_m1"
-      ]
-    },
-    {
-      "id": "a1-m2",
-      "level": "A1",
-      "order": 2,
-      "label": "Construire une phrase",
-      "notions": [
-        "es_a1_m2"
-      ]
-    },
-    {
-      "id": "a1-m3",
-      "level": "A1",
-      "order": 3,
-      "label": "Noms et articles",
-      "notions": [
-        "es_a1_m3"
-      ]
-    },
-    {
-      "id": "a1-m4",
-      "level": "A1",
-      "order": 4,
-      "label": "Pronoms",
-      "notions": [
-        "es_a1_m4"
-      ]
-    },
-    {
-      "id": "a1-m5",
-      "level": "A1",
-      "order": 5,
-      "label": "Verbes",
-      "notions": [
-        "es_a1_m5"
-      ]
-    },
-    {
-      "id": "a1-m6",
-      "level": "A1",
-      "order": 6,
-      "label": "Adjectifs et adverbes",
-      "notions": [
-        "es_a1_m6"
-      ]
-    },
-    {
-      "id": "a1-m7",
-      "level": "A1",
-      "order": 7,
-      "label": "Prépositions",
-      "notions": [
-        "es_a1_m7"
-      ]
-    },
-    {
-      "id": "a1-m8",
-      "level": "A1",
-      "order": 8,
-      "label": "Négation et questions",
-      "notions": [
-        "es_a1_m8"
-      ]
-    },
-    {
-      "id": "a1-m9",
-      "level": "A1",
-      "order": 9,
-      "label": "Temps de base",
-      "notions": [
-        "es_a1_m9"
-      ]
-    },
-    {
-      "id": "a1-m10",
-      "level": "A1",
-      "order": 10,
-      "label": "Vie quotidienne",
-      "notions": [
-        "es_a1_m10"
-      ]
-    },
-    {
-      "id": "a2-m1",
-      "level": "A2",
-      "order": 1,
-      "label": "Raconter le passé",
-      "notions": [
-        "es_a2_m1"
-      ]
-    },
-    {
-      "id": "a2-m2",
-      "level": "A2",
-      "order": 2,
-      "label": "Verbes plus complexes",
-      "notions": [
-        "es_a2_m2"
-      ]
-    },
-    {
-      "id": "a2-m3",
-      "level": "A2",
-      "order": 3,
-      "label": "Futur, intention et modalité",
-      "notions": [
-        "es_a2_m3"
-      ]
-    },
-    {
-      "id": "a2-m4",
-      "level": "A2",
-      "order": 4,
-      "label": "Quantité et référence",
-      "notions": [
-        "es_a2_m4"
-      ]
-    },
-    {
-      "id": "a2-m5",
-      "level": "A2",
-      "order": 5,
-      "label": "Construire des phrases plus riches",
-      "notions": [
-        "es_a2_m5"
-      ]
-    },
-    {
-      "id": "a2-m6",
-      "level": "A2",
-      "order": 6,
-      "label": "Description et comparaison",
-      "notions": [
-        "es_a2_m6"
-      ]
-    },
-    {
-      "id": "a2-m7",
-      "level": "A2",
-      "order": 7,
-      "label": "Situations de vie réelle",
-      "notions": [
-        "es_a2_m7"
-      ]
-    },
-    {
-      "id": "a2-m8",
-      "level": "A2",
-      "order": 8,
-      "label": "Interaction et expression personnelle",
-      "notions": [
-        "es_a2_m8"
-      ]
-    },
-    {
-      "id": "b1-m1",
-      "level": "B1",
-      "order": 1,
-      "label": "Cause, conséquence et opposition",
-      "notions": [
-        "es_b1_m1"
-      ]
-    },
-    {
-      "id": "b1-m2",
-      "level": "B1",
-      "order": 2,
-      "label": "Syntaxe complexe",
-      "notions": [
-        "es_b1_m2"
-      ]
-    },
-    {
-      "id": "b1-m3",
-      "level": "B1",
-      "order": 3,
-      "label": "Raconter et structurer",
-      "notions": [
-        "es_b1_m3"
-      ]
-    },
-    {
-      "id": "b1-m4",
-      "level": "B1",
-      "order": 4,
-      "label": "Donner son opinion et argumenter",
-      "notions": [
-        "es_b1_m4"
-      ]
-    },
-    {
-      "id": "b1-m5",
-      "level": "B1",
-      "order": 5,
-      "label": "Espagnol fonctionnel réel",
-      "notions": [
-        "es_b1_m5"
-      ]
-    },
-    {
-      "id": "b1-m6",
-      "level": "B1",
-      "order": 6,
-      "label": "Comprendre l'espagnol réel",
-      "notions": [
-        "es_b1_m6"
-      ]
-    },
-    {
-      "id": "b1-m7",
-      "level": "B1",
-      "order": 7,
-      "label": "Interaction B1",
-      "notions": [
-        "es_b1_m7"
-      ]
-    },
-    {
-      "id": "b2-m1",
-      "level": "B2",
-      "order": 1,
-      "label": "Nuances grammaticales avancées",
-      "notions": [
-        "es_b2_m1"
-      ]
-    },
-    {
-      "id": "b2-m2",
-      "level": "B2",
-      "order": 2,
-      "label": "Précision et registre",
-      "notions": [
-        "es_b2_m2"
-      ]
-    },
-    {
-      "id": "b2-m3",
-      "level": "B2",
-      "order": 3,
-      "label": "Cohésion et style avancé",
-      "notions": [
-        "es_b2_m3"
-      ]
-    },
-    {
-      "id": "b2-m4",
-      "level": "B2",
-      "order": 4,
-      "label": "Argumentation et résolution de problèmes",
-      "notions": [
-        "es_b2_m4"
-      ]
-    },
-    {
-      "id": "b2-m5",
-      "level": "B2",
-      "order": 5,
-      "label": "Communication professionnelle",
-      "notions": [
-        "es_b2_m5"
-      ]
-    },
-    {
-      "id": "b2-m6",
-      "level": "B2",
-      "order": 6,
-      "label": "Compréhension avancée et synthèse",
-      "notions": [
-        "es_b2_m6"
-      ]
-    }
-  ],
-  "notions": {
-    "es_a1_m1": {
-      "level": "A1",
-      "module": "a1-m1",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [],
-      "status": "pret",
-      "content": {
-        "titre": "Premiers contacts",
-        "objectif": "Saluer, se présenter et faire connaissance.",
-        "comprendre": "Usa Hola, Buenos días, Encantado/a y ¿Qué tal? para iniciar un intercambio.",
-        "regle": "Les salutations dépendent du moment et du degré de proximité.",
-        "exemples": [
-          "Hola, me llamo Ana.",
-          "Encantado de conocerte.",
-          "Buenos días, ¿qué tal?"
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_a1_m2": {
-      "level": "A1",
-      "module": "a1-m2",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [
-        "es_a1_m1"
-      ],
-      "status": "pret",
-      "content": {
-        "titre": "Construire une phrase",
-        "objectif": "Former une phrase affirmative simple avec un sujet, un verbe et un complément.",
-        "comprendre": "El orden frecuente es sujeto + verbo + complemento, pero el pronombre sujeto suele omitirse: Trabajo en Bruselas.",
-        "regle": "Le sujet peut être omis quand la terminaison verbale indique déjà la personne.",
-        "exemples": [
-          "Trabajo en Bruselas.",
-          "Ella vive aquí.",
-          "¿Hablas español?"
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_a1_m3": {
-      "level": "A1",
-      "module": "a1-m3",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [
-        "es_a1_m2"
-      ],
-      "status": "pret",
-      "content": {
-        "titre": "Noms et articles",
-        "objectif": "Employer les noms, les articles définis et indéfinis et le pluriel.",
-        "comprendre": "El libro, la casa, los libros, las casas; un amigo, una amiga.",
-        "regle": "Les noms espagnols ont un genre grammatical et l'article s'accorde en genre et en nombre.",
-        "exemples": [
-          "Tengo una reunión.",
-          "La reunión empieza a las nueve.",
-          "Necesitamos información."
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_a1_m4": {
-      "level": "A1",
-      "module": "a1-m4",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [
-        "es_a1_m3"
-      ],
-      "status": "pret",
-      "content": {
-        "titre": "Pronoms",
-        "objectif": "Employer les pronoms sujets, compléments et possessifs les plus fréquents.",
-        "comprendre": "Yo, tú, él/ella, nosotros/as, vosotros/as, ellos/as; me, te, lo/la, nos, os, los/las.",
-        "regle": "Les pronoms compléments se placent généralement avant le verbe conjugué.",
-        "exemples": [
-          "Ella me envía sus notas.",
-          "Nos invitaron.",
-          "Esta es nuestra oficina."
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_a1_m5": {
-      "level": "A1",
-      "module": "a1-m5",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [
-        "es_a1_m4"
-      ],
-      "status": "pret",
-      "content": {
-        "titre": "Verbes",
-        "objectif": "Utiliser ser, estar, tener et le présent des verbes réguliers.",
-        "comprendre": "Hablar: hablo, hablas, habla, hablamos, habláis, hablan. Ser expresa identidad y características; estar suele describir estados y ubicación.",
-        "regle": "Les verbes se conjuguent selon six personnes. Ser et estar ne s'emploient pas dans les mêmes contextes.",
-        "exemples": [
-          "Trabajo desde casa.",
-          "Ella trabaja en una oficina.",
-          "¿Tienes una reunión?"
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_a1_m6": {
-      "level": "A1",
-      "module": "a1-m6",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [
-        "es_a1_m5"
-      ],
-      "status": "pret",
-      "content": {
-        "titre": "Adjectifs et adverbes",
-        "objectif": "Décrire des personnes, des objets et des actions avec des accords corrects.",
-        "comprendre": "Una casa bonita, unos informes claros; muchos adverbios se forman con -mente.",
-        "regle": "L'adjectif s'accorde généralement avec le nom en genre et en nombre.",
-        "exemples": [
-          "Es una propuesta clara.",
-          "El sistema funciona bien.",
-          "Están muy ocupados."
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_a1_m7": {
-      "level": "A1",
-      "module": "a1-m7",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [
-        "es_a1_m6"
-      ],
-      "status": "pret",
-      "content": {
-        "titre": "Prépositions",
-        "objectif": "Situer dans l'espace et dans le temps avec les prépositions fréquentes.",
-        "comprendre": "A las diez, el lunes, en mayo; en la estación, sobre la mesa, cerca de la oficina.",
-        "regle": "Les prépositions espagnoles s'apprennent avec les expressions et les verbes qui les gouvernent.",
-        "exemples": [
-          "La reunión es a las diez.",
-          "Trabajo en Bruselas.",
-          "El documento está sobre la mesa."
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_a1_m8": {
-      "level": "A1",
-      "module": "a1-m8",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [
-        "es_a1_m7"
-      ],
-      "status": "pret",
-      "content": {
-        "titre": "Négation et questions",
-        "objectif": "Former des phrases négatives et des questions simples.",
-        "comprendre": "No entiendo. ¿Trabajas aquí? ¿Está listo? La forme du verbe porte la personne.",
-        "regle": "La négation no se place avant le verbe. Les questions sont marquées par ¿ ? à l'écrit.",
-        "exemples": [
-          "No lo entiendo.",
-          "¿Trabaja aquí?",
-          "No están disponibles."
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_a1_m9": {
-      "level": "A1",
-      "module": "a1-m9",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [
-        "es_a1_m8"
-      ],
-      "status": "pret",
-      "content": {
-        "titre": "Temps de base",
-        "objectif": "Distinguer le présent, le présent progressif et le passé récent.",
-        "comprendre": "Trabajo cada día. Estoy trabajando ahora. Ayer trabajé.",
-        "regle": "Le présent décrit habitudes et faits; estar + gerundio décrit une action en cours.",
-        "exemples": [
-          "Normalmente voy en tren.",
-          "Ahora estoy tomando el tren.",
-          "Ayer tomé el tren."
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_a1_m10": {
-      "level": "A1",
-      "module": "a1-m10",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [
-        "es_a1_m9"
-      ],
-      "status": "pret",
-      "content": {
-        "titre": "Vie quotidienne",
-        "objectif": "Parler de routines, d'horaires, de besoins et d'activités courantes.",
-        "comprendre": "Los adverbios de frecuencia suelen ir antes del verbo: Normalmente empiezo a las ocho.",
-        "regle": "Les verbes pronominaux et les marqueurs de fréquence rendent les échanges naturels.",
-        "exemples": [
-          "Normalmente empiezo a las ocho.",
-          "Almorzamos al mediodía.",
-          "¿Me trae un poco de agua?"
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_a2_m1": {
-      "level": "A2",
-      "module": "a2-m1",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [],
-      "status": "pret",
-      "content": {
-        "titre": "Raconter le passé",
-        "objectif": "Raconter un événement terminé au pretérito indefinido.",
-        "comprendre": "Ayer trabajé; ella salió; fuimos al centro. El indefinido presenta hechos terminados.",
-        "regle": "Les terminaisons varient selon les verbes en -ar, -er et -ir, avec plusieurs formes irrégulières fréquentes.",
-        "exemples": [
-          "Visitamos Madrid el año pasado.",
-          "Ella fue a la oficina.",
-          "Vi tu mensaje."
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_a2_m2": {
-      "level": "A2",
-      "module": "a2-m2",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [
-        "es_a2_m1"
-      ],
-      "status": "pret",
-      "content": {
-        "titre": "Verbes plus complexes",
-        "objectif": "Exprimer une expérience liée au présent et employer des verbes pronominaux fréquents.",
-        "comprendre": "He terminado, has visto; levantarse: me levanto, te levantas.",
-        "regle": "Haber + participe forme le pretérito perfecto compuesto; les pronoms pronominaux accompagnent le verbe.",
-        "exemples": [
-          "He terminado el informe.",
-          "Se ha dado cuenta del error.",
-          "¿Puedes encender la pantalla?"
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_a2_m3": {
-      "level": "A2",
-      "module": "a2-m3",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [
-        "es_a2_m2"
-      ],
-      "status": "pret",
-      "content": {
-        "titre": "Futur, intention et modalité",
-        "objectif": "Exprimer projets, prédictions, obligations et possibilités.",
-        "comprendre": "Te llamaré. Voy a presentar mi candidatura. Deberías comprobarlo.",
-        "regle": "Le futur simple, ir a + infinitif et les verbes modaux expriment des intentions différentes.",
-        "exemples": [
-          "Te lo enviaré mañana.",
-          "Vamos a reunirnos con el cliente.",
-          "Deberías guardar una copia."
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_a2_m4": {
-      "level": "A2",
-      "module": "a2-m4",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [
-        "es_a2_m3"
-      ],
-      "status": "pret",
-      "content": {
-        "titre": "Quantité et référence",
-        "objectif": "Exprimer des quantités et reprendre une information sans répétition.",
-        "comprendre": "Muchos informes, poco tiempo, algunas preguntas; lo/la/los/las reprennent un complément.",
-        "regle": "Les quantifieurs s'accordent parfois avec le nom; les pronoms de reprise varient en genre et en nombre.",
-        "exemples": [
-          "Tenemos algunas preguntas.",
-          "No queda mucho tiempo.",
-          "Los archivos están listos; los envié."
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_a2_m5": {
-      "level": "A2",
-      "module": "a2-m5",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [
-        "es_a2_m4"
-      ],
-      "status": "pret",
-      "content": {
-        "titre": "Construire des phrases plus riches",
-        "objectif": "Relier des propositions et exprimer cause, résultat et contraste.",
-        "comprendre": "Usa porque, así que, aunque, cuando y si para enlazar ideas.",
-        "regle": "Les connecteurs organisent les relations logiques entre les idées.",
-        "exemples": [
-          "Me quedé porque tenía trabajo.",
-          "Era tarde, así que volvimos a casa.",
-          "Aunque había mucho trabajo, terminamos."
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_a2_m6": {
-      "level": "A2",
-      "module": "a2-m6",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [
-        "es_a2_m5"
-      ],
-      "status": "pret",
-      "content": {
-        "titre": "Description et comparaison",
-        "objectif": "Comparer personnes, objets, quantités et expériences.",
-        "comprendre": "Más pequeño que, tan útil como, el más interesante.",
-        "regle": "Les comparatifs se forment souvent avec más/menos + adjectif et que; les superlatifs avec el/la más.",
-        "exemples": [
-          "Esta opción es más barata.",
-          "Es la herramienta más útil.",
-          "La oficina nueva es tan luminosa como la antigua."
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_a2_m7": {
-      "level": "A2",
-      "module": "a2-m7",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [
-        "es_a2_m6"
-      ],
-      "status": "pret",
-      "content": {
-        "titre": "Situations de vie réelle",
-        "objectif": "Gérer demandes, achats, déplacements et rendez-vous.",
-        "comprendre": "¿Podría reservar una mesa? ¿Le importaría ayudarme? Quisiera cambiar la cita.",
-        "regle": "Les demandes indirectes avec poder et querer sont souvent plus polies.",
-        "exemples": [
-          "¿Podría reservar una mesa para dos?",
-          "Quisiera cambiar la cita.",
-          "¿Cómo llego a la estación?"
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_a2_m8": {
-      "level": "A2",
-      "module": "a2-m8",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [
-        "es_a2_m7"
-      ],
-      "status": "pret",
-      "content": {
-        "titre": "Interaction et expression personnelle",
-        "objectif": "Exprimer préférences, invitations, accord et désaccord.",
-        "comprendre": "Creo que sí; no estoy seguro/a; me parece bien; ¿te apetece venir?",
-        "regle": "Les réactions brèves et les questions de suivi entretiennent une conversation.",
-        "exemples": [
-          "Me parece una buena idea.",
-          "No estoy seguro de estar de acuerdo.",
-          "¿Te gustaría venir con nosotros?"
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_b1_m1": {
-      "level": "B1",
-      "module": "b1-m1",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [],
-      "status": "pret",
-      "content": {
-        "titre": "Cause, conséquence et opposition",
-        "objectif": "Nuancer les liens logiques et les concessions.",
-        "comprendre": "Usa puesto que para la causa, por lo tanto para la consecuencia y sin embargo para el contraste.",
-        "regle": "Le niveau B1 demande de choisir un connecteur adapté à la relation et au registre.",
-        "exemples": [
-          "Como aumentó la demanda, contratamos a más personas.",
-          "El coste fue alto; sin embargo, el resultado fue bueno.",
-          "Mientras las ventas subían, bajaban las quejas."
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_b1_m2": {
-      "level": "B1",
-      "module": "b1-m2",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [
-        "es_b1_m1"
-      ],
-      "status": "pret",
-      "content": {
-        "titre": "Syntaxe complexe",
-        "objectif": "Employer relatives, subordonnées et propositions conditionnelles.",
-        "comprendre": "La persona que llamó está esperando. Si salimos ahora, llegaremos a tiempo.",
-        "regle": "Les relatives et les conditionnelles ajoutent des précisions; certaines structures demandent le subjonctif.",
-        "exemples": [
-          "El informe que enviaste es útil.",
-          "Si salimos ahora, llegaremos a tiempo.",
-          "Sé lo que quiere decir."
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_b1_m3": {
-      "level": "B1",
-      "module": "b1-m3",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [
-        "es_b1_m2"
-      ],
-      "status": "pret",
-      "content": {
-        "titre": "Raconter et structurer",
-        "objectif": "Organiser un récit en distinguant événements, contexte et antériorité.",
-        "comprendre": "Estaba revisando el documento cuando llamó. Ya habíamos enviado la actualización.",
-        "regle": "L'indefinido raconte les faits; l'imperfecto décrit le contexte ou les habitudes passées.",
-        "exemples": [
-          "Estaba revisando el documento cuando llamó.",
-          "Ya habíamos enviado la actualización.",
-          "Después, comprobamos las cifras."
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_b1_m4": {
-      "level": "B1",
-      "module": "b1-m4",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [
-        "es_b1_m3"
-      ],
-      "status": "pret",
-      "content": {
-        "titre": "Donner son opinion et argumenter",
-        "objectif": "Présenter une opinion, la justifier et répondre à un contre-argument.",
-        "comprendre": "En mi opinión; la razón principal es; por otro lado; dicho esto.",
-        "regle": "Une argumentation claire annonce position, raisons et limites.",
-        "exemples": [
-          "En mi opinión, deberíamos simplificar el proceso.",
-          "La razón principal es el coste.",
-          "Dicho esto, la propuesta tiene ventajas."
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_b1_m5": {
-      "level": "B1",
-      "module": "b1-m5",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [
-        "es_b1_m4"
-      ],
-      "status": "pret",
-      "content": {
-        "titre": "Espagnol fonctionnel réel",
-        "objectif": "Comprendre les formulations courantes et les expressions en contexte.",
-        "comprendre": "Averiguar = descubrir; aplazar = posponer; seguir adelante = continuar.",
-        "regle": "Les expressions idiomatiques changent parfois de sens selon le contexte et la région.",
-        "exemples": [
-          "Voy a averiguar qué ha pasado.",
-          "Aplazaron la reunión.",
-          "Por favor, sigue adelante."
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_b1_m6": {
-      "level": "B1",
-      "module": "b1-m6",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [
-        "es_b1_m5"
-      ],
-      "status": "pret",
-      "content": {
-        "titre": "Comprendre l'espagnol réel",
-        "objectif": "Repérer l'idée principale, l'intention, les détails et les implicites d'un message.",
-        "comprendre": "Escucha las palabras tónicas, los conectores y autocorrecciones como en realidad o quiero decir.",
-        "regle": "Le contexte, l'accentuation et les reformulations aident à comprendre différents accents.",
-        "exemples": [
-          "En realidad, necesitamos la versión anterior.",
-          "Lo que quiero decir es que ha cambiado la fecha límite.",
-          "El punto clave es el presupuesto revisado."
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_b1_m7": {
-      "level": "B1",
-      "module": "b1-m7",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [
-        "es_b1_m6"
-      ],
-      "status": "pret",
-      "content": {
-        "titre": "Interaction B1",
-        "objectif": "Prendre son tour, clarifier, reformuler et maintenir un échange.",
-        "comprendre": "¿Podría aclararlo? Déjame reformularlo. ¿Qué quieres decir con…?",
-        "regle": "Les formules de clarification donnent du temps et préviennent les malentendus.",
-        "exemples": [
-          "¿Podría aclarar el último punto?",
-          "Déjame reformular la pregunta.",
-          "¿Qué quieres decir con flexible?"
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_b2_m1": {
-      "level": "B2",
-      "module": "b2-m1",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [],
-      "status": "pret",
-      "content": {
-        "titre": "Nuances grammaticales avancées",
-        "objectif": "Choisir entre temps et constructions proches selon le point de vue.",
-        "comprendre": "Compara indefinido y perfecto compuesto: trabajé allí un año; he trabajado aquí desde mayo.",
-        "regle": "Le choix du temps dépend de la région, de la durée et du lien avec le présent.",
-        "exemples": [
-          "Trabajé allí durante un año.",
-          "He trabajado aquí desde mayo.",
-          "Llevo toda la mañana trabajando."
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_b2_m2": {
-      "level": "B2",
-      "module": "b2-m2",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [
-        "es_b2_m1"
-      ],
-      "status": "pret",
-      "content": {
-        "titre": "Précision et registre",
-        "objectif": "Adapter le degré de formalité et choisir des formulations précises.",
-        "comprendre": "¿Podría confirmarlo? es más formal que ¿Puedes comprobarlo? Evita las expresiones vagas.",
-        "regle": "Le registre dépend du destinataire, du but et du contexte.",
-        "exemples": [
-          "¿Podría confirmar la recepción?",
-          "¿Sería posible cambiar la fecha?",
-          "Las cifras aumentaron un doce por ciento."
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_b2_m3": {
-      "level": "B2",
-      "module": "b2-m3",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [
-        "es_b2_m2"
-      ],
-      "status": "pret",
-      "content": {
-        "titre": "Cohésion et style avancé",
-        "objectif": "Structurer un texte avec reprises, transitions et variations de rythme.",
-        "comprendre": "Usa además, no obstante, por consiguiente y referencias precisas para guiar al lector.",
-        "regle": "La cohésion dépend des connecteurs, des reprises lexicales et de l'ordre des informations.",
-        "exemples": [
-          "El plan es ambicioso. No obstante, la primera fase es viable.",
-          "Este cambio redujo los retrasos; por consiguiente, mejoraron las entregas.",
-          "La propuesta tiene tres partes. La última trata de la formación."
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_b2_m4": {
-      "level": "B2",
-      "module": "b2-m4",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [
-        "es_b2_m3"
-      ],
-      "status": "pret",
-      "content": {
-        "titre": "Argumentation et résolution de problèmes",
-        "objectif": "Évaluer des options, exprimer des réserves et proposer un compromis.",
-        "comprendre": "Si retrasáramos el proyecto, subirían los costes; siempre que…, podríamos…; la contrapartida es…",
-        "regle": "Une discussion compare les critères, risques et avantages avant de recommander une solution.",
-        "exemples": [
-          "La principal contrapartida es la rapidez frente al coste.",
-          "Siempre que las cifras sean correctas, podemos continuar.",
-          "Una implantación gradual reduciría el riesgo."
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_b2_m5": {
-      "level": "B2",
-      "module": "b2-m5",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [
-        "es_b2_m4"
-      ],
-      "status": "pret",
-      "content": {
-        "titre": "Communication professionnelle",
-        "objectif": "Participer à une réunion, présenter un résultat et négocier la prochaine étape.",
-        "comprendre": "Estructura una presentación, invita a hacer preguntas, resume los acuerdos y asigna responsables.",
-        "regle": "La communication professionnelle privilégie les messages concis, explicites et adaptés.",
-        "exemples": [
-          "Empezaré por los resultados principales.",
-          "¿Podemos acordar quién se encargará de esta acción?",
-          "En resumen, revisaremos el borrador el viernes."
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    },
-    "es_b2_m6": {
-      "level": "B2",
-      "module": "b2-m6",
-      "skills": [
-        "grammaire",
-        "vocabulaire"
-      ],
-      "prerequisites": [
-        "es_b2_m5"
-      ],
-      "status": "pret",
-      "content": {
-        "titre": "Compréhension avancée et synthèse",
-        "objectif": "Synthétiser des sources, distinguer faits et interprétations et restituer les nuances.",
-        "comprendre": "Atribuye las afirmaciones, compara fuentes y usa expresiones prudentes como parece que o sugiere que.",
-        "regle": "Une synthèse fidèle hiérarchise les idées et signale les réserves de l'auteur.",
-        "exemples": [
-          "El informe sugiere que la demanda podría recuperarse.",
-          "Ambas fuentes coinciden en la tendencia, pero discrepan sobre la causa.",
-          "Las pruebas son limitadas, así que la conclusión es provisional."
-        ],
-        "erreursFrequentes": [
-          "Traduire mot à mot depuis le français au lieu d'utiliser la structure espagnole."
-        ]
-      },
-      "exerciseIds": []
-    }
+ "modules": [
+  {
+   "id": "a1-m1",
+   "level": "A1",
+   "order": 1,
+   "label": "Premiers contacts",
+   "notions": [
+    "es_saludos",
+    "es_presentarse",
+    "es_sujeto",
+    "es_preguntas",
+    "es_negacion"
+   ]
   },
-  "exercises": {}
+  {
+   "id": "a1-m2",
+   "level": "A1",
+   "order": 2,
+   "label": "Les noms et les adjectifs",
+   "notions": [
+    "es_genero",
+    "es_plural",
+    "es_adjetivos",
+    "es_posesivos",
+    "es_demostrativos"
+   ]
+  },
+  {
+   "id": "a1-m3",
+   "level": "A1",
+   "order": 3,
+   "label": "Les verbes de base",
+   "notions": [
+    "es_presente",
+    "es_ser_estar",
+    "es_hay_estar",
+    "es_tener",
+    "es_presente_irreg",
+    "es_gustar",
+    "es_reflexivos"
+   ]
+  },
+  {
+   "id": "a1-m4",
+   "level": "A1",
+   "order": 4,
+   "label": "Se repérer et demander",
+   "notions": [
+    "es_numeros",
+    "es_hora_fecha",
+    "es_lugar",
+    "es_cortesia"
+   ]
+  },
+  {
+   "id": "a1-m5",
+   "level": "A1",
+   "order": 5,
+   "label": "Le présent, le futur proche, le passé du jour",
+   "notions": [
+    "es_ir_a",
+    "es_gerundio",
+    "es_perfecto"
+   ]
+  },
+  {
+   "id": "a2-m1",
+   "level": "A2",
+   "order": 6,
+   "label": "Raconter au passé",
+   "notions": [
+    "es_indefinido",
+    "es_indefinido_irreg",
+    "es_perfecto_indefinido",
+    "es_imperfecto",
+    "es_imperfecto_indefinido",
+    "es_desde_hace"
+   ]
+  },
+  {
+   "id": "a2-m2",
+   "level": "A2",
+   "order": 7,
+   "label": "Remplacer et préciser",
+   "notions": [
+    "es_od",
+    "es_oi",
+    "es_a_personal",
+    "es_cuantificadores",
+    "es_comparar",
+    "es_por_para"
+   ]
+  },
+  {
+   "id": "a2-m3",
+   "level": "A2",
+   "order": 8,
+   "label": "Agir et proposer",
+   "notions": [
+    "es_obligacion",
+    "es_imperativo",
+    "es_futuro",
+    "es_condicional_cortesia",
+    "es_doler"
+   ]
+  },
+  {
+   "id": "a2-m4",
+   "level": "A2",
+   "order": 9,
+   "label": "Relier et donner son avis",
+   "notions": [
+    "es_conectores",
+    "es_opinion",
+    "es_telefono"
+   ]
+  },
+  {
+   "id": "b1-m1",
+   "level": "B1",
+   "order": 10,
+   "label": "Le subjonctif, pas à pas",
+   "notions": [
+    "es_subj_presente",
+    "es_subj_deseo",
+    "es_subj_opinion",
+    "es_subj_cuando",
+    "es_imperativo_neg"
+   ]
+  },
+  {
+   "id": "b1-m2",
+   "level": "B1",
+   "order": 11,
+   "label": "Construire des phrases plus longues",
+   "notions": [
+    "es_relativas",
+    "es_si_real",
+    "es_condicional",
+    "es_pluscuamperfecto",
+    "es_estilo_indirecto",
+    "es_conectores_b1"
+   ]
+  },
+  {
+   "id": "b1-m3",
+   "level": "B1",
+   "order": 12,
+   "label": "Parler comme un Espagnol",
+   "notions": [
+    "es_perifrasis",
+    "es_se_impersonal",
+    "es_ser_estar_b1",
+    "es_reformular",
+    "es_relato"
+   ]
+  },
+  {
+   "id": "b2-m1",
+   "level": "B2",
+   "order": 13,
+   "label": "Hypothèses et subjonctif passé",
+   "notions": [
+    "es_subj_imperfecto",
+    "es_si_irreal",
+    "es_si_pasado",
+    "es_subj_relativas",
+    "es_aunque"
+   ]
+  },
+  {
+   "id": "b2-m2",
+   "level": "B2",
+   "order": 14,
+   "label": "Argumenter et nuancer",
+   "notions": [
+    "es_argumentar",
+    "es_matizar",
+    "es_conectores_b2",
+    "es_registro"
+   ]
+  },
+  {
+   "id": "b2-m3",
+   "level": "B2",
+   "order": 15,
+   "label": "Parler avec naturel",
+   "notions": [
+    "es_verbos_cambio",
+    "es_voz_pasiva",
+    "es_expresiones",
+    "es_estilo_indirecto_pasado"
+   ]
+  }
+ ],
+ "notions": {
+  "es_saludos": {
+   "level": "A1",
+   "module": "a1-m1",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [],
+   "status": "pret",
+   "content": {
+    "titre": "Saluer, tú ou usted",
+    "objectif": "Saluer, prendre congé et choisir entre tu et vous.",
+    "comprendre": "En Espagne, on dit tú très vite : collègues, commerçants, inconnus du même âge. Usted reste pour les personnes âgées et les situations très formelles.",
+    "regle": "Hola marche partout. Buenos días jusqu'au déjeuner (vers 14 h), buenas tardes jusqu'à la nuit, buenas noches ensuite. Usted se conjugue comme él / ella.",
+    "exemples": [
+     "Hola, ¿qué tal? (Salut, ça va ?)",
+     "Buenas tardes, ¿cómo está usted? (Bonjour, comment allez-vous ?)",
+     "Hasta luego. (À plus tard.)"
+    ],
+    "erreursFrequentes": [
+     "Dire « buenos días » à 17 h : c'est déjà « buenas tardes »."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_presentarse": {
+   "level": "A1",
+   "module": "a1-m1",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_saludos"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Se présenter",
+    "objectif": "Donner son nom, son origine, sa ville, son métier.",
+    "comprendre": "Le nom : me llamo. L'origine, la nationalité, le métier : ser. La ville : vivir en.",
+    "regle": "Me llamo + nom. Soy de + pays. Soy + nationalité ou métier, sans article. Vivo en + ville.",
+    "exemples": [
+     "Me llamo Ana. (Je m'appelle Ana.)",
+     "Soy belga. (Je suis belge.)",
+     "Soy cocinero. (Je suis cuisinier.)",
+     "Vivo en Valencia. (J'habite à Valence.)"
+    ],
+    "erreursFrequentes": [
+     "« Soy un profesor » : pas d'article devant un métier.",
+     "« Vivo a Madrid » : on dit en devant une ville."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_sujeto": {
+   "level": "A1",
+   "module": "a1-m1",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_presentarse"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Le sujet qu'on ne dit pas",
+    "objectif": "Savoir quand dire yo, tú, él… et quand s'en passer.",
+    "comprendre": "La terminaison du verbe dit déjà qui parle. Le pronom sert à insister ou à éviter une confusion.",
+    "regle": "Normalement, pas de pronom : Vivo aquí. On le garde pour opposer : Yo trabajo, él estudia. Vosotros = vous (plusieurs personnes qu'on tutoie), ustedes = vous (formel).",
+    "exemples": [
+     "Trabajo en un hotel. (Je travaille dans un hôtel.)",
+     "Yo soy belga y ella es española. (Moi je suis belge et elle, espagnole.)",
+     "¿De dónde sois? (D'où êtes-vous ?)"
+    ],
+    "erreursFrequentes": [
+     "Répéter « yo » à chaque phrase : c'est lourd."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_preguntas": {
+   "level": "A1",
+   "module": "a1-m1",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_sujeto"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Poser une question",
+    "objectif": "Former une question et employer les mots interrogatifs.",
+    "comprendre": "L'ordre ne change presque pas : c'est la voix qui monte. À l'écrit, deux signes : ¿ … ?",
+    "regle": "Qué (quoi, quel), quién (qui), dónde (où), adónde (où, avec mouvement), cuándo (quand), cómo (comment), cuánto/a/os/as (combien), por qué (pourquoi), cuál (lequel). Tous avec accent écrit. Le sujet passe après le verbe.",
+    "exemples": [
+     "¿Dónde vives? (Où habites-tu ?)",
+     "¿Cuántos años tienes? (Quel âge as-tu ?)",
+     "¿Qué hace tu hermana? (Que fait ta sœur ?)"
+    ],
+    "erreursFrequentes": [
+     "« ¿Qué tu haces? » : le sujet va après le verbe, ou disparaît."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_negacion": {
+   "level": "A1",
+   "module": "a1-m1",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_preguntas"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Dire non",
+    "objectif": "Former une phrase négative.",
+    "comprendre": "Un seul mot devant le verbe : no. Nada, nadie et nunca peuvent suivre le verbe, mais alors no reste.",
+    "regle": "No + verbe. No … nada (rien), no … nadie (personne), no … nunca (jamais). Placés avant le verbe, ils remplacent no : Nunca bebo café.",
+    "exemples": [
+     "No entiendo. (Je ne comprends pas.)",
+     "No quiero nada. (Je ne veux rien.)",
+     "Nunca desayuno. (Je ne prends jamais de petit-déjeuner.)"
+    ],
+    "erreursFrequentes": [
+     "« Quiero nada » : il manque no.",
+     "« No hablo pas » : rien après le verbe."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_genero": {
+   "level": "A1",
+   "module": "a1-m2",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_negacion"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "El, la, un, una",
+    "objectif": "Donner le bon genre à un nom.",
+    "comprendre": "Presque tous les noms en -o sont masculins et en -a féminins. Les surprises se retiennent une par une.",
+    "regle": "Masculin : -o, -or, -aje, et aussi el problema, el día, el idioma. Féminin : -a, -ción, -dad, et aussi la mano, la foto, la leche, la sal. Devant un a accentué, on dit el agua, mais c'est un féminin : el agua fría.",
+    "exemples": [
+     "El problema es serio. (Le problème est sérieux.)",
+     "La leche está fría. (Le lait est froid.)",
+     "Una canción bonita. (Une jolie chanson.)"
+    ],
+    "erreursFrequentes": [
+     "« La problema », « el leche » : le genre n'est pas celui du français."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_plural": {
+   "level": "A1",
+   "module": "a1-m2",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_genero"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Le pluriel",
+    "objectif": "Mettre un nom et son article au pluriel.",
+    "comprendre": "Voyelle + s, consonne + es. L'article suit : el → los, la → las.",
+    "regle": "el libro → los libros ; la ciudad → las ciudades ; -z devient -ces : la vez → las veces. Unos / unas = quelques, environ. « Des » ne se traduit pas : Compro manzanas.",
+    "exemples": [
+     "Los hoteles están llenos. (Les hôtels sont pleins.)",
+     "Compro naranjas. (J'achète des oranges.)",
+     "Dos veces. (Deux fois.)"
+    ],
+    "erreursFrequentes": [
+     "« Compro unas manzanas » pour « des pommes » en général : sans article, c'est plus naturel."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_adjetivos": {
+   "level": "A1",
+   "module": "a1-m2",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_plural"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "L'adjectif",
+    "objectif": "Accorder et placer l'adjectif.",
+    "comprendre": "L'adjectif se met presque toujours après le nom et s'accorde.",
+    "regle": "-o / -a / -os / -as. Ceux en -e ou consonne ne changent qu'au pluriel : grande → grandes, azul → azules. Les nationalités en consonne prennent -a : español → española. Buen et gran avant un nom singulier.",
+    "exemples": [
+     "Una casa pequeña. (Une petite maison.)",
+     "Dos camisas azules. (Deux chemises bleues.)",
+     "Un buen restaurante. (Un bon restaurant.)"
+    ],
+    "erreursFrequentes": [
+     "« Una pequeña casa » pour la taille : on dit una casa pequeña."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_posesivos": {
+   "level": "A1",
+   "module": "a1-m2",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_adjetivos"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Mon, ton, son",
+    "objectif": "Dire à qui c'est.",
+    "comprendre": "Su veut dire son, sa, leur, votre (usted) : le contexte décide.",
+    "regle": "mi(s), tu(s), su(s), nuestro/a/os/as, vuestro/a/os/as, su(s). Seuls nuestro et vuestro changent avec le genre.",
+    "exemples": [
+     "Mis padres viven lejos. (Mes parents habitent loin.)",
+     "Nuestra casa es pequeña. (Notre maison est petite.)",
+     "¿Es vuestro coche? (C'est votre voiture ?)"
+    ],
+    "erreursFrequentes": [
+     "« Mi padres » : au pluriel, mis."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_demostrativos": {
+   "level": "A1",
+   "module": "a1-m2",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_posesivos"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Este, ese, aquel",
+    "objectif": "Montrer quelque chose.",
+    "comprendre": "Trois distances : près de moi (este), près de toi (ese), loin de nous deux (aquel).",
+    "regle": "este / esta / estos / estas ; ese / esa / esos / esas ; aquel / aquella. Sans nom précis : esto, eso, aquello.",
+    "exemples": [
+     "¿Cuánto cuesta esta camiseta? (Combien coûte ce t-shirt ?)",
+     "¿Qué es eso? (C'est quoi, ça ?)",
+     "Ese señor es mi jefe. (Ce monsieur est mon chef.)"
+    ],
+    "erreursFrequentes": [
+     "« Este es qué » : pour une chose inconnue, ¿qué es esto?"
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_presente": {
+   "level": "A1",
+   "module": "a1-m3",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_demostrativos"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Le présent",
+    "objectif": "Conjuguer les verbes réguliers au présent.",
+    "comprendre": "Trois familles : -ar, -er, -ir. Le présent sert aussi pour un futur proche prévu.",
+    "regle": "hablar : hablo, hablas, habla, hablamos, habláis, hablan. comer : como, comes, come, comemos, coméis, comen. vivir : vivo, vives, vive, vivimos, vivís, viven.",
+    "exemples": [
+     "Trabajo los sábados. (Je travaille le samedi.)",
+     "¿Coméis en casa? (Vous mangez à la maison ?)",
+     "Mañana te llamo. (Je t'appelle demain.)"
+    ],
+    "erreursFrequentes": [
+     "Oublier vosotros en Espagne : habláis, coméis, vivís."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_ser_estar": {
+   "level": "A1",
+   "module": "a1-m3",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_presente"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Ser ou estar",
+    "objectif": "Choisir entre les deux verbes « être ».",
+    "comprendre": "Ser dit ce que c'est. Estar dit comment ça va ou où ça se trouve.",
+    "regle": "Ser : identité, origine, métier, caractère, matière, heure. Estar : lieu, humeur, santé, état du moment. Es guapo (il est beau), está guapo (il est beau aujourd'hui).",
+    "exemples": [
+     "Soy de Bélgica. (Je suis de Belgique.)",
+     "Estoy cansado. (Je suis fatigué.)",
+     "El banco está en la plaza. (La banque est sur la place.)"
+    ],
+    "erreursFrequentes": [
+     "« Soy cansado » : un état, c'est estar.",
+     "« Madrid es en España » : un lieu, c'est estar."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_hay_estar": {
+   "level": "A1",
+   "module": "a1-m3",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_ser_estar"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Hay ou está",
+    "objectif": "Dire qu'il y a quelque chose ou où ça se trouve.",
+    "comprendre": "Hay présente quelque chose de nouveau. Está situe quelque chose qu'on connaît.",
+    "regle": "Hay + un / una / nombre / nom seul : Hay un bar. Está / están + el / la / mi / nom propre : El bar está aquí.",
+    "exemples": [
+     "¿Hay una farmacia por aquí? (Il y a une pharmacie par ici ?)",
+     "La farmacia está en la esquina. (La pharmacie est au coin.)",
+     "Hay tres sillas. (Il y a trois chaises.)"
+    ],
+    "erreursFrequentes": [
+     "« Hay el banco en la plaza » : avec el, c'est está."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_tener": {
+   "level": "A1",
+   "module": "a1-m3",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_hay_estar"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Tener",
+    "objectif": "Employer tener pour l'âge, la faim, l'obligation.",
+    "comprendre": "Beaucoup de « être » et « avoir » français passent par tener.",
+    "regle": "tengo, tienes, tiene, tenemos, tenéis, tienen. Tener … años, hambre, sed, frío, calor, sueño, prisa, razón, miedo. Tener que + infinitif = devoir.",
+    "exemples": [
+     "Tengo treinta años. (J'ai trente ans.)",
+     "Tengo prisa. (Je suis pressé.)",
+     "Tienes que firmar aquí. (Tu dois signer ici.)"
+    ],
+    "erreursFrequentes": [
+     "« Soy treinta años » : l'âge, c'est tener.",
+     "« Soy hambre » : tengo hambre."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_presente_irreg": {
+   "level": "A1",
+   "module": "a1-m3",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_tener"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Les présents irréguliers",
+    "objectif": "Conjuguer les verbes courants qui changent.",
+    "comprendre": "Beaucoup de verbes changent de voyelle, sauf avec nosotros et vosotros. D'autres ont un yo spécial.",
+    "regle": "e → ie : quiero, quieres, quiere, queremos, queréis, quieren. o → ue : puedo, podemos. e → i : pido, pedimos. Yo en -go : hago, pongo, salgo, vengo, digo, tengo. Aussi : voy, doy, sé, conozco.",
+    "exemples": [
+     "¿Puedes repetir? (Tu peux répéter ?)",
+     "Queremos pagar. (Nous voulons payer.)",
+     "Salgo a las seis. (Je sors à six heures.)"
+    ],
+    "erreursFrequentes": [
+     "« Quero », « podo » : la voyelle change.",
+     "« Quieremos » : pas avec nosotros."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_gustar": {
+   "level": "A1",
+   "module": "a1-m3",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_presente_irreg"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Me gusta",
+    "objectif": "Dire ce qu'on aime.",
+    "comprendre": "La phrase est à l'envers du français : la chose plaît à quelqu'un.",
+    "regle": "Me / te / le / nos / os / les + gusta (une chose, un verbe) ou gustan (plusieurs choses). A mí también (moi aussi), a mí tampoco (moi non plus). Même modèle : encantar, interesar.",
+    "exemples": [
+     "Me gusta el café. (J'aime le café.)",
+     "Me gustan los gatos. (J'aime les chats.)",
+     "A mi hermano le gusta cocinar. (Mon frère aime cuisiner.)"
+    ],
+    "erreursFrequentes": [
+     "« Yo gusto el café » : me gusta el café.",
+     "« Me gusta los gatos » : pluriel, gustan."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_reflexivos": {
+   "level": "A1",
+   "module": "a1-m3",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_gustar"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Les verbes pronominaux",
+    "objectif": "Parler de sa routine.",
+    "comprendre": "Comme en français : je me lève, me levanto. Certains sont pronominaux seulement en espagnol.",
+    "regle": "me levanto, te levantas, se levanta, nos levantamos, os levantáis, se levantan. À l'infinitif, le pronom se colle : levantarse, voy a ducharme.",
+    "exemples": [
+     "Me levanto a las siete. (Je me lève à sept heures.)",
+     "¿A qué hora os acostáis? (À quelle heure vous couchez-vous ?)",
+     "Me quedo en casa. (Je reste à la maison.)"
+    ],
+    "erreursFrequentes": [
+     "« Levanto a las siete » : il manque me."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_numeros": {
+   "level": "A1",
+   "module": "a1-m4",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_reflexivos"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Les nombres",
+    "objectif": "Compter, dire un prix, un âge, un numéro.",
+    "comprendre": "Jusqu'à 29 en un mot, ensuite avec y. Les centaines s'accordent avec le nom.",
+    "regle": "dieciséis, veintidós, treinta y uno. cien (seul), ciento dos. quinientos, setecientos, novecientos. doscientas personas.",
+    "exemples": [
+     "Son doce con cincuenta. (Ça fait douze cinquante.)",
+     "Treinta y cinco euros. (Trente-cinq euros.)",
+     "Quinientas personas. (Cinq cents personnes.)"
+    ],
+    "erreursFrequentes": [
+     "« Veinte y dos » : veintidós.",
+     "« Cinco cientos » : quinientos."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_hora_fecha": {
+   "level": "A1",
+   "module": "a1-m4",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_numeros"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "L'heure et la date",
+    "objectif": "Dire l'heure, le jour et la date.",
+    "comprendre": "L'heure est au féminin pluriel (las horas) sauf une heure.",
+    "regle": "Es la una. Son las dos y media, las tres menos cuarto. A las ocho = à huit heures. El lunes = lundi, los lunes = le lundi. El 5 de mayo.",
+    "exemples": [
+     "Son las cuatro y cuarto. (Il est quatre heures et quart.)",
+     "La cita es el martes a las diez. (Le rendez-vous est mardi à dix heures.)",
+     "¿A qué hora abre? (À quelle heure ça ouvre ?)"
+    ],
+    "erreursFrequentes": [
+     "« Es las dos » : son las dos.",
+     "« En lunes » : el lunes."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_lugar": {
+   "level": "A1",
+   "module": "a1-m4",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_hora_fecha"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Situer et se déplacer",
+    "objectif": "Dire où c'est et où on va.",
+    "comprendre": "En pour être quelque part, a pour y aller, de pour en venir.",
+    "regle": "estar en, ir a, venir de. a + el = al, de + el = del. al lado de, enfrente de, cerca de, lejos de, encima de, debajo de, entre, a la derecha, todo recto. En coche, en tren, mais a pie.",
+    "exemples": [
+     "Voy al mercado. (Je vais au marché.)",
+     "Está al lado del banco. (C'est à côté de la banque.)",
+     "Voy a pie. (J'y vais à pied.)"
+    ],
+    "erreursFrequentes": [
+     "« Voy en Madrid » : voy a Madrid.",
+     "« A el banco » : al banco."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_cortesia": {
+   "level": "A1",
+   "module": "a1-m4",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_lugar"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Demander poliment",
+    "objectif": "Commander et demander sans être brusque.",
+    "comprendre": "En Espagne, un présent avec le bon ton suffit souvent. Trop de formules sonne froid.",
+    "regle": "¿Me pones…? (au bar, au marché), ¿Me das…?, Quería…, ¿Puedo…?, ¿Podría…? (plus formel). Por favor et gracias, sans en abuser.",
+    "exemples": [
+     "¿Me pones un café con leche? (Tu me mets un café au lait ?)",
+     "Quería una mesa para dos. (Je voudrais une table pour deux.)",
+     "¿Puedo pagar con tarjeta? (Je peux payer par carte ?)"
+    ],
+    "erreursFrequentes": [
+     "« Yo quiero un café » tout seul : un peu sec."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_ir_a": {
+   "level": "A1",
+   "module": "a1-m5",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_cortesia"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Ir a + infinitif",
+    "objectif": "Parler de ce qu'on va faire.",
+    "comprendre": "Le futur de tous les jours. Ne pas oublier a.",
+    "regle": "voy, vas, va, vamos, vais, van + a + infinitif. Vamos a… sert aussi à proposer.",
+    "exemples": [
+     "Voy a llamar a mi madre. (Je vais appeler ma mère.)",
+     "¿Qué vais a hacer? (Qu'est-ce que vous allez faire ?)",
+     "Vamos a comer. (On va manger.)"
+    ],
+    "erreursFrequentes": [
+     "« Voy llamar » : il manque a."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_gerundio": {
+   "level": "A1",
+   "module": "a1-m5",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_ir_a"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Estar + gérondif",
+    "objectif": "Dire ce qu'on est en train de faire.",
+    "comprendre": "Bien plus courant que « être en train de » en français.",
+    "regle": "estar + -ando (-ar) ou -iendo (-er, -ir) : estoy hablando, estoy comiendo. Irréguliers : leyendo, durmiendo, pidiendo, diciendo, viendo.",
+    "exemples": [
+     "Estoy esperando el autobús. (J'attends le bus.)",
+     "¿Qué estás haciendo? (Qu'est-ce que tu fais ?)",
+     "Está durmiendo. (Il dort.)"
+    ],
+    "erreursFrequentes": [
+     "« Soy comiendo » : toujours estar."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_perfecto": {
+   "level": "A1",
+   "module": "a1-m5",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_gerundio"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Le pretérito perfecto",
+    "objectif": "Raconter ce qui s'est passé aujourd'hui ou récemment.",
+    "comprendre": "En Espagne, c'est le temps de hoy, esta semana, ya, todavía no, alguna vez.",
+    "regle": "he, has, ha, hemos, habéis, han + participe en -ado / -ido. Toujours haber, jamais ser, et le participe ne s'accorde pas. Irréguliers : hecho, dicho, visto, puesto, escrito, abierto, vuelto, roto.",
+    "exemples": [
+     "Hoy he trabajado mucho. (J'ai beaucoup travaillé aujourd'hui.)",
+     "¿Has estado en Sevilla? (Tu es déjà allé à Séville ?)",
+     "Ana ha llegado. (Ana est arrivée.)"
+    ],
+    "erreursFrequentes": [
+     "« Soy llegado » : he llegado.",
+     "« Ha llegada » : le participe ne change pas."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_indefinido": {
+   "level": "A2",
+   "module": "a2-m1",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [],
+   "status": "pret",
+   "content": {
+    "titre": "Le pretérito indefinido",
+    "objectif": "Raconter un fait terminé hier, l'an dernier, en 2020.",
+    "comprendre": "Le passé simple français, mais vivant : on l'emploie tous les jours.",
+    "regle": "-ar : hablé, hablaste, habló, hablamos, hablasteis, hablaron. -er / -ir : comí, comiste, comió, comimos, comisteis, comieron. Avec ayer, la semana pasada, hace dos años, en 2020.",
+    "exemples": [
+     "Ayer cené con unos amigos. (Hier j'ai dîné avec des amis.)",
+     "Nací en Bélgica. (Je suis né en Belgique.)",
+     "Viajaron a Perú. (Ils ont voyagé au Pérou.)"
+    ],
+    "erreursFrequentes": [
+     "« Ayer he cenado » : avec ayer, cené.",
+     "Oublier l'accent : hablo (je parle), habló (il a parlé)."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_indefinido_irreg": {
+   "level": "A2",
+   "module": "a2-m1",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_indefinido"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Les indefinidos irréguliers",
+    "objectif": "Employer fui, hice, tuve, dije…",
+    "comprendre": "Une dizaine de verbes très courants, sans accent écrit.",
+    "regle": "ser et ir ont la même forme : fui, fuiste, fue, fuimos, fuisteis, fueron. tuve, estuve, pude, puse, supe, hice (hizo), quise, vine, dije (dijeron). dormir : durmió, pedir : pidió.",
+    "exemples": [
+     "Fuimos a la playa. (Nous sommes allés à la plage.)",
+     "¿Qué hiciste el sábado? (Qu'as-tu fait samedi ?)",
+     "No pude venir. (Je n'ai pas pu venir.)"
+    ],
+    "erreursFrequentes": [
+     "« Hací », « tení » : hice, tuve."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_perfecto_indefinido": {
+   "level": "A2",
+   "module": "a2-m1",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_indefinido_irreg"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Perfecto ou indefinido",
+    "objectif": "Choisir entre he hecho et hice.",
+    "comprendre": "En Espagne : le moment touche encore à maintenant → perfecto ; le moment est fermé → indefinido.",
+    "regle": "hoy, esta semana, este año, ya, nunca → he hecho. ayer, anoche, el lunes, el año pasado, hace un mes → hice.",
+    "exemples": [
+     "Esta mañana he hablado con él. (Ce matin, je lui ai parlé.)",
+     "Ayer hablé con él. (Hier, je lui ai parlé.)",
+     "Nunca he comido paella. (Je n'ai jamais mangé de paella.)"
+    ],
+    "erreursFrequentes": [
+     "« Hoy fui al médico » se comprend, mais en Espagne on dit hoy he ido."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_imperfecto": {
+   "level": "A2",
+   "module": "a2-m1",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_perfecto_indefinido"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "L'imparfait",
+    "objectif": "Décrire le passé et ses habitudes.",
+    "comprendre": "Comme l'imparfait français, et très régulier.",
+    "regle": "-ar : hablaba, hablabas, hablaba, hablábamos, hablabais, hablaban. -er / -ir : comía, comías, comía, comíamos, comíais, comían. Trois irréguliers : era, iba, veía.",
+    "exemples": [
+     "De pequeño vivía en un pueblo. (Petit, j'habitais dans un village.)",
+     "Íbamos a la playa cada verano. (Nous allions à la plage chaque été.)",
+     "Hacía mucho calor. (Il faisait très chaud.)"
+    ],
+    "erreursFrequentes": [
+     "« Iva » : avec un b, iba."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_imperfecto_indefinido": {
+   "level": "A2",
+   "module": "a2-m1",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_imperfecto"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Imparfait ou indefinido",
+    "objectif": "Poser le décor et raconter l'action.",
+    "comprendre": "L'imparfait filme le décor, l'indefinido fait avancer l'histoire.",
+    "regle": "Décor, habitude, action en cours → imparfait. Action qui arrive, une fois, terminée → indefinido. Mientras + imparfait, de repente + indefinido.",
+    "exemples": [
+     "Llovía cuando salí. (Il pleuvait quand je suis sorti.)",
+     "Estaba durmiendo y sonó el teléfono. (Je dormais et le téléphone a sonné.)",
+     "Como no había autobús, cogimos un taxi. (Comme il n'y avait pas de bus, on a pris un taxi.)"
+    ],
+    "erreursFrequentes": [
+     "« Cuando salía, llovió » ne raconte pas la même chose."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_desde_hace": {
+   "level": "A2",
+   "module": "a2-m1",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_imperfecto_indefinido"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Depuis, il y a",
+    "objectif": "Situer dans la durée.",
+    "comprendre": "Trois façons de dire « depuis », une seule pour « il y a ».",
+    "regle": "desde + date : desde mayo. desde hace + durée : desde hace dos años. llevar + durée + gérondif : llevo dos años viviendo aquí. hace + durée + passé : hace un año, il y a un an.",
+    "exemples": [
+     "Vivo aquí desde 2020. (J'habite ici depuis 2020.)",
+     "Llevo tres meses aprendiendo español. (J'apprends l'espagnol depuis trois mois.)",
+     "Llegué hace una semana. (Je suis arrivé il y a une semaine.)"
+    ],
+    "erreursFrequentes": [
+     "« Desde dos años » : desde hace dos años."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_od": {
+   "level": "A2",
+   "module": "a2-m2",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_desde_hace"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Lo, la, los, las",
+    "objectif": "Remplacer une chose ou une personne.",
+    "comprendre": "Le pronom vient devant le verbe conjugué, ou collé à l'infinitif, au gérondif et à l'impératif.",
+    "regle": "¿El pan? Lo compro yo. Voy a comprarlo = lo voy a comprar. Estoy haciéndolo. ¡Cómpralo! En Espagne, on entend le pour un homme : le vi.",
+    "exemples": [
+     "¿Las llaves? Las tengo yo. (Les clés ? C'est moi qui les ai.)",
+     "No lo sé. (Je ne sais pas.)",
+     "Quiero verla. (Je veux la voir.)"
+    ],
+    "erreursFrequentes": [
+     "« Yo veo lo » : lo veo."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_oi": {
+   "level": "A2",
+   "module": "a2-m2",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_od"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Le, les et se lo",
+    "objectif": "Dire à qui on donne ou on parle.",
+    "comprendre": "L'espagnol répète souvent la personne : le digo a Juan.",
+    "regle": "me, te, le, nos, os, les. Deux pronoms : la personne d'abord, me lo das. Le / les devant lo devient se : se lo doy.",
+    "exemples": [
+     "Le he dicho la verdad a mi jefa. (J'ai dit la vérité à ma cheffe.)",
+     "¿Me lo puedes mandar? (Tu peux me l'envoyer ?)",
+     "Se lo doy mañana. (Je le lui donne demain.)"
+    ],
+    "erreursFrequentes": [
+     "« Le lo doy » : se lo doy."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_a_personal": {
+   "level": "A2",
+   "module": "a2-m2",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_oi"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Le a devant une personne",
+    "objectif": "Mettre a devant une personne complément.",
+    "comprendre": "Quand l'objet du verbe est une personne précise (ou un animal aimé), il faut a.",
+    "regle": "Conozco a tu hermano. Espero a Marta. Rien avec une chose : Espero el autobús. Rien avec tener : Tengo dos hermanos.",
+    "exemples": [
+     "Estoy buscando a mi hija. (Je cherche ma fille.)",
+     "He visto a Luis. (J'ai vu Luis.)",
+     "Busco un piso. (Je cherche un appartement.)"
+    ],
+    "erreursFrequentes": [
+     "« He visto Luis » : he visto a Luis."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_cuantificadores": {
+   "level": "A2",
+   "module": "a2-m2",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_a_personal"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Muy, mucho, demasiado",
+    "objectif": "Dire combien et à quel point.",
+    "comprendre": "Muy devant un adjectif, mucho avec un nom ou après un verbe.",
+    "regle": "muy caro ; mucho dinero, mucha gente, muchos días ; trabajo mucho. Aussi poco, bastante(s), demasiado/a/os/as, todo/a/os/as, ningún / ninguna, algún / alguna.",
+    "exemples": [
+     "Es muy caro. (C'est très cher.)",
+     "Hay mucha gente. (Il y a beaucoup de monde.)",
+     "No queda ninguna mesa. (Il ne reste aucune table.)"
+    ],
+    "erreursFrequentes": [
+     "« Mucho caro » : muy caro.",
+     "« Mucho gente » : mucha gente."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_comparar": {
+   "level": "A2",
+   "module": "a2-m2",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_cuantificadores"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Comparer",
+    "objectif": "Dire plus, moins, autant, le plus.",
+    "comprendre": "Más … que, menos … que. Pour l'égalité : tan devant un adjectif, tanto avec un nom.",
+    "regle": "más barato que, menos tiempo que, tan alto como, tantos años como. mejor, peor, mayor, menor. Superlatif : el más barato de la tienda. Et -ísimo : carísimo.",
+    "exemples": [
+     "Este piso es más barato que el otro. (Cet appartement est moins cher que l'autre.)",
+     "No es tan difícil como parece. (Ce n'est pas aussi difficile que ça en a l'air.)",
+     "Es el mejor bar del barrio. (C'est le meilleur bar du quartier.)"
+    ],
+    "erreursFrequentes": [
+     "« Más bueno » pour la qualité : mejor.",
+     "« Tan como » : tanto como."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_por_para": {
+   "level": "A2",
+   "module": "a2-m2",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_comparar"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Por ou para",
+    "objectif": "Choisir entre les deux « pour ».",
+    "comprendre": "Para regarde devant (but, destinataire, échéance). Por regarde derrière (cause) ou à travers (passage, échange).",
+    "regle": "Para : para ti, para aprender, para el lunes, para mí. Por : por la lluvia, por el parque, por la mañana, por teléfono, por diez euros, gracias por.",
+    "exemples": [
+     "Este regalo es para ti. (Ce cadeau est pour toi.)",
+     "Gracias por tu ayuda. (Merci pour ton aide.)",
+     "Lo hago por mis hijos. (Je le fais pour mes enfants.)"
+    ],
+    "erreursFrequentes": [
+     "« Gracias para tu ayuda » : gracias por.",
+     "« Estudio por trabajar en España » : pour un but, para."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_obligacion": {
+   "level": "A2",
+   "module": "a2-m3",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_por_para"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Devoir, il faut",
+    "objectif": "Dire une obligation ou donner un conseil.",
+    "comprendre": "Tener que pour quelqu'un, hay que pour tout le monde, deberías pour conseiller.",
+    "regle": "tengo que + infinitif ; hay que + infinitif (il faut) ; debes + infinitif (plus moral) ; deberías + infinitif (tu devrais). No hace falta = pas besoin.",
+    "exemples": [
+     "Tengo que ir al banco. (Je dois aller à la banque.)",
+     "Hay que reservar. (Il faut réserver.)",
+     "Deberías descansar. (Tu devrais te reposer.)"
+    ],
+    "erreursFrequentes": [
+     "« Hay de reservar » : hay que reservar."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_imperativo": {
+   "level": "A2",
+   "module": "a2-m3",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_obligacion"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "L'impératif",
+    "objectif": "Donner une instruction, un conseil, inviter.",
+    "comprendre": "Très fréquent et pas impoli : pasa, siéntate, dime.",
+    "regle": "tú : habla, come, abre. vosotros : hablad, comed, abrid. usted : hable, coma, abra. Irréguliers (tú) : di, haz, ve, pon, sal, sé, ten, ven. Pronoms collés : dímelo, siéntate.",
+    "exemples": [
+     "Pasa y siéntate. (Entre et assieds-toi.)",
+     "Haz clic aquí. (Clique ici.)",
+     "Gire a la derecha. (Tournez à droite.)"
+    ],
+    "erreursFrequentes": [
+     "« Haces clic » pour une instruction : haz clic."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_futuro": {
+   "level": "A2",
+   "module": "a2-m3",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_imperativo"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Le futur",
+    "objectif": "Promettre, prévoir, supposer.",
+    "comprendre": "Moins fréquent que voy a, utile pour les promesses, les prévisions et les suppositions.",
+    "regle": "infinitif + é, ás, á, emos, éis, án : hablaré. Irréguliers : tendré, podré, haré, diré, saldré, vendré, querré, habrá. Supposition : Serán las ocho, il doit être huit heures.",
+    "exemples": [
+     "Te llamaré mañana. (Je t'appellerai demain.)",
+     "Habrá mucha gente. (Il y aura beaucoup de monde.)",
+     "Estará en casa. (Il doit être chez lui.)"
+    ],
+    "erreursFrequentes": [
+     "« Teneré », « haceré » : tendré, haré."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_condicional_cortesia": {
+   "level": "A2",
+   "module": "a2-m3",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_futuro"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Podría, me gustaría",
+    "objectif": "Demander et souhaiter avec tact.",
+    "comprendre": "Le conditionnel adoucit une demande ou exprime un souhait.",
+    "regle": "podría, podrías, me gustaría, querría, debería + infinitif. ¿Te importaría…? = ça te dérangerait de…?",
+    "exemples": [
+     "Me gustaría cambiar la reserva. (Je voudrais changer la réservation.)",
+     "¿Podría hablar más despacio? (Pourriez-vous parler plus lentement ?)",
+     "¿Te importaría cerrar la puerta? (Ça te dérangerait de fermer la porte ?)"
+    ],
+    "erreursFrequentes": [
+     "« Me gustaría de ir » : pas de de."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_doler": {
+   "level": "A2",
+   "module": "a2-m3",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_condicional_cortesia"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Me duele, me apetece, me parece",
+    "objectif": "Employer les verbes qui marchent comme gustar.",
+    "comprendre": "Même modèle que me gusta : la chose est le sujet.",
+    "regle": "me duele la cabeza, me duelen los pies. me apetece un café. me parece bien. me quedan diez euros. me hace falta. me viene bien.",
+    "exemples": [
+     "Me duele la espalda. (J'ai mal au dos.)",
+     "¿Te apetece salir? (Tu as envie de sortir ?)",
+     "Me parece caro. (Je trouve ça cher.)"
+    ],
+    "erreursFrequentes": [
+     "« Mi cabeza duele » : me duele la cabeza."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_conectores": {
+   "level": "A2",
+   "module": "a2-m4",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_doler"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Porque, como, así que, aunque",
+    "objectif": "Relier deux idées.",
+    "comprendre": "Porque donne la cause après, como la donne avant. Así que tire la conséquence.",
+    "regle": "porque (jamais en tête de phrase), como (toujours en tête), por eso, así que, pero, aunque (bien que), además, entonces, primero, luego, al final.",
+    "exemples": [
+     "Como llovía, cogí el metro. (Comme il pleuvait, j'ai pris le métro.)",
+     "Es caro, así que no lo compro. (C'est cher, donc je ne l'achète pas.)",
+     "Voy aunque esté cansado. (J'y vais même si je suis fatigué.)"
+    ],
+    "erreursFrequentes": [
+     "Porque (parce que), por qué (pourquoi), el porqué (la raison)."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_opinion": {
+   "level": "A2",
+   "module": "a2-m4",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_conectores"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Donner son avis",
+    "objectif": "Dire ce qu'on pense, être d'accord ou pas.",
+    "comprendre": "Creo que et me parece que suffisent presque toujours.",
+    "regle": "creo que, pienso que, me parece que + indicatif. en mi opinión. Tienes razón. Estoy de acuerdo contigo. No estoy de acuerdo. Depende.",
+    "exemples": [
+     "Creo que es buena idea. (Je pense que c'est une bonne idée.)",
+     "Me parece que no. (Je ne crois pas.)",
+     "Estoy de acuerdo contigo. (Je suis d'accord avec toi.)"
+    ],
+    "erreursFrequentes": [
+     "« Soy de acuerdo » : estoy de acuerdo.",
+     "« Con ti » : contigo."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_telefono": {
+   "level": "A2",
+   "module": "a2-m4",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_opinion"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Au téléphone",
+    "objectif": "Se débrouiller au téléphone.",
+    "comprendre": "On décroche par ¿Sí?, ¿Diga? ou ¿Dígame?",
+    "regle": "¿Está Ana?, ¿De parte de quién?, Soy Luis, Ahora se pone, No está en este momento, ¿Quieres dejar un recado?, Te llamo luego, Se corta, Se ha equivocado.",
+    "exemples": [
+     "¿De parte de quién? (C'est de la part de qui ?)",
+     "¿Puedo dejar un recado? (Je peux laisser un message ?)",
+     "Ahora se pone. (Je vous le passe.)"
+    ],
+    "erreursFrequentes": [
+     "« Yo soy Luis al teléfono » : simplement soy Luis."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_subj_presente": {
+   "level": "B1",
+   "module": "b1-m1",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [],
+   "status": "pret",
+   "content": {
+    "titre": "Former le subjonctif",
+    "objectif": "Conjuguer le subjonctif présent.",
+    "comprendre": "On part du yo du présent et on échange les voyelles : -ar prend e, -er / -ir prennent a.",
+    "regle": "hable, hables, hable, hablemos, habléis, hablen. coma, vivas… tengo → tenga, hago → haga, digo → diga. Irréguliers : sea, esté, vaya, sepa, haya, dé.",
+    "exemples": [
+     "Espero que tengas suerte. (J'espère que tu auras de la chance.)",
+     "Quiero que vengas. (Je veux que tu viennes.)",
+     "Ojalá haga sol. (Pourvu qu'il fasse beau.)"
+    ],
+    "erreursFrequentes": [
+     "« Espero que tienes » : après espero que, subjonctif."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_subj_deseo": {
+   "level": "B1",
+   "module": "b1-m1",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_subj_presente"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Vouloir que",
+    "objectif": "Demander, souhaiter, conseiller à quelqu'un.",
+    "comprendre": "Deux personnes différentes → que + subjonctif. Une seule → infinitif.",
+    "regle": "quiero que, prefiero que, espero que, te pido que, te aconsejo que, me gusta que, me molesta que + subjonctif. Quiero ir (moi), quiero que vayas (toi).",
+    "exemples": [
+     "Quiero que me lo expliques. (Je veux que tu me l'expliques.)",
+     "Te recomiendo que reserves. (Je te recommande de réserver.)",
+     "Que tengas un buen día. (Bonne journée.)"
+    ],
+    "erreursFrequentes": [
+     "« Quiero que tú vienes » : vengas.",
+     "« Te pido de venir » : te pido que vengas."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_subj_opinion": {
+   "level": "B1",
+   "module": "b1-m1",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_subj_deseo"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "No creo que, es importante que",
+    "objectif": "Nier une opinion, juger un fait.",
+    "comprendre": "Affirmer → indicatif. Nier ou juger → subjonctif.",
+    "regle": "creo que es / no creo que sea. Es importante, normal, raro, una pena, mejor que + subjonctif. Mais es verdad que, está claro que + indicatif.",
+    "exemples": [
+     "No creo que venga. (Je ne crois pas qu'il vienne.)",
+     "Es normal que estés nervioso. (C'est normal que tu sois nerveux.)",
+     "Está claro que tiene razón. (Il est clair qu'il a raison.)"
+    ],
+    "erreursFrequentes": [
+     "« No creo que viene » : venga."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_subj_cuando": {
+   "level": "B1",
+   "module": "b1-m1",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_subj_opinion"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Cuando, para que, antes de que",
+    "objectif": "Parler d'un moment à venir ou d'un but.",
+    "comprendre": "Cuando + futur n'existe pas en espagnol : c'est le subjonctif.",
+    "regle": "cuando, en cuanto, hasta que + subjonctif si c'est à venir. para que, antes de que, sin que : toujours subjonctif. Habitude ou passé : indicatif.",
+    "exemples": [
+     "Cuando llegues, llámame. (Quand tu arriveras, appelle-moi.)",
+     "Te lo digo para que lo sepas. (Je te le dis pour que tu le saches.)",
+     "Cuando llego a casa, ceno. (Quand j'arrive chez moi, je dîne.)"
+    ],
+    "erreursFrequentes": [
+     "« Cuando llegarás » : cuando llegues."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_imperativo_neg": {
+   "level": "B1",
+   "module": "b1-m1",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_subj_cuando"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Ne fais pas",
+    "objectif": "Interdire ou déconseiller.",
+    "comprendre": "L'ordre négatif, c'est no + subjonctif. Le pronom repasse devant.",
+    "regle": "no hables, no comas, no vayas, no digas, no hagas. No lo hagas, no te preocupes. Hazlo → no lo hagas.",
+    "exemples": [
+     "No te preocupes. (Ne t'inquiète pas.)",
+     "No lo toques. (N'y touche pas.)",
+     "No me digas. (Sans blague !)"
+    ],
+    "erreursFrequentes": [
+     "« No haz eso » : no hagas eso."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_relativas": {
+   "level": "B1",
+   "module": "b1-m2",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_imperativo_neg"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Que, donde, lo que",
+    "objectif": "Donner une précision avec une relative.",
+    "comprendre": "Que traduit qui et que. Avec une préposition, il prend un article : con el que.",
+    "regle": "la chica que trabaja aquí ; el piso que he visto ; la ciudad donde vivo ; la persona con la que hablé ; lo que = ce que, ce qui.",
+    "exemples": [
+     "Es el bar del que te hablé. (C'est le bar dont je t'ai parlé.)",
+     "No entiendo lo que dices. (Je ne comprends pas ce que tu dis.)",
+     "El chico con el que trabajo es belga. (Le garçon avec qui je travaille est belge.)"
+    ],
+    "erreursFrequentes": [
+     "« La persona qui trabaja » : que.",
+     "« Ce que » : lo que, pas « eso que »."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_si_real": {
+   "level": "B1",
+   "module": "b1-m2",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_relativas"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Si + présent",
+    "objectif": "Parler d'une condition possible.",
+    "comprendre": "Comme en français : si + présent, puis futur, présent ou impératif.",
+    "regle": "Si tengo tiempo, iré / voy. Si llueve, nos quedamos. Si ves a Ana, dile que… Jamais de futur ni de subjonctif présent après si.",
+    "exemples": [
+     "Si puedo, te llamo. (Si je peux, je t'appelle.)",
+     "Si hace buen tiempo, iremos a la playa. (S'il fait beau, on ira à la plage.)",
+     "Si tienes dudas, pregúntame. (Si tu as des doutes, demande-moi.)"
+    ],
+    "erreursFrequentes": [
+     "« Si tendré tiempo » : si tengo tiempo."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_condicional": {
+   "level": "B1",
+   "module": "b1-m2",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_si_real"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Le conditionnel",
+    "objectif": "Dire ce qu'on ferait, conseiller.",
+    "comprendre": "Infinitif + ía : facile, avec les mêmes irréguliers que le futur.",
+    "regle": "hablaría, hablarías, hablaría, hablaríamos, hablaríais, hablarían. tendría, haría, podría, diría, saldría. Yo que tú… / yo en tu lugar… + conditionnel.",
+    "exemples": [
+     "Yo que tú, hablaría con él. (À ta place, je lui parlerais.)",
+     "¿Qué harías tú? (Que ferais-tu ?)",
+     "Dijo que vendría. (Il a dit qu'il viendrait.)"
+    ],
+    "erreursFrequentes": [
+     "« Haceria » : haría."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_pluscuamperfecto": {
+   "level": "B1",
+   "module": "b1-m2",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_condicional"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Le plus-que-parfait",
+    "objectif": "Dire ce qui s'était passé avant.",
+    "comprendre": "Le passé du passé : había + participe.",
+    "regle": "había, habías, había, habíamos, habíais, habían + participe invariable. Ya había, todavía no había.",
+    "exemples": [
+     "Cuando llegué, ya se habían ido. (Quand je suis arrivé, ils étaient déjà partis.)",
+     "Nunca había visto nada igual. (Je n'avais jamais rien vu de pareil.)",
+     "Me dijo que había llamado. (Il m'a dit qu'il avait appelé.)"
+    ],
+    "erreursFrequentes": [
+     "« Eran ido » : habían ido."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_estilo_indirecto": {
+   "level": "B1",
+   "module": "b1-m2",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_pluscuamperfecto"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Rapporter ce qu'on a dit",
+    "objectif": "Transmettre un message.",
+    "comprendre": "Dice que reste au présent. Dijo que décale les temps comme en français.",
+    "regle": "Dice que viene. Me ha preguntado si puedes. Dijo que venía, que vendría, que había venido. Un ordre devient subjonctif : dice que vengas.",
+    "exemples": [
+     "Dice que llega tarde. (Il dit qu'il arrive en retard.)",
+     "Me preguntó dónde vivía. (Il m'a demandé où j'habitais.)",
+     "Dice que la llames. (Elle dit que tu l'appelles.)"
+    ],
+    "erreursFrequentes": [
+     "« Me preguntó que si… » s'entend, mais « me preguntó si » suffit."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_conectores_b1": {
+   "level": "B1",
+   "module": "b1-m2",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_estilo_indirecto"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Sin embargo, por lo tanto, ya que",
+    "objectif": "Organiser un raisonnement.",
+    "comprendre": "Des mots un peu plus soignés que pero et así que.",
+    "regle": "sin embargo, en cambio (opposition) ; ya que, puesto que, debido a (cause) ; por lo tanto, por eso (conséquence) ; por un lado… por otro… ; en primer lugar, además, en resumen.",
+    "exemples": [
+     "Es caro; sin embargo, merece la pena. (C'est cher ; pourtant, ça vaut la peine.)",
+     "Por un lado ahorro, por otro pierdo tiempo. (D'un côté j'économise, de l'autre je perds du temps.)",
+     "No vino debido al tráfico. (Il n'est pas venu à cause de la circulation.)"
+    ],
+    "erreursFrequentes": [
+     "« Por lo tanto » ne veut pas dire « pourtant » : pourtant, c'est sin embargo."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_perifrasis": {
+   "level": "B1",
+   "module": "b1-m3",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_conectores_b1"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Acabar de, volver a, dejar de",
+    "objectif": "Employer les tournures à deux verbes.",
+    "comprendre": "Très fréquentes à l'oral, et plus naturelles que les adverbes.",
+    "regle": "acabar de (venir de), volver a (re-), dejar de (arrêter de), seguir + gérondif (continuer à), soler (avoir l'habitude de), ponerse a (se mettre à), estar a punto de (être sur le point de).",
+    "exemples": [
+     "Acabo de llegar. (Je viens d'arriver.)",
+     "He dejado de fumar. (J'ai arrêté de fumer.)",
+     "Suelo comer a las dos. (D'habitude, je mange à deux heures.)"
+    ],
+    "erreursFrequentes": [
+     "« Vengo de llegar » : acabo de llegar."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_se_impersonal": {
+   "level": "B1",
+   "module": "b1-m3",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_perifrasis"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Se vende, se me ha olvidado",
+    "objectif": "Employer se pour « on » et pour les petits accidents.",
+    "comprendre": "Se évite de dire qui. Avec me, te, le, il dit que ce n'est pas fait exprès.",
+    "regle": "Se habla español. Aquí se come bien. ¿Cómo se dice? Se me ha caído, se me ha olvidado, se nos hace tarde.",
+    "exemples": [
+     "¿Cómo se escribe? (Comment ça s'écrit ?)",
+     "Se me ha olvidado la cartera. (J'ai oublié mon portefeuille.)",
+     "Se venden pisos. (Appartements à vendre.)"
+    ],
+    "erreursFrequentes": [
+     "« He olvidado » est correct, mais « se me ha olvidado » est ce qu'on entend."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_ser_estar_b1": {
+   "level": "B1",
+   "module": "b1-m3",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_se_impersonal"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Ser et estar : le sens change",
+    "objectif": "Distinguer es listo et está listo.",
+    "comprendre": "Le même adjectif change de sens selon le verbe.",
+    "regle": "ser listo (intelligent), estar listo (prêt). ser bueno (bon, gentil), estar bueno (délicieux), estar bien (aller bien). ser aburrido (ennuyeux), estar aburrido (s'ennuyer). ser rico (riche), estar rico (délicieux). Résultat : está cerrado, está roto.",
+    "exemples": [
+     "La sopa está buenísima. (La soupe est délicieuse.)",
+     "La película es aburrida. (Le film est ennuyeux.)",
+     "¿Estás listo? (Tu es prêt ?)"
+    ],
+    "erreursFrequentes": [
+     "« Soy aburrido » = je suis quelqu'un d'ennuyeux."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_reformular": {
+   "level": "B1",
+   "module": "b1-m3",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_ser_estar_b1"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Se faire comprendre",
+    "objectif": "Reformuler, demander une précision, gagner du temps.",
+    "comprendre": "Les Espagnols remplissent les blancs avec pues, bueno, a ver, o sea, es que.",
+    "regle": "¿Cómo?, ¿Qué quieres decir?, ¿Te refieres a…?, es decir, o sea, quiero decir, una cosa que sirve para…, es como…, no me sale la palabra.",
+    "exemples": [
+     "Es una cosa que sirve para abrir botellas. (C'est un truc qui sert à ouvrir les bouteilles.)",
+     "Perdona, no te he entendido. (Pardon, je ne t'ai pas compris.)",
+     "Es que no me sale la palabra. (C'est que le mot ne me vient pas.)"
+    ],
+    "erreursFrequentes": [
+     "Se taire quand un mot manque : mieux vaut décrire la chose."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_relato": {
+   "level": "B1",
+   "module": "b1-m3",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_reformular"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Raconter une histoire",
+    "objectif": "Structurer un récit et tenir l'attention.",
+    "comprendre": "Un récit vivant : un décor, un événement, une réaction, une fin.",
+    "regle": "Resulta que…, un día, de repente, en ese momento, entonces, total que…, al final, menos mal que… Réagir : ¿En serio?, ¡No me digas!, ¡Qué fuerte!, ¡Qué pena!",
+    "exemples": [
+     "Resulta que perdí el tren. (Figure-toi que j'ai raté le train.)",
+     "Total, que llegamos tarde. (Bref, on est arrivés en retard.)",
+     "Menos mal que había otro. (Heureusement qu'il y en avait un autre.)"
+    ],
+    "erreursFrequentes": [
+     "Tout raconter au même temps : mélange imparfait et indefinido."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_subj_imperfecto": {
+   "level": "B2",
+   "module": "b2-m1",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [],
+   "status": "pret",
+   "content": {
+    "titre": "Le subjonctif imparfait",
+    "objectif": "Former hablara, tuviera, fuera.",
+    "comprendre": "On part de ellos à l'indefinido : tuvieron → tuviera. Il est vivant en espagnol, même à l'oral.",
+    "regle": "hablara, hablaras, hablara, habláramos, hablarais, hablaran (ou hablase). Après un verbe au passé ou au conditionnel : quería que vinieras, me gustaría que fuera.",
+    "exemples": [
+     "Quería que me ayudaras. (Je voulais que tu m'aides.)",
+     "Me gustaría que vinieras. (J'aimerais que tu viennes.)",
+     "Me pidió que lo hiciera. (Il m'a demandé de le faire.)"
+    ],
+    "erreursFrequentes": [
+     "« Quería que vienes » : vinieras."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_si_irreal": {
+   "level": "B2",
+   "module": "b2-m1",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_subj_imperfecto"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Si tuviera…",
+    "objectif": "Imaginer une situation irréelle.",
+    "comprendre": "Si + subjonctif imparfait, puis conditionnel. Jamais de conditionnel après si.",
+    "regle": "Si tuviera dinero, viajaría. Si fuera tú, lo haría. Si pudiéramos… Como si + subjonctif imparfait.",
+    "exemples": [
+     "Si tuviera tiempo, iría al gimnasio. (Si j'avais le temps, j'irais à la salle.)",
+     "Si fuera más barato, lo compraría. (Si c'était moins cher, je l'achèterais.)",
+     "Habla como si lo supiera todo. (Il parle comme s'il savait tout.)"
+    ],
+    "erreursFrequentes": [
+     "« Si tenía tiempo, iría » : calque du français, on dit si tuviera.",
+     "« Si tendría » : faute même chez des natifs."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_si_pasado": {
+   "level": "B2",
+   "module": "b2-m1",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_si_irreal"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Si hubiera sabido…",
+    "objectif": "Imaginer un autre passé.",
+    "comprendre": "Le regret, le reproche, l'occasion manquée.",
+    "regle": "Si + hubiera + participe, habría + participe (ou hubiera). Deberías haber llamado = tu aurais dû appeler. Ojalá hubiera…",
+    "exemples": [
+     "Si lo hubiera sabido, habría venido. (Si je l'avais su, je serais venu.)",
+     "Deberías habérmelo dicho. (Tu aurais dû me le dire.)",
+     "Ojalá hubiera estudiado más. (Si seulement j'avais étudié plus.)"
+    ],
+    "erreursFrequentes": [
+     "« Si había sabido » : si hubiera sabido."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_subj_relativas": {
+   "level": "B2",
+   "module": "b2-m1",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_si_pasado"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Busco a alguien que sepa…",
+    "objectif": "Parler d'une personne ou d'une chose qu'on n'a pas encore trouvée.",
+    "comprendre": "Connue → indicatif. Cherchée, inconnue ou inexistante → subjonctif.",
+    "regle": "Tengo un piso que tiene terraza. Busco un piso que tenga terraza. No conozco a nadie que lo sepa. Haz lo que quieras.",
+    "exemples": [
+     "Necesito a alguien que hable inglés. (J'ai besoin de quelqu'un qui parle anglais.)",
+     "No hay nada que me guste. (Il n'y a rien qui me plaise.)",
+     "Ven cuando quieras. (Viens quand tu veux.)"
+    ],
+    "erreursFrequentes": [
+     "« Busco alguien que habla » : a alguien que hable."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_aunque": {
+   "level": "B2",
+   "module": "b2-m1",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_subj_relativas"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Aunque, a pesar de que",
+    "objectif": "Concéder sans perdre son idée.",
+    "comprendre": "Aunque + indicatif : le fait est réel. Aunque + subjonctif : même si c'est vrai, ça ne change rien.",
+    "regle": "Aunque llueve, salgo (il pleut). Aunque llueva, saldré (même s'il pleut). a pesar de + nom / infinitif, por mucho que + subjonctif.",
+    "exemples": [
+     "Aunque es caro, lo compro. (Bien que ce soit cher, je l'achète.)",
+     "Aunque me lo pidas, no iré. (Même si tu me le demandes, je n'irai pas.)",
+     "A pesar del retraso, llegamos a tiempo. (Malgré le retard, on est arrivés à temps.)"
+    ],
+    "erreursFrequentes": [
+     "« A pesar que » : a pesar de que."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_argumentar": {
+   "level": "B2",
+   "module": "b2-m2",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_aunque"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Défendre une position",
+    "objectif": "Construire un argument et répondre à une objection.",
+    "comprendre": "Annoncer, prouver par un exemple, concéder, conclure.",
+    "regle": "A mi modo de ver, lo que quiero decir es que, por ejemplo, de hecho, es cierto que… pero, no es que… sino que, en definitiva. No es que + subjonctif.",
+    "exemples": [
+     "No es que no quiera, sino que no puedo. (Ce n'est pas que je ne veuille pas, c'est que je ne peux pas.)",
+     "De hecho, los datos lo confirman. (D'ailleurs, les données le confirment.)",
+     "Entiendo tu postura, pero no la comparto. (Je comprends ta position, mais je ne la partage pas.)"
+    ],
+    "erreursFrequentes": [
+     "« No pero » : après une négation, sino ou sino que."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_matizar": {
+   "level": "B2",
+   "module": "b2-m2",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_argumentar"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Nuancer",
+    "objectif": "Éviter le tout ou rien.",
+    "comprendre": "Un B2 sait dire « en partie », « ça dépend », « plutôt ».",
+    "regle": "hasta cierto punto, en parte, más bien, depende de, no del todo, en principio, por lo general, que yo sepa, puede que + subjonctif, quizá(s) + subjonctif.",
+    "exemples": [
+     "Hasta cierto punto, tienes razón. (Jusqu'à un certain point, tu as raison.)",
+     "Puede que sea verdad. (Il se peut que ce soit vrai.)",
+     "Que yo sepa, no ha cambiado nada. (À ma connaissance, rien n'a changé.)"
+    ],
+    "erreursFrequentes": [
+     "« Puede ser que es » : puede que sea."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_conectores_b2": {
+   "level": "B2",
+   "module": "b2-m2",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_matizar"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "No obstante, de ahí que",
+    "objectif": "Enchaîner dans un discours soutenu.",
+    "comprendre": "Le vocabulaire des exposés, des articles et des réunions.",
+    "regle": "no obstante, ahora bien, por consiguiente, de ahí que + subjonctif, siempre que + subjonctif, a menos que + subjonctif, en cuanto a, respecto a, dicho esto.",
+    "exemples": [
+     "Puedes venir siempre que avises. (Tu peux venir à condition de prévenir.)",
+     "En cuanto al precio, lo hablamos. (Quant au prix, on en parle.)",
+     "Iré a menos que llueva. (J'irai à moins qu'il pleuve.)"
+    ],
+    "erreursFrequentes": [
+     "« A menos que llueve » : llueva."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_registro": {
+   "level": "B2",
+   "module": "b2-m2",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_conectores_b2"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Le registre",
+    "objectif": "Passer du familier au soutenu.",
+    "comprendre": "Le même message change de mots selon la personne en face.",
+    "regle": "Familier : vale, guay, currar, quedar, pasta, tío. Courant : de acuerdo, genial, trabajar, dinero. Soutenu : me pongo en contacto con usted, le agradecería que + subjonctif imparfait, quedo a la espera.",
+    "exemples": [
+     "¿Quedamos a las ocho? (On se retrouve à huit heures ?)",
+     "Le agradecería que me respondiera. (Je vous serais reconnaissant de me répondre.)",
+     "Curro hasta las seis. (Je bosse jusqu'à six heures.)"
+    ],
+    "erreursFrequentes": [
+     "Mélanger tú et usted dans le même message."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_verbos_cambio": {
+   "level": "B2",
+   "module": "b2-m3",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_registro"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Devenir : ponerse, hacerse, volverse, quedarse",
+    "objectif": "Choisir le bon verbe pour « devenir ».",
+    "comprendre": "Le français a devenir et rendre, l'espagnol en a au moins quatre.",
+    "regle": "ponerse (moment : ponerse nervioso, rojo, enfermo), hacerse (choix, évolution : hacerse médico, mayor), volverse (changement durable : volverse loco), quedarse (résultat : quedarse solo, embarazada, sin trabajo), convertirse en + nom.",
+    "exemples": [
+     "Se puso muy nerviosa. (Elle est devenue très nerveuse.)",
+     "Se ha hecho famoso. (Il est devenu célèbre.)",
+     "Me quedé sin batería. (Je me suis retrouvé sans batterie.)"
+    ],
+    "erreursFrequentes": [
+     "« Devenir médico » : hacerse médico."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_voz_pasiva": {
+   "level": "B2",
+   "module": "b2-m3",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_verbos_cambio"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Dire sans dire qui",
+    "objectif": "Choisir entre se, la 3e personne du pluriel et le passif.",
+    "comprendre": "Le passif avec ser existe surtout à l'écrit. À l'oral, on prend se ou ellos.",
+    "regle": "Se construyó en 1990. Me han robado la bici = on m'a volé mon vélo. Fue construido por… (écrit). Está hecho de + matière.",
+    "exemples": [
+     "Me han cambiado el horario. (On m'a changé mon horaire.)",
+     "Se ha aprobado la ley. (La loi a été approuvée.)",
+     "El puente fue construido en 1992. (Le pont a été construit en 1992.)"
+    ],
+    "erreursFrequentes": [
+     "Employer le passif à l'oral pour tout : ça sonne traduit."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_expresiones": {
+   "level": "B2",
+   "module": "b2-m3",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_voz_pasiva"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Les expressions courantes",
+    "objectif": "Comprendre et placer des expressions d'Espagne.",
+    "comprendre": "On les entend tous les jours. Une seule bien placée fait son effet.",
+    "regle": "no pasa nada, me da igual, ni idea, vale la pena, echar de menos, estar hasta las narices, dar la lata, meter la pata, tener ganas de, quedar con alguien, hacer falta, de vez en cuando.",
+    "exemples": [
+     "Te echo de menos. (Tu me manques.)",
+     "He metido la pata. (J'ai fait une gaffe.)",
+     "Me da igual. (Ça m'est égal.)"
+    ],
+    "erreursFrequentes": [
+     "« Me faltas » pour « tu me manques » : te echo de menos."
+    ]
+   },
+   "exerciseIds": []
+  },
+  "es_estilo_indirecto_pasado": {
+   "level": "B2",
+   "module": "b2-m3",
+   "skills": [
+    "grammaire"
+   ],
+   "prerequisites": [
+    "es_expresiones"
+   ],
+   "status": "pret",
+   "content": {
+    "titre": "Rapporter au passé",
+    "objectif": "Raconter une conversation avec les bons temps.",
+    "comprendre": "Les temps reculent d'un cran, et les ordres passent au subjonctif imparfait.",
+    "regle": "« Voy » → dijo que iba. « He ido » → dijo que había ido. « Iré » → dijo que iría. « Ven » → me dijo que fuera. mañana → al día siguiente, aquí → allí.",
+    "exemples": [
+     "Me dijo que estaba enfermo. (Il m'a dit qu'il était malade.)",
+     "Me pidió que le llamara. (Il m'a demandé de l'appeler.)",
+     "Dijo que vendría al día siguiente. (Il a dit qu'il viendrait le lendemain.)"
+    ],
+    "erreursFrequentes": [
+     "« Me dijo que voy » pour un ordre : me dijo que fuera."
+    ]
+   },
+   "exerciseIds": []
+  }
+ },
+ "exercises": {}
 }

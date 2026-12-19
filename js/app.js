@@ -3082,11 +3082,19 @@ if (firebaseAvailable) {
         // par leur contenu `comprendre` déjà existant — aucun nouveau contenu pédagogique n'est créé
         // ici, uniquement une entrée directe vers le mécanisme plutôt que par Niveau→Module) =====
         function showComprendre() {
-            if (studyLangCode() !== 'nl') { showApprendre(); return; }
+            if (!langFull()) { showApprendre(); return; }
             document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
             document.getElementById('comprendre-view').classList.add('active');
             setActiveNav('nav-apprendre');
             renderComprendre();
+        }
+
+        const ES_TRAPS = ['es_ser_estar', 'es_por_para', 'es_imperfecto_indefinido', 'es_gustar', 'es_subj_deseo', 'es_subj_opinion', 'es_subj_cuando', 'es_a_personal', 'es_oi', 'es_si_irreal'];
+        // Espagnol : 5 phrases à traduire sur une notion (même entraînement que les points faibles).
+        function notionTrain(id) {
+            const n = curriculumNotions[id];
+            if (!n) return;
+            routineDrill('motif', () => showLesson(id), { label: n.content.titre, key: null, notion: id, back: '← La règle', why: "Je te dis cinq phrases en français qui obligent à employer ce point : traduis-les à ta manière, à l'oral ou à l'écrit.", rule: { label: n.content.titre + ' : ' + n.content.regle, ex: [] } });
         }
 
         function renderComprendre() {
@@ -3099,7 +3107,12 @@ if (firebaseAvailable) {
                 if (n.status !== 'pret' || !(n.skills || []).includes('grammaire') || !n.content || !n.content.comprendre) return;
                 (byLevel[n.level] = byLevel[n.level] || []).push({ id, n });
             });
-            const sections = curriculumLevels.map(lvl => {
+            // Espagnol : les pièges d'un francophone en tête (pas d'onglet « Ordre », l'ordre des mots
+            // étant proche du français).
+            const card = ({ id, n }) => `<div class="hub-card" onclick="showLesson('${id}')"><div class="hub-card-title">${n.content.titre || id.replace(/_/g, ' ')}</div><div class="hub-card-desc">${n.content.objectif || ''}</div></div>`;
+            const traps = studyLangCode() === 'es' ? ES_TRAPS.filter(id => curriculumNotions[id]).map(id => ({ id, n: curriculumNotions[id] })) : [];
+            const trapsHtml = traps.length ? `<div class="section-title" style="margin:var(--space-2) 0;">🪤 Les pièges de l'espagnol</div><div class="hub-grid single">${traps.map(card).join('')}</div>` : '';
+            const sections = trapsHtml + curriculumLevels.map(lvl => {
                 const items = byLevel[lvl.id];
                 if (!items || !items.length) return '';
                 return `<div class="section-title" style="margin:var(--space-4) 0 var(--space-2);">${lvl.id} · ${lvl.label}</div>
@@ -3400,8 +3413,8 @@ if (firebaseAvailable) {
             const title = document.querySelector('#apprendre-view > h2');
             const subtitle = document.querySelector('#apprendre-view > .section-subtitle');
             if (studyLangCode() !== 'nl') {
-                if (title) title.innerText = langFull() ? `🎓 Parcours d'${studyLang().nom} A1 → B2` : `🎓 Parcours ${studyLang().nomPropre} A1 → B2`;
-                if (subtitle) subtitle.innerText = langFull() ? 'Les fondations, puis les notions niveau par niveau, avec ton prof.' : `Les mêmes niveaux et étapes que le parcours néerlandais, avec les notions de ${studyLang().nom} correspondantes. Chaque module se travaille avec le professeur particulier.`;
+                if (title) title.innerText = langFull() ? '📚 Cours' : `🎓 Parcours ${studyLang().nomPropre} A1 → B2`;
+                if (subtitle) subtitle.innerText = langFull() ? "De A1 à B2, pour te débrouiller en Espagne." : `Les mêmes niveaux et étapes que le parcours néerlandais, avec les notions de ${studyLang().nom} correspondantes. Chaque module se travaille avec le professeur particulier.`;
             }
             setActiveNav('nav-apprendre');
             renderModRpEntries();
@@ -3412,9 +3425,9 @@ if (firebaseAvailable) {
         function renderModRpEntries() {
             const el = document.getElementById('modrp-list');
             if (!el) return;
-            if (studyLangCode() !== 'nl') {
+            if (!langFull()) {
                 if (!curriculumLoaded) { el.innerHTML = `<p class="report-meta">Chargement du parcours ${studyLang().nom}…</p>`; return; }
-                el.innerHTML = (langFull() ? fondListHtml() : '') + curriculumLevels.map(level => {
+                el.innerHTML = curriculumLevels.map(level => {
                     const modules = curriculumModules.filter(m => m.level === level.id).sort((a, b) => a.order - b.order);
                     return `<section class="study-box"><h3>${rpEscapeHtml(level.id)} · ${rpEscapeHtml(level.label)}</h3><div class="grid">${modules.map(m => {
                         const notionId = m.notions[0];
@@ -3437,7 +3450,7 @@ if (firebaseAvailable) {
                 const list = mods.filter(m => m.niveau === level);
                 const nPassed = list.filter(isPassed).length;
                 return `<details class="modrp-level" ${level === openLevel ? 'open' : ''}>
-                    <summary><span class="conj-niveau-badge">${level}</span> ${list.length} modules · ${nPassed} réussi${nPassed > 1 ? 's' : ''} <small class="cvo-eq">${{ A1: '≈ CVO 1.1 Breakthrough', A2: '≈ CVO 1.2 Waystage', B1: '≈ CVO 2.1–2.4 Threshold', B2: '≈ CVO 3.1–3.2' }[level] || ''}</small></summary>
+                    <summary><span class="conj-niveau-badge">${level}</span> ${list.length} modules · ${nPassed} réussi${nPassed > 1 ? 's' : ''} <small class="cvo-eq">${(studyLangCode() === 'es' ? { A1: '≈ DELE A1', A2: '≈ DELE A2' } : { A1: '≈ CVO 1.1 Breakthrough', A2: '≈ CVO 1.2 Waystage', B1: '≈ CVO 2.1–2.4 Threshold', B2: '≈ CVO 3.1–3.2' })[level] || ''}</small></summary>
                     ${list.map((m, i) => {
                         const done = m.etapes.filter(e => modRpEtapeDone(m.id, e)).length;
                         const passed = isPassed(m);
@@ -3523,6 +3536,10 @@ if (firebaseAvailable) {
                     <button class="gemini-explain-btn" onclick="askGeminiFreeQuestion('${notionId}')">💬 Demander</button>
                     <div class="gemini-box" id="gemini-question-box" style="display:none;"></div>
                 </div>
+                ${studyLangCode() === 'es' ? `<div class="lesson-stage">
+                    <div class="lesson-stage-label">🎯 S'entraîner</div>
+                    <button class="btn btn-green" onclick="notionTrain('${notionId}')">🎯 5 phrases à dire sur ce point</button>
+                </div>` : ''}
                 ${exCount ? `<div class="lesson-stage">
                     <div class="lesson-stage-label">🧩 S'entraîner</div>
                     <button class="btn btn-green" onclick="showExercise('${notionId}')">🧩 Commencer les exercices (${exCount})</button>
@@ -4244,7 +4261,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
 
         // Notion du curriculum entraînée par une forme conjuguée.
         function conjTenseNotion(infinitief, tense) {
-            if (studyLangCode() === 'es') return { present: 'es_a1_m5', perfectum: 'es_a1_m9', imperfectum: 'es_a2_m1', imperfecto: 'es_a2_m1', futur: 'es_a2_m3', condicional: 'es_b1_m4', subjuntivo: 'es_b1_m2' }[tense] || null;
+            if (studyLangCode() === 'es') return { present: 'es_presente', perfectum: 'es_perfecto', imperfectum: 'es_indefinido', imperfecto: 'es_imperfecto', futur: 'es_futuro', condicional: 'es_condicional', subjuntivo: 'es_subj_presente' }[tense] || null;
             if (tense === 'present') return infinitief === 'zijn' ? 'zijn' : (infinitief === 'hebben' ? 'hebben' : 'present_regulier');
             if (tense === 'perfectum') return 'perfectum_intro';
             if (tense === 'futur') return 'zullen_futur';
@@ -4854,7 +4871,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
         function conjAudioSpeak(text, lang, rate, opt) {
             return new Promise(resolve => {
                 if (!('speechSynthesis' in window) || !text) return resolve();
-                if (lang === 'fr') text = langAdaptText(text);
+                if (lang === 'fr') text = langSayText(text);
                 const u = new SpeechSynthesisUtterance(speechBlanks(stripMarkdown(text)));
                 u.lang = lang === 'fr' ? 'fr-FR' : studyLang().ttsLang;
                 if (lang !== 'fr') voiceMissingCheck();
@@ -5025,7 +5042,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
 
         // Lecture bilingue qui respecte Pause / Passer / Arrêter (moteur audio commun).
         async function conjAudioSayMixed(text, rate, nlRate) {
-            for (const s of bilingualSegments(langAdaptText(text))) {
+            for (const s of bilingualSegments(langSayText(text))) {
                 const run = conjAudioRun;
                 if (!run || run.stop || run.skip) return;
                 await conjAudioSay(s.text, s.lang, s.lang === 'fr' ? (rate || 1) : (nlRate || 0.9));
@@ -5034,7 +5051,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
 
         // Lecture bilingue simple (sans moteur de pause), pour le cours particulier.
         async function conjAudioSpeakMixed(text, rate, nlRate, keepGoing) {
-            for (const s of bilingualSegments(langAdaptText(text))) {
+            for (const s of bilingualSegments(langSayText(text))) {
                 if (keepGoing && !keepGoing()) return;
                 await conjAudioSpeak(s.text, s.lang, s.lang === 'fr' ? (rate || 1) : (nlRate || 0.9));
             }
@@ -7976,7 +7993,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             if (!tabs) { bar.innerHTML = ''; return; }
             if (studyLangCode() !== 'nl') {
                 const full = langHas('complet');
-                const allowed = full && navMode === 'nav-vocab' ? new Set(['train', 'mots', 'jeux']) : navMode === 'nav-apprendre' ? new Set(full ? ['parcours', 'prof'] : ['prof'])
+                const allowed = full && navMode === 'nav-vocab' ? new Set(['train', 'mots', 'jeux']) : navMode === 'nav-apprendre' ? new Set(full ? ['parcours', 'prof', 'grammaire'] : ['prof'])
                     : navMode === 'nav-pratiquer' ? new Set(['discuter', 'ecouter', 'dire', 'voiture'])
                         : new Set();
                 tabs = tabs.filter(t => allowed.has(t.k));
@@ -11748,7 +11765,7 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
             Object.values(rpPrepData.themes).forEach(t => rpKitInjectWords(t, idx));
             await rpLoadLibrary();
             rpLibAll().forEach(e => rpKitInjectWords(Object.assign({ label: e.label }, e.kit), idx));
-            if (studyLangCode() === 'nl') await modRpLoadAll();
+            if (langFull()) await modRpLoadAll();
             return rpPrepData;
         }
 
@@ -12154,7 +12171,8 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
         // stockés en dur, mini jeu de rôle). Le portrait (questions en français) produit les phrases
         // personnelles de l'apprenant : elles entrent dans les kits, les exercices (« dis-le ») et
         // le prompt des interlocuteurs. Tout vit dans state.modRp[id] (synchronisé, jamais public).
-        const MODRP_IDS = ['premier_contact', 'rendez_vous', 'courses', 'logement', 'deplacer', 'journee', 'travail_a1', 'weekend',
+        const MODRP_IDS = studyLangCode() === 'es' ? ['es_a1_presentarse', 'es_a1_bar', 'es_a1_citas', 'es_a1_compras', 'es_a1_casa', 'es_a1_ciudad', 'es_a1_dia', 'es_a1_hoy',
+            'es_a2_finde', 'es_a2_recuerdos', 'es_a2_medico', 'es_a2_planes', 'es_a2_telefono', 'es_a2_viaje', 'es_a2_reclamar', 'es_a2_opinion'] : ['premier_contact', 'rendez_vous', 'courses', 'logement', 'deplacer', 'journee', 'travail_a1', 'weekend',
             'a2_sante', 'a2_souvenir', 'a2_projets', 'a2_telephone', 'a2_avis', 'a2_reclamation', 'a2_voyage', 'a2_invitation'];
         const MODRP_SPECIAL = {
             '#epeler': /(^|\s)([a-z][\s,.-]+){3,}/,
@@ -12163,13 +12181,42 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
             // pronom + imparfait (« ik werkte ») ou imparfait + pronom après inversion (« toen werkte ik »)
             '#imperfectum': /\b(ik|je|jij|hij|zij|ze|we|wij|het|er|u|dat)\s+([a-z]{2,}(de|te)n?|was|waren|had|hadden|ging|gingen|deed|deden|kwam|kwamen|zag|kreeg|hielp|begon|bleef|vond|wist|kon|moest|wou|wilde)\b|\b([a-z]{2,}(de|te)n?|was|waren|had|hadden|ging|gingen|deed|kwam|zag|kreeg|hielp|begon|bleef|vond|kon|moest)\s+(ik|je|jij|hij|zij|ze|we|wij|het|er)\b/
         };
+        // Motifs d'examen en espagnol. Les temps du passé sont reconnus par les formes de la conjugaison :
+        // telles quelles si les accents sont là (« habló »), sinon sans accent à condition que la forme
+        // n'existe pas à un autre temps (« hablo » sans accent = présent, donc ignoré).
+        const ES_LETTERS = 'a|be|ce|de|e|efe|ge|hache|i|jota|ka|ele|eme|ene|o|pe|cu|erre|ese|te|u|uve|equis|zeta|griega';
+        const ES_NUMWORDS = 'cero|un|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieci[a-z]+|veint[a-z]+|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|[a-z]*cientos|quinientos';
+        const esTenseForms = {};
+        function esTenseTest(tense, t, raw) {
+            if (!esTenseForms[tense]) {
+                if (!conjugationLoaded) return false;
+                const last = f => String(f || '').toLowerCase().split(' ').pop();
+                const of = k => conjugationData.flatMap(v => Object.values(v[k] || {}).map(last)).filter(Boolean);
+                const others = ['present', 'imperfectum', 'imperfecto', 'futur', 'condicional', 'subjuntivo'].filter(k => k !== tense).flatMap(of);
+                const ex = new Set(others), exN = new Set(others.map(normalize)), mine = of(tense);
+                esTenseForms[tense] = { exact: new Set(mine.filter(f => !ex.has(f))), plain: new Set(mine.map(normalize).filter(f => !exN.has(f))) };
+            }
+            const F = esTenseForms[tense];
+            return String(raw || '').toLowerCase().split(/[^a-záéíóúüñ]+/).some(w => F.exact.has(w)) || t.split(/[^a-z]+/).some(w => F.plain.has(w));
+        }
+        if (studyLangCode() === 'es') Object.assign(MODRP_SPECIAL, {
+            '#epeler': new RegExp('(^|\\s)([a-z][\\s,.-]+){3,}|(\\b(' + ES_LETTERS + ')\\b[\\s,.-]*){3,}'),
+            '#tel': new RegExp('\\d(?:[\\s.\\/-]?\\d){5,}|(\\b(' + ES_NUMWORDS + ')\\b[\\s,.-]*(y\\s+)?){4,}'),
+            '#perfecto': /\b(he|has|ha|hemos|habeis|han)\s+([a-z]+[ai]do|hecho|dicho|visto|puesto|escrito|abierto|roto|vuelto|muerto|cubierto|descubierto|resuelto|impreso)\b/,
+            '#gerundio': /\b(estoy|estas|esta|estamos|estais|estan|sigo|llevo)\b[^.?!]{0,20}\b[a-z]+(ando|endo)\b/,
+            '#indefinido': { test: (t, raw) => esTenseTest('imperfectum', t, raw) },
+            '#imperfecto': { test: (t, raw) => esTenseTest('imperfecto', t, raw) }
+        });
         const MODRP_FILE = 'MON_PORTRAIT';
         const modRpData = {};
         let modRpCurrent = null;   // id du module affiché
         let modRpEx = null;        // exercices en cours
 
         async function modRpLoadAll() {
-            await Promise.all(MODRP_IDS.map(async id => {
+            // Espagnol : tous les modules dans un seul fichier.
+            if (studyLangCode() === 'es' && !modRpData[MODRP_IDS[0]]) {
+                try { const d = await fetch('data/es/modules_es.json' + langDataV()).then(r => r.ok ? r.json() : null); ((d && d.modules) || []).forEach(m => { modRpData[m.id] = m; }); } catch (e) { /* fichier absent */ }
+            } else if (studyLangCode() !== 'es') await Promise.all(MODRP_IDS.map(async id => {
                 if (modRpData[id]) return;
                 try { const d = await fetch('data/modules_rp/' + id + '.json').then(r => r.ok ? r.json() : null); if (d) modRpData[id] = d; } catch (e) { /* module absent */ }
             }));
@@ -12191,7 +12238,39 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
         const NL_NUMBERS = ['nul', 'één', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen', 'tien'];
         const FR_NUMBERS = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix'];
         function nlCount(n, sing, plur) { return n === 1 ? 'een ' + sing : (NL_NUMBERS[n] || n) + ' ' + plur; }
-        function frCount(n, sing, plur) { return n === 1 ? 'un' + (/e$/.test(sing) && sing !== 'frère' ? 'e ' : ' ') + sing : (FR_NUMBERS[n] || n) + ' ' + plur; }
+        function frCount(n, sing, plur) { return n === 1 ? 'un' + (/e$|sœur/.test(sing) && sing !== 'frère' ? 'e ' : ' ') + sing : (FR_NUMBERS[n] || n) + ' ' + plur; }
+
+        // Nombre devant un nom espagnol : « un hijo », « una hermana », « dos hijos ».
+        function esCount(n, sing, plur) { return n === 1 ? (/a$/.test(sing) ? 'una ' : 'un ') + sing : esNumberWords(n, /a$/.test(sing) ? 'f' : 'm') + ' ' + plur; }
+        // Phrases du portrait en espagnol (même clés que le néerlandais).
+        function modRpSentencesEs(id, p, P, add) {
+            if (p.naam) add('naam', 'identite', `Me llamo ${p.naam}.`, `Je m'appelle ${p.naam}.`);
+            if (p.leeftijd) add('leeftijd', 'identite', `Tengo ${p.leeftijd} años.`, `J'ai ${p.leeftijd} ans.`);
+            const pays = P.pays.find(x => x.fr === p.land);
+            if (pays) add('land', 'identite', `Soy ${/^el /.test(pays.land) ? pays.land.replace(/^el /, 'del ') : 'de ' + pays.land}. Soy ${pays.adj}.`, `Je viens ${pays.defr || 'de ' + pays.fr}. Je suis ${pays.natfr || pays.fr}.`);
+            if (p.stad) add('stad', 'identite', `Vivo en ${p.stad}.`, `J'habite à ${p.stad}.`);
+            const rel = { alleenstaand: ['Estoy soltero.', 'Je suis célibataire.'], getrouwd: ['Estoy casado.', 'Je suis marié(e).'], samenwonend: ['Vivo con mi pareja.', "J'habite avec mon/ma partenaire."], relatie: ['Tengo pareja.', 'Je suis en couple.'] }[p.relatie];
+            if (rel) add('relatie', 'famille', rel[0], rel[1]);
+            if (p.kinderen !== undefined && p.kinderen !== '') {
+                const k = +p.kinderen;
+                add('kinderen', 'famille', k ? `Tengo ${esCount(k, 'hijo', 'hijos')}.` : 'No tengo hijos.', k ? `J'ai ${frCount(k, 'enfant', 'enfants')}.` : "Je n'ai pas d'enfants.");
+            }
+            if ((p.broers !== undefined && p.broers !== '') || (p.zussen !== undefined && p.zussen !== '')) {
+                const b = +(p.broers || 0), z = +(p.zussen || 0);
+                if (!b && !z) add('fratrie', 'famille', 'No tengo hermanos.', "Je n'ai pas de frères et sœurs.");
+                else add('fratrie', 'famille', 'Tengo ' + [b ? esCount(b, 'hermano', 'hermanos') : '', z ? esCount(z, 'hermana', 'hermanas') : ''].filter(Boolean).join(' y ') + '.',
+                    "J'ai " + [b ? frCount(b, 'frère', 'frères') : '', z ? frCount(z, 'sœur', 'sœurs') : ''].filter(Boolean).join(' et ') + '.');
+            }
+            const met = P.metiers.find(x => x.fr === p.beroep);
+            if (p.situatie === 'werk') add('werk', 'travail', met ? `Trabajo de ${met.nl}.` : 'Trabajo.', met ? `Je travaille comme ${met.fr}.` : 'Je travaille.');
+            if (p.situatie === 'werkzoekend') add('werk', 'travail', 'Estoy buscando trabajo' + (met ? ` de ${met.nl}.` : '.'), 'Je cherche du travail' + (met ? ` comme ${met.fr}.` : '.'));
+            if (p.situatie === 'student') add('werk', 'travail', 'Soy estudiante.', 'Je suis étudiant(e).');
+            const langs = P.langues.filter(x => (p.talen || []).includes(x.fr));
+            if (langs.length) {
+                const list = (arr, et) => arr.length > 1 ? arr.slice(0, -1).join(', ') + ' ' + (et === 'y' && /^h?i/.test(normalize(arr[arr.length - 1])) ? 'e' : et) + ' ' + arr[arr.length - 1] : arr[0];
+                add('talen', 'loisirs', `Hablo ${list(langs.map(x => x.nl), 'y')}. Estoy aprendiendo español.`, `Je parle ${list(langs.map(x => x.fr), 'et')}. J'apprends l'espagnol.`);
+            }
+        }
 
         // Phrases personnelles tirées du portrait : [{ key, etape, nl, fr }].
         function modRpSentences(id) {
@@ -12202,6 +12281,12 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
             if (!P) return [];
             const out = [];
             const add = (key, etape, nl, fr) => out.push({ key, etape, nl, fr });
+            if (studyLangCode() === 'es') {
+                modRpSentencesEs(id, p, P, add);
+                P.loisirs.filter(x => (p.hobbies || []).includes(x.fr)).forEach((x, i) => add('hobby' + i, 'loisirs', x.nl, "J'aime " + x.fr + '.'));
+                modRpState(id).extras.forEach((x, i) => add('extra' + i, x.etape || 'identite', x.nl, x.fr));
+                return out.map(x => Object.assign(x, { fr: langKeep(x.fr) })); // « néerlandais », « belge » : sa vie, à ne pas adapter
+            }
             if (p.naam) add('naam', 'identite', `Ik heet ${p.naam}.`, `Je m'appelle ${p.naam}.`);
             if (p.leeftijd) add('leeftijd', 'identite', `Ik ben ${p.leeftijd} jaar.`, `J'ai ${p.leeftijd} ans.`);
             const pays = P.pays.find(x => x.fr === p.land);
@@ -12324,7 +12409,7 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
                     <label class="modrp-field"><span>Prénom</span><input type="text" id="mp-naam" value="${rpEscapeHtml(p.naam || '')}" autocomplete="off"></label>
                     ${num('leeftijd', 'Âge')}
                     <label class="modrp-field"><span>Pays d'origine</span><select id="mp-land">${opt(P.pays, p.land, x => x.fr)}</select></label>
-                    <label class="modrp-field"><span>Ville où tu habites</span><input type="text" id="mp-stad" value="${rpEscapeHtml(p.stad || '')}" placeholder="ex. Gent, Kortrijk, Brussel" autocomplete="off"></label>
+                    <label class="modrp-field"><span>Ville où tu habites</span><input type="text" id="mp-stad" value="${rpEscapeHtml(p.stad || '')}" placeholder="${langPick('ex. Gent, Kortrijk, Brussel', 'ex. Bruselas, Madrid')}" autocomplete="off"></label>
                     <label class="modrp-field"><span>Situation</span><select id="mp-relatie">
                         ${[['', '—'], ['alleenstaand', 'célibataire'], ['relatie', 'en couple'], ['samenwonend', 'cohabitant'], ['getrouwd', 'marié(e)']].map(([v, l]) => `<option value="${v}" ${p.relatie === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
                     ${num('kinderen', 'Enfants')}${num('broers', 'Frères')}${num('zussen', 'Sœurs')}
@@ -12763,14 +12848,14 @@ Réponds UNIQUEMENT en JSON : {"correct": true, "explication_fr": "une phrase co
         function modRpExamChecks(id, userLines) {
             const m = modRpData[id];
             const p = modRpState(id).portrait;
-            const text = normalize(userLines.join(' '));
+            const raw = userLines.join(' '), text = normalize(raw);
             const topics = (m.examen && Array.isArray(m.examen.sujets)) ? m.examen.sujets.map(s => ({
                 key: s.label, etape: s.etape, label: s.label,
                 // Motifs spéciaux : « #epeler » = au moins trois lettres isolées à la suite (« k a y e m b e ») ;
                 // « #perfectum-hebben / -zijn » = auxiliaire puis participe dans la même phrase.
                 // Un mot de 5 lettres ou plus compte aussi dans un mot composé (« telefoonnummer ») ;
                 // un numéro dicté en chiffres compte pour « nummer ».
-                test: (t, pp) => (s.mots || []).some(w => w[0] === '#' && (MODRP_SPECIAL[w] || /$^/).test(t)) || (s.mots || []).filter(w => w[0] !== '#').some(w => { const nw = normalize(w); return nw.length >= 5 ? t.includes(nw) : new RegExp('(^|[^a-z])' + nw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-z])').test(t); })
+                test: (t, pp) => (s.mots || []).some(w => w[0] === '#' && (MODRP_SPECIAL[w] || /$^/).test(t, raw)) || (s.mots || []).filter(w => w[0] !== '#').some(w => { const nw = normalize(w); return nw.length >= 5 ? t.includes(nw) : new RegExp('(^|[^a-z])' + nw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-z])').test(t); })
                     || ((s.mots || []).includes('nummer') && /\d(?:[\s.\/-]?\d){5,}/.test(t))
                     || (s.portrait && pp[s.portrait] && t.includes(normalize(String(pp[s.portrait]))))
             })) : MODRP_TOPICS;
@@ -14650,7 +14735,7 @@ Ne donne jamais de longue correction grammaticale pendant la conversation orale 
         }
 
         function profPortrait() {
-            if (studyLangCode() !== 'nl') return [];
+            if (!langFull()) return [];
             try { return MODRP_IDS.flatMap(id => modRpSentences(id)).map(s => s.fr).slice(0, 14); } catch (e) { return []; }
         }
 
@@ -15230,8 +15315,8 @@ Ne donne jamais de longue correction grammaticale pendant la conversation orale 
             const target = studyLang().nom;
             lines.push(`Niveau de l'apprenant : ${PROF_LEVEL_DESC[prof.level]}.`);
             lines.push(`Objectif de l'apprenant : ${PROF_GOALS[prof.goal].desc}.`);
-            if (studyLangCode() === 'nl' && prof.portrait.length) lines.push(`Ce que tu sais de lui (il l'a dit dans ses leçons) : ${prof.portrait.join(' ')}`);
-            if (studyLangCode() === 'nl' && tutorMemPromptLine()) lines.push(tutorMemPromptLine());
+            if (langFull() && prof.portrait.length) lines.push(`Ce que tu sais de lui (il l'a dit dans ses leçons) : ${prof.portrait.join(' ')}`);
+            if (langFull() && tutorMemPromptLine()) lines.push(tutorMemPromptLine());
             if (prof.last) lines.push(`Séance précédente (${new Date(prof.last.at).toLocaleDateString('fr-FR')}) : ${prof.last.resume || ''}${prof.last.defi ? ' Défi donné : ' + prof.last.defi : ''}`);
             lines.push(`Point de grammaire du jour : ${prof.notion.content.titre}.`);
             lines.push(`Mots du jour à lui faire employer naturellement, si l'occasion se présente (ils ne doivent PAS décider du sujet) : ${prof.words.map(w => w.nl).join(', ')}.`);
@@ -15704,24 +15789,24 @@ Réponds UNIQUEMENT en JSON : {"forces": ["2 ou 3 points forts précis, avec un 
         const GUIDE_BEAT_LABELS = { scene: 'Mise en situation', portrait: 'Toi', vocab: 'Les mots', ecoute: 'Écoute', jouer: 'À toi de jouer', regle: 'La règle', exercices: 'Exercices', jeu: 'Jeu de rôle' };
         const GUIDE_PORTRAIT_Q = {
             identite: [
-                { key: 'naam', nl: 'Hoe heet je?', fr: "Comment tu t'appelles ?", type: 'text', ph: 'Ton prénom' },
-                { key: 'leeftijd', nl: 'Hoe oud ben je?', fr: 'Quel âge as-tu ?', type: 'num' },
-                { key: 'land', nl: 'Waar kom je vandaan?', fr: "D'où viens-tu ?", type: 'select', list: P => P.pays.map(x => x.fr) },
-                { key: 'stad', nl: 'Waar woon je?', fr: 'Dans quelle ville habites-tu ?', type: 'text', ph: 'ex. Gent, Brussel' }
+                { key: 'naam', nl: langPick('Hoe heet je?', '¿Cómo te llamas?'), fr: "Comment tu t'appelles ?", type: 'text', ph: 'Ton prénom' },
+                { key: 'leeftijd', nl: langPick('Hoe oud ben je?', '¿Cuántos años tienes?'), fr: 'Quel âge as-tu ?', type: 'num' },
+                { key: 'land', nl: langPick('Waar kom je vandaan?', '¿De dónde eres?'), fr: "D'où viens-tu ?", type: 'select', list: P => P.pays.map(x => x.fr) },
+                { key: 'stad', nl: langPick('Waar woon je?', '¿Dónde vives?'), fr: 'Dans quelle ville habites-tu ?', type: 'text', ph: langPick('ex. Gent, Brussel', 'ex. Bruselas, Madrid') }
             ],
             famille: [
-                { key: 'relatie', nl: 'Ben je getrouwd?', fr: 'Tu es marié(e), en couple, célibataire ?', type: 'choice', options: [['alleenstaand', 'célibataire'], ['relatie', 'en couple'], ['samenwonend', 'cohabitant'], ['getrouwd', 'marié(e)']] },
-                { key: 'kinderen', nl: 'Heb je kinderen?', fr: 'Tu as des enfants ? Combien ?', type: 'num' },
-                { key: 'broers', nl: 'Heb je broers?', fr: 'Tu as des frères ? Combien ?', type: 'num' },
-                { key: 'zussen', nl: 'En zussen?', fr: 'Et des sœurs ?', type: 'num' }
+                { key: 'relatie', nl: langPick('Ben je getrouwd?', '¿Estás casado?'), fr: 'Tu es marié(e), en couple, célibataire ?', type: 'choice', options: [['alleenstaand', 'célibataire'], ['relatie', 'en couple'], ['samenwonend', 'cohabitant'], ['getrouwd', 'marié(e)']] },
+                { key: 'kinderen', nl: langPick('Heb je kinderen?', '¿Tienes hijos?'), fr: 'Tu as des enfants ? Combien ?', type: 'num' },
+                { key: 'broers', nl: langPick('Heb je broers?', '¿Tienes hermanos?'), fr: 'Tu as des frères ? Combien ?', type: 'num' },
+                { key: 'zussen', nl: langPick('En zussen?', '¿Y hermanas?'), fr: 'Et des sœurs ?', type: 'num' }
             ],
             travail: [
-                { key: 'situatie', nl: 'Werk je?', fr: 'Tu travailles, tu cherches du travail ou tu étudies ?', type: 'choice', options: [['werk', 'je travaille'], ['werkzoekend', 'je cherche du travail'], ['student', 'je suis étudiant(e)']] },
-                { key: 'beroep', nl: 'Wat is je beroep?', fr: 'Quel est ton métier (actuel ou recherché) ?', type: 'select', list: P => P.metiers.map(x => x.fr) }
+                { key: 'situatie', nl: langPick('Werk je?', '¿Trabajas?'), fr: 'Tu travailles, tu cherches du travail ou tu étudies ?', type: 'choice', options: [['werk', 'je travaille'], ['werkzoekend', 'je cherche du travail'], ['student', 'je suis étudiant(e)']] },
+                { key: 'beroep', nl: langPick('Wat is je beroep?', '¿A qué te dedicas?'), fr: 'Quel est ton métier (actuel ou recherché) ?', type: 'select', list: P => P.metiers.map(x => x.fr) }
             ],
             loisirs: [
-                { key: 'talen', nl: 'Welke talen spreek je?', fr: 'Quelles langues parles-tu ?', type: 'multi', list: P => P.langues.map(x => x.fr) },
-                { key: 'hobbies', nl: 'Wat doe je graag?', fr: "Qu'est-ce que tu aimes faire ?", type: 'multi', list: P => P.loisirs.map(x => x.fr) }
+                { key: 'talen', nl: langPick('Welke talen spreek je?', '¿Qué idiomas hablas?'), fr: 'Quelles langues parles-tu ?', type: 'multi', list: P => P.langues.map(x => x.fr) },
+                { key: 'hobbies', nl: langPick('Wat doe je graag?', '¿Qué te gusta hacer?'), fr: "Qu'est-ce que tu aimes faire ?", type: 'multi', list: P => P.loisirs.map(x => x.fr) }
             ]
         };
         let guide = null; // { id, m, run, token, resolver, rec, skipBeat }
@@ -16193,7 +16278,7 @@ Réponds UNIQUEMENT en JSON : {"ok": true, "explication_fr": "une phrase courte"
                 onRender: q => guideExerciseVoice(q, token),
                 onCheck: (ok, expected) => {
                     if (!guideAlive(token)) return;
-                    if (ok) conjAudioSpeak(['Goed!', 'Juist!', 'Prima!'][Math.floor(Math.random() * 3)], 'nl', 1);
+                    if (ok) conjAudioSpeak(langPick(['Goed!', 'Juist!', 'Prima!'], ['¡Bien!', '¡Eso es!', '¡Muy bien!'])[Math.floor(Math.random() * 3)], 'nl', 1);
                     else conjAudioSpeak(expected, 'nl', 0.85);
                 }
             };
@@ -16319,7 +16404,7 @@ Réponds UNIQUEMENT en JSON : {"ok": true, "explication_fr": "une phrase courte"
                 return done;
             };
             await themSay(jeu.welcome, '', '');
-            const fallback = ['Oké. En verder?', 'Goed. Vertel nog iets.', 'Interessant! En wat nog meer?'];
+            const fallback = langPick(['Oké. En verder?', 'Goed. Vertel nog iets.', 'Interessant! En wat nog meer?'], ['Vale. ¿Y qué más?', 'Muy bien. Cuéntame algo más.', '¡Qué interesante! ¿Y qué más?']);
             let turns = 0, finished = false;
             while (guideAlive(token) && !finished) {
                 if (micAuto() && window.SpeechRecognition && !guide.rec) guideMic('nl');
@@ -17428,7 +17513,7 @@ Réponds UNIQUEMENT en JSON : {"reaction": "", "reaction_fr": "", "relance": "",
         let convData = null;
         async function convLoad() {
             if (convData) return convData;
-            const files = await Promise.all(['b1', 'b2'].map(f => fetch('data/modules_conv/' + f + '.json').then(r => r.ok ? r.json() : null).catch(() => null)));
+            const files = await Promise.all((studyLangCode() === 'es' ? ['data/es/seances_es.json' + langDataV()] : ['b1', 'b2'].map(f => 'data/modules_conv/' + f + '.json')).map(f => fetch(f).then(r => r.ok ? r.json() : null).catch(() => null)));
             convData = { modules: files.filter(Boolean).flatMap(d => d.modules || []) };
             return convData;
         }
@@ -17457,7 +17542,7 @@ Réponds UNIQUEMENT en JSON : {"reaction": "", "reaction_fr": "", "relance": "",
             talk = { partner: set.partner, p: TALK_PARTNERS[set.partner], sit: null, topic: 'libre', level: m.niveau || 'B1', handsfree: set.handsfree, history: [], log: [], suggestions: [], busy: false, ended: false, userCount: 0,
                 lesson: { modId, sid, m, s, done: new Set(), failed: new Set(), toTeach: new Set() } };
             talkRenderChat();
-            talkAppend({ who: 'info', html: `<div class="talk-sit-card"><b>${m.icone || '📘'} ${rpEscapeHtml(s.titre)}</b> <small class="cvo-eq">≈ CVO ${rpEscapeHtml(m.cvo)} · ${s.domaine === 'public' ? 'vie publique' : 'vie personnelle'}</small><div>${rpEscapeHtml(s.intro_fr || '')}</div></div>` });
+            talkAppend({ who: 'info', html: `<div class="talk-sit-card"><b>${m.icone || '📘'} ${rpEscapeHtml(s.titre)}</b> <small class="cvo-eq">${m.cvo ? '≈ CVO ' + rpEscapeHtml(m.cvo) : rpEscapeHtml(m.niveau)} · ${s.domaine === 'public' ? 'vie publique' : 'vie personnelle'}</small><div>${rpEscapeHtml(s.intro_fr || '')}</div></div>` });
             talkTurn();
         }
 
@@ -17471,7 +17556,7 @@ Réponds UNIQUEMENT en JSON : {"reaction": "", "reaction_fr": "", "relance": "",
         function convPrompt() {
             const L = talk.lesson;
             const tasks = L.s.taches.map(t => `- ${L.done.has(t.id) ? '✓ ' : L.failed.has(t.id) ? '✗ ' : L.toTeach.has(t.id) ? '📘 ' : ''}${t.id} : ${t.label}${t.ecoute ? ' (TÂCHE D\'ÉCOUTE : dis d\'abord le texte, puis la question)' : ''}\n  Ce que tu lui fais faire : ${t.consigne}\n  Réussi si : ${t.critere}\n  Tournures modèles : ${(t.modeles || []).join(' / ')}`).join('\n');
-            return `Aujourd'hui, tu es SON PROF de néerlandais (tu restes ${talk.p.name}) pour une séance du parcours ${L.m.niveau}, équivalent du module CVO ${L.m.cvo} (${L.s.domaine === 'public' ? 'vie publique' : 'vie personnelle'}) : « ${L.s.titre} ». Objectif : ${L.m.objectif}
+            return `Aujourd'hui, tu es SON PROF de néerlandais (tu restes ${talk.p.name}) pour une séance du parcours ${L.m.niveau}${L.m.cvo ? ', équivalent du module CVO ' + L.m.cvo : ''} (${L.s.domaine === 'public' ? 'vie publique' : 'vie personnelle'}) : « ${L.s.titre} ». Objectif : ${L.m.objectif}
 Idées de mises en situation : ${(L.s.situations || []).join(' ; ')}.
 Tutoiement (jij) avec lui ; quand tu joues un employé ou un service dans une mini-situation, vouvoiement (u) dans le jeu.
 D'ABORD UN TEST RAPIDE : pour chaque tâche non marquée, propose directement une mini-situation, SANS explication ni modèle. S'il la réussit seul selon le critère → "validee": son id. Sinon → "a_enseigner": son id, sans longue correction, et passe à la suivante. Une fois toutes les tâches testées, ENSEIGNE seulement celles marquées 📘 (à enseigner) comme suit.
@@ -17522,7 +17607,7 @@ ${tasks}`;
                 <div class="prof-target-title">${ok ? '✅ Séance réussie' : '🔁 Encore un effort'} · ${L.done.size}/${total} tâches</div>
                 ${L.atTest ? `<p class="report-meta">🎯 ${L.atTest} tâche${L.atTest > 1 ? 's' : ''} réussie${L.atTest > 1 ? 's' : ''} dès le test, sans leçon.</p>` : ''}
                 ${L.s.taches.map(x => `<div class="modrp-check ${L.done.has(x.id) ? 'ok' : 'ko'}">${L.done.has(x.id) ? '✓' : '✗'} ${rpEscapeHtml(x.label)}</div>`).join('')}
-                <p class="report-meta">${ok ? (modDone ? `🏆 Module « ${rpEscapeHtml(L.m.titre)} » (≈ CVO ${rpEscapeHtml(L.m.cvo)}) validé, avec ses notions ${rpEscapeHtml(L.m.niveau)}.` : 'Les notions de cette séance sont validées.') : 'Il faut réussir 70 % des tâches : refais la séance quand tu veux, les tâches réussies restent acquises.'}</p>
+                <p class="report-meta">${ok ? (modDone ? `🏆 Module « ${rpEscapeHtml(L.m.titre)} »${L.m.cvo ? ' (≈ CVO ' + rpEscapeHtml(L.m.cvo) + ')' : ''} validé, avec ses notions ${rpEscapeHtml(L.m.niveau)}.` : 'Les notions de cette séance sont validées.') : 'Il faut réussir 70 % des tâches : refais la séance quand tu veux, les tâches réussies restent acquises.'}</p>
                 <div class="prof-actions">
                     ${ok && nextS ? `<button class="btn btn-green" onclick="convStart('${L.modId}', '${nextS.id}')">▶️ Séance suivante</button>` : ''}
                     ${ok && nextM ? `<button class="btn btn-green" onclick="convStart('${nextM.id}', '${nextM.seances[0].id}')">▶️ Module suivant</button>` : ''}
@@ -17532,7 +17617,7 @@ ${tasks}`;
         }
 
         // Niveaux B1 et B2 dans Cours, sous A1 / A2.
-        const CONV_CVO = { B1: '≈ CVO 2.1–2.4 Threshold', B2: '≈ CVO 3.1–3.2 Vantage' };
+        const CONV_CVO = studyLangCode() === 'es' ? { B1: '≈ DELE B1', B2: '≈ DELE B2' } : { B1: '≈ CVO 2.1–2.4 Threshold', B2: '≈ CVO 3.1–3.2 Vantage' };
         function convHtml() {
             if (!convData || !convData.modules.length) return '';
             const p = TALK_PARTNERS[talkSettings().partner];
@@ -17552,7 +17637,7 @@ ${tasks}`;
                         const done = m.seances.every(s => convSeanceOk(m.id, s.id));
                         return `<div class="modrp-entry conv-entry${done ? ' passed' : ''}">
                             <span class="modrp-entry-icon">${done ? '🏆' : (m.icone || '📘')}</span>
-                            <span style="flex:1;"><b>${rpEscapeHtml(m.titre)}</b> <small class="cvo-eq">CVO ${rpEscapeHtml(m.cvo)}</small><br><small>${rpEscapeHtml(m.objectif)}</small>
+                            <span style="flex:1;"><b>${rpEscapeHtml(m.titre)}</b> ${m.cvo ? `<small class="cvo-eq">CVO ${rpEscapeHtml(m.cvo)}</small>` : ''}<br><small>${rpEscapeHtml(m.objectif)}</small>
                                 <span class="conv-seances">${m.seances.map((s, i) => `<button type="button" class="conv-seance${convSeanceOk(m.id, s.id) ? ' ok' : ''}" onclick="convStart('${m.id}', '${s.id}')">${convSeanceOk(m.id, s.id) ? '✓' : '▶️'} Séance ${i + 1} · ${rpEscapeHtml(s.titre)}</button>`).join('')}</span>
                             </span>
                         </div>`;
@@ -18052,7 +18137,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": ""}]}`));
                 const q = { kind: 'phrase', fr: x.fr, ex: x.nl, target: x.nl, before: '', after: '', focus: rule.label };
                 r.ctx = `traduire « ${x.fr} » en appliquant la règle « ${rule.label} » (modèle : « ${x.nl} »)`;
                 const say = () => conjAudioSpeak(x.fr, 'fr', 1.05);
-                const given = await routineAskAnswer(r, `<div class="routine-q"><small>${i + 1}/${list.length} · ${rpEscapeHtml(rule.label)}</small><div class="chunk-q-fr">${rpEscapeHtml(x.fr)}</div></div>`, say, say);
+                const given = await routineAskAnswer(r, `<div class="routine-q"><small>${i + 1}/${list.length} · ${rpEscapeHtml(r.train.notion ? r.train.label : rule.label)}</small><div class="chunk-q-fr">${rpEscapeHtml(x.fr)}</div></div>`, say, say);
                 if (given === null) return false;
                 if (given === '__stop') break;
                 if (given === '__passive') { routineFeedback(null, x.nl, '', true); if (routineActive(r)) await conjAudioSpeak(x.nl, 'nl', 0.9); continue; }
@@ -18065,13 +18150,14 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": ""}]}`));
                 }
                 if (!routineActive(r)) return false;
                 if (j.ok) ok++;
+                if (r.train.notion) recordNotionAttempt(r.train.notion, !!j.ok);
                 await routineJudgeFeedback(r, q, given, j, rpEscapeHtml(x.nl));
             }
             r.ctx = null;
             if (!routineActive(r)) return false;
             if (!routinePassive() && asked) {
                 await routineSay(r, `${ok} sur ${asked}.${ok === asked && asked >= 4 ? ' Ce point a l\'air acquis.' : ''}`);
-                if (ok === asked && asked >= 4) {
+                if (ok === asked && asked >= 4 && !r.train.notion) {
                     const v = await routineWait(r, [['acquis', "✅ C'est acquis"], ['pas', 'On continue à le surveiller', 'btn-gray']]);
                     if (v === 'acquis') { tutorMemDone(r.train.key); routineBubble('info', '<span class="report-meta">✅ Retiré de tes points faibles. S\'il revient dans une conversation, il réapparaîtra.</span>'); }
                     if (v === 'quit') return false;
@@ -18524,6 +18610,7 @@ Réponds UNIQUEMENT en JSON : {"reponse_fr": "", "exemple_nl": ""}`;
                 <button class="btn btn-green" onclick="listenConvRandom()">🎲 Une conversation au hasard</button>
                 <div class="hub-grid" style="margin-top:12px;">
                     ${conv('quotidien', '💬', 'La vie de tous les jours', 'Au café, au centre de santé, chez le voisin…')}
+                    ${conv('cours', '🎓', 'Mes cours', 'Les dialogues des modules')}
                 </div>` : ''}
                 ${nl ? `<div class="section-title" style="margin-top:6px;">🎧 Des conversations à écouter</div>
                 <button class="btn btn-green" onclick="listenConvRandom()">🎲 Une conversation au hasard</button>
@@ -18599,7 +18686,7 @@ Réponds UNIQUEMENT en JSON : {"reponse_fr": "", "exemple_nl": ""}`;
         }
         function listenConvGo(i) { const x = listenConvCurrent[i]; if (x) x.go(); }
         async function listenConvRandom() {
-            const kinds = studyLangCode() !== 'nl' ? ['quotidien'] : ['travail', 'travail', 'reunions', 'quotidien', 'entretiens'].concat(wrkVisible() ? ['boulot', 'boulot'] : []);
+            const kinds = studyLangCode() !== 'nl' ? ['quotidien', 'quotidien', 'cours'] : ['travail', 'travail', 'reunions', 'quotidien', 'entretiens'].concat(wrkVisible() ? ['boulot', 'boulot'] : []);
             const { items } = await listenConvItems(kinds[Math.floor(Math.random() * kinds.length)]);
             if (items.length) items[Math.floor(Math.random() * items.length)].go();
         }
@@ -19004,7 +19091,7 @@ Réponds UNIQUEMENT en JSON : {"questions": [{"verdict": "juste|partiel|faux", "
             const r = routine = { token: Date.now(), waiter: null, rec: null, step: null, flow: false, drill: k, back: back || showVocab, train: train || null };
             try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(w => { r.wakeLock = w; }).catch(() => {}); } catch (e) { /* pas grave */ }
             const p = routineTutor();
-            routineBackBtn(d.back || (back ? '← Retour' : '← Vocabulaire'), r.back);
+            routineBackBtn((train && train.back) || d.back || (back ? '← Retour' : '← Vocabulaire'), r.back);
             document.getElementById('routine-content').innerHTML = `
                 <div class="routine-head"><div><b>${d.icon} ${rpEscapeHtml(train ? train.label : d.label)}</b><small>avec ${p.emoji} ${p.name}${k === 'train' ? ' · ' + (state.settings.direction === 'fr2nl' ? '🇫🇷 → 🇳🇱' : '🇳🇱 → 🇫🇷') : ''}</small></div><div class="routine-head-btns">${speedBtnHtml()}${routineModeHtml()}</div></div>
                 ${routineChatHtml(p)}
@@ -19013,7 +19100,7 @@ Réponds UNIQUEMENT en JSON : {"questions": [{"verdict": "juste|partiel|faux", "
         }
         async function routineDrillLoop(r, first) {
             const d = ROUTINE_DRILLS[r.drill];
-            if (first) await routineSay(r, routinePassive() && d.whyPassive ? d.whyPassive : d.why);
+            if (first) await routineSay(r, routinePassive() && d.whyPassive ? d.whyPassive : (r.train && r.train.why) || d.why);
             if (!routineActive(r)) return;
             r.busy = true;
             let res = true;
@@ -19030,7 +19117,7 @@ Réponds UNIQUEMENT en JSON : {"questions": [{"verdict": "juste|partiel|faux", "
                 again: res === 'empty' ? null : r.drill === 'dire' ? { label: '💭 Autre chose', say: 'autre chose à dire' }
                     : r.drill === 'deuxtemps' ? { label: '🔁 La refaire encore', say: 'la refaire encore' } : { label: '🔁 Encore une série', say: 'encore une série' },
                 recos: routineDrillRecos(r),
-                back: { label: d.back || (r.train ? '← Retour' : '← Vocabulaire') }
+                back: { label: (r.train && r.train.back) || d.back || (r.train ? '← Retour' : '← Vocabulaire') }
             });
             if (!o || !routineActive(r)) return;
             if (o.id === 'again') { routineDrillLoop(r, false); return; }
@@ -20193,7 +20280,7 @@ Réponds UNIQUEMENT en JSON : {"sens_ok": true, "juste": true, "sa_version": "",
         async function routinePratique(r) {
             const rs = routineState();
             const words = rs.newWords.map(id => fullDb.find(i => i.id === id)).filter(Boolean);
-            if (studyLangCode() !== 'nl') {
+            if (!langFull()) {
                 if (routinePassive()) {
                     rs.done.pratique = 'ecoute';
                     save();
@@ -20233,7 +20320,7 @@ Réponds UNIQUEMENT en JSON : {"sens_ok": true, "juste": true, "sa_version": "",
                 if (document.getElementById('scene-view').classList.contains('active') && sceneCurrent && Array.isArray(sceneCurrent.lines)) scenePlay(0);
                 return true;
             }
-            const v = await routineWait(r, [['situation', `🎭 Une situation${words.length ? ' avec mes mots du jour' : ''}`], ['listen', '👂 Une écoute', 'btn-gray'], ['cours', next ? `📚 Séance : ${rpEscapeHtml(next.s.titre)}` : '📚 Mes cours', 'btn-gray'], ['travail', '💼 Mon travail', 'btn-gray']]);
+            const v = await routineWait(r, [['situation', `🎭 Une situation${words.length ? ' avec mes mots du jour' : ''}`], ['listen', '👂 Une écoute', 'btn-gray'], ['cours', next ? `📚 Séance : ${rpEscapeHtml(next.s.titre)}` : '📚 Mes cours', 'btn-gray']].concat(studyLangCode() === 'nl' ? [['travail', '💼 Mon travail', 'btn-gray']] : []));
             if (!routineActive(r) || v === 'quit') return false;
             rs.done.pratique = true;
             save();
@@ -20767,7 +20854,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
             }
             v.classList.add('active');
             setActiveNav('nav-pratiquer', 'voiture');
-            if (studyLangCode() === 'nl') await modRpLoadAll();
+            if (langFull()) await modRpLoadAll();
             const n = carPool().length, m = modRpData[carCurrentModule()];
             v.innerHTML = `<div class="car-wrap">
                 <h2 style="margin-bottom:4px;">🚗 En voiture</h2>
@@ -21024,7 +21111,7 @@ ${fmt}`;
         }
 
         async function carRadioPlaylist() {
-            if (studyLangCode() !== 'nl') await rpLoadLibrary(); else await Promise.all([rpLoadRealData(), rpLoadJobData(), rpLoadLibrary(), modRpLoadAll(), wrkLoad()]);
+            if (studyLangCode() !== 'nl') await Promise.all([rpLoadLibrary(), modRpLoadAll()]); else await Promise.all([rpLoadRealData(), rpLoadJobData(), rpLoadLibrary(), modRpLoadAll(), wrkLoad()]);
             const shuffle = a => a.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
             const scene = (key, launch) => async () => { const f = await sceneFetch(key, launch); return f && f.sc && { title: f.src.title, lines: f.sc.lignes, roleA: f.sc.roleA || f.src.roleA }; };
             const metier = (state.settings && state.settings.jobMetier) || rpJobMetier;
@@ -21039,12 +21126,12 @@ ${fmt}`;
             if (studyLangCode() !== 'nl') {
                 // Espagnol : journal, vie de tous les jours, points de langue, vie en Espagne, tournures.
                 const es = {
-                    actu: [() => radioShow('actu')], quotidien: lists.quotidien,
+                    actu: [() => radioShow('actu')], quotidien: lists.quotidien, cours: lists.cours,
                     savoir: shuffle(RADIO_SAVOIR_ES).map(t => () => radioShow('savoir', t)),
                     langue: shuffle(weak).concat(shuffle(radioLangTopics().filter(t => !weak.includes(t)))).slice(0, 8).map(t => () => radioShow('langue', t)),
                     chunks: shuffle(RADIO_CHUNKS).map(t => () => radioShow('chunks', t))
                 };
-                const ord = ['actu', 'quotidien', 'chunks', 'quotidien', 'langue', 'savoir'], out = [];
+                const ord = ['actu', 'quotidien', 'chunks', 'cours', 'langue', 'quotidien', 'savoir'], out = [];
                 for (let k = 0; out.length < 60 && ord.some(o => es[o].length); k++) { const l = es[ord[k % ord.length]]; if (l.length) out.push(l.shift()); }
                 return out;
             }
@@ -21231,7 +21318,7 @@ ${fmt}`;
         };
         function buddyActionEntries() {
             const unavailableEnglish = new Set(['boulot', 'mails', 'dehet', 'separables', 'blocs', 'ordre', 'module', 'situation', 'faire_le_point', 'entretiens', 'rejouer', 'etude_de_cas', 'travail', 'progresser']);
-            const unavailableSpanish = new Set(['boulot', 'mails', 'separables', 'ordre', 'module', 'faire_le_point', 'entretiens', 'rejouer', 'etude_de_cas', 'travail', 'progresser', 'reunion']);
+            const unavailableSpanish = new Set(['boulot', 'mails', 'separables', 'ordre', 'entretiens', 'rejouer', 'etude_de_cas', 'travail', 'progresser', 'reunion']);
             return Object.entries(BUDDY_ACTIONS).filter(([key]) => studyLangCode() === 'nl'
                 || !(studyLangCode() === 'en' ? unavailableEnglish : unavailableSpanish).has(key));
         }

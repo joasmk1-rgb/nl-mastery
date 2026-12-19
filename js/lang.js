@@ -64,7 +64,7 @@ function langFull() { return studyLangCode() === 'nl' || langHas('complet'); }
 
 // Version des données d'une langue : À CHANGER quand ses fichiers changent avec le code, sinon le
 // téléphone sert d'abord les anciens (sw.js garde les données en cache).
-const LANG_DATA_V = { es: '20261219' };
+const LANG_DATA_V = { es: '20261219b' };
 function langDataV() { return LANG_DATA_V[studyLangCode()] ? '?v=' + LANG_DATA_V[studyLangCode()] : ''; }
 
 // Clé de stockage local propre à la langue (le néerlandais garde ses clés d'origine).
@@ -75,6 +75,8 @@ const LANG_ARTICLES = { nl: { list: ['de', 'het'], re: /^(de|het)\s+/i, any: /^(
     // los / las : retirés comme les autres, mais jamais demandés dans « El ou la ? ».
     es: { list: ['el', 'la'], re: /^(el|la|los|las)\s+/i, any: /^(el|la|los|las|un|una|unos|unas)\s+/i, quiz: /^(el|la)\s+/i } };
 function langArticles() { return LANG_ARTICLES[studyLangCode()] || LANG_ARTICLES.nl; }
+// Texte selon la langue étudiée (néerlandais par défaut).
+function langPick(nl, es) { return studyLangCode() === 'es' ? es : nl; }
 function langStripArt(s) { return String(s || '').replace(langArticles().any, '').trim(); }
 
 // ===== Textes de l'app et consignes Gemini dans la langue étudiée =====
@@ -115,7 +117,11 @@ const LANG_ADAPT = {
             ['« Sorry, kunt u dat herhalen? »', '« Perdona, ¿puedes repetir? »'],
             ['inversion après un adverbe, de ou het, perfectum avec zijn, place du verbe dans la subordonnée', "ser ou estar, por ou para, indefinido ou imperfecto, subjonctif après « quiero que », accord de l'adjectif"],
             ['inversion après un adverbe, el ou la, pretérito perfecto avec zijn, place du verbe dans la subordonnée', "ser ou estar, por ou para, indefinido ou imperfecto, subjonctif après « quiero que », accord de l'adjectif"],
-            ['vouvoiement (u)', 'vouvoiement (usted)'], [/tutoiement \(jij\)/g, 'tutoiement (tú)'],
+            ['vouvoiement (u)', 'vouvoiement (usted)'], [/([tT])utoiement \(jij\)/g, '$1utoiement (tú)'],
+            // Cours guidés et « faire le point ».
+            ['« Ah, u heet dus… »', '« Ah, así que te llamas… »'], ['« ik ben Joas »', '« soy Joas »'],
+            ['le week-end dernier (passé composé)', 'le week-end dernier (pretérito indefinido)'], ['(zullen, gaan)', '(ir a, futuro)'],
+            ['(omdat, want, daarom)', '(porque, por eso, aunque)'], ['(als ik … zou …)', '(si tuviera…, haría…)'],
             [/Tu es un Flamand chaleureux/g, 'Tu es un Espagnol chaleureux'],
             [/\bBelgique\b/g, 'Espagne'], [/\bbelges?\b/g, 'espagnol'],
             [/(qui vit et travaille|qui vit|qui travaille|comme on la dit vraiment|parlé) en (Flandre|Belgique)/g, '$1 en Espagne'],
@@ -124,14 +130,22 @@ const LANG_ADAPT = {
         ]
     }
 };
+// Phrase qui parle vraiment de la Belgique ou du néerlandais : un caractère invisible la protège des
+// remplacements ci-dessus (retiré avant la voix par langSayText).
+function langKeep(fr) { return studyLangCode() === 'nl' ? fr : String(fr || '').replace(/([nN]éer)(land)/g, '$1\u200B$2').replace(/([bB]el)(g)/g, '$1\u200B$2'); }
+function langSayText(t) { return studyLangCode() === 'nl' ? t : String(langAdaptText(t)).replace(/\u200B/g, ''); }
+// Dans un prompt, ce que l'apprenant a dit ou ce qu'on sait de lui n'est jamais adapté.
+const LANG_PROMPT_KEEP = /^(?:APPRENANT|Apprenant)(?: \(EN FRANÇAIS\))? : .*$|^(?:Ce que tu sais|Ce dont tu te souviens|Séance précédente|Ce qu'il a dit plus tôt)[^\n]*$/gm;
 function langAdaptText(text, isPrompt) {
     const A = LANG_ADAPT[studyLangCode()];
     if (!A || text == null) return text;
     let s = String(text);
     if (!A.test.test(s)) return text;
     if (!isPrompt && s.trim().toLowerCase() === 'néerlandais') return text; // traduction d'un mot du vocabulaire
+    const kept = [];
+    if (isPrompt) s = s.replace(LANG_PROMPT_KEEP, m => '\u0001' + (kept.push(m) - 1) + '\u0001');
     A.rules.forEach(([re, to]) => { s = s.replace(re, to); });
-    if (isPrompt) A.prompt.forEach(([re, to]) => { s = s.replace(re, to); });
+    if (isPrompt) { A.prompt.forEach(([re, to]) => { s = s.replace(re, to); }); s = s.replace(/\u0001(\d+)\u0001/g, (m, i) => kept[i]); }
     return s;
 }
 // Écran : textes, aides de saisie, infobulles. Exclusion : attribut data-noadapt (choix de la langue).

@@ -1,0 +1,938 @@
+=== es_a1_presentarse | A1 | 👋 | Premier contact
+A: Saluer, dire qui tu es, parler de ta famille, de ton travail et de ce que tu aimes.
+O: À la fin du module, tu sais te présenter en entier en espagnol et poser les mêmes questions à quelqu'un.
+PORTRAIT
+--- salutations | Saluer et prendre congé | es_saludos | Au premier contact, deux choses comptent : le bon salut et « ¿qué tal? ». On se tutoie presque tout de suite.
+R: Une nouvelle voisine
+D A: ¡Hola! ¿Qué tal? = Salut ! Ça va ?
+D B: Muy bien, gracias. ¿Y tú? = Très bien, merci. Et toi ?
+D A: Bien, bien. Soy Carmen, la vecina del segundo. = Bien, bien. Je suis Carmen, la voisine du deuxième.
+D B: Encantado. Acabo de llegar al edificio. = Enchanté. Je viens d'arriver dans l'immeuble.
+D A: Pues bienvenido. ¡Hasta luego! = Eh bien, bienvenue. À plus tard !
+V: ser ; estar ; llegar ; saludar
+M: buenos días = bonjour (le matin) ; buenas tardes = bonjour (l'après-midi) ; buenas noches = bonsoir, bonne nuit ; hasta luego = à plus tard ; hasta mañana = à demain ; adiós = au revoir ; encantado = enchanté ; el vecino = le voisin ; gracias = merci ; de nada = de rien
+P: ¿Qué tal? = Ça va ? ; Muy bien, ¿y tú? = Très bien, et toi ? ; ¿Cómo está usted? = Comment allez-vous ? ; Encantado de conocerte. = Enchanté de faire ta connaissance.
+G: Tú ou usted, selon la personne :: En Espagne, on tutoie presque tout le monde : voisins, collègues, vendeurs. « Usted » reste pour une personne âgée ou une situation très formelle, et il se conjugue comme « il » : ¿Cómo estás? (tú), ¿cómo está? (usted). L'heure compte aussi : buenos días jusqu'au repas de 14 h, puis buenas tardes, puis buenas noches quand il fait nuit.
+E: Hola, ¿cómo estás? = Salut, comment vas-tu ? ; Buenas tardes, señora. = Bonjour, madame. ; Encantada de conocerte. = Enchantée de faire ta connaissance. ; Hasta mañana, Carmen. = À demain, Carmen.
+Q: Il est 17 h. Tu entres dans un magasin : :: Buenos días. | *Buenas tardes. | Buenas noches.
+Q: Tu parles à un monsieur très âgé : :: ¿Cómo estás? | *¿Cómo está usted? | ¿Qué tal, tío?
+T: Muy bien, ¿y ___? :: tú :: Très bien, et toi ?
+T: Hasta ___. (à demain) :: mañana :: À demain.
+X: Salut, ça va ? :: Hola, ¿qué tal?/Hola, ¿cómo estás?
+L: Soy Carmen, la vecina del segundo. = Je suis Carmen, la voisine du deuxième.
+W: ¡Hola! ¿Qué tal? = Salut ! Ça va ? :: :: bien;regular;genial;fatal :: Muy bien, gracias. ¿Y tú?
+J: Dans l'escalier :: Tu croises ta nouvelle voisine. Salue-la, présente-toi en deux mots et prends congé. :: Tu es Carmen, une voisine bavarde et gentille de 50 ans. Salue l'apprenant, demande s'il vient d'emménager, à quel étage, et dis au revoir. :: ¡Hola, buenas! Tú eres nuevo en el edificio, ¿no?
+--- identite | Qui je suis : nom, origine, âge, ville | es_presentarse,es_sujeto,es_tener | Quatre phrases suffisent pour dire qui tu es. Attention : l'âge se dit avec tener, avoir.
+PQ: naam,leeftijd,land,stad
+R: Un collègue de cours
+D A: ¿Cómo te llamas? = Comment tu t'appelles ?
+D B: Me llamo Nadia. ¿Y tú? = Je m'appelle Nadia. Et toi ?
+D A: Yo soy Pablo. ¿De dónde eres? = Moi, c'est Pablo. D'où viens-tu ?
+D B: Soy belga, pero ahora vivo en Valencia. = Je suis belge, mais maintenant j'habite à Valence.
+D A: ¡Qué bien! ¿Y cuántos años tienes? = Super ! Et quel âge as-tu ?
+D B: Tengo veintinueve años. = J'ai vingt-neuf ans.
+V: llamarse ; ser ; vivir ; tener ; venir
+M: el nombre = le prénom, le nom ; el apellido = le nom de famille ; el año = l'an, l'année ; el país = le pays ; la ciudad = la ville ; el pueblo = le village ; la edad = l'âge ; belga = belge ; francés = français ; español = espagnol ; ahora = maintenant ; pero = mais
+P: ¿De dónde eres? = D'où viens-tu ? ; ¿Dónde vives? = Où habites-tu ? ; ¿Cuántos años tienes? = Quel âge as-tu ? ; ¿A qué te dedicas? = Tu fais quoi dans la vie ?
+G: Soy, tengo, vivo : trois verbes, pas un seul « être » :: Origine et nationalité : soy (Soy belga, soy de Lieja). Âge : tengo … años, jamais « soy ». Ville : vivo en. Et on ne dit pas yo à chaque phrase : la fin du verbe suffit. On le garde pour opposer : Yo soy belga y ella es española.
+E: Me llamo Ana y soy francesa. = Je m'appelle Ana et je suis française. ; Tengo treinta y dos años. = J'ai trente-deux ans. ; ¿Dónde vives ahora? = Où habites-tu maintenant ? ; Somos de Bruselas. = Nous sommes de Bruxelles.
+Q: « J'ai 25 ans » se dit : :: Soy 25 años. | *Tengo 25 años. | Estoy 25 años.
+Q: « J'habite à Madrid » : :: Vivo a Madrid. | *Vivo en Madrid. | Soy en Madrid.
+T: ¿De ___ eres? :: dónde :: D'où viens-tu ?
+T: Me ___ Pablo. :: llamo :: Je m'appelle Pablo.
+X: J'ai trente ans. :: Tengo treinta años./Tengo 30 años.
+L: Soy belga, pero ahora vivo en Valencia. = Je suis belge, mais maintenant j'habite à Valence.
+W: ¿De dónde eres? = D'où viens-tu ? :: soy :: :: Soy de Bélgica, de Lieja.
+J: Premier jour de cours :: Un camarade de cours te parle pour la première fois. Présente-toi et pose-lui les mêmes questions. :: Tu es Pablo, 27 ans, de Séville, en cours d'anglais avec l'apprenant. Demande son prénom, son origine, où il habite et son âge, une question à la fois, et réponds aux siennes. :: ¡Hola! Creo que estamos en la misma clase. Yo soy Pablo, ¿y tú?
+--- famille | Ma famille | es_posesivos,es_plural,es_sujeto | La famille arrive très vite dans la conversation en Espagne. Retiens mi, tu, su et leurs pluriels.
+PQ: relatie,kinderen,broers,zussen
+R: Une amie
+D A: ¿Tienes hermanos? = Tu as des frères et sœurs ?
+D B: Sí, tengo un hermano y dos hermanas. = Oui, j'ai un frère et deux sœurs.
+D A: ¡Qué familia más grande! ¿Y viven cerca? = Quelle grande famille ! Et ils habitent près ?
+D B: No, mis padres y mis hermanas viven en Bélgica. = Non, mes parents et mes sœurs habitent en Belgique.
+D A: ¿Y tu hermano? = Et ton frère ?
+D B: Mi hermano está casado y vive en Francia. = Mon frère est marié et vit en France.
+V: tener ; vivir ; estar ; querer
+M: el hermano = le frère ; la hermana = la sœur ; los padres = les parents ; el padre = le père ; la madre = la mère ; el hijo = le fils ; la hija = la fille ; los abuelos = les grands-parents ; la pareja = le conjoint, le couple ; el marido = le mari ; la mujer = la femme ; casado = marié ; soltero = célibataire
+P: ¿Tienes hijos? = Tu as des enfants ? ; Estoy casado. = Je suis marié. ; Vivo con mi pareja. = J'habite avec mon compagnon / ma compagne. ; Mi hermana se llama Lucía. = Ma sœur s'appelle Lucía.
+G: Mi, tu, su et le pluriel :: Les possessifs prennent seulement un s au pluriel : mi hermano, mis hermanos. « Su » veut dire à la fois son, sa, leur et votre (usted). Nuestro et vuestro s'accordent en genre : nuestra casa, vuestros hijos. Et le masculin pluriel réunit tout le monde : los hermanos = les frères et sœurs, los padres = les parents, los hijos = les enfants.
+E: Mis padres viven lejos. = Mes parents habitent loin. ; Su hija estudia en Madrid. = Sa fille étudie à Madrid. ; Nuestra familia es pequeña. = Notre famille est petite. ; No tengo hijos. = Je n'ai pas d'enfants.
+Q: « Mes frères et sœurs » : :: mi hermanos | *mis hermanos | mis hermanos y hermanas mía
+Q: « Leur maison » : :: *su casa | sus casa | leur casa
+T: Mi hermano está ___ y tiene dos hijos. (marié) :: casado :: Mon frère est marié et a deux enfants.
+T: ___ padres viven en Lyon. (mes) :: Mis :: Mes parents habitent à Lyon.
+X: J'ai un frère et une sœur. :: Tengo un hermano y una hermana.
+L: Mi hermano está casado y vive en Francia. = Mon frère est marié et vit en France.
+W: ¿Tienes hermanos? = Tu as des frères et sœurs ? :: :: tengo;no :: Sí, tengo un hermano y una hermana.
+J: Parler de sa famille :: Une amie espagnole veut tout savoir sur ta famille. Réponds et demande-lui la sienne. :: Tu es Lucía, une amie curieuse. Demande à l'apprenant s'il a des frères et sœurs, des enfants, où vivent ses parents. Parle aussi de ta grande famille à Séville. :: El domingo como con toda mi familia, somos quince. ¿Y la tuya, es grande?
+--- travail | Mon travail ou mes études | es_presente,es_presentarse | Dire ce que tu fais dans la vie : « soy » pour le métier, « trabajo en » pour l'endroit.
+PQ: situatie,beroep
+R: Un invité à une soirée
+D A: ¿Y tú a qué te dedicas? = Et toi, tu fais quoi dans la vie ?
+D B: Soy administrativa. Trabajo en una fábrica. = Je suis employée administrative. Je travaille dans une usine.
+D A: ¿Y te gusta? = Et ça te plaît ?
+D B: Sí, mucho. Mis compañeros son muy majos. ¿Y tú? = Oui, beaucoup. Mes collègues sont très sympas. Et toi ?
+D A: Yo estudio y los fines de semana trabajo en un bar. = Moi j'étudie et le week-end je travaille dans un bar.
+D B: ¡Uf, no paras! = Ouf, tu n'arrêtes pas !
+V: trabajar ; estudiar ; buscar ; empezar ; ganar
+M: el trabajo = le travail ; la empresa = l'entreprise ; la oficina = le bureau ; la fábrica = l'usine ; el compañero = le collègue, le camarade ; el jefe = le chef ; el administrativo = l'employé administratif ; el camarero = le serveur ; el estudiante = l'étudiant ; el sueldo = le salaire ; majo = sympa ; en paro = au chômage
+P: ¿A qué te dedicas? = Tu fais quoi dans la vie ? ; Soy profesora. = Je suis professeure. ; Trabajo en un banco. = Je travaille dans une banque. ; Estoy buscando trabajo. = Je cherche du travail.
+G: Le présent des verbes réguliers :: On remplace la fin du verbe. -ar : trabajo, trabajas, trabaja, trabajamos, trabajáis, trabajan. -er : como, comes, come, comemos, coméis, comen. -ir : vivo, vives, vive, vivimos, vivís, viven. Vosotros est indispensable en Espagne dès qu'on parle à plusieurs amis. Et pas d'article devant le métier : Soy cocinero.
+E: Trabajo en un hospital. = Je travaille dans un hôpital. ; ¿Dónde trabajáis? = Où est-ce que vous travaillez ? ; Mi hermana estudia medicina. = Ma sœur étudie la médecine. ; Busco trabajo en Barcelona. = Je cherche du travail à Barcelone.
+Q: « Je suis cuisinier » : :: Soy un cocinero. | *Soy cocinero. | Estoy cocinero.
+Q: « Vous travaillez où ? » (à deux amis) : :: ¿Dónde trabajan? | *¿Dónde trabajáis? | ¿Dónde trabajamos?
+T: Mi compañera ___ en casa los viernes. (trabajar) :: trabaja :: Ma collègue travaille à la maison le vendredi.
+T: ¿A qué te ___? :: dedicas :: Tu fais quoi dans la vie ?
+X: Je travaille dans une usine. :: Trabajo en una fábrica.
+L: Los fines de semana trabajo en un bar. = Le week-end, je travaille dans un bar.
+W: ¿A qué te dedicas? = Tu fais quoi dans la vie ? :: :: soy;trabajo;estudio;busco;estoy :: Soy administrativo. Trabajo en una fábrica.
+J: À une soirée :: Tu discutes avec quelqu'un à une soirée. Parle de ton travail ou de tes études et intéresse-toi aux siens. :: Tu es Dani, serveur le week-end et étudiant en informatique. Demande à l'apprenant ce qu'il fait, où, si ça lui plaît, comment sont ses collègues. Parle aussi de toi. :: ¡Qué de gente! Oye, ¿y tú a qué te dedicas?
+--- loisirs | Mes langues et mes loisirs | es_gustar,es_presente_irreg | Me gusta est la phrase la plus utile pour se faire des amis. Elle marche à l'envers du français.
+PQ: talen,hobbies
+R: Une camarade de salle de sport
+D A: ¿Qué te gusta hacer en tu tiempo libre? = Qu'est-ce que tu aimes faire pendant ton temps libre ?
+D B: Me gusta cocinar y me gustan las series. ¿Y a ti? = J'aime cuisiner et j'aime les séries. Et toi ?
+D A: A mí también me encantan las series. ¿Qué idiomas hablas? = Moi aussi, j'adore les séries. Quelles langues parles-tu ?
+D B: Hablo francés, inglés y un poco de español. = Je parle français, anglais et un peu espagnol.
+D A: Pues hablas muy bien. = Eh bien, tu parles très bien.
+V: gustar ; encantar ; hablar ; cocinar ; leer ; jugar ; salir
+M: el tiempo libre = le temps libre ; el idioma = la langue ; la música = la musique ; la película = le film ; la serie = la série ; el deporte = le sport ; el fútbol = le football ; también = aussi ; tampoco = non plus ; un poco = un peu ; mucho = beaucoup
+P: ¿Qué te gusta hacer? = Qu'est-ce que tu aimes faire ? ; Me encanta viajar. = J'adore voyager. ; A mí también. = Moi aussi. ; Hablo un poco de español. = Je parle un peu espagnol.
+G: Me gusta, me gustan :: La chose aimée commande le verbe : une chose ou une action → me gusta (me gusta el café, me gusta leer) ; plusieurs choses → me gustan (me gustan los gatos). La personne change devant : me, te, le, nos, os, les. Pour répondre : a mí también (moi aussi) ou a mí tampoco (moi non plus). Encantar suit le même modèle.
+E: Me gusta mucho el cine. = J'aime beaucoup le cinéma. ; Me gustan los perros. = J'aime les chiens. ; ¿Te gusta bailar? = Tu aimes danser ? ; No me gusta el fútbol. = Je n'aime pas le football.
+Q: « J'aime les films » : :: Me gusta las películas. | *Me gustan las películas. | Yo gusto las películas.
+Q: « Je n'aime pas le café. — Moi non plus. » : :: A mí también. | *A mí tampoco. | Yo no más.
+T: ¿Te ___ cocinar? :: gusta :: Tu aimes cuisiner ?
+T: Hablo francés y un ___ de español. :: poco :: Je parle français et un peu espagnol.
+X: J'aime la musique. :: Me gusta la música.
+L: Me gusta cocinar y me gustan las series. = J'aime cuisiner et j'aime les séries.
+W: ¿Qué te gusta hacer en tu tiempo libre? = Qu'aimes-tu faire pendant ton temps libre ? :: :: gusta;gustan;encanta;encantan :: Me gusta leer y salir con mis amigos.
+J: À la salle de sport :: Quelqu'un te parle à la salle de sport. Parlez de vos loisirs et des langues que vous parlez. :: Tu es Marta, 30 ans, sportive et fan de séries. Demande à l'apprenant ce qu'il aime faire, quelles langues il parle, et propose un point commun. :: ¡Hola! Te veo mucho por aquí. ¿Te gusta el deporte o vienes obligado?
+=== final
+F: Jeu de rôle final : se présenter en entier :: À un échange de langues dans un bar, l'organisatrice te demande de te présenter. Parle de toi : nom, origine, âge, ville, famille, travail, langues, loisirs. :: Tu es Elena, organisatrice d'un échange de langues dans un bar de Madrid. Demande à l'apprenant de se présenter, puis pose des questions sur ce qu'il n'a pas dit (origine, âge, ville, famille, travail, langues, loisirs), une à la fois. Réagis avec intérêt. Termine en lui présentant quelqu'un. :: ¡Hola, bienvenido al intercambio! Cuéntame un poco, ¿quién eres?
+U: Tu sais te présenter en espagnol.
+U- ton prénom | identite | me llamo,mi nombre | naam
+U- ton âge | identite | anos | leeftijd
+U- d'où tu viens | identite | soy de,vengo de,belga,frances,francesa,nacionalidad,marroqui | land
+U- où tu habites | identite | vivo | stad
+U- ta famille | famille | hermano,hermana,hijo,hija,hijos,casado,casada,soltero,soltera,pareja,padres,familia,marido,mujer
+U- ton travail ou tes études | travail | trabajo,trabaja,estudio,estudiante,empresa,fabrica,oficina,paro,me dedico,administrativ
+U- les langues que tu parles | loisirs | hablo,idiomas,ingles,espanol,arabe,neerlandes
+U- tes loisirs | loisirs | me gusta,me gustan,me encanta,me encantan,tiempo libre,deporte
+
+=== es_a1_bar | A1 | ☕ | Au bar et au restaurant
+A: Commander un café et des tapas, dire ce que tu aimes, comprendre la carte et payer.
+O: À la fin du module, tu sais entrer dans un bar ou un restaurant en Espagne, commander, poser une question sur un plat et demander l'addition.
+--- pedir | Commander au comptoir | es_cortesia,es_genero | Au comptoir, on va droit au but, avec le sourire : « ¿me pones…? ».
+R: Le serveur
+D A: ¡Hola! ¿Qué te pongo? = Salut ! Je te sers quoi ?
+D B: ¿Me pones un café con leche, por favor? = Tu me mets un café au lait, s'il te plaît ?
+D A: Claro. ¿Algo para comer? = Bien sûr. Quelque chose à manger ?
+D B: Sí, una tostada con tomate. = Oui, une tartine à la tomate.
+D A: Marchando. = Ça marche.
+V: poner ; querer ; tomar ; beber ; comer
+M: el café con leche = le café au lait ; el café solo = l'expresso ; la tostada = la tartine grillée ; el zumo = le jus ; el agua = l'eau ; la caña = le demi, la petite bière ; el bocadillo = le sandwich ; la tapa = la tapa ; la barra = le comptoir ; el camarero = le serveur
+P: ¿Me pones una caña? = Tu me mets un demi ? ; Para mí, un zumo. = Pour moi, un jus. ; Quería un bocadillo de jamón. = Je voudrais un sandwich au jambon. ; Nada más, gracias. = Rien d'autre, merci.
+G: ¿Me pones…? et un / una :: Au bar : ¿me pones…? ou ¿me das…? avec por favor, c'est poli et naturel. « Quería… » (imparfait) est un peu plus doux que « quiero ». Le genre vient avec le mot : un café, un zumo, una caña, una tostada. Attention : el agua prend el, mais c'est un féminin : el agua fría.
+E: ¿Me pones un agua sin gas? = Tu me mets une eau plate ? ; Quería una tostada con aceite. = Je voudrais une tartine à l'huile. ; Para mí, un café solo. = Pour moi, un expresso. ; ¿Me das la carta, por favor? = Tu me donnes la carte, s'il te plaît ?
+Q: Au comptoir, le plus naturel : :: Yo voudrais una caña. | *¿Me pones una caña, por favor? | Dame caña ya.
+Q: « L'eau froide » : :: el agua frío | *el agua fría | la agua fría
+T: ¿Me ___ un café, por favor? (poner) :: pones/pone :: Tu me mets un café, s'il te plaît ?
+T: Quería ___ tostada con tomate. :: una :: Je voudrais une tartine à la tomate.
+X: Rien d'autre, merci. :: Nada más, gracias.
+L: ¿Algo para comer? = Quelque chose à manger ?
+W: ¡Hola! ¿Qué te pongo? = Salut ! Je te sers quoi ? :: :: pones;quería;quiero;para mí;un;una :: ¿Me pones una caña y una tapa de tortilla?
+J: Au comptoir :: Il est dix heures du matin. Commande ton petit-déjeuner au comptoir. :: Tu es le serveur d'un bar de quartier, rapide et sympa. Demande ce que l'apprenant veut boire et manger, propose la tostada du jour, demande s'il mange sur place ou à la terrasse (la terrasse coûte un peu plus). :: ¡Buenos días! Dime, ¿qué te pongo?
+--- mesa | Une table et la carte | es_hay_estar,es_preguntas | Demander une table, comprendre le menu du jour et poser une question sur un plat.
+R: La serveuse
+D A: Buenas tardes. ¿Cuántos sois? = Bonjour. Vous êtes combien ?
+D B: Somos tres. ¿Hay mesa en la terraza? = Nous sommes trois. Il y a une table en terrasse ?
+D A: Sí, esta de aquí. ¿Vais a comer de menú? = Oui, celle-ci. Vous prenez le menu ?
+D B: ¿Qué lleva el salmorejo? = Il y a quoi dans le salmorejo ?
+D A: Tomate, pan, aceite, y huevo y jamón por encima. = De la tomate, du pain, de l'huile, et de l'œuf et du jambon dessus.
+D B: Entonces, salmorejo de primero. = Alors, salmorejo en entrée.
+V: haber ; llevar ; pedir ; elegir ; reservar
+M: la mesa = la table ; la carta = la carte ; el menú del día = le menu du jour ; de primero = en entrée ; de segundo = en plat ; de postre = en dessert ; la ensalada = la salade ; el pescado = le poisson ; la carne = la viande ; el pollo = le poulet ; el arroz = le riz ; la terraza = la terrasse
+P: ¿Hay mesa para dos? = Il y a une table pour deux ? ; Tengo una reserva a nombre de Nadia. = J'ai une réservation au nom de Nadia. ; ¿Qué lleva este plato? = Il y a quoi dans ce plat ? ; ¿Qué nos recomiendas? = Qu'est-ce que tu nous recommandes ?
+G: Hay ou está :: Hay pour demander si quelque chose existe : ¿Hay menú del día? ¿Hay mesa? Está / están quand on parle d'une chose précise : La terraza está llena. ¿Dónde está el baño? Donc après hay, jamais el, la, los, las. Les mots interrogatifs portent un accent : ¿qué?, ¿cuánto?, ¿dónde?
+E: ¿Hay menú del día? = Il y a un menu du jour ? ; ¿Dónde está el baño? = Où sont les toilettes ? ; La terraza está llena. = La terrasse est pleine. ; ¿Qué hay de postre? = Qu'est-ce qu'il y a en dessert ?
+Q: « Où sont les toilettes ? » : :: ¿Dónde hay el baño? | *¿Dónde está el baño? | ¿Dónde es el baño?
+Q: « Il y a du poisson ? » : :: ¿Está pescado? | *¿Hay pescado? | ¿Es pescado?
+T: ¿___ mesa para cuatro? :: Hay :: Il y a une table pour quatre ?
+T: De ___, pollo con arroz. (plat principal) :: segundo :: En plat, poulet au riz.
+X: Il y a quoi dans ce plat ? :: ¿Qué lleva este plato?/¿Qué tiene este plato?
+L: Somos tres. ¿Hay mesa en la terraza? = Nous sommes trois. Il y a une table en terrasse ?
+W: ¿Qué queréis de primero? = Que voulez-vous en entrée ? :: :: para;quiero;quería;de primero;una;un :: De primero, una ensalada para mí.
+J: Le menu du jour :: Vous êtes deux. Demande une table, pose une question sur un plat et commande le menu. :: Tu es serveuse dans un restaurant de menu du jour à 14 €. Au menu : salmorejo ou salade ; merlu (merluza) ou poulet ; flan ou fruit. Demande combien ils sont, s'ils ont réservé, puis l'entrée, le plat, la boisson et le dessert, une chose à la fois. :: Hola, buenas tardes. ¿Cuántos sois?
+--- gustos | Ce que j'aime, ce que je ne mange pas | es_gustar,es_negacion | Allergie, régime, préférence : sache le dire simplement.
+R: Une amie qui commande pour la table
+D A: ¿Pedimos calamares? = On commande des calamars ?
+D B: Uf, no me gustan nada. ¿Y unas croquetas? = Ouf, je n'aime pas du tout. Et des croquettes ?
+D A: ¡Me encantan! ¿Comes carne? = J'adore ! Tu manges de la viande ?
+D B: No como cerdo, pero el pollo sí. = Je ne mange pas de porc, mais le poulet, oui.
+D A: ¿Eres alérgico a algo? = Tu es allergique à quelque chose ?
+D B: No, a nada. = Non, à rien.
+V: gustar ; encantar ; comer ; preferir ; probar
+M: el cerdo = le porc ; la ternera = le bœuf, le veau ; el marisco = les fruits de mer ; el queso = le fromage ; el huevo = l'œuf ; la verdura = les légumes ; los frutos secos = les fruits à coque ; vegetariano = végétarien ; alérgico = allergique ; rico = bon, délicieux ; picante = piquant
+P: No como carne. = Je ne mange pas de viande. ; Soy alérgico a los frutos secos. = Je suis allergique aux fruits à coque. ; No me gusta nada. = Je n'aime pas du tout. ; ¡Qué rico! = Que c'est bon !
+G: La négation : no devant le verbe, et nada après :: Un seul « no », juste devant le verbe : No como carne. Avec me gusta, il passe devant me : No me gusta el pescado. Pour insister : no … nada (pas du tout, rien), no … nunca (jamais). Le no reste même quand nada est là : No quiero nada.
+E: No me gustan las aceitunas. = Je n'aime pas les olives. ; No como nunca marisco. = Je ne mange jamais de fruits de mer. ; No quiero nada más. = Je ne veux rien d'autre. ; Me encanta el queso. = J'adore le fromage.
+Q: « Je ne veux rien » : :: Quiero nada. | *No quiero nada. | No quiero pas.
+Q: « Je n'aime pas les œufs » : :: No me gusta los huevos. | *No me gustan los huevos. | Me no gustan los huevos.
+T: ___ como carne, soy vegetariana. :: No :: Je ne mange pas de viande, je suis végétarienne.
+T: Soy ___ a los frutos secos. :: alérgico/alérgica :: Je suis allergique aux fruits à coque.
+X: Je n'aime pas le fromage. :: No me gusta el queso.
+L: No como cerdo, pero el pollo sí. = Je ne mange pas de porc, mais le poulet, oui.
+W: ¿Hay algo que no comas? = Il y a quelque chose que tu ne manges pas ? :: no :: como;gusta;gustan;nada;alérgico;alérgica :: No como pescado, no me gusta nada.
+J: On commande à partager :: Avec une amie, vous choisissez des tapas à partager. Dis ce que tu aimes et ce que tu ne manges pas. :: Tu es Lucía, gourmande. La carte : croquetas, calamares, tortilla, jamón, queso, pimientos, gambas. Propose des tapas une par une, réagis aux goûts de l'apprenant, demande s'il est allergique, et décidez de quatre tapas. :: A ver, aquí todo está buenísimo. ¿Pedimos unas gambas para empezar?
+--- cuenta | L'addition | es_numeros,es_cortesia | Demander à payer, comprendre le prix et signaler une erreur sans drame.
+R: Le serveur
+D B: ¿Me cobras, por favor? = Tu m'encaisses, s'il te plaît ?
+D A: Sí, ahora mismo. Son dieciocho con cincuenta. = Oui, tout de suite. Ça fait dix-huit cinquante.
+D B: Perdona, creo que hay un error. Solo hemos tomado dos cañas. = Pardon, je crois qu'il y a une erreur. On n'a pris que deux demis.
+D A: Ay, es verdad. Entonces son quince euros. = Ah, c'est vrai. Alors ça fait quinze euros.
+D B: ¿Puedo pagar con tarjeta? = Je peux payer par carte ?
+D A: Claro. Acerca la tarjeta aquí. = Bien sûr. Approche la carte ici.
+V: pagar ; cobrar ; deber ; invitar
+M: la cuenta = l'addition ; la tarjeta = la carte ; el efectivo = les espèces ; el cambio = la monnaie ; el error = l'erreur ; la propina = le pourboire ; el euro = l'euro ; juntos = ensemble ; por separado = séparément ; el tique = le ticket
+P: La cuenta, por favor. = L'addition, s'il vous plaît. ; ¿Cuánto es? = Ça fait combien ? ; ¿Puedo pagar con tarjeta? = Je peux payer par carte ? ; Hoy invito yo. = Aujourd'hui, c'est moi qui invite.
+G: Dire et comprendre un prix :: On lit les euros, con, puis les centimes : dieciocho con cincuenta. Jusqu'à 29, un seul mot : veintidós. À partir de 31, avec y : treinta y cinco. Devant euros, uno devient un : veintiún euros. Pour demander : ¿cuánto es? (l'addition), ¿cuánto cuesta? (un objet).
+E: Son doce con veinte. = Ça fait douze vingt. ; ¿Cuánto cuesta el menú? = Combien coûte le menu ? ; Pago yo en efectivo. = Je paie en espèces. ; ¿Nos traes la cuenta? = Tu nous apportes l'addition ?
+Q: 22 € : :: veinte y dos euros | *veintidós euros | veintados euros
+Q: Tu veux payer au bar : :: ¿Me pagas? | *¿Me cobras? | ¿Me debes?
+T: ¿Puedo pagar con ___? (carte) :: tarjeta :: Je peux payer par carte ?
+T: Son quince ___ veinte. :: con :: Ça fait quinze vingt.
+X: L'addition, s'il vous plaît. :: La cuenta, por favor./¿Me trae la cuenta, por favor?/¿Me cobras, por favor?
+L: Son dieciocho con cincuenta. = Ça fait dix-huit cinquante.
+W: ¿Vas a pagar en efectivo o con tarjeta? = Tu paies en espèces ou par carte ? :: :: tarjeta;efectivo :: Con tarjeta, por favor.
+J: Une erreur dans l'addition :: Demande l'addition. Il y a une boisson en trop : signale-le gentiment et paie. :: Tu es le serveur. Annonce 23,40 € avec trois bières alors que l'apprenant en a pris deux. S'il le signale, excuse-toi et corrige (20,60 €). Demande carte ou espèces. :: Aquí tienes: tres cañas, dos tapas y una ración. Son veintitrés con cuarenta.
+--- quedar | Proposer un verre | es_presente_irreg,es_ir_a | En Espagne, l'amitié passe par le bar. Propose, accepte, fixe l'heure.
+R: Un collègue
+D A: ¿Tomamos algo después del trabajo? = On prend un verre après le travail ?
+D B: Hoy no puedo, voy a cenar con mi hermana. = Aujourd'hui je ne peux pas, je vais dîner avec ma sœur.
+D A: ¿Y mañana? = Et demain ?
+D B: Mañana sí. ¿A qué hora quedamos? = Demain oui. On se retrouve à quelle heure ?
+D A: A las ocho en el bar de la esquina. = À huit heures au bar du coin.
+D B: Vale, perfecto. = OK, parfait.
+V: poder ; querer ; quedar ; ir ; salir ; venir
+M: hoy = aujourd'hui ; mañana = demain ; después = après ; la esquina = le coin ; la hora = l'heure ; vale = d'accord ; claro = bien sûr ; la cena = le dîner ; el plan = le projet, la sortie ; libre = libre
+P: ¿Tomamos algo? = On prend un verre ? ; ¿Quedamos a las ocho? = On se retrouve à huit heures ? ; Hoy no puedo, lo siento. = Aujourd'hui je ne peux pas, désolé. ; Me apunto. = Je suis partant.
+G: Puedo, quiero, voy a :: Ces verbes changent de voyelle partout sauf avec nosotros et vosotros : puedo, puedes, puede, podemos, podéis, pueden ; quiero, quieres, quiere, queremos, queréis, quieren. Pour un projet proche : voy a + infinitif (Voy a cenar). Et le simple présent propose : ¿Tomamos algo?
+E: No puedo salir esta noche. = Je ne peux pas sortir ce soir. ; ¿Quieres venir al cine? = Tu veux venir au cinéma ? ; Vamos a tomar unas tapas. = On va prendre des tapas. ; ¿Podéis venir mañana? = Vous pouvez venir demain ?
+Q: « Nous pouvons » : :: puedemos | *podemos | podamos
+Q: « Je vais dîner » : :: Voy cenar. | *Voy a cenar. | Vengo de cenar.
+T: ¿___ venir esta tarde? (tú, poder) :: Puedes :: Tu peux venir cet après-midi ?
+T: ¿A qué ___ quedamos? :: hora :: On se retrouve à quelle heure ?
+X: Aujourd'hui je ne peux pas. :: Hoy no puedo.
+L: Mañana sí. ¿A qué hora quedamos? = Demain oui. On se retrouve à quelle heure ?
+W: ¿Tomamos algo esta tarde? = On prend un verre cet après-midi ? :: :: vale;puedo;claro;quiero;apunto;tengo;voy :: Vale, perfecto. ¿A las siete?
+J: Trouver un moment :: Un collègue te propose de sortir. Tu ne peux pas ce soir : trouvez un autre moment et un endroit. :: Tu es Sergio, collègue sociable. Propose un verre ce soir. Si l'apprenant refuse, propose demain ou jeudi, demande l'heure et l'endroit. :: Oye, ¿tomamos algo al salir? Hay un bar nuevo aquí al lado.
+=== final
+F: Examen : un repas entre amis :: Tu vas dîner avec une amie. Demande une table, commande à boire et à manger, pose une question sur un plat, dis ce que tu aimes ou ne manges pas, puis demande l'addition et paie. :: Tu es serveur dans un restaurant de tapas à Malaga. Installe l'apprenant (combien de personnes, terrasse ou salle), prends la commande (boisson, plats), réponds à ses questions sur les plats, demande s'il est allergique, propose un dessert, puis donne l'addition (27,50 €) et demande comment il paie. Une question à la fois. :: ¡Hola, buenas noches! ¿Mesa para cuántos?
+U: Tu sais te débrouiller dans un bar et un restaurant en Espagne.
+U- demander une table | mesa | mesa,somos,reserva,terraza
+U- commander | pedir | pones,pone,queria,para mi,de primero,de segundo,quiero
+U- poser une question sur un plat | mesa | que lleva,que tiene,recomiend,que es,hay
+U- dire ce que tu aimes ou pas | gustos | gusta,gustan,encanta,encantan,no como,alergic
+U- demander l'addition | cuenta | cuenta,cobra,cuanto es,pagar
+U- dire comment tu paies | cuenta | tarjeta,efectivo
+
+=== es_a1_citas | A1 | 📅 | Nombres, heures et rendez-vous
+A: Donner ton numéro, épeler ton nom, dire l'heure et la date, prendre un rendez-vous.
+O: À la fin du module, tu sais donner tes coordonnées, comprendre une heure et une date, et prendre un rendez-vous simple.
+--- nombres | Les nombres et ton numéro | es_numeros | Un numéro de téléphone espagnol a neuf chiffres. On le dit un par un ou par petits groupes.
+R: Un employé
+D A: ¿Me da su número de teléfono? = Vous me donnez votre numéro de téléphone ?
+D B: Sí, es el seis, doce, treinta y cuatro, cincuenta y seis, setenta y ocho. = Oui, c'est le six, douze, trente-quatre, cinquante-six, soixante-dix-huit.
+D A: Perdone, ¿puede repetir el final? = Pardon, pouvez-vous répéter la fin ?
+D B: Cincuenta y seis, setenta y ocho. = Cinquante-six, soixante-dix-huit.
+D A: Perfecto, muchas gracias. = Parfait, merci beaucoup.
+V: dar ; repetir ; apuntar ; llamar
+M: el número = le numéro, le nombre ; el teléfono = le téléphone ; el móvil = le portable ; cien = cent ; mil = mille ; el código postal = le code postal ; el correo electrónico = l'e-mail ; la dirección = l'adresse ; el piso = l'étage, l'appartement ; la puerta = la porte
+P: Mi número es el... = Mon numéro est le... ; ¿Me das tu móvil? = Tu me donnes ton numéro ? ; ¿Puede repetir, por favor? = Pouvez-vous répéter, s'il vous plaît ? ; Más despacio, por favor. = Plus lentement, s'il vous plaît.
+G: Compter sans se tromper :: De 16 à 29, un seul mot : dieciséis, veinte, veintiuno, veinticinco. À partir de 31 : dizaine + y + unité : treinta y uno, cuarenta y dos. Cent tout rond : cien ; avec la suite : ciento dos. Trois centaines irrégulières : quinientos, setecientos, novecientos. Les centaines s'accordent : doscientas personas.
+E: Tengo cuarenta y dos años. = J'ai quarante-deux ans. ; Vivo en el número quince. = J'habite au numéro quinze. ; Cuesta quinientos euros. = Ça coûte cinq cents euros. ; Son ciento diez kilómetros. = Ça fait cent dix kilomètres.
+Q: 26 : :: veinte y seis | *veintiséis | veinteseis
+Q: 500 : :: cincocientos | *quinientos | cincuenta cientos
+T: Treinta ___ cinco. (35) :: y :: Trente-cinq.
+T: Setenta y ___. (78) :: ocho :: Soixante-dix-huit.
+X: Plus lentement, s'il vous plaît. :: Más despacio, por favor.
+L: Vivo en el número quince, tercer piso. = J'habite au numéro quinze, troisième étage.
+W: ¿Cuál es tu número de teléfono? = Quel est ton numéro de téléphone ? :: :: es;seis;cero;siete;uno;dos;tres;cuatro :: Es el seis, doce, treinta y cuatro, cincuenta y seis, setenta y ocho.
+J: Donner ses coordonnées :: À l'accueil d'une salle de sport, donne ton numéro et ton adresse. :: Tu es à l'accueil d'une salle de sport. Demande le numéro de téléphone de l'apprenant, fais-lui répéter un groupe, puis demande l'adresse (rue, numéro, étage). :: ¡Hola! Para la inscripción necesito unos datos. ¿Tu número de móvil?
+--- epeler | Épeler son nom | es_preguntas,es_presentarse | Ton nom sera rarement écrit juste du premier coup. Les lettres espagnoles ont des noms à connaître.
+R: Une secrétaire
+D A: ¿Cómo se llama usted? = Comment vous appelez-vous ?
+D B: Dubois. D, U, B, O, I, S. = Dubois. D, U, B, O, I, S.
+D A: ¿Con be o con uve? = Avec b ou avec v ?
+D B: Con be, de Barcelona. = Avec b, comme Barcelone.
+D A: ¿Y el nombre? = Et le prénom ?
+D B: Julie. J, U, L, I, E. = Julie. J, U, L, I, E.
+V: escribir ; deletrear ; llamarse ; firmar
+M: la letra = la lettre ; el apellido = le nom de famille ; la be = le b ; la uve = le v ; la jota = le j ; la ge = le g ; la hache = le h ; la i griega = le y ; la zeta = le z ; el acento = l'accent ; la arroba = l'arobase ; el punto = le point
+P: ¿Cómo se escribe? = Comment ça s'écrit ? ; ¿Puede deletrearlo? = Vous pouvez l'épeler ? ; Con be de Barcelona. = Avec b comme Barcelone. ; Todo junto. = En un seul mot.
+G: Les lettres qui piègent :: b = be, v = uve (même son !), c = ce, g = ge, h = hache (muette), j = jota, k = ka, ñ = eñe, q = cu, w = uve doble, x = equis, y = i griega, z = zeta. Le b et le v se prononcent pareil, d'où la question « ¿con be o con uve? ». Pour un e-mail : arroba (@), punto (.), guion (-), guion bajo (_).
+E: ¿Cómo se escribe tu apellido? = Comment s'écrit ton nom ? ; Se escribe con hache. = Ça s'écrit avec un h. ; Mi nombre se escribe con jota. = Mon prénom s'écrit avec un j. ; Es ana punto ruiz, arroba correo punto es. = C'est ana point ruiz, arobase correo point es.
+Q: La lettre « v » s'appelle : :: be | *uve | ve doble
+Q: « @ » se dit : :: guion | *arroba | punto
+T: ¿Cómo se ___ tu nombre? :: escribe :: Comment s'écrit ton prénom ?
+T: Se escribe con be de ___. (la ville) :: Barcelona :: Ça s'écrit avec b comme Barcelone.
+X: Vous pouvez répéter ? :: ¿Puede repetir?/¿Puede repetirlo?
+L: ¿Con be o con uve? = Avec b ou avec v ?
+W: ¿Cómo se escribe tu nombre? = Comment s'écrit ton prénom ? :: :: se escribe;con;a;e;i;o;u :: Se escribe P, A, U, L.
+J: Prendre ton nom :: Une secrétaire note ton nom et ton e-mail. Épelle-les. :: Tu es secrétaire dans un cabinet. Demande le prénom et le nom de l'apprenant, demande comment ça s'écrit, hésite entre b et v ou g et j, puis demande l'adresse e-mail. :: Buenos días. ¿Me dice su nombre y apellido, por favor?
+--- heure | Dire l'heure | es_hora_fecha | Les horaires espagnols sont tardifs : on déjeune à 14 h, on dîne à 21 h.
+R: Une passante
+D B: Perdona, ¿qué hora es? = Pardon, quelle heure est-il ?
+D A: Son las dos menos cuarto. = Il est deux heures moins le quart.
+D B: ¿Y a qué hora cierra el banco? = Et la banque ferme à quelle heure ?
+D A: A las dos. ¡Corre! = À deux heures. Cours !
+D B: ¡Gracias! = Merci !
+V: abrir ; cerrar ; empezar ; terminar ; llegar
+M: la hora = l'heure ; el minuto = la minute ; y media = et demie ; y cuarto = et quart ; menos cuarto = moins le quart ; en punto = pile ; la mañana = le matin ; la tarde = l'après-midi ; la noche = la nuit, le soir ; temprano = tôt ; tarde = tard
+P: ¿Qué hora es? = Quelle heure est-il ? ; ¿A qué hora abre? = À quelle heure ça ouvre ? ; Son las ocho y media. = Il est huit heures et demie. ; Llego tarde. = Je suis en retard.
+G: Es la una, son las dos :: Quelle heure est-il : es la una, mais son las dos, son las tres… (toujours la / las). Les minutes : y diez, y cuarto, y media, puis menos veinte, menos cuarto. À quelle heure : a las + heure. Pour préciser : las ocho de la mañana, las cinco de la tarde, las diez de la noche.
+E: Es la una y diez. = Il est une heure dix. ; Son las nueve menos veinte. = Il est neuf heures moins vingt. ; El tren sale a las seis y media. = Le train part à six heures et demie. ; Ceno a las nueve de la noche. = Je dîne à neuf heures du soir.
+Q: 14 h 45 : :: Son las dos y cuarto. | *Son las tres menos cuarto. | Es las tres menos cuarto.
+Q: « À une heure » : :: a las una | *a la una | en la una
+T: ___ las cinco y media. :: Son :: Il est cinq heures et demie.
+T: ¿A qué hora ___ la farmacia? (abrir) :: abre :: À quelle heure ouvre la pharmacie ?
+X: Il est dix heures et quart. :: Son las diez y cuarto.
+L: Son las dos menos cuarto. = Il est deux heures moins le quart.
+W: ¿A qué hora te levantas? = À quelle heure te lèves-tu ? :: :: a las;a la;siete;ocho;seis;nueve;diez :: A las siete y media.
+J: Demander les horaires :: Tu appelles un musée pour connaître les heures d'ouverture. :: Tu travailles à l'accueil d'un musée : ouvert de 10 h à 14 h et de 17 h à 20 h 30, fermé le lundi, gratuit la dernière heure. Réponds aux questions de l'apprenant et demande à quelle heure il veut venir. :: Museo municipal, buenos días, ¿dígame?
+--- jours | Les jours et les dates | es_hora_fecha,es_plural | Lundi : el lunes. Le lundi, chaque semaine : los lunes. C'est l'article qui fait la différence.
+R: Une amie
+D A: ¿Cuándo es tu cumpleaños? = C'est quand, ton anniversaire ?
+D B: El doce de marzo. ¿Y el tuyo? = Le douze mars. Et le tien ?
+D A: El uno de agosto. Este año cae en sábado. = Le premier août. Cette année, ça tombe un samedi.
+D B: ¡Qué bien! ¿Hacemos una fiesta? = Super ! On fait une fête ?
+D A: Claro, pero los sábados trabajo hasta las tres. = Bien sûr, mais le samedi je travaille jusqu'à trois heures.
+V: ser ; hacer ; celebrar ; trabajar
+M: el lunes = lundi ; el martes = mardi ; el miércoles = mercredi ; el jueves = jeudi ; el viernes = vendredi ; el sábado = samedi ; el domingo = dimanche ; el mes = le mois ; la semana = la semaine ; el cumpleaños = l'anniversaire ; la fecha = la date ; el fin de semana = le week-end ; el festivo = le jour férié
+P: ¿Qué día es hoy? = On est quel jour ? ; Hoy es martes. = Aujourd'hui, c'est mardi. ; Es el cinco de mayo. = C'est le cinq mai. ; El lunes que viene. = Lundi prochain.
+G: El lunes, los lunes, el 5 de mayo :: Pas de « en » : el lunes = lundi (ce lundi), los lunes = le lundi (chaque semaine). La date : el + chiffre + de + mois : el cinco de mayo. Les mois et les jours s'écrivent en minuscules. Au pluriel, lunes ne change pas ; sábado et domingo prennent un s.
+E: El jueves tengo una cita. = Jeudi, j'ai un rendez-vous. ; Los domingos como con mis padres. = Le dimanche, je mange avec mes parents. ; Mi cumpleaños es el dos de junio. = Mon anniversaire est le deux juin. ; Cerramos en agosto. = Nous fermons en août.
+Q: « Je travaille le samedi » (chaque semaine) : :: Trabajo en sábado. | Trabajo el sábado. | *Trabajo los sábados.
+Q: « Le 5 mai » : :: el cinco mayo | *el cinco de mayo | en cinco de mayo
+T: Hoy es ___. (mercredi) :: miércoles :: Aujourd'hui, c'est mercredi.
+T: Mi cumpleaños es ___ ocho de abril. :: el :: Mon anniversaire est le huit avril.
+X: Lundi, j'ai un rendez-vous. :: El lunes tengo una cita./El lunes tengo cita.
+L: Los sábados trabajo hasta las tres. = Le samedi, je travaille jusqu'à trois heures.
+W: ¿Cuándo es tu cumpleaños? = C'est quand, ton anniversaire ? :: el;de :: :: Es el doce de marzo.
+J: Organiser une fête :: Vous cherchez une date pour l'anniversaire d'une amie. Trouvez un jour qui convient. :: Tu es Irene. Vous organisez l'anniversaire surprise de Marta (née le 20 mai). Demande à l'apprenant quels jours il est libre, ce qu'il fait le week-end, et fixez une date et une heure. :: ¡Hola! Oye, hay que buscar día para la fiesta de Marta. ¿Tú cuándo puedes?
+--- cita | Prendre un rendez-vous | es_cortesia,es_tener | En Espagne, tout passe par la « cita previa » : médecin, mairie, banque.
+R: La réception
+D A: Centro de salud, buenos días. = Centre de santé, bonjour.
+D B: Buenos días. Quería pedir cita con la doctora Ruiz. = Bonjour. Je voudrais prendre rendez-vous avec la docteure Ruiz.
+D A: ¿Le viene bien el jueves a las diez? = Jeudi à dix heures, ça vous convient ?
+D B: El jueves no puedo, tengo que trabajar. ¿Hay algo por la tarde? = Jeudi je ne peux pas, je dois travailler. Il y a quelque chose l'après-midi ?
+D A: El viernes a las cinco y media. = Vendredi à cinq heures et demie.
+D B: Perfecto, me viene muy bien. = Parfait, ça me va très bien.
+V: pedir ; poder ; venir ; tener ; cambiar
+M: la cita = le rendez-vous ; la agenda = l'agenda ; el hueco = le créneau ; por la mañana = le matin ; por la tarde = l'après-midi ; libre = libre ; ocupado = occupé ; antes = avant ; después = après ; la semana que viene = la semaine prochaine
+P: Quería pedir cita. = Je voudrais prendre rendez-vous. ; ¿Le viene bien el martes? = Mardi, ça vous convient ? ; No puedo, tengo que trabajar. = Je ne peux pas, je dois travailler. ; ¿Puedo cambiar la cita? = Je peux changer le rendez-vous ?
+G: Tengo que et me viene bien :: Tener que + infinitif = devoir : Tengo que trabajar, tienes que llamar. Le que est obligatoire. Pour dire qu'un moment convient : me viene bien / me viene mal (littéralement « ça me vient bien »), avec me, te, le, nos, os, les. Pour demander doucement : quería…
+E: Tengo que llamar al médico. = Je dois appeler le médecin. ; ¿Te viene bien a las siete? = À sept heures, ça te va ? ; Quería cambiar mi cita del lunes. = Je voudrais changer mon rendez-vous de lundi. ; Tenemos que salir pronto. = Nous devons partir tôt.
+Q: « Je dois partir » : :: Tengo salir. | *Tengo que salir. | Debo de que salir.
+Q: « Mardi, ça me va » : :: El martes voy bien. | *El martes me viene bien. | El martes es me bien.
+T: Quería ___ cita con la doctora. :: pedir :: Je voudrais prendre rendez-vous avec la docteure.
+T: ¿Te ___ bien el viernes? :: viene/va :: Vendredi, ça te convient ?
+X: Je ne peux pas, je dois travailler. :: No puedo, tengo que trabajar.
+L: El viernes a las cinco y media. = Vendredi à cinq heures et demie.
+W: ¿Le viene bien el lunes a las nueve? = Lundi à neuf heures, ça vous convient ? :: :: viene;puedo;perfecto;vale;tengo que;mejor;bien :: Sí, perfecto, me viene muy bien.
+J: Prendre rendez-vous :: Appelle un centre de santé pour un rendez-vous. Le premier créneau ne te va pas. :: Tu travailles à la réception d'un centre de santé. Demande le nom, propose jeudi 10 h ; si l'apprenant refuse, propose vendredi 17 h 30 ou lundi 9 h. Confirme le jour, l'heure et demande un numéro de téléphone. :: Centro de salud Las Flores, buenos días. ¿En qué puedo ayudarle?
+=== final
+F: Examen : prendre un rendez-vous par téléphone :: Tu appelles la mairie pour un rendez-vous. Donne ton nom, épelle-le, donne ton numéro, trouve un jour et une heure qui te conviennent et confirme. :: Tu travailles à l'accueil téléphonique d'une mairie espagnole. Demande le nom de l'apprenant, fais-le épeler, demande son numéro de téléphone, propose un premier créneau (mardi 9 h), accepte d'en changer, puis fais confirmer la date et l'heure. Une question à la fois. :: Ayuntamiento, buenos días. ¿En qué puedo ayudarle?
+U: Tu sais prendre un rendez-vous et donner tes coordonnées en espagnol.
+U- dire ce que tu veux | cita | cita,queria,necesito
+U- donner ton nom | epeler | me llamo,soy,mi nombre,apellido,a nombre,es con,se escribe
+U- épeler | epeler | #epeler,con be,con uve,se escribe
+U- donner ton numéro | nombres | numero,#tel
+U- parler d'un jour | jours | lunes,martes,miercoles,jueves,viernes,sabado,domingo
+U- parler d'une heure | heure | a las,a la una,por la manana,por la tarde,hora
+U- accepter ou refuser un créneau | cita | viene bien,viene mal,puedo,perfecto,vale,tengo que
+
+=== es_a1_compras | A1 | 🛍️ | Faire ses courses
+A: Au marché, en magasin de vêtements, à la caisse : demander, choisir, payer, échanger.
+O: À la fin du module, tu sais acheter de la nourriture et des vêtements en Espagne, demander un prix, une taille et un échange.
+--- mercado | Au marché | es_numeros,es_plural,es_cortesia | Au marché, on demande qui est le dernier, puis on commande au poids.
+R: Le marchand de fruits
+D B: ¿Quién es el último? = Qui est le dernier ?
+D A: Dime, guapa, ¿qué te pongo? = Dis-moi, ma belle, je te sers quoi ?
+D B: Un kilo de naranjas y medio kilo de tomates. = Un kilo d'oranges et un demi-kilo de tomates.
+D A: ¿Algo más? = Autre chose ?
+D B: ¿A cuánto están las fresas? = Elles sont à combien, les fraises ?
+D A: A tres euros la caja. Están buenísimas. = À trois euros la barquette. Elles sont délicieuses.
+V: comprar ; poner ; pesar ; costar ; necesitar
+M: el kilo = le kilo ; medio kilo = un demi-kilo ; la naranja = l'orange ; el tomate = la tomate ; la fresa = la fraise ; la manzana = la pomme ; la patata = la pomme de terre ; la cebolla = l'oignon ; la caja = la boîte, la caisse ; la bolsa = le sac ; maduro = mûr ; barato = bon marché
+P: ¿A cuánto está? = C'est à combien ? ; Un cuarto de jamón. = Deux cent cinquante grammes de jambon. ; Así está bien. = C'est bon comme ça. ; ¿Quién es el último? = Qui est le dernier ?
+G: Pluriel et quantités :: Voyelle + s : manzanas, tomates. Consonne + es : melones. « Des » et « du » ne se traduisent pas : Compro pan y tomates. Après une quantité, de : un kilo de naranjas, una botella de agua. Le prix du jour se demande avec estar : ¿A cuánto están las fresas?
+E: Medio kilo de cebollas, por favor. = Un demi-kilo d'oignons, s'il vous plaît. ; Necesito pan y leche. = J'ai besoin de pain et de lait. ; ¿A cuánto están los melones? = Les melons sont à combien ? ; Una botella de aceite. = Une bouteille d'huile.
+Q: « J'achète des pommes » : :: Compro de las manzanas. | *Compro manzanas. | Compro des manzanas.
+Q: « Un kilo d'oranges » : :: un kilo naranjas | *un kilo de naranjas | un kilo de las naranja
+T: ¿A cuánto ___ las fresas? :: están :: Les fraises sont à combien ?
+T: Medio ___ de tomates. :: kilo :: Un demi-kilo de tomates.
+X: Un kilo de pommes, s'il vous plaît. :: Un kilo de manzanas, por favor.
+L: Un kilo de naranjas y medio kilo de tomates. = Un kilo d'oranges et un demi-kilo de tomates.
+W: ¿Qué te pongo? = Je te sers quoi ? :: :: kilo;kilos;medio;cuarto;pones;quería;ponme;un;una :: Un kilo de manzanas y medio de tomates.
+J: Au marché :: Achète des fruits et légumes pour le week-end. Demande un prix et la quantité. :: Tu es marchand de fruits et légumes, joyeux. Oranges 1,80 €/kg, tomates 2,50 €/kg, fraises 3 € la barquette, melons 2 € pièce. Sers l'apprenant, propose une chose de saison, demande « ¿algo más? » et donne le total. :: ¡Venga, que hoy tengo las fresas muy ricas! ¿A quién le toca?
+--- ropa | Choisir un vêtement | es_demostrativos,es_adjetivos | Montrer, décrire et comparer deux vêtements avec este et ese.
+R: La vendeuse
+D A: ¿Te puedo ayudar? = Je peux t'aider ?
+D B: Sí, me gusta esta camisa, pero ¿la tienes en azul? = Oui, j'aime cette chemise, mais tu l'as en bleu ?
+D A: En azul está esa de ahí. = En bleu, il y a celle-là, là-bas.
+D B: ¡Qué bonita! ¿Cuánto cuesta? = Qu'elle est belle ! Combien coûte-t-elle ?
+D A: Veinticinco euros. = Vingt-cinq euros.
+V: llevar ; probarse ; buscar ; costar ; mirar
+M: la camisa = la chemise ; la camiseta = le t-shirt ; el pantalón = le pantalon ; los vaqueros = le jean ; el vestido = la robe ; la chaqueta = la veste ; los zapatos = les chaussures ; el color = la couleur ; azul = bleu ; negro = noir ; blanco = blanc ; rojo = rouge
+P: ¿Te puedo ayudar? = Je peux t'aider ? ; Solo estoy mirando. = Je regarde seulement. ; ¿La tienes en negro? = Tu l'as en noir ? ; ¿Cuánto cuesta esta chaqueta? = Combien coûte cette veste ?
+G: Este, ese, aquel et l'accord :: Este / esta / estos / estas : près de moi. Ese / esa / esos / esas : près de toi ou un peu plus loin. Aquel : loin. L'adjectif vient après le nom et s'accorde : una camisa roja, unos zapatos negros. Azul et verde ne changent qu'au pluriel : azules, verdes.
+E: Estos zapatos son muy cómodos. = Ces chaussures sont très confortables. ; Me gusta esa chaqueta negra. = J'aime cette veste noire. ; Busco una camiseta blanca. = Je cherche un t-shirt blanc. ; Aquellos pantalones son más baratos. = Ces pantalons là-bas sont moins chers.
+Q: « Ces chaussures rouges » (dans ta main) : :: estes zapatos rojos | *estos zapatos rojos | esos rojos zapatos
+Q: « Deux chemises bleues » : :: dos camisas azulas | *dos camisas azules | dos azul camisas
+T: ¿Cuánto cuestan ___ pantalones de aquí? :: estos :: Combien coûtent ces pantalons-ci ?
+T: Busco una falda ___. (noire) :: negra :: Je cherche une jupe noire.
+X: Je regarde seulement, merci. :: Solo estoy mirando, gracias./Estoy mirando, gracias.
+L: Me gusta esta camisa, pero ¿la tienes en azul? = J'aime cette chemise, mais tu l'as en bleu ?
+W: ¿Qué estás buscando? = Qu'est-ce que tu cherches ? :: :: busco;buscando;quiero;quería;necesito;camisa;pantalón;zapatos;chaqueta :: Busco una chaqueta negra.
+J: Dans une boutique :: Tu cherches un vêtement pour une fête. Demande une couleur et le prix. :: Tu es vendeuse dans une petite boutique. Demande à l'apprenant ce qu'il cherche, pour quelle occasion, la couleur. Montre deux options : celle-ci à 25 €, celle-là à 40 €. :: ¡Hola! ¿Te puedo ayudar o estás mirando?
+--- talla | La taille et l'essayage | es_od,es_preguntas | Demander une autre taille, la cabine, et dire comment ça te va.
+R: Le vendeur
+D B: ¿Puedo probármelo? = Je peux l'essayer ?
+D A: Claro. Los probadores están al fondo. ¿Qué talla usas? = Bien sûr. Les cabines sont au fond. Tu fais quelle taille ?
+D B: La cuarenta, creo. = Du quarante, je crois.
+D A: ¿Qué tal te queda? = Comment ça te va ?
+D B: Me queda un poco grande. ¿Tienes una talla menos? = C'est un peu grand. Tu as une taille en dessous ?
+D A: Sí, te la traigo ahora. = Oui, je te l'apporte tout de suite.
+V: probarse ; quedar ; traer ; usar
+M: la talla = la taille ; el número = la pointure ; el probador = la cabine d'essayage ; pequeño = petit ; grande = grand ; largo = long ; corto = court ; estrecho = étroit ; ancho = large ; al fondo = au fond ; el espejo = le miroir
+P: ¿Dónde están los probadores? = Où sont les cabines ? ; Me queda bien. = Ça me va bien. ; Me queda pequeño. = C'est trop petit pour moi. ; ¿Tienes una talla más? = Tu as une taille au-dessus ?
+G: Me queda bien et lo, la, los, las :: Me queda(n) + bien, mal, grande, pequeño : la chose commande le verbe, comme avec gustar. Pour ne pas répéter l'objet : lo (el pantalón), la (la camisa), los, las. Devant le verbe conjugué : La compro. Collé à l'infinitif : ¿Puedo probarlo?
+E: Me quedan pequeños estos zapatos. = Ces chaussures sont trop petites. ; La camisa me gusta, la compro. = La chemise me plaît, je l'achète. ; ¿Puedo probarlo? = Je peux l'essayer ? ; El vestido te queda muy bien. = La robe te va très bien.
+Q: La jupe te va bien : :: La falda te va bien a ella. | *La falda te queda bien. | La falda te quedas bien.
+Q: « (Les chaussures) Je les achète » : :: Compro los. | *Los compro. | Las compro.
+T: Estos pantalones me ___ grandes. :: quedan/están :: Ce pantalon est trop grand pour moi.
+T: ¿La camisa? ___ compro. :: La :: La chemise ? Je l'achète.
+X: Je peux l'essayer ? (un pantalon) :: ¿Puedo probármelo?/¿Puedo probarlo?/¿Me lo puedo probar?
+L: Me queda un poco grande. = C'est un peu grand.
+W: ¿Qué tal te queda? = Comment ça te va ? :: :: queda;quedan;bien;mal;grande;pequeño :: Me queda un poco pequeño.
+J: L'essayage :: Tu essaies un pantalon. La taille ne va pas : demande-en une autre et décide. :: Tu es vendeur. Demande la taille, indique les cabines au fond, demande comment ça va, propose une autre taille ou une autre coupe, et demande s'il le prend. :: ¿Qué talla usas? Los probadores están ahí al fondo.
+--- caja | À la caisse | es_presente_irreg,es_cortesia | Sac, carte de fidélité, ticket : les questions de la caisse vont vite.
+R: La caissière
+D A: ¿Quieres bolsa? = Tu veux un sac ?
+D B: No, gracias, tengo una. = Non merci, j'en ai un.
+D A: ¿Tienes la tarjeta del súper? = Tu as la carte du supermarché ?
+D B: No. ¿Puedo pagar con el móvil? = Non. Je peux payer avec le téléphone ?
+D A: Sí, claro. ¿Quieres el tique? = Oui, bien sûr. Tu veux le ticket ?
+D B: Sí, por favor. = Oui, s'il te plaît.
+V: querer ; tener ; pagar ; guardar ; devolver
+M: la bolsa = le sac ; el tique = le ticket ; el súper = le supermarché ; la oferta = la promo ; el descuento = la réduction ; el precio = le prix ; el cajero = le caissier ; la cola = la file ; gratis = gratuit ; caro = cher ; la tarjeta = la carte
+P: ¿Necesitas bolsa? = Tu as besoin d'un sac ? ; Con tarjeta, por favor. = Par carte, s'il vous plaît. ; ¿Me da el tique? = Vous me donnez le ticket ? ; ¿Está de oferta? = C'est en promotion ?
+G: Quiero, tengo, puedo à la caisse :: Trois verbes irréguliers font presque toute la conversation. Tener : tengo, tienes, tiene, tenemos, tenéis, tienen. Querer : quiero, quieres, quiere, queremos, queréis, quieren. Poder : puedo, puedes, puede, podemos, podéis, pueden. Avec usted, on prend la forme de « il » : ¿Quiere bolsa?
+E: No quiero bolsa, gracias. = Je ne veux pas de sac, merci. ; ¿Tiene cambio de veinte euros? = Vous avez la monnaie sur vingt euros ? ; ¿Puedes guardarme esto? = Tu peux me garder ça ? ; Tenemos una oferta de dos por uno. = Nous avons une offre deux pour un.
+Q: La caissière te vouvoie : :: ¿Quieres bolsa? | *¿Quiere bolsa? | ¿Queréis bolsa?
+Q: « Je peux payer par carte ? » : :: ¿Podo pagar con tarjeta? | *¿Puedo pagar con tarjeta? | ¿Puedo pago con tarjeta?
+T: No ___ bolsa, gracias. (yo, querer) :: quiero/necesito :: Je ne veux pas de sac, merci.
+T: ¿Me da el ___? (ticket) :: tique/ticket :: Vous me donnez le ticket ?
+X: Vous avez la monnaie ? :: ¿Tiene cambio?
+L: ¿Puedo pagar con el móvil? = Je peux payer avec le téléphone ?
+W: ¿Quieres bolsa? = Tu veux un sac ? :: :: sí;no;gracias;por favor;tengo :: No, gracias, ya tengo una.
+J: À la caisse du supermarché :: Passe à la caisse. Un article coûte plus cher qu'en rayon : dis-le. :: Tu es caissière. Demande s'il veut un sac et s'il a la carte. Annonce 14,90 €. Le café est affiché à 3 € en rayon mais compté 4,50 € : si l'apprenant le dit, vérifie et corrige. :: Hola, buenas. ¿Quieres bolsa?
+--- devolver | Échanger ou rendre | es_posesivos,es_ser_estar,es_perfecto | Trop petit, cassé, pas le bon : rendre un achat demande trois phrases.
+R: L'employé
+D B: Hola, quería devolver este jersey. = Bonjour, je voudrais rendre ce pull.
+D A: ¿Qué le pasa? = Qu'est-ce qu'il a ?
+D B: Está roto aquí, y además me queda pequeño. = Il est déchiré ici, et en plus il est trop petit.
+D A: ¿Tienes el tique? = Tu as le ticket ?
+D B: Sí, aquí está. Lo compré ayer. = Oui, le voici. Je l'ai acheté hier.
+D A: ¿Quieres otro o te devuelvo el dinero? = Tu en veux un autre ou je te rembourse ?
+V: devolver ; cambiar ; comprar ; pasar ; romper
+M: el jersey = le pull ; roto = cassé, déchiré ; nuevo = neuf ; sucio = sale ; el dinero = l'argent ; el cambio = l'échange, la monnaie ; otro = un autre ; el problema = le problème ; la garantía = la garantie ; el regalo = le cadeau
+P: Quería devolver esto. = Je voudrais rendre ceci. ; Está roto. = C'est cassé. ; No funciona. = Ça ne marche pas. ; ¿Puedo cambiarlo por otro? = Je peux l'échanger contre un autre ?
+G: Es ou está pour un objet :: Ce que l'objet est : es (Es un jersey de lana, es rojo, es nuevo). L'état dans lequel il est : está (Está roto, está sucio, está abierto). Un adjectif de résultat, presque un participe, va avec estar. « Otro » ne prend jamais un : otro jersey, otra talla.
+E: La pantalla está rota. = L'écran est cassé. ; Es un regalo de mi madre. = C'est un cadeau de ma mère. ; ¿Tienes otra talla? = Tu as une autre taille ? ; Mi móvil no funciona. = Mon téléphone ne marche pas.
+Q: « C'est cassé » : :: Es roto. | *Está roto. | Ha roto.
+Q: « Un autre pull » : :: un otro jersey | *otro jersey | el otro de jersey
+T: El jersey ___ sucio. :: está :: Le pull est sale.
+T: Quería ___ este pantalón. (rendre) :: devolver/cambiar :: Je voudrais rendre ce pantalon.
+X: Ça ne marche pas. :: No funciona./Esto no funciona.
+L: Está roto aquí, y además me queda pequeño. = Il est déchiré ici, et en plus il est trop petit.
+W: ¿Qué le pasa a esta camisa? = Qu'est-ce qu'elle a, cette chemise ? :: :: está;queda;rota;sucia;pequeña;grande;gusta :: Está rota y me queda grande.
+J: Rendre un achat :: Tu rapportes un achat qui a un défaut. Explique et obtiens un échange ou un remboursement. :: Tu es au service clients d'un magasin de vêtements. Demande ce qui ne va pas, si l'apprenant a le ticket, quand il l'a acheté, puis propose un échange, un bon ou un remboursement. :: Hola, dime. ¿Es para una devolución?
+=== final
+F: Examen : une après-midi de courses :: Tu es dans un grand magasin. Demande un article, sa couleur ou sa taille, le prix, dis comment il te va, choisis et paie. :: Tu es vendeur dans un grand magasin à Saragosse. Demande à l'apprenant ce qu'il cherche, la couleur, la taille, propose deux modèles (29 € et 45 €), demande comment ça lui va, s'il le prend, s'il veut un sac et comment il paie. Une question à la fois. :: Hola, buenas tardes. ¿En qué te puedo ayudar?
+U: Tu sais faire tes achats en Espagne.
+U- dire ce que tu cherches | ropa | busco,buscando,quiero,queria,necesito
+U- parler de la couleur | ropa | azul,azules,negro,negra,negros,negras,blanco,blanca,rojo,roja,verde,color,gris,marron
+U- parler de la taille | talla | talla,numero,probar,probador
+U- dire comment ça te va | talla | queda,quedan,grande,pequen
+U- demander le prix | mercado | cuanto,precio,cuesta,vale
+U- payer | caja | tarjeta,efectivo,pagar,bolsa,tique
+
+=== es_a1_casa | A1 | 🏠 | Chez moi
+A: Décrire ton logement, dire où sont les choses, signaler une panne et visiter un appartement.
+O: À la fin du module, tu sais décrire un logement, poser des questions pendant une visite et prévenir d'un problème.
+--- habitaciones | Les pièces | es_hay_estar,es_numeros | « Hay » ouvre toutes les descriptions : ce qu'il y a, et combien.
+R: Une amie au téléphone
+D A: ¿Qué tal el piso nuevo? = Alors, ce nouvel appartement ?
+D B: Muy bien. Hay dos habitaciones y un salón grande. = Très bien. Il y a deux chambres et un grand salon.
+D A: ¿Y la cocina? = Et la cuisine ?
+D B: La cocina es pequeña, pero hay un balcón. = La cuisine est petite, mais il y a un balcon.
+D A: ¡Qué suerte! ¿En qué piso estás? = Quelle chance ! Tu es à quel étage ?
+D B: En el cuarto, y no hay ascensor. = Au quatrième, et il n'y a pas d'ascenseur.
+V: haber ; tener ; vivir ; compartir ; alquilar
+M: el piso = l'appartement ; la habitación = la chambre, la pièce ; el salón = le salon ; la cocina = la cuisine ; el baño = la salle de bains ; el balcón = le balcon ; el pasillo = le couloir ; el ascensor = l'ascenseur ; la planta baja = le rez-de-chaussée ; la ventana = la fenêtre ; el compañero de piso = le colocataire ; la llave = la clé
+P: Hay dos habitaciones. = Il y a deux chambres. ; Vivo en un tercero sin ascensor. = J'habite au troisième sans ascenseur. ; Comparto piso. = Je suis en colocation. ; Tiene mucha luz. = C'est très lumineux.
+G: Hay pour dire ce qu'il y a :: Hay ne change jamais : hay una ventana, hay tres ventanas. On l'emploie avec un, una, un nombre ou sans rien (hay ascensor). Avec el, la, mi : está. À la forme négative, pas d'article : No hay ascensor. Les étages : primero, segundo, tercero, cuarto, quinto.
+E: En el salón hay un sofá azul. = Dans le salon, il y a un canapé bleu. ; No hay calefacción. = Il n'y a pas de chauffage. ; ¿Cuántas habitaciones hay? = Il y a combien de chambres ? ; Mi casa tiene dos baños. = Ma maison a deux salles de bains.
+Q: « Il y a trois chambres » : :: Están tres habitaciones. | *Hay tres habitaciones. | Hay las tres habitaciones.
+Q: « Il n'y a pas d'ascenseur » : :: No hay de ascensor. | *No hay ascensor. | No está ascensor.
+T: En la cocina ___ una mesa. :: hay :: Dans la cuisine, il y a une table.
+T: Vivo en el ___ piso. (2e) :: segundo :: J'habite au deuxième étage.
+X: Il y a un balcon. :: Hay un balcón.
+L: Hay dos habitaciones y un salón grande. = Il y a deux chambres et un grand salon.
+W: ¿Cómo es tu piso? = Comment est ton appartement ? :: :: hay;tiene;es;habitaciones;habitación;grande;pequeño :: Es pequeño. Hay una habitación y un salón.
+J: Décrire son appartement :: Une amie te demande comment est ton logement. Décris les pièces. :: Tu es Lucía. L'apprenant vient d'emménager. Demande le nombre de pièces, l'étage, l'ascenseur, la cuisine, s'il vit seul. Réagis avec enthousiasme. :: ¡Cuéntame! ¿Qué tal tu piso nuevo?
+--- donde | Où sont les choses ? | es_lugar,es_ser_estar | Au-dessus, à côté, derrière : de quoi retrouver ses clés.
+R: Ton colocataire
+D A: ¿Has visto mis llaves? = Tu as vu mes clés ?
+D B: Están encima de la mesa, al lado del móvil. = Elles sont sur la table, à côté du téléphone.
+D A: No, aquí no están. = Non, elles ne sont pas ici.
+D B: Pues mira debajo del sofá. = Alors regarde sous le canapé.
+D A: ¡Aquí están! Gracias. = Les voilà ! Merci.
+V: estar ; buscar ; poner ; encontrar ; mirar
+M: encima de = sur ; debajo de = sous ; al lado de = à côté de ; delante de = devant ; detrás de = derrière ; dentro de = dans ; entre = entre ; la mesa = la table ; la silla = la chaise ; el armario = l'armoire ; la cama = le lit ; el cajón = le tiroir
+P: ¿Dónde están mis llaves? = Où sont mes clés ? ; Está en el cajón. = C'est dans le tiroir. ; A la derecha de la puerta. = À droite de la porte. ; No lo encuentro. = Je ne le trouve pas.
+G: Estar pour l'endroit, et del / al :: Pour situer une chose, toujours estar : La cama está en la habitación. Les mots de lieu prennent de : encima de, debajo de, al lado de. De + el devient del, a + el devient al : al lado del armario. Avec la, los, las, rien ne change : encima de la mesa.
+E: El gato está debajo de la cama. = Le chat est sous le lit. ; Las tazas están en el armario. = Les tasses sont dans l'armoire. ; El baño está al fondo del pasillo. = La salle de bains est au fond du couloir. ; Mi casa está enfrente del parque. = Ma maison est en face du parc.
+Q: « Les clés sont sur la table » : :: Las llaves son en la mesa. | *Las llaves están encima de la mesa. | Las llaves hay en la mesa.
+Q: « À côté du canapé » : :: al lado de el sofá | *al lado del sofá | al lado sofá
+T: El libro está ___ de la cama. (sous) :: debajo :: Le livre est sous le lit.
+T: ¿Dónde ___ las toallas? :: están :: Où sont les serviettes ?
+X: Les clés sont dans le tiroir. :: Las llaves están en el cajón./Las llaves están dentro del cajón.
+L: Están encima de la mesa, al lado del móvil. = Elles sont sur la table, à côté du téléphone.
+W: ¿Dónde está tu móvil? = Où est ton téléphone ? :: :: está;en;encima;al lado;aquí :: Está encima de la mesa.
+J: Les clés perdues :: Ton colocataire cherche plusieurs objets. Dis-lui où regarder. :: Tu es Javi, colocataire distrait et pressé. Tu cherches tes clés, ton portefeuille (la cartera) et ton chargeur (el cargador). Demande-les un par un à l'apprenant ; le premier endroit n'est pas le bon. :: ¡Ay, que llego tarde! ¿Has visto mis llaves?
+--- describir | Décrire et donner son avis | es_adjetivos,es_ser_estar | Lumineux, bruyant, bien situé : les adjectifs qui comptent pour un logement.
+R: Un collègue
+D A: ¿Y te gusta el barrio? = Et le quartier te plaît ?
+D B: Sí, es tranquilo y está cerca del metro. = Oui, il est calme et il est près du métro.
+D A: ¿El piso es caro? = L'appartement est cher ?
+D B: Un poco. Es antiguo, pero muy luminoso. = Un peu. Il est ancien, mais très lumineux.
+D A: ¿Y los vecinos? = Et les voisins ?
+D B: Son simpáticos, pero un poco ruidosos. = Ils sont sympathiques, mais un peu bruyants.
+V: ser ; estar ; gustar ; parecer
+M: tranquilo = calme ; ruidoso = bruyant ; luminoso = lumineux ; oscuro = sombre ; antiguo = ancien ; moderno = moderne ; cómodo = confortable ; el barrio = le quartier ; cerca de = près de ; lejos de = loin de ; el alquiler = le loyer ; bonito = joli
+P: Está bien situado. = Il est bien situé. ; Es muy luminoso. = Il est très lumineux. ; El alquiler es caro. = Le loyer est cher. ; Está cerca de todo. = C'est près de tout.
+G: Es bonito, está cerca :: Comment est l'appartement en soi : ser + adjectif accordé (Es luminoso, la cocina es pequeña). Où il est et dans quel état : estar (Está cerca del metro, está limpio). L'adjectif suit le nom : un barrio tranquilo, unas vecinas simpáticas.
+E: Los vecinos son muy amables. = Les voisins sont très aimables. ; La casa está lejos del centro. = La maison est loin du centre. ; Es una calle muy ruidosa. = C'est une rue très bruyante. ; El piso está muy limpio. = L'appartement est très propre.
+Q: « L'appartement est près du métro » : :: El piso es cerca del metro. | *El piso está cerca del metro. | El piso hay cerca del metro.
+Q: « Une cuisine moderne » : :: una moderna cocina | *una cocina moderna | una cocina moderno
+T: Mi barrio ___ muy tranquilo. :: es :: Mon quartier est très calme.
+T: Las habitaciones son ___. (lumineuses) :: luminosas :: Les chambres sont lumineuses.
+X: L'appartement est loin du centre. :: El piso está lejos del centro.
+L: Es antiguo, pero muy luminoso. = Il est ancien, mais très lumineux.
+W: ¿Cómo es tu barrio? = Comment est ton quartier ? :: es :: :: Es tranquilo y está cerca del centro.
+J: Parler de son quartier :: Un collègue cherche un logement et t'interroge sur ton quartier. :: Tu es Álvaro, collègue qui veut déménager. Demande à l'apprenant si son quartier est calme, loin du travail, cher, s'il y a des magasins, et ce qu'il n'aime pas. :: Oye, tú que vives en esa zona, ¿qué tal es el barrio?
+--- averia | Quelque chose ne marche pas | es_negacion,es_tener,es_cortesia | Plus d'eau chaude, une fuite : appeler le propriétaire et être clair.
+R: La propriétaire
+D B: Hola, Pilar. Te llamo porque no hay agua caliente. = Bonjour Pilar. Je t'appelle parce qu'il n'y a pas d'eau chaude.
+D A: ¿Desde cuándo? = Depuis quand ?
+D B: Desde esta mañana. Y la calefacción tampoco funciona. = Depuis ce matin. Et le chauffage ne marche pas non plus.
+D A: Vale, llamo al técnico. ¿Puede ir mañana? = D'accord, j'appelle le technicien. Il peut passer demain ?
+D B: ¿No puede venir hoy? Tengo un bebé en casa. = Il ne peut pas venir aujourd'hui ? J'ai un bébé à la maison.
+D A: Voy a intentarlo. = Je vais essayer.
+V: funcionar ; llamar ; arreglar ; venir ; perder
+M: el agua caliente = l'eau chaude ; la calefacción = le chauffage ; la luz = la lumière, l'électricité ; la fuga = la fuite ; el grifo = le robinet ; la lavadora = la machine à laver ; el técnico = le technicien ; el casero = le propriétaire ; roto = cassé ; urgente = urgent ; la avería = la panne
+P: No hay agua caliente. = Il n'y a pas d'eau chaude. ; La lavadora no funciona. = La machine à laver ne marche pas. ; Hay una fuga en el baño. = Il y a une fuite dans la salle de bains. ; ¿Puede venir alguien hoy? = Quelqu'un peut venir aujourd'hui ?
+G: No funciona, no hay, tampoco :: Une panne en trois modèles : no hay + chose (no hay luz), la chose + no funciona, la chose + está rota. Tampoco = non plus ; devant le verbe, il remplace no : La luz tampoco funciona. Pour dire depuis quand : desde ayer, desde esta mañana.
+E: El ascensor no funciona. = L'ascenseur ne marche pas. ; No hay luz en el pasillo. = Il n'y a pas de lumière dans le couloir. ; Tampoco hay internet. = Il n'y a pas internet non plus. ; El grifo está roto. = Le robinet est cassé.
+Q: « Le chauffage ne marche pas non plus » : :: La calefacción también no funciona. | *La calefacción tampoco funciona. | La calefacción no funciona más no.
+Q: « Il n'y a pas d'électricité » : :: No está luz. | *No hay luz. | No es luz.
+T: La lavadora no ___. :: funciona :: La machine à laver ne marche pas.
+T: No hay agua caliente ___ ayer. (depuis) :: desde :: Il n'y a pas d'eau chaude depuis hier.
+X: Il y a une fuite dans la cuisine. :: Hay una fuga en la cocina./Hay una fuga de agua en la cocina.
+L: Te llamo porque no hay agua caliente. = Je t'appelle parce qu'il n'y a pas d'eau chaude.
+W: ¿Qué ha pasado en el piso? = Qu'est-ce qui s'est passé dans l'appartement ? :: :: no hay;no funciona;hay;roto;rota;fuga;está :: No hay agua caliente desde esta mañana.
+J: Appeler la propriétaire :: Deux choses ne marchent plus chez toi. Explique et obtiens un passage aujourd'hui. :: Tu es Pilar, propriétaire gentille mais débordée. Demande ce qui ne marche pas, depuis quand, si c'est urgent. Propose d'abord demain ; cède si l'apprenant insiste avec une bonne raison. Demande à quelle heure il est chez lui. :: ¿Sí? Dime, ¿todo bien en el piso?
+--- visita | Visiter un appartement | es_preguntas,es_numeros | Loyer, charges, caution : les questions à poser avant de dire oui.
+R: L'agente immobilière
+D A: Pasa, pasa. Este es el salón. = Entre, entre. Voici le salon.
+D B: ¡Qué luminoso! ¿Cuánto es el alquiler? = Que c'est lumineux ! Combien est le loyer ?
+D A: Ochocientos cincuenta al mes. = Huit cent cinquante par mois.
+D B: ¿Los gastos están incluidos? = Les charges sont comprises ?
+D A: El agua sí, la luz no. Y hay dos meses de fianza. = L'eau oui, l'électricité non. Et il y a deux mois de caution.
+D B: ¿Desde cuándo está libre? = À partir de quand est-il libre ?
+V: visitar ; alquilar ; pagar ; incluir ; firmar
+M: el alquiler = le loyer ; los gastos = les charges ; la fianza = la caution ; el contrato = le contrat ; incluido = compris ; amueblado = meublé ; libre = libre ; al mes = par mois ; el metro cuadrado = le mètre carré ; el dueño = le propriétaire
+P: ¿Cuánto es la fianza? = Combien est la caution ? ; ¿Los gastos están incluidos? = Les charges sont comprises ? ; ¿Está amueblado? = C'est meublé ? ; ¿Puedo pensarlo? = Je peux y réfléchir ?
+G: Poser la bonne question :: ¿Cuánto? pour un prix (¿Cuánto es al mes?), ¿cuántos / cuántas? pour compter (¿Cuántas habitaciones hay?), ¿cuándo? pour une date, ¿cómo? pour une description. Le sujet vient après le verbe : ¿Está incluida la luz? Les mots interrogatifs gardent toujours leur accent.
+E: ¿Cuántos metros tiene? = Il fait combien de mètres carrés ? ; ¿Está incluida el agua? = L'eau est comprise ? ; ¿Cuándo puedo entrar? = Quand est-ce que je peux emménager ? ; ¿Cómo son los vecinos? = Comment sont les voisins ?
+Q: « Il y a combien de chambres ? » : :: ¿Cuánto habitaciones hay? | *¿Cuántas habitaciones hay? | ¿Cómo habitaciones hay?
+Q: « Par mois » : :: por el mes | *al mes | en mes
+T: ¿Los gastos están ___? (compris) :: incluidos :: Les charges sont comprises ?
+T: ¿___ es el alquiler? :: Cuánto :: Combien est le loyer ?
+X: C'est meublé ? :: ¿Está amueblado?
+L: ¿Desde cuándo está libre? = À partir de quand est-il libre ?
+W: ¿Tienes alguna pregunta sobre el piso? = Tu as une question sur l'appartement ? :: :: cuánto;cuántas;cuántos;cuándo;está;hay;dónde;cómo :: Sí, ¿cuánto es la fianza?
+J: La visite :: Visite un appartement et pose au moins trois questions. :: Tu es agente immobilière à Séville. Appartement de 60 m², deux chambres, 4e étage avec ascenseur, 850 € par mois, eau comprise, deux mois de caution, libre le 1er. Fais visiter pièce par pièce et réponds. Demande ce qu'il fait dans la vie et s'il le veut. :: ¡Hola! Pasa, pasa. Este es el salón, como ves tiene mucha luz.
+=== final
+F: Examen : la visite d'un appartement :: Tu visites un appartement. Demande combien de pièces il y a, où il se trouve, le loyer et les charges, si tout fonctionne, et dis ce que tu en penses. :: Tu es propriétaire d'un appartement à Valence (70 m², deux chambres, balcon, 3e sans ascenseur, 780 € par mois sans les charges). Fais visiter, laisse l'apprenant poser ses questions, demande s'il vit seul, ce qu'il cherche, et s'il le prend. Une question à la fois. :: Buenas tardes, bienvenido. Este es el piso. ¿Qué te parece?
+U: Tu sais décrire et visiter un logement en espagnol.
+U- parler des pièces | habitaciones | habitacion,cocina,salon,bano,balcon
+U- demander où c'est | donde | donde,cerca,lejos,metro,al lado
+U- demander le prix | visita | cuanto,alquiler,precio,fianza
+U- parler des charges | visita | gastos,incluid,agua,luz
+U- demander si tout marche | averia | funciona,calefaccion,caliente,ascensor,roto
+U- donner ton avis | describir | me gusta,bonito,luminoso,grande,pequen,tranquilo,caro,me parece
+
+=== es_a1_ciudad | A1 | 🚇 | Se déplacer en ville
+A: Demander ton chemin, prendre le métro et le train, acheter un billet, prévenir d'un retard.
+O: À la fin du module, tu sais trouver ton chemin et voyager en transports en Espagne.
+--- camino | Demander son chemin | es_lugar,es_hay_estar | Deux questions suffisent : ¿dónde está…? et ¿hay … por aquí?
+R: Un passant
+D B: Perdona, ¿hay un cajero por aquí? = Pardon, il y a un distributeur par ici ?
+D A: Sí, sigue todo recto y gira a la derecha. = Oui, va tout droit et tourne à droite.
+D B: ¿Está lejos? = C'est loin ?
+D A: No, a cinco minutos andando. Está enfrente de la iglesia. = Non, à cinq minutes à pied. C'est en face de l'église.
+D B: Muchas gracias. = Merci beaucoup.
+V: seguir ; girar ; cruzar ; ir ; coger
+M: todo recto = tout droit ; a la derecha = à droite ; a la izquierda = à gauche ; la calle = la rue ; la plaza = la place ; el semáforo = le feu ; la esquina = le coin ; el cajero = le distributeur ; la iglesia = l'église ; enfrente de = en face de ; andando = à pied ; la manzana = le pâté de maisons
+P: ¿Dónde está la estación? = Où est la gare ? ; ¿Cómo voy al centro? = Comment je vais au centre ? ; Es la segunda a la izquierda. = C'est la deuxième à gauche. ; Estoy perdido. = Je suis perdu.
+G: Hay un…, está el… et les directions :: Tu ne sais pas si ça existe : ¿Hay una farmacia por aquí? Tu cherches un endroit précis : ¿Dónde está la estación? Pour les directions, les gens emploient l'impératif : sigue, gira, cruza, coge. Al + masculin : al centro ; a la + féminin : a la playa.
+E: ¿Hay un supermercado cerca? = Il y a un supermarché près d'ici ? ; Gira a la izquierda en el semáforo. = Tourne à gauche au feu. ; La playa está a diez minutos. = La plage est à dix minutes. ; Voy al mercado andando. = Je vais au marché à pied.
+Q: Tu cherches n'importe quelle pharmacie : :: ¿Dónde está farmacia? | *¿Hay una farmacia por aquí? | ¿Hay la farmacia por aquí?
+Q: « Je vais au centre » : :: Voy en el centro. | *Voy al centro. | Voy a el centro.
+T: Sigue todo ___. :: recto :: Va tout droit.
+T: Está enfrente ___ la iglesia. :: de :: C'est en face de l'église.
+X: Où est la gare ? :: ¿Dónde está la estación?
+L: Sigue todo recto y gira a la derecha. = Va tout droit et tourne à droite.
+W: Perdona, ¿dónde está la farmacia? = Pardon, où est la pharmacie ? :: :: está;recto;derecha;izquierda;enfrente;al lado;sigue;gira;esquina :: Está en la esquina, a la derecha.
+J: Perdu dans la vieille ville :: Tu cherches un musée. Demande ton chemin et fais répéter si besoin. :: Tu es une habitante de Tolède pressée mais aimable. Le musée : tout droit, deuxième rue à gauche, en face de la cathédrale, 10 minutes à pied. Explique en deux fois, vérifie que l'apprenant a compris, demande d'où il vient. :: ¿Te puedo ayudar? Tienes cara de estar perdido.
+--- transporte | Choisir son transport | es_ir_a,es_presente_irreg | Voy en metro, mais voy a pie : un petit mot à retenir.
+R: Une collègue
+D A: ¿Cómo vienes al trabajo? = Comment viens-tu au travail ?
+D B: Normalmente vengo en autobús. ¿Y tú? = D'habitude, je viens en bus. Et toi ?
+D A: Yo voy en bici. Tardo quince minutos. = Moi j'y vais à vélo. Je mets quinze minutes.
+D B: ¡Qué rápido! Yo tardo casi una hora. = Que c'est rapide ! Moi je mets presque une heure.
+D A: Pues mañana voy a venir en coche. ¿Te llevo? = Eh bien demain, je vais venir en voiture. Je t'emmène ?
+V: ir ; venir ; tardar ; coger ; llevar ; conducir
+M: el metro = le métro ; el autobús = le bus ; el tren = le train ; el coche = la voiture ; la bici = le vélo ; la moto = la moto ; la parada = l'arrêt ; la estación = la gare, la station ; a pie = à pied ; rápido = rapide ; lento = lent ; normalmente = d'habitude
+P: Voy en metro. = J'y vais en métro. ; Tardo media hora. = Je mets une demi-heure. ; ¿Cuánto se tarda? = On met combien de temps ? ; Cojo la línea tres. = Je prends la ligne trois.
+G: Ir, venir et le futur proche :: Ir : voy, vas, va, vamos, vais, van. Venir : vengo, vienes, viene, venimos, venís, vienen. Ir = aller là-bas, venir = venir ici, où je suis. En + véhicule (en tren), mais a pie. Pour demain : voy a + infinitif. Pour le temps de trajet : tardar.
+E: Vamos en tren a Málaga. = Nous allons en train à Malaga. ; ¿Cuánto tardas en llegar? = Tu mets combien de temps pour arriver ? ; Mañana voy a ir en taxi. = Demain, je vais y aller en taxi. ; Vienen a pie. = Ils viennent à pied.
+Q: « J'y vais à pied » : :: Voy en pie. | *Voy a pie. | Voy de pie.
+Q: « Je mets vingt minutes » : :: Pongo veinte minutos. | *Tardo veinte minutos. | Tomo veinte minutos.
+T: Normalmente ___ en autobús. (yo, venir) :: vengo :: D'habitude, je viens en bus.
+T: Mañana voy ___ venir en coche. :: a :: Demain, je vais venir en voiture.
+X: Je vais au travail en train. :: Voy al trabajo en tren./Voy en tren al trabajo.
+L: Yo voy en bici. Tardo quince minutos. = Moi j'y vais à vélo. Je mets quinze minutes.
+W: ¿Cómo vas al trabajo? = Comment vas-tu au travail ? :: :: en;a pie;voy;andando :: Voy en tren y tardo media hora.
+J: Le trajet du matin :: Une collègue te demande comment tu viens au travail. Compare vos trajets. :: Tu es Nuria, qui vient à vélo. Demande à l'apprenant comment il vient, combien de temps il met, si c'est cher, et propose de covoiturer demain. :: ¡Buenos días! Uf, qué tráfico hoy. ¿Tú cómo vienes?
+--- billete | Acheter un billet | es_cortesia,es_hora_fecha | Aller simple, aller-retour, quai : les mots du guichet.
+R: Le guichetier
+D B: Buenos días, quería un billete para Córdoba. = Bonjour, je voudrais un billet pour Cordoue.
+D A: ¿Para cuándo? = Pour quand ?
+D B: Para hoy, si es posible. ¿A qué hora sale el próximo tren? = Pour aujourd'hui, si possible. À quelle heure part le prochain train ?
+D A: A las doce y veinte. ¿Ida y vuelta? = À midi vingt. Aller-retour ?
+D B: Solo ida. ¿Cuánto cuesta? = Aller simple. Combien ça coûte ?
+D A: Treinta y dos con cuarenta. Vía seis. = Trente-deux quarante. Voie six.
+V: comprar ; salir ; llegar ; viajar ; costar
+M: el billete = le billet ; ida y vuelta = aller-retour ; solo ida = aller simple ; la vía = la voie ; el andén = le quai ; la taquilla = le guichet ; el próximo = le prochain ; la salida = le départ, la sortie ; la llegada = l'arrivée ; el asiento = le siège ; la ventanilla = la fenêtre (du train), le guichet
+P: Un billete para Sevilla, por favor. = Un billet pour Séville, s'il vous plaît. ; ¿A qué hora sale? = Il part à quelle heure ? ; ¿De qué vía sale? = Il part de quelle voie ? ; ¿Es directo? = C'est direct ?
+G: Para, a las et salir :: Para donne la destination et la date voulue : un billete para Madrid, para mañana. L'heure de départ : sale a las… ; d'où : sale de la vía tres. Salir est irrégulier au yo : salgo, sales, sale. Quería + un billete : la formule douce au guichet.
+E: Quería dos billetes para mañana. = Je voudrais deux billets pour demain. ; El autobús sale a las siete. = Le bus part à sept heures. ; ¿A qué hora llega a Granada? = À quelle heure il arrive à Grenade ? ; Salgo de casa a las seis. = Je pars de chez moi à six heures.
+Q: « Un billet pour Séville » : :: un billete por Sevilla | *un billete para Sevilla | un billete a la Sevilla
+Q: « Aller-retour » : :: ir y volver | *ida y vuelta | idea y vuelta
+T: ¿A qué hora ___ el próximo tren? (salir) :: sale :: À quelle heure part le prochain train ?
+T: Solo ___, por favor. (aller simple) :: ida :: Aller simple, s'il vous plaît.
+X: Je voudrais un billet pour Madrid. :: Quería un billete para Madrid./Quiero un billete para Madrid./Quisiera un billete para Madrid.
+L: ¿A qué hora sale el próximo tren? = À quelle heure part le prochain train ?
+W: ¿Para cuándo quiere el billete? = Vous voulez le billet pour quand ? :: para :: :: Para mañana por la mañana.
+J: Au guichet :: Achète un billet de train : destination, jour, heure, aller-retour, prix. :: Tu es guichetier à la gare de Madrid. Trains pour l'apprenant à 9 h 15, 12 h 20 et 17 h 40 ; aller 32,40 €, aller-retour 55 €. Demande la destination, le jour, l'heure, aller simple ou retour, fenêtre ou couloir, puis le paiement. :: Buenos días, ¿adónde viaja?
+--- transbordo | Monter, changer, descendre | es_preguntas,es_imperativo | Dans le métro, tout le monde répond si tu demandes où changer.
+R: Une passagère
+D B: Perdone, ¿esta línea va a Sol? = Excusez-moi, cette ligne va à Sol ?
+D A: No, tienes que cambiar en Príncipe Pío. = Non, tu dois changer à Príncipe Pío.
+D B: ¿Y qué línea cojo después? = Et je prends quelle ligne ensuite ?
+D A: La diez no, la dos. Son tres paradas. = Pas la dix, la deux. C'est à trois arrêts.
+D B: ¿Me avisa cuándo me bajo? = Vous me prévenez quand je descends ?
+D A: Claro, yo también bajo ahí. = Bien sûr, je descends là aussi.
+V: subir ; bajar ; cambiar ; coger ; avisar
+M: la línea = la ligne ; la parada = l'arrêt ; el transbordo = la correspondance ; la dirección = la direction, l'adresse ; el viajero = le voyageur ; la próxima = la prochaine ; lleno = plein ; el abono = l'abonnement ; el plano = le plan ; la salida = la sortie
+P: ¿Esta línea va al centro? = Cette ligne va au centre ? ; ¿Dónde tengo que cambiar? = Où est-ce que je dois changer ? ; ¿Cuántas paradas son? = Il y a combien d'arrêts ? ; ¿Se baja aquí? = Vous descendez ici ?
+G: Tienes que + infinitif, et qué / cuál :: Pour te guider, on te dira : tienes que cambiar (tu dois changer), coge la línea dos (prends), baja en Sol (descends). Pour demander : ¿Qué línea…? devant un nom, ¿cuál? tout seul (¿Cuál es la salida?). En Espagne, coger un autobús est tout à fait normal.
+E: Tienes que bajar en la próxima. = Tu dois descendre à la prochaine. ; ¿Qué autobús va al aeropuerto? = Quel bus va à l'aéroport ? ; Coge la línea cuatro. = Prends la ligne quatre. ; ¿Cuál es la salida del museo? = Quelle est la sortie pour le musée ?
+Q: « Quelle ligne va à Sol ? » : :: ¿Cuál línea va a Sol? | *¿Qué línea va a Sol? | ¿Quién línea va a Sol?
+Q: « Tu dois changer » : :: Tienes cambiar. | *Tienes que cambiar. | Tienes de cambiar.
+T: ¿Dónde tengo ___ bajar? :: que :: Où est-ce que je dois descendre ?
+T: Son cuatro ___. (arrêts) :: paradas :: C'est à quatre arrêts.
+X: Ce bus va à l'aéroport ? :: ¿Este autobús va al aeropuerto?
+L: Tienes que cambiar en Príncipe Pío. = Tu dois changer à Príncipe Pío.
+W: ¿Adónde quieres ir? = Où veux-tu aller ? :: :: a;al;quiero;voy :: Quiero ir al aeropuerto.
+J: Dans le métro :: Tu es sur la mauvaise ligne. Demande comment aller à l'aéroport. :: Tu es une passagère du métro de Madrid. L'apprenant est sur la ligne 10. Pour l'aéroport : changer à Nuevos Ministerios, prendre la ligne 8, 3 arrêts, direction Aeropuerto. Explique étape par étape et vérifie qu'il a compris. :: Perdona, ¿buscas algo? Te veo mirando mucho el plano.
+--- retraso | Prévenir d'un retard | es_gerundio,es_perfecto | Le train est en panne : prévenir, s'excuser, dire quand tu arrives.
+R: Ton chef
+D B: Hola, soy Nadia. Voy a llegar tarde. = Bonjour, c'est Nadia. Je vais arriver en retard.
+D A: ¿Qué ha pasado? = Qu'est-ce qui s'est passé ?
+D B: Hay una avería en el metro. Estoy esperando el autobús. = Il y a une panne dans le métro. J'attends le bus.
+D A: ¿Cuánto vas a tardar? = Tu vas mettre combien de temps ?
+D B: Unos veinte minutos. Lo siento mucho. = Une vingtaine de minutes. Je suis vraiment désolée.
+D A: No pasa nada, gracias por avisar. = Ce n'est pas grave, merci de prévenir.
+V: avisar ; esperar ; llegar ; perder ; sentir
+M: el retraso = le retard ; la avería = la panne ; la huelga = la grève ; el atasco = le bouchon ; el accidente = l'accident ; unos veinte minutos = une vingtaine de minutes ; enseguida = tout de suite ; lo siento = je suis désolé ; no pasa nada = ce n'est pas grave ; de camino = en chemin
+P: Voy a llegar tarde. = Je vais arriver en retard. ; He perdido el tren. = J'ai raté le train. ; Estoy de camino. = Je suis en chemin. ; Llego en diez minutos. = J'arrive dans dix minutes.
+G: Estoy esperando, he perdido :: Ce qui se passe maintenant : estar + gérondif, -ando ou -iendo : Estoy esperando, el tren está llegando. Ce qui vient d'arriver : he, has, ha, hemos, habéis, han + participe : He perdido el tren. Toujours haber, même avec « arriver » : He llegado tarde.
+E: Estamos buscando un taxi. = Nous cherchons un taxi. ; He llegado a la estación. = Je suis arrivé à la gare. ; El tren ha salido con retraso. = Le train est parti en retard. ; ¿Estás esperando mucho? = Tu attends depuis longtemps ?
+Q: « Je suis arrivé en retard » : :: Soy llegado tarde. | *He llegado tarde. | Estoy llegado tarde.
+Q: « J'attends le bus » (maintenant) : :: Soy esperando el autobús. | *Estoy esperando el autobús. | Espero en el autobús.
+T: He ___ el tren. (perder) :: perdido :: J'ai raté le train.
+T: Estoy ___ el metro. (esperar) :: esperando :: J'attends le métro.
+X: Je vais arriver en retard. :: Voy a llegar tarde.
+L: Hay una avería en el metro. Estoy esperando el autobús. = Il y a une panne dans le métro. J'attends le bus.
+W: ¿Dónde estás? Te estamos esperando. = Où es-tu ? On t'attend. :: :: estoy;llego;voy;he perdido;camino;siento;atasco :: Lo siento, estoy en un atasco. Llego en diez minutos.
+J: Prévenir d'un retard :: Ton train est bloqué et on t'attend. Appelle, explique et donne une heure d'arrivée. :: Tu es Raquel, cheffe d'équipe ; la réunion commence dans dix minutes. Demande à l'apprenant où il est, ce qui s'est passé, combien de temps il va mettre, et s'il faut commencer sans lui. :: Hola, ¿dónde estás? La reunión empieza en diez minutos.
+=== final
+F: Examen : un trajet compliqué :: Tu dois aller à Cordoue. Demande où est la gare, achète ton billet, demande l'heure et la voie, puis annonce un retard à l'ami qui t'attend. :: Joue d'abord un passant à Madrid (la gare est tout droit puis à droite, dix minutes à pied), puis le guichetier (train à 12 h 20, voie 6, 32,40 €), puis Óscar, l'ami qui attend à Cordoue et qui appelle parce que le train a du retard. Annonce chaque changement de personnage en une courte phrase en espagnol (par exemple « Ahora estás en la taquilla »). Une question à la fois. :: Hola, ¿necesitas ayuda? ¿Buscas algo?
+U: Tu sais te déplacer en Espagne, billets et imprévus compris.
+U- demander où c'est | camino | donde,buscando,esta cerca,esta lejos,como voy,como llego,hay una estacion,estacion
+U- acheter un billet | billete | billete
+U- demander l'heure ou la voie | billete | que hora,via,anden,cuando sale
+U- aller simple ou retour, prix | billete | ida,vuelta,cuanto
+U- annoncer un retard | retraso | llego tarde,llegar tarde,voy tarde,llegare tarde,retraso,averia,atasco
+U- dire où tu es ou quand tu arrives | retraso | estoy,llego,minutos,voy a llegar
+
+=== es_a1_dia | A1 | ⏰ | Ma journée
+A: Raconter ta routine, tes horaires, tes habitudes et tes projets du week-end.
+O: À la fin du module, tu sais raconter une journée ordinaire et dire ce que tu vas faire ce week-end.
+--- manana | Le matin | es_reflexivos,es_hora_fecha | Les verbes du matin se conjuguent avec me, te, se.
+R: Une amie
+D A: ¿A qué hora te levantas? = À quelle heure te lèves-tu ?
+D B: Me levanto a las seis y media. = Je me lève à six heures et demie.
+D A: ¡Qué pronto! ¿Y desayunas en casa? = Si tôt ! Et tu prends ton petit-déjeuner à la maison ?
+D B: No, me ducho, me visto y desayuno en el trabajo. = Non, je me douche, je m'habille et je prends mon petit-déjeuner au travail.
+D A: Yo no puedo salir sin café. = Moi, je ne peux pas sortir sans café.
+V: levantarse ; despertarse ; ducharse ; vestirse ; desayunar ; peinarse
+M: la mañana = le matin ; el despertador = le réveil ; la ducha = la douche ; el desayuno = le petit-déjeuner ; pronto = tôt ; tarde = tard ; primero = d'abord ; luego = ensuite ; después = après ; antes de = avant de
+P: Me levanto a las siete. = Je me lève à sept heures. ; Desayuno un café con tostadas. = Je prends un café avec des tartines. ; Salgo de casa a las ocho. = Je pars de chez moi à huit heures. ; Primero me ducho. = D'abord je me douche.
+G: Me levanto, te levantas, se levanta :: Le pronom change avec la personne : me, te, se, nos, os, se. Devant le verbe conjugué : Me ducho. Collé à l'infinitif : Voy a ducharme, antes de acostarme. Certains changent aussi de voyelle : me despierto, me visto, me acuesto, mais nos despertamos, nos vestimos.
+E: Nos levantamos muy pronto. = Nous nous levons très tôt. ; Mi hijo se viste solo. = Mon fils s'habille tout seul. ; ¿Os ducháis por la noche? = Vous vous douchez le soir ? ; Me despierto sin despertador. = Je me réveille sans réveil.
+Q: « Je me lève à huit heures » : :: Levanto a las ocho. | *Me levanto a las ocho. | Me levanta a las ocho.
+Q: « Nous nous habillons » : :: se vestimos | *nos vestimos | nos vistimos
+T: Mi hermana se ___ a las siete. (levantarse) :: levanta :: Ma sœur se lève à sept heures.
+T: ___ ducho y desayuno. :: Me :: Je me douche et je prends mon petit-déjeuner.
+X: À quelle heure te lèves-tu ? :: ¿A qué hora te levantas?
+L: Me ducho, me visto y desayuno en el trabajo. = Je me douche, je m'habille et je prends mon petit-déjeuner au travail.
+W: ¿Qué haces por la mañana? = Que fais-tu le matin ? :: :: me;desayuno;salgo;voy :: Me levanto a las siete, me ducho y desayuno.
+J: Les matins de chacun :: Une amie trouve que tu as l'air fatigué. Raconte tes matins. :: Tu es Lucía, lève-tard. Demande à l'apprenant à quelle heure il se lève, ce qu'il fait d'abord, ce qu'il mange, quand il part. Compare avec toi. :: ¡Qué cara de sueño! ¿A qué hora te has levantado hoy?
+--- trabajo | Au travail | es_presente,es_tener | Les horaires, les pauses, les tâches de tous les jours.
+R: Un nouveau collègue
+D A: ¿Qué horario tienes? = Quel horaire as-tu ?
+D B: Entro a las ocho y salgo a las cuatro y media. = Je commence à huit heures et je finis à seize heures trente.
+D A: ¿Y a qué hora coméis? = Et vous mangez à quelle heure ?
+D B: A las dos. Tenemos media hora. = À quatorze heures. On a une demi-heure.
+D A: ¿Qué haces exactamente? = Tu fais quoi exactement ?
+D B: Contesto correos, hago pedidos y hablo con los clientes. = Je réponds aux e-mails, je passes des commandes et je parle avec les clients.
+V: entrar ; salir ; hacer ; contestar ; terminar ; descansar
+M: el horario = l'horaire ; el descanso = la pause ; el correo = l'e-mail, le courrier ; el pedido = la commande ; el cliente = le client ; la reunión = la réunion ; el turno = l'équipe, le poste ; la comida = le déjeuner, la nourriture ; siempre = toujours ; a veces = parfois ; nunca = jamais ; cada día = chaque jour
+P: Entro a las ocho. = Je commence à huit heures. ; Tengo media hora para comer. = J'ai une demi-heure pour manger. ; Trabajo de lunes a viernes. = Je travaille du lundi au vendredi. ; A veces trabajo desde casa. = Parfois je travaille de chez moi.
+G: Siempre, a veces, nunca + présent :: Pour une habitude, le présent simple suffit. Siempre, normalmente, a veces, nunca se placent souvent devant le verbe : Nunca como en la oficina. « Hacer » fait hago au yo, « salir » fait salgo : beaucoup de verbes courants ont un yo en -go.
+E: Nunca llego tarde. = Je n'arrive jamais en retard. ; A veces comemos juntos. = Parfois nous mangeons ensemble. ; Hago muchas llamadas. = Je passe beaucoup d'appels. ; Siempre salgo a las cinco. = Je pars toujours à cinq heures.
+Q: « Je fais des commandes » : :: Haco pedidos. | *Hago pedidos. | Hacio pedidos.
+Q: « Je ne mange jamais au bureau » : :: Como nunca en la oficina. | *Nunca como en la oficina. | No nunca como en la oficina.
+T: ___ a las cuatro y media. (yo, salir) :: Salgo :: Je finis à seize heures trente.
+T: Trabajo de lunes ___ viernes. :: a :: Je travaille du lundi au vendredi.
+X: Parfois je travaille de chez moi. :: A veces trabajo desde casa./A veces trabajo en casa.
+L: Entro a las ocho y salgo a las cuatro y media. = Je commence à huit heures et je finis à seize heures trente.
+W: ¿Qué horario tienes? = Quel horaire as-tu ? :: :: entro;salgo;trabajo;empiezo;termino;de :: Trabajo de nueve a cinco.
+J: Expliquer son travail :: Un nouveau collègue te demande comment se passent les journées. :: Tu es Iván, premier jour dans l'entreprise. Demande à l'apprenant les horaires, la pause, où on mange, ce qu'il fait et si les collègues sont sympas. :: Hola, soy Iván, es mi primer día. ¿Tú a qué hora entras?
+--- tarde | L'après-midi et le soir | es_presente_irreg,es_reflexivos | Après le travail : sport, courses, dîner à neuf heures.
+R: Une amie
+D A: ¿Qué haces después del trabajo? = Tu fais quoi après le travail ?
+D B: Los martes y los jueves voy al gimnasio. = Le mardi et le jeudi, je vais à la salle de sport.
+D A: ¿Y luego cenas tarde? = Et ensuite tu dînes tard ?
+D B: Sí, ceno a las nueve y veo una serie. = Oui, je dîne à neuf heures et je regarde une série.
+D A: ¿A qué hora te acuestas? = Tu te couches à quelle heure ?
+D B: Casi siempre a las doce. Duermo poco. = Presque toujours à minuit. Je dors peu.
+V: acostarse ; dormir ; cenar ; ver ; volver ; jugar
+M: la tarde = l'après-midi ; la noche = le soir, la nuit ; el gimnasio = la salle de sport ; la cena = le dîner ; la tele = la télé ; el sueño = le sommeil ; cansado = fatigué ; casi siempre = presque toujours ; solo = seul, seulement ; los deberes = les devoirs
+P: Vuelvo a casa a las seis. = Je rentre à la maison à six heures. ; Ceno a las nueve. = Je dîne à neuf heures. ; Me acuesto tarde. = Je me couche tard. ; Duermo siete horas. = Je dors sept heures.
+G: Vuelvo, duermo, juego : o et u deviennent ue :: À la syllabe forte, o devient ue : vuelvo, vuelves, vuelve, volvemos, volvéis, vuelven. Pareil pour dormir (duermo), acostarse (me acuesto), poder (puedo). Jugar fait juego. Avec nosotros et vosotros, la voyelle reste : dormimos, jugáis.
+E: Mis hijos se acuestan a las nueve. = Mes enfants se couchent à neuf heures. ; Volvemos en metro. = Nous rentrons en métro. ; ¿Cuántas horas duermes? = Combien d'heures dors-tu ? ; Los sábados juego al pádel. = Le samedi, je joue au padel.
+Q: « Nous dormons » : :: duermimos | *dormimos | duermemos
+Q: « Je rentre à six heures » : :: Volvo a las seis. | *Vuelvo a las seis. | Vuelve a las seis.
+T: Mi marido ___ muy tarde. (acostarse) :: se acuesta :: Mon mari se couche très tard.
+T: ¿A qué hora ___ a casa? (tú, volver) :: vuelves :: À quelle heure rentres-tu ?
+X: Je me couche à onze heures. :: Me acuesto a las once.
+L: Los martes y los jueves voy al gimnasio. = Le mardi et le jeudi, je vais à la salle de sport.
+W: ¿Qué haces por la noche? = Que fais-tu le soir ? :: :: ceno;veo;me acuesto;leo;salgo;voy;juego;vuelvo;cocino :: Ceno y veo una serie.
+J: La soirée type :: Une amie veut te proposer une activité le soir. Raconte tes soirées. :: Tu es Marta, qui cherche un partenaire de padel. Demande à l'apprenant ce qu'il fait le soir, à quelle heure il rentre, quand il dîne, et propose un soir pour jouer. :: Oye, ¿tú qué haces normalmente después del trabajo?
+--- casa | Les tâches de la maison | es_tener,es_negacion | Qui fait quoi à la maison ? Un sujet inépuisable.
+R: Ton colocataire
+D A: Hoy te toca limpiar el baño. = Aujourd'hui, c'est ton tour de nettoyer la salle de bains.
+D B: ¿Otra vez? Yo ya he fregado los platos. = Encore ? J'ai déjà fait la vaisselle.
+D A: Vale, pues yo limpio el baño y tú haces la compra. = OK, alors je nettoie la salle de bains et toi tu fais les courses.
+D B: Perfecto. ¿Qué tenemos que comprar? = Parfait. Qu'est-ce qu'on doit acheter ?
+D A: No hay leche, y casi no queda papel. = Il n'y a pas de lait, et il ne reste presque plus de papier.
+V: limpiar ; fregar ; cocinar ; tocar ; lavar ; planchar
+M: la compra = les courses ; los platos = la vaisselle ; la ropa = le linge, les vêtements ; la basura = la poubelle, les déchets ; la cocina = la cuisine ; sucio = sale ; limpio = propre ; otra vez = encore une fois ; ya = déjà ; la lista = la liste ; el papel = le papier
+P: Hoy te toca a ti. = Aujourd'hui, c'est ton tour. ; Yo hago la compra. = Je fais les courses. ; Tengo que sacar la basura. = Je dois sortir la poubelle. ; Hay que poner la lavadora. = Il faut lancer une machine.
+G: Tengo que, hay que, me toca :: Tengo que + infinitif : moi, je dois. Hay que + infinitif : il faut, sans dire qui. Me toca (à mon tour) marche comme me gusta : me toca limpiar, hoy te toca a ti. Trois façons de répartir le travail sans dispute.
+E: Hay que limpiar la cocina. = Il faut nettoyer la cuisine. ; Tenemos que hacer la compra. = Nous devons faire les courses. ; Hoy me toca cocinar. = Aujourd'hui, c'est mon tour de cuisiner. ; No tienes que hacer nada. = Tu n'as rien à faire.
+Q: « Il faut sortir la poubelle » : :: Hay de sacar la basura. | *Hay que sacar la basura. | Es que sacar la basura.
+Q: « C'est mon tour » : :: Yo toco. | *Me toca a mí. | Es mi toca.
+T: Tengo ___ lavar la ropa. :: que :: Je dois laver le linge.
+T: Hoy te ___ a ti. :: toca :: Aujourd'hui, c'est ton tour.
+X: Il faut faire les courses. :: Hay que hacer la compra.
+L: Yo limpio el baño y tú haces la compra. = Je nettoie la salle de bains et toi tu fais les courses.
+W: ¿Qué hay que hacer en casa hoy? = Que faut-il faire à la maison aujourd'hui ? :: :: hay que;tengo que;tenemos que;limpiar;fregar;compra;basura;lavar :: Hay que limpiar la cocina y sacar la basura.
+J: Se répartir les tâches :: L'appartement est sale. Répartissez-vous les tâches avec ton colocataire. :: Tu es Javi, colocataire un peu paresseux. Tâches : salle de bains, vaisselle, courses, poubelle. Essaie d'en faire le moins possible, mais accepte une répartition juste si l'apprenant insiste. :: Uf, qué desastre de cocina. ¿A quién le toca limpiar hoy?
+--- finde | Le week-end qui vient | es_ir_a,es_gustar | Voy a + infinitif : tout ce que tu vas faire samedi.
+R: Un collègue
+D A: ¿Qué vas a hacer este finde? = Tu vas faire quoi ce week-end ?
+D B: El sábado voy a ver a mis amigos. = Samedi, je vais voir mes amis.
+D A: ¿Y el domingo? = Et dimanche ?
+D B: El domingo vamos a hacer una paella en casa. = Dimanche, on va faire une paella à la maison.
+D A: ¡Qué rico! Yo no voy a hacer nada. = Miam ! Moi, je ne vais rien faire.
+D B: Pues eso también está bien. = Eh bien, c'est bien aussi.
+V: ir ; hacer ; ver ; descansar ; quedar ; viajar
+M: el finde = le week-end ; el sábado = samedi ; el domingo = dimanche ; la excursión = l'excursion ; la playa = la plage ; la montaña = la montagne ; el cine = le cinéma ; la fiesta = la fête ; juntos = ensemble ; nada = rien ; el partido = le match
+P: ¿Qué vas a hacer este finde? = Tu vas faire quoi ce week-end ? ; Voy a descansar. = Je vais me reposer. ; Vamos a ir a la playa. = On va aller à la plage. ; ¡Buen fin de semana! = Bon week-end !
+G: Voy a hacer : le futur de tous les jours :: Ir conjugué + a + infinitif. Voy a comer, vas a ver, vamos a salir. Le a ne disparaît jamais. Vamos a… peut aussi vouloir dire « allons » : ¡Vamos a bailar! Avec un pronom : Voy a levantarme tarde ou Me voy a levantar tarde.
+E: Vamos a pasar el día en la montaña. = Nous allons passer la journée à la montagne. ; ¿Vas a salir esta noche? = Tu vas sortir ce soir ? ; No voy a hacer nada especial. = Je ne vais rien faire de spécial. ; Mis padres van a venir el domingo. = Mes parents vont venir dimanche.
+Q: « Je vais manger avec ma sœur » : :: Voy comer con mi hermana. | *Voy a comer con mi hermana. | Vengo a comer mi hermana.
+Q: « Qu'est-ce que vous allez faire ? » (amis) : :: ¿Qué van a hacer? | *¿Qué vais a hacer? | ¿Qué vamos a hacer?
+T: El sábado ___ a ver una película. (nosotros) :: vamos :: Samedi, nous allons voir un film.
+T: No voy a hacer ___. (rien) :: nada :: Je ne vais rien faire.
+X: Ce week-end, je vais me reposer. :: Este fin de semana voy a descansar./Este finde voy a descansar.
+L: El domingo vamos a hacer una paella en casa. = Dimanche, on va faire une paella à la maison.
+W: ¿Qué vas a hacer este fin de semana? = Que vas-tu faire ce week-end ? :: voy :: vamos;a :: Voy a descansar y voy a ver a mis amigos.
+J: Vendredi à la machine à café :: Vendredi, 16 h. Un collègue te demande tes projets pour le week-end. :: Tu es Sergio. Demande à l'apprenant ses projets de samedi et dimanche, avec qui, où. Parle des tiens : match de foot samedi, repas de famille dimanche. Propose peut-être de te joindre à lui. :: ¡Por fin es viernes! ¿Qué vas a hacer este finde?
+=== final
+F: Examen : ma vie de tous les jours :: Une amie espagnole que tu n'as pas vue depuis longtemps veut savoir comment est ta vie. Raconte ta journée, tes horaires, tes soirées, la maison, et tes projets du week-end. :: Tu es Beatriz, une amie qui vit à Bilbao et appelle l'apprenant. Demande-lui comment est sa journée (lever, travail, horaires), ce qu'il fait le soir, qui fait le ménage et la cuisine chez lui, et ses projets pour le week-end. Une question à la fois, réagis et raconte un peu ta vie. :: ¡Hola! ¡Cuánto tiempo! Cuéntame, ¿cómo es tu vida ahora?
+U: Tu sais raconter ta vie de tous les jours en espagnol.
+U- dire quand tu te lèves | manana | me levanto,me despierto,levanto
+U- parler de ton travail ou de tes études | trabajo | trabajo,entro,salgo,estudio,oficina
+U- donner un horaire | trabajo | a las,a la una,de nueve,de ocho,desde las
+U- raconter tes soirées | tarde | ceno,cenar,me acuesto,por la noche,por la tarde,serie,gimnasio
+U- parler des tâches de la maison | casa | limpi,cocin,compra,hay que,tengo que,fregar,toca
+U- annoncer un projet | finde | voy a,vamos a
+
+=== es_a1_hoy | A1 | 📖 | Ce que j'ai fait aujourd'hui
+A: Raconter ta journée au passé, dire ce qui est fait ou pas encore, parler du temps et réagir.
+O: À la fin du module, tu sais raconter ce qui s'est passé aujourd'hui et réagir à ce qu'on te raconte.
+--- perfecto | J'ai fait, j'ai mangé | es_perfecto | Le passé du jour : he + participe. Un seul auxiliaire, toujours haber.
+R: Ta compagne ou ton compagnon
+D A: ¿Qué tal el día? = Comment s'est passée la journée ?
+D B: Bien. He trabajado mucho y he comido con Laura. = Bien. J'ai beaucoup travaillé et j'ai mangé avec Laura.
+D A: ¿Has hablado con tu jefe? = Tu as parlé avec ton chef ?
+D B: Sí, hemos tenido una reunión larga. = Oui, on a eu une longue réunion.
+D A: ¿Y ha ido bien? = Et ça s'est bien passé ?
+D B: Muy bien, la verdad. = Très bien, vraiment.
+V: trabajar ; comer ; hablar ; tener ; salir ; llegar
+M: el día = la journée, le jour ; hoy = aujourd'hui ; esta mañana = ce matin ; esta tarde = cet après-midi ; esta semana = cette semaine ; la reunión = la réunion ; la verdad = la vérité, vraiment ; largo = long ; la llamada = l'appel ; el rato = le moment
+P: ¿Qué tal el día? = Comment s'est passée la journée ? ; He trabajado mucho. = J'ai beaucoup travaillé. ; Ha ido bien. = Ça s'est bien passé. ; He llegado tarde. = Je suis arrivé en retard.
+G: He, has, ha + -ado / -ido :: Haber : he, has, ha, hemos, habéis, han. Participe : -ar → -ado (hablado), -er / -ir → -ido (comido, vivido). Jamais ser, même pour aller, venir, arriver : He ido, ha llegado. Le participe ne s'accorde pas : Ana ha llegado. Et rien entre he et le participe : He trabajado mucho.
+E: Hoy hemos comido en un restaurante. = Aujourd'hui, nous avons mangé au restaurant. ; ¿Has dormido bien? = Tu as bien dormi ? ; Mis padres han llegado esta mañana. = Mes parents sont arrivés ce matin. ; No he salido hoy. = Je ne suis pas sorti aujourd'hui.
+Q: « Elle est arrivée ce matin » : :: Es llegada esta mañana. | Ha llegada esta mañana. | *Ha llegado esta mañana.
+Q: « J'ai beaucoup travaillé » : :: He mucho trabajado. | *He trabajado mucho. | Soy trabajado mucho.
+T: Hoy ___ comido con Laura. (yo) :: he :: Aujourd'hui, j'ai mangé avec Laura.
+T: ¿Has ___ con tu madre? (hablar) :: hablado :: Tu as parlé avec ta mère ?
+X: Nous avons eu une réunion. :: Hemos tenido una reunión.
+L: He trabajado mucho y he comido con Laura. = J'ai beaucoup travaillé et j'ai mangé avec Laura.
+W: ¿Qué has hecho hoy? = Qu'as-tu fait aujourd'hui ? :: he :: :: He trabajado y he comido con una compañera.
+J: Le soir à la maison :: Raconte ta journée à la personne qui partage ta vie ou ton appartement. :: Tu es la personne qui vit avec l'apprenant. Demande-lui sa journée : travail, repas, une rencontre, une chose drôle. Raconte aussi la tienne (bouchon, réunion annulée). :: Hola, por fin en casa. ¿Qué tal el día?
+--- irregulares | Fait, dit, vu, écrit | es_perfecto,es_sujeto | Une dizaine de participes irréguliers, mais ce sont les plus utiles.
+R: Une amie
+D A: ¿Has visto la última película de Almodóvar? = Tu as vu le dernier film d'Almodóvar ?
+D B: No, todavía no. Me han dicho que es muy buena. = Non, pas encore. On m'a dit qu'il est très bon.
+D A: ¿Y qué has hecho esta tarde? = Et tu as fait quoi cet après-midi ?
+D B: He escrito un montón de correos y he vuelto a casa. = J'ai écrit un tas d'e-mails et je suis rentré.
+D A: Qué plan... ¿Vamos al cine? = Quel programme... On va au ciné ?
+V: ver ; hacer ; decir ; escribir ; volver ; poner ; abrir ; romper
+M: hecho = fait ; dicho = dit ; visto = vu ; escrito = écrit ; vuelto = revenu ; puesto = mis ; abierto = ouvert ; roto = cassé ; un montón de = un tas de ; el mensaje = le message ; la película = le film
+P: ¿Qué has hecho? = Qu'as-tu fait ? ; Me han dicho que... = On m'a dit que... ; No he visto nada. = Je n'ai rien vu. ; He vuelto tarde. = Je suis rentré tard.
+G: Les participes irréguliers :: hacer → hecho, decir → dicho, ver → visto, escribir → escrito, volver → vuelto, poner → puesto, abrir → abierto, romper → roto, morir → muerto. Ir fait ido, ser fait sido. Les composés suivent : devolver → devuelto, descubrir → descubierto.
+E: He puesto la mesa. = J'ai mis la table. ; ¿Quién ha abierto la ventana? = Qui a ouvert la fenêtre ? ; Se me ha roto el móvil. = Mon téléphone s'est cassé. ; Todavía no hemos hecho la compra. = On n'a pas encore fait les courses.
+Q: « J'ai fait » : :: he hacido | *he hecho | he hizo
+Q: « On m'a dit » : :: Me han decido. | *Me han dicho. | On me ha dicho.
+T: ¿Has ___ a mi hermana? (ver) :: visto :: Tu as vu ma sœur ?
+T: He ___ un correo a mi jefa. (escribir) :: escrito :: J'ai écrit un e-mail à ma cheffe.
+X: Qu'as-tu fait ce matin ? :: ¿Qué has hecho esta mañana?
+L: Me han dicho que es muy buena. = On m'a dit qu'il est très bon.
+W: ¿Qué has visto esta semana en la tele? = Qu'as-tu regardé à la télé cette semaine ? :: he :: visto;nada :: He visto una serie española.
+J: Quoi de neuf ? :: Une amie te demande ce que tu as fait cette semaine. Emploie fait, vu, dit, écrit. :: Tu es Lucía. Demande à l'apprenant ce qu'il a fait cette semaine, ce qu'il a vu (film, série), s'il a écrit à un ami commun (Pedro), et ce qu'on lui a dit de nouveau. :: ¡Hola! ¡Cuánto tiempo! ¿Qué has hecho esta semana?
+--- ya | Déjà, pas encore, jamais | es_perfecto,es_negacion | Ya, todavía no et alguna vez : pour parler d'expériences et de choses à faire.
+R: Un ami espagnol
+D A: ¿Has estado alguna vez en Granada? = Tu es déjà allé à Grenade ?
+D B: No, todavía no. ¿Y tú? = Non, pas encore. Et toi ?
+D A: Sí, tres veces. ¿Ya has reservado las vacaciones? = Oui, trois fois. Tu as déjà réservé tes vacances ?
+D B: Sí, ya he comprado los billetes. = Oui, j'ai déjà acheté les billets.
+D A: ¿Has probado el gazpacho? = Tu as goûté le gazpacho ?
+D B: Nunca, pero tengo ganas. = Jamais, mais j'en ai envie.
+V: estar ; probar ; reservar ; comprar ; viajar ; conocer
+M: ya = déjà ; todavía no = pas encore ; alguna vez = un jour, déjà ; nunca = jamais ; una vez = une fois ; dos veces = deux fois ; muchas veces = souvent ; las vacaciones = les vacances ; las ganas = l'envie ; la experiencia = l'expérience
+P: ¿Has estado alguna vez en España? = Tu es déjà allé en Espagne ? ; Todavía no. = Pas encore. ; Ya lo he hecho. = Je l'ai déjà fait. ; Nunca he visto el mar. = Je n'ai jamais vu la mer.
+G: Ya, todavía no, alguna vez, nunca :: Ya = déjà, todavía no = pas encore : Ya he comido, todavía no he comido. Pour une expérience : ¿Has … alguna vez? Réponse : sí, muchas veces ou no, nunca. Nunca devant le verbe se passe de no. « Être allé » à un endroit se dit haber estado en.
+E: Todavía no he desayunado. = Je n'ai pas encore pris mon petit-déjeuner. ; ¿Habéis probado la sidra? = Vous avez goûté le cidre ? ; Nunca he comido pulpo. = Je n'ai jamais mangé de poulpe. ; Ya hemos llegado. = On est déjà arrivés.
+Q: « Je n'ai pas encore mangé » : :: Ya no he comido. | *Todavía no he comido. | He no comido todavía.
+Q: « Tu es déjà allé à Madrid ? » : :: ¿Eres ido a Madrid? | *¿Has estado en Madrid? | ¿Has sido en Madrid?
+T: ¿Has viajado ___ vez en avión? :: alguna :: Tu as déjà voyagé en avion ?
+T: ___ he reservado el hotel. (déjà) :: Ya :: J'ai déjà réservé l'hôtel.
+X: Je n'ai jamais mangé de paella. :: Nunca he comido paella./No he comido nunca paella.
+L: Sí, ya he comprado los billetes. = Oui, j'ai déjà acheté les billets.
+W: ¿Has estado alguna vez en Barcelona? = Tu es déjà allé à Barcelone ? :: :: sí;no;nunca;todavía;estado;vez;veces :: No, todavía no, pero tengo ganas.
+J: Les voyages :: Un ami espagnol veut savoir ce que tu connais de l'Espagne. :: Tu es Rubén, fier de son pays. Demande à l'apprenant s'il est déjà allé à Grenade, Barcelone, Saint-Sébastien, s'il a goûté des plats typiques, vu du flamenco. Conseille-lui une chose à faire. :: A ver, ¿qué conoces de España? ¿Has estado alguna vez en el sur?
+--- ahora | En ce moment | es_gerundio,es_presente | Estoy + -ando / -iendo : ce que tu fais là, maintenant.
+R: Ta mère au téléphone
+D A: ¿Te llamo en mal momento? ¿Qué estás haciendo? = Je t'appelle au mauvais moment ? Tu fais quoi ?
+D B: Estoy cocinando, pero puedo hablar. = Je cuisine, mais je peux parler.
+D A: ¿Y los niños? = Et les enfants ?
+D B: Están jugando en el salón. = Ils jouent dans le salon.
+D A: ¿Está lloviendo ahí? = Il pleut chez toi ?
+D B: No, hace sol. = Non, il fait soleil.
+V: estar ; hacer ; cocinar ; jugar ; llover ; leer ; dormir
+M: ahora mismo = en ce moment même ; el momento = le moment ; los niños = les enfants ; la lluvia = la pluie ; el sol = le soleil ; el ruido = le bruit ; ocupado = occupé ; mientras = pendant que ; hablar por teléfono = téléphoner ; la ducha = la douche
+P: ¿Qué estás haciendo? = Qu'est-ce que tu fais ? ; Estoy comiendo. = Je suis en train de manger. ; Está lloviendo. = Il pleut. ; Te llamo luego. = Je t'appelle plus tard.
+G: Estar + gérondif :: -ar → -ando (hablando), -er / -ir → -iendo (comiendo). Quelques formes changent : leyendo, durmiendo, pidiendo, diciendo, yendo. C'est très courant en espagnol, plus que « en train de ». Les pronoms se mettent devant estar ou collés à la fin : Me estoy duchando, estoy duchándome.
+E: Estoy leyendo un libro. = Je lis un livre. ; Los niños están durmiendo. = Les enfants dorment. ; ¿Qué estáis viendo? = Qu'est-ce que vous regardez ? ; Me estoy duchando. = Je prends ma douche.
+Q: « Je mange » (là, maintenant) : :: Soy comiendo. | *Estoy comiendo. | Estoy comido.
+Q: « Il dort » : :: Está dormiendo. | *Está durmiendo. | Es durmiendo.
+T: Estamos ___ una película. (ver) :: viendo :: Nous regardons un film.
+T: ¿Qué ___ haciendo? (tú) :: estás :: Qu'est-ce que tu fais ?
+X: Il pleut. (en ce moment) :: Está lloviendo./Llueve.
+L: Están jugando en el salón. = Ils jouent dans le salon.
+W: ¿Qué estás haciendo ahora? = Que fais-tu en ce moment ? :: estoy :: :: Estoy estudiando español.
+J: Un appel au mauvais moment :: On t'appelle pendant que tu fais autre chose. Explique et rappelle plus tard. :: Tu es Carmen, une amie bavarde qui appelle sans prévenir. Demande à l'apprenant ce qu'il fait, ce que font les autres, quel bruit tu entends, puis convenez d'un moment pour rappeler. :: ¡Hola! ¿Te pillo bien? ¿Qué estás haciendo?
+--- tiempo | Le temps qu'il fait et les réactions | es_tener,es_gustar | La météo et trois réactions suffisent pour lancer une conversation.
+R: Une voisine dans l'ascenseur
+D A: ¡Qué calor hace hoy! = Qu'est-ce qu'il fait chaud aujourd'hui !
+D B: Sí, muchísimo. Esta noche no he dormido nada. = Oui, énormément. Cette nuit, je n'ai pas dormi du tout.
+D A: ¡Pobre! Dicen que mañana va a llover. = Le pauvre ! On dit que demain il va pleuvoir.
+D B: ¡Qué bien! Tengo ganas de fresco. = Super ! J'ai envie de fraîcheur.
+D A: Pues yo he perdido el paraguas en el autobús. = Eh bien moi, j'ai perdu mon parapluie dans le bus.
+D B: ¡Qué mala suerte! = Quelle malchance !
+V: hacer ; llover ; nevar ; tener ; perder
+M: el calor = la chaleur ; el frío = le froid ; el viento = le vent ; la lluvia = la pluie ; la nieve = la neige ; la nube = le nuage ; el paraguas = le parapluie ; el verano = l'été ; el invierno = l'hiver ; la suerte = la chance ; el tiempo = le temps
+P: Hace mucho frío. = Il fait très froid. ; Está nublado. = C'est nuageux. ; ¡Qué bien! = Super ! ; ¡Qué pena! = Quel dommage !
+G: Hace calor, tengo calor, ¡qué calor! :: Le temps qu'il fait : hace calor, hace frío, hace sol, hace viento, mais llueve, nieva, está nublado. Ce que je ressens : tengo frío, tengo calor. Avec un nom, « très » se dit mucho : hace mucho frío. Pour réagir : ¡qué + nom ou adjectif! : ¡Qué suerte!, ¡qué bonito!
+E: Hace mucho viento en la playa. = Il y a beaucoup de vent sur la plage. ; Tengo mucho frío. = J'ai très froid. ; En verano no llueve nunca. = En été, il ne pleut jamais. ; ¡Qué día más bonito! = Quelle belle journée !
+Q: « Il fait très froid » : :: Es muy frío. | *Hace mucho frío. | Hace muy frío.
+Q: « J'ai chaud » : :: Estoy calor. | *Tengo calor. | Soy caliente.
+T: Hoy ___ mucho sol. :: hace :: Aujourd'hui, il y a beaucoup de soleil.
+T: ¡Qué ___! (chance) :: suerte :: Quelle chance !
+X: J'ai très froid. :: Tengo mucho frío.
+L: Dicen que mañana va a llover. = On dit que demain il va pleuvoir.
+W: ¿Qué tiempo hace hoy? = Quel temps fait-il aujourd'hui ? :: :: hace;está;llueve;lloviendo;sol;frío;calor;nublado;nieva :: Hace sol, pero hace un poco de frío.
+J: Dans l'ascenseur :: Parle du temps avec une voisine et réagis à ce qu'elle raconte. :: Tu es Carmen, la voisine. Parle du temps, raconte une petite malchance (parapluie perdu, climatisation en panne), demande à l'apprenant s'il a bien dormi et quel temps il fait dans son pays. :: ¡Uf, qué calor! En mi casa no se puede estar. ¿Y tú, has dormido algo?
+=== final
+F: Examen : raconter sa journée :: Une amie t'appelle le soir. Raconte ce que tu as fait aujourd'hui, ce que tu n'as pas encore fait, ce que tu fais en ce moment, parle du temps et réagis à ses nouvelles. :: Tu es Lucía, une amie. Demande à l'apprenant ce qu'il a fait aujourd'hui, avec qui, s'il a déjà fait ses valises pour le week-end ensemble, ce qu'il est en train de faire et quel temps il fait. Raconte aussi deux nouvelles (tu as trouvé un travail, tu as perdu ton téléphone) pour qu'il réagisse. Une question à la fois. :: ¡Hola! Por fin te pillo. ¿Qué tal el día? ¿Qué has hecho?
+U: Tu sais raconter ta journée au passé en espagnol.
+U- raconter au passé | perfecto | #perfecto
+U- employer fait, vu, dit… | irregulares | hecho,visto,dicho,escrito,vuelto,puesto,abierto
+U- dire déjà ou pas encore | ya | ya he,ya hemos,todavia,nunca,ya esta
+U- dire ce que tu fais maintenant | ahora | #gerundio
+U- parler du temps | tiempo | hace sol,hace calor,hace frio,hace bueno,llueve,lloviendo,nublado,viento,buen tiempo,hace mucho
+U- réagir | tiempo | que bien,que pena,que suerte,que mala,enhorabuena,me alegro,genial,que rollo,no me digas

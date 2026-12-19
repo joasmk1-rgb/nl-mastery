@@ -143,6 +143,9 @@ def main():
     # Verbes des kits de situations (data/es/situations_es.json) : toujours avec leur fiche.
     sit = ROOT / 'data/es/situations_es.json'
     kit = {v for x in json.load(open(sit, encoding='utf-8'))['situations'] for v in x['kit']['verbes']} if sit.exists() else set()
+    # Verbes des modules guidés (tools/es/source/modules_*.txt, lignes « V: ») : pareil.
+    for src in sorted((ROOT / 'tools/es/source').glob('modules_*.txt')):
+        kit |= {v.strip() for line in src.read_text(encoding='utf-8').splitlines() if line.startswith('V: ') for v in line[3:].split(' ; ')}
     missing_kit = sorted(v for v in kit if v not in verbs and v not in SKIP)
     ordered += sorted((v for v in kit if v in verbs and v not in ordered), key=lambda v: -float(verbs[v]['freq']))
     base = lambda v: v[:-2] if v.endswith('se') else v

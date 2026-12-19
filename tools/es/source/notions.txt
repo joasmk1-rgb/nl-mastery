@@ -1,0 +1,380 @@
+@ A1 | Premiers contacts
+# es_saludos | Saluer, tú ou usted | Saluer, prendre congé et choisir entre tu et vous.
+C: En Espagne, on dit tú très vite : collègues, commerçants, inconnus du même âge. Usted reste pour les personnes âgées et les situations très formelles.
+R: Hola marche partout. Buenos días jusqu'au déjeuner (vers 14 h), buenas tardes jusqu'à la nuit, buenas noches ensuite. Usted se conjugue comme él / ella.
+E: Hola, ¿qué tal? (Salut, ça va ?) ; Buenas tardes, ¿cómo está usted? (Bonjour, comment allez-vous ?) ; Hasta luego. (À plus tard.)
+F: Dire « buenos días » à 17 h : c'est déjà « buenas tardes ».
+# es_presentarse | Se présenter | Donner son nom, son origine, sa ville, son métier.
+C: Le nom : me llamo. L'origine, la nationalité, le métier : ser. La ville : vivir en.
+R: Me llamo + nom. Soy de + pays. Soy + nationalité ou métier, sans article. Vivo en + ville.
+E: Me llamo Ana. (Je m'appelle Ana.) ; Soy belga. (Je suis belge.) ; Soy cocinero. (Je suis cuisinier.) ; Vivo en Valencia. (J'habite à Valence.)
+F: « Soy un profesor » : pas d'article devant un métier. ; « Vivo a Madrid » : on dit en devant une ville.
+# es_sujeto | Le sujet qu'on ne dit pas | Savoir quand dire yo, tú, él… et quand s'en passer.
+C: La terminaison du verbe dit déjà qui parle. Le pronom sert à insister ou à éviter une confusion.
+R: Normalement, pas de pronom : Vivo aquí. On le garde pour opposer : Yo trabajo, él estudia. Vosotros = vous (plusieurs personnes qu'on tutoie), ustedes = vous (formel).
+E: Trabajo en un hotel. (Je travaille dans un hôtel.) ; Yo soy belga y ella es española. (Moi je suis belge et elle, espagnole.) ; ¿De dónde sois? (D'où êtes-vous ?)
+F: Répéter « yo » à chaque phrase : c'est lourd.
+# es_preguntas | Poser une question | Former une question et employer les mots interrogatifs.
+C: L'ordre ne change presque pas : c'est la voix qui monte. À l'écrit, deux signes : ¿ … ?
+R: Qué (quoi, quel), quién (qui), dónde (où), adónde (où, avec mouvement), cuándo (quand), cómo (comment), cuánto/a/os/as (combien), por qué (pourquoi), cuál (lequel). Tous avec accent écrit. Le sujet passe après le verbe.
+E: ¿Dónde vives? (Où habites-tu ?) ; ¿Cuántos años tienes? (Quel âge as-tu ?) ; ¿Qué hace tu hermana? (Que fait ta sœur ?)
+F: « ¿Qué tu haces? » : le sujet va après le verbe, ou disparaît.
+# es_negacion | Dire non | Former une phrase négative.
+C: Un seul mot devant le verbe : no. Nada, nadie et nunca peuvent suivre le verbe, mais alors no reste.
+R: No + verbe. No … nada (rien), no … nadie (personne), no … nunca (jamais). Placés avant le verbe, ils remplacent no : Nunca bebo café.
+E: No entiendo. (Je ne comprends pas.) ; No quiero nada. (Je ne veux rien.) ; Nunca desayuno. (Je ne prends jamais de petit-déjeuner.)
+F: « Quiero nada » : il manque no. ; « No hablo pas » : rien après le verbe.
+@ A1 | Les noms et les adjectifs
+# es_genero | El, la, un, una | Donner le bon genre à un nom.
+C: Presque tous les noms en -o sont masculins et en -a féminins. Les surprises se retiennent une par une.
+R: Masculin : -o, -or, -aje, et aussi el problema, el día, el idioma. Féminin : -a, -ción, -dad, et aussi la mano, la foto, la leche, la sal. Devant un a accentué, on dit el agua, mais c'est un féminin : el agua fría.
+E: El problema es serio. (Le problème est sérieux.) ; La leche está fría. (Le lait est froid.) ; Una canción bonita. (Une jolie chanson.)
+F: « La problema », « el leche » : le genre n'est pas celui du français.
+# es_plural | Le pluriel | Mettre un nom et son article au pluriel.
+C: Voyelle + s, consonne + es. L'article suit : el → los, la → las.
+R: el libro → los libros ; la ciudad → las ciudades ; -z devient -ces : la vez → las veces. Unos / unas = quelques, environ. « Des » ne se traduit pas : Compro manzanas.
+E: Los hoteles están llenos. (Les hôtels sont pleins.) ; Compro naranjas. (J'achète des oranges.) ; Dos veces. (Deux fois.)
+F: « Compro unas manzanas » pour « des pommes » en général : sans article, c'est plus naturel.
+# es_adjetivos | L'adjectif | Accorder et placer l'adjectif.
+C: L'adjectif se met presque toujours après le nom et s'accorde.
+R: -o / -a / -os / -as. Ceux en -e ou consonne ne changent qu'au pluriel : grande → grandes, azul → azules. Les nationalités en consonne prennent -a : español → española. Buen et gran avant un nom singulier.
+E: Una casa pequeña. (Une petite maison.) ; Dos camisas azules. (Deux chemises bleues.) ; Un buen restaurante. (Un bon restaurant.)
+F: « Una pequeña casa » pour la taille : on dit una casa pequeña.
+# es_posesivos | Mon, ton, son | Dire à qui c'est.
+C: Su veut dire son, sa, leur, votre (usted) : le contexte décide.
+R: mi(s), tu(s), su(s), nuestro/a/os/as, vuestro/a/os/as, su(s). Seuls nuestro et vuestro changent avec le genre.
+E: Mis padres viven lejos. (Mes parents habitent loin.) ; Nuestra casa es pequeña. (Notre maison est petite.) ; ¿Es vuestro coche? (C'est votre voiture ?)
+F: « Mi padres » : au pluriel, mis.
+# es_demostrativos | Este, ese, aquel | Montrer quelque chose.
+C: Trois distances : près de moi (este), près de toi (ese), loin de nous deux (aquel).
+R: este / esta / estos / estas ; ese / esa / esos / esas ; aquel / aquella. Sans nom précis : esto, eso, aquello.
+E: ¿Cuánto cuesta esta camiseta? (Combien coûte ce t-shirt ?) ; ¿Qué es eso? (C'est quoi, ça ?) ; Ese señor es mi jefe. (Ce monsieur est mon chef.)
+F: « Este es qué » : pour une chose inconnue, ¿qué es esto?
+@ A1 | Les verbes de base
+# es_presente | Le présent | Conjuguer les verbes réguliers au présent.
+C: Trois familles : -ar, -er, -ir. Le présent sert aussi pour un futur proche prévu.
+R: hablar : hablo, hablas, habla, hablamos, habláis, hablan. comer : como, comes, come, comemos, coméis, comen. vivir : vivo, vives, vive, vivimos, vivís, viven.
+E: Trabajo los sábados. (Je travaille le samedi.) ; ¿Coméis en casa? (Vous mangez à la maison ?) ; Mañana te llamo. (Je t'appelle demain.)
+F: Oublier vosotros en Espagne : habláis, coméis, vivís.
+# es_ser_estar | Ser ou estar | Choisir entre les deux verbes « être ».
+C: Ser dit ce que c'est. Estar dit comment ça va ou où ça se trouve.
+R: Ser : identité, origine, métier, caractère, matière, heure. Estar : lieu, humeur, santé, état du moment. Es guapo (il est beau), está guapo (il est beau aujourd'hui).
+E: Soy de Bélgica. (Je suis de Belgique.) ; Estoy cansado. (Je suis fatigué.) ; El banco está en la plaza. (La banque est sur la place.)
+F: « Soy cansado » : un état, c'est estar. ; « Madrid es en España » : un lieu, c'est estar.
+# es_hay_estar | Hay ou está | Dire qu'il y a quelque chose ou où ça se trouve.
+C: Hay présente quelque chose de nouveau. Está situe quelque chose qu'on connaît.
+R: Hay + un / una / nombre / nom seul : Hay un bar. Está / están + el / la / mi / nom propre : El bar está aquí.
+E: ¿Hay una farmacia por aquí? (Il y a une pharmacie par ici ?) ; La farmacia está en la esquina. (La pharmacie est au coin.) ; Hay tres sillas. (Il y a trois chaises.)
+F: « Hay el banco en la plaza » : avec el, c'est está.
+# es_tener | Tener | Employer tener pour l'âge, la faim, l'obligation.
+C: Beaucoup de « être » et « avoir » français passent par tener.
+R: tengo, tienes, tiene, tenemos, tenéis, tienen. Tener … años, hambre, sed, frío, calor, sueño, prisa, razón, miedo. Tener que + infinitif = devoir.
+E: Tengo treinta años. (J'ai trente ans.) ; Tengo prisa. (Je suis pressé.) ; Tienes que firmar aquí. (Tu dois signer ici.)
+F: « Soy treinta años » : l'âge, c'est tener. ; « Soy hambre » : tengo hambre.
+# es_presente_irreg | Les présents irréguliers | Conjuguer les verbes courants qui changent.
+C: Beaucoup de verbes changent de voyelle, sauf avec nosotros et vosotros. D'autres ont un yo spécial.
+R: e → ie : quiero, quieres, quiere, queremos, queréis, quieren. o → ue : puedo, podemos. e → i : pido, pedimos. Yo en -go : hago, pongo, salgo, vengo, digo, tengo. Aussi : voy, doy, sé, conozco.
+E: ¿Puedes repetir? (Tu peux répéter ?) ; Queremos pagar. (Nous voulons payer.) ; Salgo a las seis. (Je sors à six heures.)
+F: « Quero », « podo » : la voyelle change. ; « Quieremos » : pas avec nosotros.
+# es_gustar | Me gusta | Dire ce qu'on aime.
+C: La phrase est à l'envers du français : la chose plaît à quelqu'un.
+R: Me / te / le / nos / os / les + gusta (une chose, un verbe) ou gustan (plusieurs choses). A mí también (moi aussi), a mí tampoco (moi non plus). Même modèle : encantar, interesar.
+E: Me gusta el café. (J'aime le café.) ; Me gustan los gatos. (J'aime les chats.) ; A mi hermano le gusta cocinar. (Mon frère aime cuisiner.)
+F: « Yo gusto el café » : me gusta el café. ; « Me gusta los gatos » : pluriel, gustan.
+# es_reflexivos | Les verbes pronominaux | Parler de sa routine.
+C: Comme en français : je me lève, me levanto. Certains sont pronominaux seulement en espagnol.
+R: me levanto, te levantas, se levanta, nos levantamos, os levantáis, se levantan. À l'infinitif, le pronom se colle : levantarse, voy a ducharme.
+E: Me levanto a las siete. (Je me lève à sept heures.) ; ¿A qué hora os acostáis? (À quelle heure vous couchez-vous ?) ; Me quedo en casa. (Je reste à la maison.)
+F: « Levanto a las siete » : il manque me.
+@ A1 | Se repérer et demander
+# es_numeros | Les nombres | Compter, dire un prix, un âge, un numéro.
+C: Jusqu'à 29 en un mot, ensuite avec y. Les centaines s'accordent avec le nom.
+R: dieciséis, veintidós, treinta y uno. cien (seul), ciento dos. quinientos, setecientos, novecientos. doscientas personas.
+E: Son doce con cincuenta. (Ça fait douze cinquante.) ; Treinta y cinco euros. (Trente-cinq euros.) ; Quinientas personas. (Cinq cents personnes.)
+F: « Veinte y dos » : veintidós. ; « Cinco cientos » : quinientos.
+# es_hora_fecha | L'heure et la date | Dire l'heure, le jour et la date.
+C: L'heure est au féminin pluriel (las horas) sauf une heure.
+R: Es la una. Son las dos y media, las tres menos cuarto. A las ocho = à huit heures. El lunes = lundi, los lunes = le lundi. El 5 de mayo.
+E: Son las cuatro y cuarto. (Il est quatre heures et quart.) ; La cita es el martes a las diez. (Le rendez-vous est mardi à dix heures.) ; ¿A qué hora abre? (À quelle heure ça ouvre ?)
+F: « Es las dos » : son las dos. ; « En lunes » : el lunes.
+# es_lugar | Situer et se déplacer | Dire où c'est et où on va.
+C: En pour être quelque part, a pour y aller, de pour en venir.
+R: estar en, ir a, venir de. a + el = al, de + el = del. al lado de, enfrente de, cerca de, lejos de, encima de, debajo de, entre, a la derecha, todo recto. En coche, en tren, mais a pie.
+E: Voy al mercado. (Je vais au marché.) ; Está al lado del banco. (C'est à côté de la banque.) ; Voy a pie. (J'y vais à pied.)
+F: « Voy en Madrid » : voy a Madrid. ; « A el banco » : al banco.
+# es_cortesia | Demander poliment | Commander et demander sans être brusque.
+C: En Espagne, un présent avec le bon ton suffit souvent. Trop de formules sonne froid.
+R: ¿Me pones…? (au bar, au marché), ¿Me das…?, Quería…, ¿Puedo…?, ¿Podría…? (plus formel). Por favor et gracias, sans en abuser.
+E: ¿Me pones un café con leche? (Tu me mets un café au lait ?) ; Quería una mesa para dos. (Je voudrais une table pour deux.) ; ¿Puedo pagar con tarjeta? (Je peux payer par carte ?)
+F: « Yo quiero un café » tout seul : un peu sec.
+@ A1 | Le présent, le futur proche, le passé du jour
+# es_ir_a | Ir a + infinitif | Parler de ce qu'on va faire.
+C: Le futur de tous les jours. Ne pas oublier a.
+R: voy, vas, va, vamos, vais, van + a + infinitif. Vamos a… sert aussi à proposer.
+E: Voy a llamar a mi madre. (Je vais appeler ma mère.) ; ¿Qué vais a hacer? (Qu'est-ce que vous allez faire ?) ; Vamos a comer. (On va manger.)
+F: « Voy llamar » : il manque a.
+# es_gerundio | Estar + gérondif | Dire ce qu'on est en train de faire.
+C: Bien plus courant que « être en train de » en français.
+R: estar + -ando (-ar) ou -iendo (-er, -ir) : estoy hablando, estoy comiendo. Irréguliers : leyendo, durmiendo, pidiendo, diciendo, viendo.
+E: Estoy esperando el autobús. (J'attends le bus.) ; ¿Qué estás haciendo? (Qu'est-ce que tu fais ?) ; Está durmiendo. (Il dort.)
+F: « Soy comiendo » : toujours estar.
+# es_perfecto | Le pretérito perfecto | Raconter ce qui s'est passé aujourd'hui ou récemment.
+C: En Espagne, c'est le temps de hoy, esta semana, ya, todavía no, alguna vez.
+R: he, has, ha, hemos, habéis, han + participe en -ado / -ido. Toujours haber, jamais ser, et le participe ne s'accorde pas. Irréguliers : hecho, dicho, visto, puesto, escrito, abierto, vuelto, roto.
+E: Hoy he trabajado mucho. (J'ai beaucoup travaillé aujourd'hui.) ; ¿Has estado en Sevilla? (Tu es déjà allé à Séville ?) ; Ana ha llegado. (Ana est arrivée.)
+F: « Soy llegado » : he llegado. ; « Ha llegada » : le participe ne change pas.
+@ A2 | Raconter au passé
+# es_indefinido | Le pretérito indefinido | Raconter un fait terminé hier, l'an dernier, en 2020.
+C: Le passé simple français, mais vivant : on l'emploie tous les jours.
+R: -ar : hablé, hablaste, habló, hablamos, hablasteis, hablaron. -er / -ir : comí, comiste, comió, comimos, comisteis, comieron. Avec ayer, la semana pasada, hace dos años, en 2020.
+E: Ayer cené con unos amigos. (Hier j'ai dîné avec des amis.) ; Nací en Bélgica. (Je suis né en Belgique.) ; Viajaron a Perú. (Ils ont voyagé au Pérou.)
+F: « Ayer he cenado » : avec ayer, cené. ; Oublier l'accent : hablo (je parle), habló (il a parlé).
+# es_indefinido_irreg | Les indefinidos irréguliers | Employer fui, hice, tuve, dije…
+C: Une dizaine de verbes très courants, sans accent écrit.
+R: ser et ir ont la même forme : fui, fuiste, fue, fuimos, fuisteis, fueron. tuve, estuve, pude, puse, supe, hice (hizo), quise, vine, dije (dijeron). dormir : durmió, pedir : pidió.
+E: Fuimos a la playa. (Nous sommes allés à la plage.) ; ¿Qué hiciste el sábado? (Qu'as-tu fait samedi ?) ; No pude venir. (Je n'ai pas pu venir.)
+F: « Hací », « tení » : hice, tuve.
+# es_perfecto_indefinido | Perfecto ou indefinido | Choisir entre he hecho et hice.
+C: En Espagne : le moment touche encore à maintenant → perfecto ; le moment est fermé → indefinido.
+R: hoy, esta semana, este año, ya, nunca → he hecho. ayer, anoche, el lunes, el año pasado, hace un mes → hice.
+E: Esta mañana he hablado con él. (Ce matin, je lui ai parlé.) ; Ayer hablé con él. (Hier, je lui ai parlé.) ; Nunca he comido paella. (Je n'ai jamais mangé de paella.)
+F: « Hoy fui al médico » se comprend, mais en Espagne on dit hoy he ido.
+# es_imperfecto | L'imparfait | Décrire le passé et ses habitudes.
+C: Comme l'imparfait français, et très régulier.
+R: -ar : hablaba, hablabas, hablaba, hablábamos, hablabais, hablaban. -er / -ir : comía, comías, comía, comíamos, comíais, comían. Trois irréguliers : era, iba, veía.
+E: De pequeño vivía en un pueblo. (Petit, j'habitais dans un village.) ; Íbamos a la playa cada verano. (Nous allions à la plage chaque été.) ; Hacía mucho calor. (Il faisait très chaud.)
+F: « Iva » : avec un b, iba.
+# es_imperfecto_indefinido | Imparfait ou indefinido | Poser le décor et raconter l'action.
+C: L'imparfait filme le décor, l'indefinido fait avancer l'histoire.
+R: Décor, habitude, action en cours → imparfait. Action qui arrive, une fois, terminée → indefinido. Mientras + imparfait, de repente + indefinido.
+E: Llovía cuando salí. (Il pleuvait quand je suis sorti.) ; Estaba durmiendo y sonó el teléfono. (Je dormais et le téléphone a sonné.) ; Como no había autobús, cogimos un taxi. (Comme il n'y avait pas de bus, on a pris un taxi.)
+F: « Cuando salía, llovió » ne raconte pas la même chose.
+# es_desde_hace | Depuis, il y a | Situer dans la durée.
+C: Trois façons de dire « depuis », une seule pour « il y a ».
+R: desde + date : desde mayo. desde hace + durée : desde hace dos años. llevar + durée + gérondif : llevo dos años viviendo aquí. hace + durée + passé : hace un año, il y a un an.
+E: Vivo aquí desde 2020. (J'habite ici depuis 2020.) ; Llevo tres meses aprendiendo español. (J'apprends l'espagnol depuis trois mois.) ; Llegué hace una semana. (Je suis arrivé il y a une semaine.)
+F: « Desde dos años » : desde hace dos años.
+@ A2 | Remplacer et préciser
+# es_od | Lo, la, los, las | Remplacer une chose ou une personne.
+C: Le pronom vient devant le verbe conjugué, ou collé à l'infinitif, au gérondif et à l'impératif.
+R: ¿El pan? Lo compro yo. Voy a comprarlo = lo voy a comprar. Estoy haciéndolo. ¡Cómpralo! En Espagne, on entend le pour un homme : le vi.
+E: ¿Las llaves? Las tengo yo. (Les clés ? C'est moi qui les ai.) ; No lo sé. (Je ne sais pas.) ; Quiero verla. (Je veux la voir.)
+F: « Yo veo lo » : lo veo.
+# es_oi | Le, les et se lo | Dire à qui on donne ou on parle.
+C: L'espagnol répète souvent la personne : le digo a Juan.
+R: me, te, le, nos, os, les. Deux pronoms : la personne d'abord, me lo das. Le / les devant lo devient se : se lo doy.
+E: Le he dicho la verdad a mi jefa. (J'ai dit la vérité à ma cheffe.) ; ¿Me lo puedes mandar? (Tu peux me l'envoyer ?) ; Se lo doy mañana. (Je le lui donne demain.)
+F: « Le lo doy » : se lo doy.
+# es_a_personal | Le a devant une personne | Mettre a devant une personne complément.
+C: Quand l'objet du verbe est une personne précise (ou un animal aimé), il faut a.
+R: Conozco a tu hermano. Espero a Marta. Rien avec une chose : Espero el autobús. Rien avec tener : Tengo dos hermanos.
+E: Estoy buscando a mi hija. (Je cherche ma fille.) ; He visto a Luis. (J'ai vu Luis.) ; Busco un piso. (Je cherche un appartement.)
+F: « He visto Luis » : he visto a Luis.
+# es_cuantificadores | Muy, mucho, demasiado | Dire combien et à quel point.
+C: Muy devant un adjectif, mucho avec un nom ou après un verbe.
+R: muy caro ; mucho dinero, mucha gente, muchos días ; trabajo mucho. Aussi poco, bastante(s), demasiado/a/os/as, todo/a/os/as, ningún / ninguna, algún / alguna.
+E: Es muy caro. (C'est très cher.) ; Hay mucha gente. (Il y a beaucoup de monde.) ; No queda ninguna mesa. (Il ne reste aucune table.)
+F: « Mucho caro » : muy caro. ; « Mucho gente » : mucha gente.
+# es_comparar | Comparer | Dire plus, moins, autant, le plus.
+C: Más … que, menos … que. Pour l'égalité : tan devant un adjectif, tanto avec un nom.
+R: más barato que, menos tiempo que, tan alto como, tantos años como. mejor, peor, mayor, menor. Superlatif : el más barato de la tienda. Et -ísimo : carísimo.
+E: Este piso es más barato que el otro. (Cet appartement est moins cher que l'autre.) ; No es tan difícil como parece. (Ce n'est pas aussi difficile que ça en a l'air.) ; Es el mejor bar del barrio. (C'est le meilleur bar du quartier.)
+F: « Más bueno » pour la qualité : mejor. ; « Tan como » : tanto como.
+# es_por_para | Por ou para | Choisir entre les deux « pour ».
+C: Para regarde devant (but, destinataire, échéance). Por regarde derrière (cause) ou à travers (passage, échange).
+R: Para : para ti, para aprender, para el lunes, para mí. Por : por la lluvia, por el parque, por la mañana, por teléfono, por diez euros, gracias por.
+E: Este regalo es para ti. (Ce cadeau est pour toi.) ; Gracias por tu ayuda. (Merci pour ton aide.) ; Lo hago por mis hijos. (Je le fais pour mes enfants.)
+F: « Gracias para tu ayuda » : gracias por. ; « Estudio por trabajar en España » : pour un but, para.
+@ A2 | Agir et proposer
+# es_obligacion | Devoir, il faut | Dire une obligation ou donner un conseil.
+C: Tener que pour quelqu'un, hay que pour tout le monde, deberías pour conseiller.
+R: tengo que + infinitif ; hay que + infinitif (il faut) ; debes + infinitif (plus moral) ; deberías + infinitif (tu devrais). No hace falta = pas besoin.
+E: Tengo que ir al banco. (Je dois aller à la banque.) ; Hay que reservar. (Il faut réserver.) ; Deberías descansar. (Tu devrais te reposer.)
+F: « Hay de reservar » : hay que reservar.
+# es_imperativo | L'impératif | Donner une instruction, un conseil, inviter.
+C: Très fréquent et pas impoli : pasa, siéntate, dime.
+R: tú : habla, come, abre. vosotros : hablad, comed, abrid. usted : hable, coma, abra. Irréguliers (tú) : di, haz, ve, pon, sal, sé, ten, ven. Pronoms collés : dímelo, siéntate.
+E: Pasa y siéntate. (Entre et assieds-toi.) ; Haz clic aquí. (Clique ici.) ; Gire a la derecha. (Tournez à droite.)
+F: « Haces clic » pour une instruction : haz clic.
+# es_futuro | Le futur | Promettre, prévoir, supposer.
+C: Moins fréquent que voy a, utile pour les promesses, les prévisions et les suppositions.
+R: infinitif + é, ás, á, emos, éis, án : hablaré. Irréguliers : tendré, podré, haré, diré, saldré, vendré, querré, habrá. Supposition : Serán las ocho, il doit être huit heures.
+E: Te llamaré mañana. (Je t'appellerai demain.) ; Habrá mucha gente. (Il y aura beaucoup de monde.) ; Estará en casa. (Il doit être chez lui.)
+F: « Teneré », « haceré » : tendré, haré.
+# es_condicional_cortesia | Podría, me gustaría | Demander et souhaiter avec tact.
+C: Le conditionnel adoucit une demande ou exprime un souhait.
+R: podría, podrías, me gustaría, querría, debería + infinitif. ¿Te importaría…? = ça te dérangerait de…?
+E: Me gustaría cambiar la reserva. (Je voudrais changer la réservation.) ; ¿Podría hablar más despacio? (Pourriez-vous parler plus lentement ?) ; ¿Te importaría cerrar la puerta? (Ça te dérangerait de fermer la porte ?)
+F: « Me gustaría de ir » : pas de de.
+# es_doler | Me duele, me apetece, me parece | Employer les verbes qui marchent comme gustar.
+C: Même modèle que me gusta : la chose est le sujet.
+R: me duele la cabeza, me duelen los pies. me apetece un café. me parece bien. me quedan diez euros. me hace falta. me viene bien.
+E: Me duele la espalda. (J'ai mal au dos.) ; ¿Te apetece salir? (Tu as envie de sortir ?) ; Me parece caro. (Je trouve ça cher.)
+F: « Mi cabeza duele » : me duele la cabeza.
+@ A2 | Relier et donner son avis
+# es_conectores | Porque, como, así que, aunque | Relier deux idées.
+C: Porque donne la cause après, como la donne avant. Así que tire la conséquence.
+R: porque (jamais en tête de phrase), como (toujours en tête), por eso, así que, pero, aunque (bien que), además, entonces, primero, luego, al final.
+E: Como llovía, cogí el metro. (Comme il pleuvait, j'ai pris le métro.) ; Es caro, así que no lo compro. (C'est cher, donc je ne l'achète pas.) ; Voy aunque esté cansado. (J'y vais même si je suis fatigué.)
+F: Porque (parce que), por qué (pourquoi), el porqué (la raison).
+# es_opinion | Donner son avis | Dire ce qu'on pense, être d'accord ou pas.
+C: Creo que et me parece que suffisent presque toujours.
+R: creo que, pienso que, me parece que + indicatif. en mi opinión. Tienes razón. Estoy de acuerdo contigo. No estoy de acuerdo. Depende.
+E: Creo que es buena idea. (Je pense que c'est une bonne idée.) ; Me parece que no. (Je ne crois pas.) ; Estoy de acuerdo contigo. (Je suis d'accord avec toi.)
+F: « Soy de acuerdo » : estoy de acuerdo. ; « Con ti » : contigo.
+# es_telefono | Au téléphone | Se débrouiller au téléphone.
+C: On décroche par ¿Sí?, ¿Diga? ou ¿Dígame?
+R: ¿Está Ana?, ¿De parte de quién?, Soy Luis, Ahora se pone, No está en este momento, ¿Quieres dejar un recado?, Te llamo luego, Se corta, Se ha equivocado.
+E: ¿De parte de quién? (C'est de la part de qui ?) ; ¿Puedo dejar un recado? (Je peux laisser un message ?) ; Ahora se pone. (Je vous le passe.)
+F: « Yo soy Luis al teléfono » : simplement soy Luis.
+@ B1 | Le subjonctif, pas à pas
+# es_subj_presente | Former le subjonctif | Conjuguer le subjonctif présent.
+C: On part du yo du présent et on échange les voyelles : -ar prend e, -er / -ir prennent a.
+R: hable, hables, hable, hablemos, habléis, hablen. coma, vivas… tengo → tenga, hago → haga, digo → diga. Irréguliers : sea, esté, vaya, sepa, haya, dé.
+E: Espero que tengas suerte. (J'espère que tu auras de la chance.) ; Quiero que vengas. (Je veux que tu viennes.) ; Ojalá haga sol. (Pourvu qu'il fasse beau.)
+F: « Espero que tienes » : après espero que, subjonctif.
+# es_subj_deseo | Vouloir que | Demander, souhaiter, conseiller à quelqu'un.
+C: Deux personnes différentes → que + subjonctif. Une seule → infinitif.
+R: quiero que, prefiero que, espero que, te pido que, te aconsejo que, me gusta que, me molesta que + subjonctif. Quiero ir (moi), quiero que vayas (toi).
+E: Quiero que me lo expliques. (Je veux que tu me l'expliques.) ; Te recomiendo que reserves. (Je te recommande de réserver.) ; Que tengas un buen día. (Bonne journée.)
+F: « Quiero que tú vienes » : vengas. ; « Te pido de venir » : te pido que vengas.
+# es_subj_opinion | No creo que, es importante que | Nier une opinion, juger un fait.
+C: Affirmer → indicatif. Nier ou juger → subjonctif.
+R: creo que es / no creo que sea. Es importante, normal, raro, una pena, mejor que + subjonctif. Mais es verdad que, está claro que + indicatif.
+E: No creo que venga. (Je ne crois pas qu'il vienne.) ; Es normal que estés nervioso. (C'est normal que tu sois nerveux.) ; Está claro que tiene razón. (Il est clair qu'il a raison.)
+F: « No creo que viene » : venga.
+# es_subj_cuando | Cuando, para que, antes de que | Parler d'un moment à venir ou d'un but.
+C: Cuando + futur n'existe pas en espagnol : c'est le subjonctif.
+R: cuando, en cuanto, hasta que + subjonctif si c'est à venir. para que, antes de que, sin que : toujours subjonctif. Habitude ou passé : indicatif.
+E: Cuando llegues, llámame. (Quand tu arriveras, appelle-moi.) ; Te lo digo para que lo sepas. (Je te le dis pour que tu le saches.) ; Cuando llego a casa, ceno. (Quand j'arrive chez moi, je dîne.)
+F: « Cuando llegarás » : cuando llegues.
+# es_imperativo_neg | Ne fais pas | Interdire ou déconseiller.
+C: L'ordre négatif, c'est no + subjonctif. Le pronom repasse devant.
+R: no hables, no comas, no vayas, no digas, no hagas. No lo hagas, no te preocupes. Hazlo → no lo hagas.
+E: No te preocupes. (Ne t'inquiète pas.) ; No lo toques. (N'y touche pas.) ; No me digas. (Sans blague !)
+F: « No haz eso » : no hagas eso.
+@ B1 | Construire des phrases plus longues
+# es_relativas | Que, donde, lo que | Donner une précision avec une relative.
+C: Que traduit qui et que. Avec une préposition, il prend un article : con el que.
+R: la chica que trabaja aquí ; el piso que he visto ; la ciudad donde vivo ; la persona con la que hablé ; lo que = ce que, ce qui.
+E: Es el bar del que te hablé. (C'est le bar dont je t'ai parlé.) ; No entiendo lo que dices. (Je ne comprends pas ce que tu dis.) ; El chico con el que trabajo es belga. (Le garçon avec qui je travaille est belge.)
+F: « La persona qui trabaja » : que. ; « Ce que » : lo que, pas « eso que ».
+# es_si_real | Si + présent | Parler d'une condition possible.
+C: Comme en français : si + présent, puis futur, présent ou impératif.
+R: Si tengo tiempo, iré / voy. Si llueve, nos quedamos. Si ves a Ana, dile que… Jamais de futur ni de subjonctif présent après si.
+E: Si puedo, te llamo. (Si je peux, je t'appelle.) ; Si hace buen tiempo, iremos a la playa. (S'il fait beau, on ira à la plage.) ; Si tienes dudas, pregúntame. (Si tu as des doutes, demande-moi.)
+F: « Si tendré tiempo » : si tengo tiempo.
+# es_condicional | Le conditionnel | Dire ce qu'on ferait, conseiller.
+C: Infinitif + ía : facile, avec les mêmes irréguliers que le futur.
+R: hablaría, hablarías, hablaría, hablaríamos, hablaríais, hablarían. tendría, haría, podría, diría, saldría. Yo que tú… / yo en tu lugar… + conditionnel.
+E: Yo que tú, hablaría con él. (À ta place, je lui parlerais.) ; ¿Qué harías tú? (Que ferais-tu ?) ; Dijo que vendría. (Il a dit qu'il viendrait.)
+F: « Haceria » : haría.
+# es_pluscuamperfecto | Le plus-que-parfait | Dire ce qui s'était passé avant.
+C: Le passé du passé : había + participe.
+R: había, habías, había, habíamos, habíais, habían + participe invariable. Ya había, todavía no había.
+E: Cuando llegué, ya se habían ido. (Quand je suis arrivé, ils étaient déjà partis.) ; Nunca había visto nada igual. (Je n'avais jamais rien vu de pareil.) ; Me dijo que había llamado. (Il m'a dit qu'il avait appelé.)
+F: « Eran ido » : habían ido.
+# es_estilo_indirecto | Rapporter ce qu'on a dit | Transmettre un message.
+C: Dice que reste au présent. Dijo que décale les temps comme en français.
+R: Dice que viene. Me ha preguntado si puedes. Dijo que venía, que vendría, que había venido. Un ordre devient subjonctif : dice que vengas.
+E: Dice que llega tarde. (Il dit qu'il arrive en retard.) ; Me preguntó dónde vivía. (Il m'a demandé où j'habitais.) ; Dice que la llames. (Elle dit que tu l'appelles.)
+F: « Me preguntó que si… » s'entend, mais « me preguntó si » suffit.
+# es_conectores_b1 | Sin embargo, por lo tanto, ya que | Organiser un raisonnement.
+C: Des mots un peu plus soignés que pero et así que.
+R: sin embargo, en cambio (opposition) ; ya que, puesto que, debido a (cause) ; por lo tanto, por eso (conséquence) ; por un lado… por otro… ; en primer lugar, además, en resumen.
+E: Es caro; sin embargo, merece la pena. (C'est cher ; pourtant, ça vaut la peine.) ; Por un lado ahorro, por otro pierdo tiempo. (D'un côté j'économise, de l'autre je perds du temps.) ; No vino debido al tráfico. (Il n'est pas venu à cause de la circulation.)
+F: « Por lo tanto » ne veut pas dire « pourtant » : pourtant, c'est sin embargo.
+@ B1 | Parler comme un Espagnol
+# es_perifrasis | Acabar de, volver a, dejar de | Employer les tournures à deux verbes.
+C: Très fréquentes à l'oral, et plus naturelles que les adverbes.
+R: acabar de (venir de), volver a (re-), dejar de (arrêter de), seguir + gérondif (continuer à), soler (avoir l'habitude de), ponerse a (se mettre à), estar a punto de (être sur le point de).
+E: Acabo de llegar. (Je viens d'arriver.) ; He dejado de fumar. (J'ai arrêté de fumer.) ; Suelo comer a las dos. (D'habitude, je mange à deux heures.)
+F: « Vengo de llegar » : acabo de llegar.
+# es_se_impersonal | Se vende, se me ha olvidado | Employer se pour « on » et pour les petits accidents.
+C: Se évite de dire qui. Avec me, te, le, il dit que ce n'est pas fait exprès.
+R: Se habla español. Aquí se come bien. ¿Cómo se dice? Se me ha caído, se me ha olvidado, se nos hace tarde.
+E: ¿Cómo se escribe? (Comment ça s'écrit ?) ; Se me ha olvidado la cartera. (J'ai oublié mon portefeuille.) ; Se venden pisos. (Appartements à vendre.)
+F: « He olvidado » est correct, mais « se me ha olvidado » est ce qu'on entend.
+# es_ser_estar_b1 | Ser et estar : le sens change | Distinguer es listo et está listo.
+C: Le même adjectif change de sens selon le verbe.
+R: ser listo (intelligent), estar listo (prêt). ser bueno (bon, gentil), estar bueno (délicieux), estar bien (aller bien). ser aburrido (ennuyeux), estar aburrido (s'ennuyer). ser rico (riche), estar rico (délicieux). Résultat : está cerrado, está roto.
+E: La sopa está buenísima. (La soupe est délicieuse.) ; La película es aburrida. (Le film est ennuyeux.) ; ¿Estás listo? (Tu es prêt ?)
+F: « Soy aburrido » = je suis quelqu'un d'ennuyeux.
+# es_reformular | Se faire comprendre | Reformuler, demander une précision, gagner du temps.
+C: Les Espagnols remplissent les blancs avec pues, bueno, a ver, o sea, es que.
+R: ¿Cómo?, ¿Qué quieres decir?, ¿Te refieres a…?, es decir, o sea, quiero decir, una cosa que sirve para…, es como…, no me sale la palabra.
+E: Es una cosa que sirve para abrir botellas. (C'est un truc qui sert à ouvrir les bouteilles.) ; Perdona, no te he entendido. (Pardon, je ne t'ai pas compris.) ; Es que no me sale la palabra. (C'est que le mot ne me vient pas.)
+F: Se taire quand un mot manque : mieux vaut décrire la chose.
+# es_relato | Raconter une histoire | Structurer un récit et tenir l'attention.
+C: Un récit vivant : un décor, un événement, une réaction, une fin.
+R: Resulta que…, un día, de repente, en ese momento, entonces, total que…, al final, menos mal que… Réagir : ¿En serio?, ¡No me digas!, ¡Qué fuerte!, ¡Qué pena!
+E: Resulta que perdí el tren. (Figure-toi que j'ai raté le train.) ; Total, que llegamos tarde. (Bref, on est arrivés en retard.) ; Menos mal que había otro. (Heureusement qu'il y en avait un autre.)
+F: Tout raconter au même temps : mélange imparfait et indefinido.
+@ B2 | Hypothèses et subjonctif passé
+# es_subj_imperfecto | Le subjonctif imparfait | Former hablara, tuviera, fuera.
+C: On part de ellos à l'indefinido : tuvieron → tuviera. Il est vivant en espagnol, même à l'oral.
+R: hablara, hablaras, hablara, habláramos, hablarais, hablaran (ou hablase). Après un verbe au passé ou au conditionnel : quería que vinieras, me gustaría que fuera.
+E: Quería que me ayudaras. (Je voulais que tu m'aides.) ; Me gustaría que vinieras. (J'aimerais que tu viennes.) ; Me pidió que lo hiciera. (Il m'a demandé de le faire.)
+F: « Quería que vienes » : vinieras.
+# es_si_irreal | Si tuviera… | Imaginer une situation irréelle.
+C: Si + subjonctif imparfait, puis conditionnel. Jamais de conditionnel après si.
+R: Si tuviera dinero, viajaría. Si fuera tú, lo haría. Si pudiéramos… Como si + subjonctif imparfait.
+E: Si tuviera tiempo, iría al gimnasio. (Si j'avais le temps, j'irais à la salle.) ; Si fuera más barato, lo compraría. (Si c'était moins cher, je l'achèterais.) ; Habla como si lo supiera todo. (Il parle comme s'il savait tout.)
+F: « Si tenía tiempo, iría » : calque du français, on dit si tuviera. ; « Si tendría » : faute même chez des natifs.
+# es_si_pasado | Si hubiera sabido… | Imaginer un autre passé.
+C: Le regret, le reproche, l'occasion manquée.
+R: Si + hubiera + participe, habría + participe (ou hubiera). Deberías haber llamado = tu aurais dû appeler. Ojalá hubiera…
+E: Si lo hubiera sabido, habría venido. (Si je l'avais su, je serais venu.) ; Deberías habérmelo dicho. (Tu aurais dû me le dire.) ; Ojalá hubiera estudiado más. (Si seulement j'avais étudié plus.)
+F: « Si había sabido » : si hubiera sabido.
+# es_subj_relativas | Busco a alguien que sepa… | Parler d'une personne ou d'une chose qu'on n'a pas encore trouvée.
+C: Connue → indicatif. Cherchée, inconnue ou inexistante → subjonctif.
+R: Tengo un piso que tiene terraza. Busco un piso que tenga terraza. No conozco a nadie que lo sepa. Haz lo que quieras.
+E: Necesito a alguien que hable inglés. (J'ai besoin de quelqu'un qui parle anglais.) ; No hay nada que me guste. (Il n'y a rien qui me plaise.) ; Ven cuando quieras. (Viens quand tu veux.)
+F: « Busco alguien que habla » : a alguien que hable.
+# es_aunque | Aunque, a pesar de que | Concéder sans perdre son idée.
+C: Aunque + indicatif : le fait est réel. Aunque + subjonctif : même si c'est vrai, ça ne change rien.
+R: Aunque llueve, salgo (il pleut). Aunque llueva, saldré (même s'il pleut). a pesar de + nom / infinitif, por mucho que + subjonctif.
+E: Aunque es caro, lo compro. (Bien que ce soit cher, je l'achète.) ; Aunque me lo pidas, no iré. (Même si tu me le demandes, je n'irai pas.) ; A pesar del retraso, llegamos a tiempo. (Malgré le retard, on est arrivés à temps.)
+F: « A pesar que » : a pesar de que.
+@ B2 | Argumenter et nuancer
+# es_argumentar | Défendre une position | Construire un argument et répondre à une objection.
+C: Annoncer, prouver par un exemple, concéder, conclure.
+R: A mi modo de ver, lo que quiero decir es que, por ejemplo, de hecho, es cierto que… pero, no es que… sino que, en definitiva. No es que + subjonctif.
+E: No es que no quiera, sino que no puedo. (Ce n'est pas que je ne veuille pas, c'est que je ne peux pas.) ; De hecho, los datos lo confirman. (D'ailleurs, les données le confirment.) ; Entiendo tu postura, pero no la comparto. (Je comprends ta position, mais je ne la partage pas.)
+F: « No pero » : après une négation, sino ou sino que.
+# es_matizar | Nuancer | Éviter le tout ou rien.
+C: Un B2 sait dire « en partie », « ça dépend », « plutôt ».
+R: hasta cierto punto, en parte, más bien, depende de, no del todo, en principio, por lo general, que yo sepa, puede que + subjonctif, quizá(s) + subjonctif.
+E: Hasta cierto punto, tienes razón. (Jusqu'à un certain point, tu as raison.) ; Puede que sea verdad. (Il se peut que ce soit vrai.) ; Que yo sepa, no ha cambiado nada. (À ma connaissance, rien n'a changé.)
+F: « Puede ser que es » : puede que sea.
+# es_conectores_b2 | No obstante, de ahí que | Enchaîner dans un discours soutenu.
+C: Le vocabulaire des exposés, des articles et des réunions.
+R: no obstante, ahora bien, por consiguiente, de ahí que + subjonctif, siempre que + subjonctif, a menos que + subjonctif, en cuanto a, respecto a, dicho esto.
+E: Puedes venir siempre que avises. (Tu peux venir à condition de prévenir.) ; En cuanto al precio, lo hablamos. (Quant au prix, on en parle.) ; Iré a menos que llueva. (J'irai à moins qu'il pleuve.)
+F: « A menos que llueve » : llueva.
+# es_registro | Le registre | Passer du familier au soutenu.
+C: Le même message change de mots selon la personne en face.
+R: Familier : vale, guay, currar, quedar, pasta, tío. Courant : de acuerdo, genial, trabajar, dinero. Soutenu : me pongo en contacto con usted, le agradecería que + subjonctif imparfait, quedo a la espera.
+E: ¿Quedamos a las ocho? (On se retrouve à huit heures ?) ; Le agradecería que me respondiera. (Je vous serais reconnaissant de me répondre.) ; Curro hasta las seis. (Je bosse jusqu'à six heures.)
+F: Mélanger tú et usted dans le même message.
+@ B2 | Parler avec naturel
+# es_verbos_cambio | Devenir : ponerse, hacerse, volverse, quedarse | Choisir le bon verbe pour « devenir ».
+C: Le français a devenir et rendre, l'espagnol en a au moins quatre.
+R: ponerse (moment : ponerse nervioso, rojo, enfermo), hacerse (choix, évolution : hacerse médico, mayor), volverse (changement durable : volverse loco), quedarse (résultat : quedarse solo, embarazada, sin trabajo), convertirse en + nom.
+E: Se puso muy nerviosa. (Elle est devenue très nerveuse.) ; Se ha hecho famoso. (Il est devenu célèbre.) ; Me quedé sin batería. (Je me suis retrouvé sans batterie.)
+F: « Devenir médico » : hacerse médico.
+# es_voz_pasiva | Dire sans dire qui | Choisir entre se, la 3e personne du pluriel et le passif.
+C: Le passif avec ser existe surtout à l'écrit. À l'oral, on prend se ou ellos.
+R: Se construyó en 1990. Me han robado la bici = on m'a volé mon vélo. Fue construido por… (écrit). Está hecho de + matière.
+E: Me han cambiado el horario. (On m'a changé mon horaire.) ; Se ha aprobado la ley. (La loi a été approuvée.) ; El puente fue construido en 1992. (Le pont a été construit en 1992.)
+F: Employer le passif à l'oral pour tout : ça sonne traduit.
+# es_expresiones | Les expressions courantes | Comprendre et placer des expressions d'Espagne.
+C: On les entend tous les jours. Une seule bien placée fait son effet.
+R: no pasa nada, me da igual, ni idea, vale la pena, echar de menos, estar hasta las narices, dar la lata, meter la pata, tener ganas de, quedar con alguien, hacer falta, de vez en cuando.
+E: Te echo de menos. (Tu me manques.) ; He metido la pata. (J'ai fait une gaffe.) ; Me da igual. (Ça m'est égal.)
+F: « Me faltas » pour « tu me manques » : te echo de menos.
+# es_estilo_indirecto_pasado | Rapporter au passé | Raconter une conversation avec les bons temps.
+C: Les temps reculent d'un cran, et les ordres passent au subjonctif imparfait.
+R: « Voy » → dijo que iba. « He ido » → dijo que había ido. « Iré » → dijo que iría. « Ven » → me dijo que fuera. mañana → al día siguiente, aquí → allí.
+E: Me dijo que estaba enfermo. (Il m'a dit qu'il était malade.) ; Me pidió que le llamara. (Il m'a demandé de l'appeler.) ; Dijo que vendría al día siguiente. (Il a dit qu'il viendrait le lendemain.)
+F: « Me dijo que voy » pour un ordre : me dijo que fuera.

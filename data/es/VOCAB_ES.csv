@@ -2056,6 +2056,11 @@ ES:verbe:recorrer;parcourir;recorrer;4.76;verbe;Courant;A2;elelex;;
 ES:verbe:explorar;explorer;explorar;4.15;verbe;Courant;B1;elelex;;
 ES:verbe:tratarse de;s'agir de;tratarse de;3.47;verbe;Courant;B1;estimation;;
 ES:verbe:jubilarse;prendre sa retraite;jubilarse;3.16;verbe;Spécialisé;A2;elelex;;
+ES:verbe:probarse;essayer (un vêtement);probarse;4.10;verbe;Courant;A1;elelex;;
+ES:verbe:pararse;s'arrêter;pararse;3.91;verbe;Courant;A1;elelex;;
+ES:verbe:romperse;se casser;romperse;4.09;verbe;Courant;A2;elelex;;
+ES:verbe:mejorarse;se remettre (guérir);mejorarse;4.10;verbe;Courant;A1;elelex;;
+ES:verbe:ceder;céder;ceder;3.94;verbe;Courant;A1;elelex;;
 ES:adjectif:alto;grand (de taille) / haut;alto;5.29;adjectif;Essentiel;A1;elelex;Description physique;manuel
 ES:adjectif:bajo;petit (de taille) / bas;bajo;5.46;adjectif;Essentiel;A2;elelex;Description physique;manuel
 ES:adjectif:gordo;gros;gordo;4.39;adjectif;Courant;A1;elelex;Description physique;manuel
