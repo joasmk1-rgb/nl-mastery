@@ -93,7 +93,7 @@
     "infinitief": "aansluiten",
     "fr": "raccorder / s'affilier",
     "present": {
-      "ik": "slui aan",
+      "ik": "sluit aan",
       "jij": "sluit aan",
       "hij": "sluit aan",
       "wij": "sluiten aan"
@@ -150,7 +150,7 @@
       "ik": "aanwezig ben",
       "jij": "aanwezig bent",
       "hij": "aanwezig is",
-      "wij": " zijn aanwezig"
+      "wij": "zijn aanwezig"
     },
     "preteritum": "was aanwezig",
     "participePasse": "aanwezig geweest",
@@ -255,7 +255,7 @@
     "infinitief": "afsluiten",
     "fr": "fermer / conclure",
     "present": {
-      "ik": "slui af",
+      "ik": "sluit af",
       "jij": "sluit af",
       "hij": "sluit af",
       "wij": "sluiten af"
@@ -492,7 +492,7 @@
       "ik": "stel belang",
       "jij": "stelt belang",
       "hij": "stelt belang",
-      "wij": "belangstellen"
+      "wij": "stellen belang"
     },
     "preteritum": "stelde belang",
     "participePasse": "belanggesteld",
@@ -633,7 +633,7 @@
     "infinitief": "besluiten",
     "fr": "décider / conclure",
     "present": {
-      "ik": "beslui",
+      "ik": "besluit",
       "jij": "besluit",
       "hij": "besluit",
       "wij": "besluiten"
@@ -759,7 +759,7 @@
     "infinitief": "bevatten",
     "fr": "contenir",
     "present": {
-      "ik": "beva",
+      "ik": "bevat",
       "jij": "bevat",
       "hij": "bevat",
       "wij": "bevatten"
@@ -867,7 +867,7 @@
     "infinitief": "bezitten",
     "fr": "posséder",
     "present": {
-      "ik": "bezi",
+      "ik": "bezit",
       "jij": "bezit",
       "hij": "bezit",
       "wij": "bezitten"
@@ -957,7 +957,7 @@
     "infinitief": "bijten",
     "fr": "mordre",
     "present": {
-      "ik": "bij",
+      "ik": "bijt",
       "jij": "bijt",
       "hij": "bijt",
       "wij": "bijten"
@@ -1587,7 +1587,7 @@
     "infinitief": "eten",
     "fr": "manger",
     "present": {
-      "ik": "ee",
+      "ik": "eet",
       "jij": "eet",
       "hij": "eet",
       "wij": "eten"
@@ -1749,7 +1749,7 @@
     "infinitief": "gieten",
     "fr": "verser",
     "present": {
-      "ik": "gie",
+      "ik": "giet",
       "jij": "giet",
       "hij": "giet",
       "wij": "gieten"
@@ -1839,7 +1839,7 @@
     "infinitief": "groeten",
     "fr": "saluer",
     "present": {
-      "ik": "groe",
+      "ik": "groet",
       "jij": "groet",
       "hij": "groet",
       "wij": "groeten"
@@ -1965,7 +1965,7 @@
     "infinitief": "heten",
     "fr": "s'appeler",
     "present": {
-      "ik": "hee",
+      "ik": "heet",
       "jij": "heet",
       "hij": "heet",
       "wij": "heten"
@@ -2127,7 +2127,7 @@
     "infinitief": "inrichten",
     "fr": "aménager / organiser",
     "present": {
-      "ik": "rich in",
+      "ik": "richt in",
       "jij": "richt in",
       "hij": "richt in",
       "wij": "richten in"
@@ -2253,7 +2253,7 @@
     "infinitief": "kaarten",
     "fr": "jouer aux cartes",
     "present": {
-      "ik": "kaar",
+      "ik": "kaart",
       "jij": "kaart",
       "hij": "kaart",
       "wij": "kaarten"
@@ -2487,7 +2487,7 @@
     "infinitief": "kosten",
     "fr": "coûter",
     "present": {
-      "ik": "kos",
+      "ik": "kost",
       "jij": "kost",
       "hij": "kost",
       "wij": "kosten"
@@ -2613,7 +2613,7 @@
     "infinitief": "laten",
     "fr": "laisser",
     "present": {
-      "ik": "laa",
+      "ik": "laat",
       "jij": "laat",
       "hij": "laat",
       "wij": "laten"
@@ -2991,7 +2991,7 @@
     "infinitief": "meten",
     "fr": "mesurer",
     "present": {
-      "ik": "mee",
+      "ik": "meet",
       "jij": "meet",
       "hij": "meet",
       "wij": "meten"
@@ -3135,7 +3135,7 @@
     "infinitief": "ontbijten",
     "fr": "déjeuner (matin)",
     "present": {
-      "ik": "ontbij",
+      "ik": "ontbijt",
       "jij": "ontbijt",
       "hij": "ontbijt",
       "wij": "ontbijten"
@@ -3369,7 +3369,7 @@
     "infinitief": "oprichten",
     "fr": "fonder / établir",
     "present": {
-      "ik": "rich op",
+      "ik": "richt op",
       "jij": "richt op",
       "hij": "richt op",
       "wij": "richten op"
@@ -3567,7 +3567,7 @@
     "infinitief": "planten",
     "fr": "planter",
     "present": {
-      "ik": "plan",
+      "ik": "plant",
       "jij": "plant",
       "hij": "plant",
       "wij": "planten"
@@ -3621,7 +3621,7 @@
     "infinitief": "praten",
     "fr": "parler / bavarder",
     "present": {
-      "ik": "praa",
+      "ik": "praat",
       "jij": "praat",
       "hij": "praat",
       "wij": "praten"
@@ -3873,7 +3873,7 @@
     "infinitief": "rusten",
     "fr": "se reposer",
     "present": {
-      "ik": "rus",
+      "ik": "rust",
       "jij": "rust",
       "hij": "rust",
       "wij": "rusten"
@@ -4071,7 +4071,7 @@
     "infinitief": "sluiten",
     "fr": "fermer",
     "present": {
-      "ik": "slui",
+      "ik": "sluit",
       "jij": "sluit",
       "hij": "sluit",
       "wij": "sluiten"
@@ -4107,7 +4107,7 @@
     "infinitief": "smijten",
     "fr": "jeter",
     "present": {
-      "ik": "smij",
+      "ik": "smijt",
       "jij": "smijt",
       "hij": "smijt",
       "wij": "smijten"
@@ -4503,7 +4503,7 @@
     "infinitief": "vechten",
     "fr": "se battre",
     "present": {
-      "ik": "vech",
+      "ik": "vecht",
       "jij": "vecht",
       "hij": "vecht",
       "wij": "vechten"
@@ -4647,7 +4647,7 @@
     "infinitief": "vergeten",
     "fr": "oublier",
     "present": {
-      "ik": "vergee",
+      "ik": "vergeet",
       "jij": "vergeet",
       "hij": "vergeet",
       "wij": "vergeten"
@@ -4719,7 +4719,7 @@
     "infinitief": "verlaten",
     "fr": "quitter",
     "present": {
-      "ik": "verlaa",
+      "ik": "verlaat",
       "jij": "verlaat",
       "hij": "verlaat",
       "wij": "verlaten"
@@ -5277,7 +5277,7 @@
     "infinitief": "wachten",
     "fr": "attendre",
     "present": {
-      "ik": "wach",
+      "ik": "wacht",
       "jij": "wacht",
       "hij": "wacht",
       "wij": "wachten"
@@ -5619,7 +5619,7 @@
     "infinitief": "zetten",
     "fr": "mettre / poser",
     "present": {
-      "ik": "ze",
+      "ik": "zet",
       "jij": "zet",
       "hij": "zet",
       "wij": "zetten"
@@ -5691,7 +5691,7 @@
     "infinitief": "zitten",
     "fr": "être assis",
     "present": {
-      "ik": "zi",
+      "ik": "zit",
       "jij": "zit",
       "hij": "zit",
       "wij": "zitten"

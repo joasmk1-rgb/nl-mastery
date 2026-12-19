@@ -3096,7 +3096,7 @@ if (firebaseAvailable) {
         function notionTrain(id) {
             const n = curriculumNotions[id];
             if (!n) return;
-            routineDrill('motif', () => showLesson(id), { label: n.content.titre, key: null, notion: id, back: '← La règle', why: "Je te dis cinq phrases en français qui obligent à employer ce point : traduis-les à ta manière, à l'oral ou à l'écrit.", rule: { label: n.content.titre + ' : ' + n.content.regle, ex: [] } });
+            routineDrill('motif', () => showLesson(id), { label: n.content.titre, key: null, notion: id, back: '← La règle', why: "Je te dis cinq phrases en français qui obligent à employer ce point : traduis-les à ta manière, à l'oral ou avec les cartes.", rule: { label: n.content.titre + ' : ' + n.content.regle, ex: [] } });
         }
 
         function renderComprendre() {
@@ -3534,8 +3534,10 @@ if (firebaseAvailable) {
                 <div class="lesson-stage">
                     <div class="lesson-stage-label">💬 Pose ta question</div>
                     <div class="lesson-block" style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:8px;">Une question sur cette notion, ou "comment dit-on ... ?" — réponse en français.</div>
+                    ${kbOff() ? `<div class="mic-row"><textarea id="lesson-question-input" class="mic-said" rows="1" readonly inputmode="none" placeholder="…"></textarea></div>
+                    <button class="gemini-explain-btn" id="lesson-question-mic" onclick="lessonQuestionMic('${notionId}')">🎤 Pose ta question en français</button>` : `
                     <input type="text" id="lesson-question-input" placeholder="Ex : comment dit-on 'réunion' ?" style="width:100%; margin-bottom:8px;" autocomplete="off" onkeypress="if(event.key==='Enter') askGeminiFreeQuestion('${notionId}')">
-                    <button class="gemini-explain-btn" onclick="askGeminiFreeQuestion('${notionId}')">💬 Demander</button>
+                    <button class="gemini-explain-btn" onclick="askGeminiFreeQuestion('${notionId}')">💬 Demander</button>`}
                     <div class="gemini-box" id="gemini-question-box" style="display:none;"></div>
                 </div>
                 ${studyLangCode() === 'es' ? `<div class="lesson-stage">
@@ -3695,7 +3697,14 @@ if (firebaseAvailable) {
             document.getElementById('exercise-next-btn').style.display = 'none';
 
             const zone = document.getElementById('exercise-answer-zone');
-            if (ex.type === 'qcm') {
+            if (ex.type !== 'qcm' && ex.type !== 'remise_en_ordre') {
+                // Texte à trou : la réponse parmi celles d'autres exercices du même genre.
+                const others = cardShuffle(curriculumExercises.filter(x => x.type === ex.type && x.notionId === ex.notionId)).concat(cardShuffle(curriculumExercises.filter(x => x.type === ex.type)))
+                    .map(x => x.answer).filter(a => typeof a === 'string' && Math.abs(a.length - String(ex.answer).length) <= 6);
+                const spec = cardChoices(ex.answer, others.concat(cardDecoys([String(ex.answer)], 3)));
+                zone.innerHTML = cardsHtml(spec, t => { exerciseSelectedAnswer = t; checkExerciseAnswer(); });
+                document.getElementById('exercise-check-btn').style.display = 'none';
+            } else if (ex.type === 'qcm') {
                 // data-index + addEventListener plutôt qu'un onclick inline : évite de casser le
                 // HTML quand une option contient une apostrophe (ex: "l'infinitif").
                 zone.innerHTML = ex.options.map((opt, i) =>
@@ -3709,8 +3718,6 @@ if (firebaseAvailable) {
                 exerciseOrderSelection = [];
                 exerciseOrderBank = shuffleArray([...ex.words]);
                 renderOrderZone();
-            } else {
-                zone.innerHTML = `<input type="text" id="exercise-text-input" placeholder="Ta réponse...">`;
             }
         }
 
@@ -3872,9 +3879,8 @@ if (firebaseAvailable) {
         function checkExerciseAnswer() {
             const ex = exerciseQueue[exerciseIndex];
             let given;
-            if (ex.type === 'qcm') given = exerciseSelectedAnswer;
-            else if (ex.type === 'remise_en_ordre') given = exerciseOrderSelection.join(' ');
-            else given = (document.getElementById('exercise-text-input').value || '').trim();
+            if (ex.type === 'remise_en_ordre') given = exerciseOrderSelection.join(' ');
+            else given = exerciseSelectedAnswer;
             if (!given) return;
 
             const expected = ex.type === 'remise_en_ordre' ? ex.answer.join(' ') : ex.answer;
@@ -4658,6 +4664,8 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
         // Espagnol : le pronom est facultatif et plusieurs vont avec la même forme (él, ella, usted).
         const CONJ_ES_SUBJ = { ik: 'yo', jij: 'tu', hij: 'el|ella|usted', wij: 'nosotros|nosotras', jullie: 'vosotros|vosotras', zij: 'ellos|ellas|ustedes' };
         function conjEvaluate(input, q) {
+            const viaCard = cardResult(input);
+            if (viaCard !== null) return { status: viaCard ? 'correct' : 'wrong', closest: q.answer, distance: viaCard ? 0 : 99 };
             if (studyLangCode() === 'es') {
                 const words = String(input || '').trim().split(/\s+/);
                 if (words.length > 1 && normalize(words[0]) === 'que') words.shift();
@@ -6316,24 +6324,20 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                     ${q.frq
                         ? `<div class="conj-question-fr">${rpEscapeHtml(q.frq.fr)}</div><div class="conj-question-hint">${st.verb.infinitief} · ${CONJ_TENSE_NAMES[q.tense]}</div>`
                         : `<div style="font-weight:600; margin-bottom:10px;">${q.pronom} — ${st.verb.infinitief} (${st.verb.fr}) — ${CONJ_TENSE_LABELS[q.tense]}</div>`}
-                    <input type="text" id="conj-ex-input" placeholder="${q.frq ? 'En ' + studyLang().nom + ', avec le pronom...' : 'Tape la forme conjuguée...'}" style="width:100%; margin-bottom:8px;" autocomplete="off" onkeypress="if(event.key==='Enter') conjExerciseCheck()">
+                    ${cardsHtml(cardConjChoices(q), t => conjExerciseCheck(t))}
                     <div class="acc-error" id="conj-ex-feedback"></div>
-                    <button class="btn btn-green" onclick="conjExerciseCheck()">Vérifier</button>
                     <button class="btn btn-gray" style="margin-top:8px;" onclick="conjExerciseStop()">Arrêter</button>
                 </div>`;
-            const input = document.getElementById('conj-ex-input');
-            if (input) input.focus();
         }
 
-        function conjExerciseCheck() {
+        function conjExerciseCheck(given) {
             const st = conjExerciseState;
             if (!st) return;
-            const input = document.getElementById('conj-ex-input');
             const fb = document.getElementById('conj-ex-feedback');
             const q = st.pool[st.index];
             if (st.checking) return;
             st.checking = true;
-            const result = conjEvaluate(input.value, q);
+            const result = conjEvaluate(given, q);
             const shown = q.frq ? q.frq.fullAnswer : q.answer;
             if (result.status === 'correct') {
                 st.score++;
@@ -6526,9 +6530,9 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                         ${chip(cfg.irregOnly, 'conjTrainingToggleIrreg()', '⚡ Irréguliers seulement')}
                         ${studyLangCode() === 'es' ? '' : chip(conjSkipPresentPlural(), 'conjTrainingToggleSkipPlural(renderConjTrainingSetup)', '⏭️ Sauter le pluriel du présent (= infinitif)')}
                     </div>
-                    <div class="conj-setup-label">Écrit ou à l'oral ?</div>
+                    <div class="conj-setup-label">Comment répondre ?</div>
                     <div class="conj-filter-chips-row">
-                        ${chip(!cfg.handsfree, 'conjTrainingSetHandsfree(false)', '⌨️ À l\'écrit')}
+                        ${chip(!cfg.handsfree, 'conjTrainingSetHandsfree(false)', '🃏 Avec des cartes')}
                         ${chip(!!cfg.handsfree && !cfg.hfListen, 'conjTrainingSetHandsfree(true)', '🗣️ Mains libres (je réponds)')}
                         ${chip(!!cfg.handsfree && !!cfg.hfListen, "conjTrainingSetHandsfree('ecoute')", '👂 Écoute seule')}
                     </div>
@@ -6602,21 +6606,18 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                     <div class="conj-verb-title">${q.verb.infinitief} ${speakBtnHtml(q.verb.infinitief)}</div>
                     <div style="color:#888; margin-bottom:12px;">${q.verb.fr}</div>
                     <div class="conj-question-prompt"><b>${q.pronom}</b> — ${CONJ_TENSE_LABELS[q.tense]}</div>`}
-                    <input type="text" id="conj-tr-input" style="width:100%; margin-bottom:8px;" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${q.frq ? 'En ' + studyLang().nom + ', avec le pronom...' : 'Tape la forme conjuguée...'}" onkeypress="if(event.key==='Enter') conjTrainingCheck()">
+                    ${cardsHtml(cardConjChoices(q), t => conjTrainingCheck(t))}
                     <div class="acc-error" id="conj-tr-feedback" style="margin-top:0;"></div>
-                    <button class="btn btn-green" id="conj-tr-check-btn" onclick="conjTrainingCheck()">Vérifier</button>
                     <button class="btn btn-gray" style="margin-top:8px;" onclick="conjTrainingStop()">Arrêter</button>
                 </div>`;
-            const input = document.getElementById('conj-tr-input');
-            if (input) input.focus();
         }
 
-        function conjTrainingCheck() {
+        function conjTrainingCheck(given) {
             const st = conjTrainingState;
             if (!st || st.checking) return;
             st.checking = true; // évite un double comptage si on appuie deux fois sur Entrée
             const q = st.questions[st.index];
-            const result = conjEvaluate(document.getElementById('conj-tr-input').value, q);
+            const result = conjEvaluate(given, q);
             const isCorrect = result.status !== 'wrong';
             answerFx(isCorrect);
             const fb = document.getElementById('conj-tr-feedback');
@@ -6633,8 +6634,6 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             fb.innerHTML += ' ' + speakBtnHtml(shown) + ' ' + reportBtnHtml({ kind: 'conjugaison', ref: q.verb.infinitief, nl: shown, fr: q.frq ? q.frq.fr : q.verb.fr, context: CONJ_TENSE_NAMES[q.tense] + ' · ' + q.pronom });
             conjRecordResult(q.verb.infinitief, q.tense, q.pronomKey, isCorrect);
             save();
-            const checkBtn = document.getElementById('conj-tr-check-btn');
-            if (checkBtn) checkBtn.style.display = 'none';
             st.index++;
             setTimeout(() => { st.checking = false; renderConjTrainingQuestion(); }, isCorrect ? 1100 : 2400);
         }
@@ -6768,21 +6767,17 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                     <div style="color:#888; margin-bottom:6px;">${v.fr}</div>
                     <div style="font-weight:600; margin-bottom:4px;">${qt.prompt(v)}</div>
                     <div style="font-size:0.72rem; color:var(--text-secondary); margin-bottom:10px;">💡 ${qt.hint}</div>
-                    <input type="text" id="sep-tr-input" style="width:100%; margin-bottom:8px;" autocomplete="off" placeholder="Tape ta réponse..." onkeypress="if(event.key==='Enter') separableTrainingCheck()">
+                    ${cardsHtml(cardSeparableChoices(v, qt), t => separableTrainingCheck(t))}
                     <div class="acc-error" id="sep-tr-feedback"></div>
-                    <button class="btn btn-green" id="sep-tr-check-btn" onclick="separableTrainingCheck()">Vérifier</button>
                     <button class="btn btn-gray" style="margin-top:8px;" onclick="separableTrainingStop()">Arrêter</button>
                 </div>`;
-            const input = document.getElementById('sep-tr-input');
-            if (input) input.focus();
         }
 
-        function separableTrainingCheck() {
+        function separableTrainingCheck(raw) {
             const st = separableTrainingState;
             if (!st) return;
             const { v, qt } = st.cells[st.index];
             const expected = qt.expected(v);
-            const raw = document.getElementById('sep-tr-input').value;
             const result = evaluateAnswer(raw, expected);
             const isCorrect = result.status !== 'wrong';
             if (curriculumNotions.verbes_separables_intro) recordNotionAttempt('verbes_separables_intro', isCorrect);
@@ -6797,8 +6792,6 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                 fb.innerHTML = `❌ Réponse attendue : ${expected}`;
             }
             fb.innerHTML += ' ' + speakBtnHtml(expected);
-            const checkBtn = document.getElementById('sep-tr-check-btn');
-            if (checkBtn) checkBtn.style.display = 'none';
             st.index++;
             setTimeout(renderSeparableTrainingQuestion, isCorrect ? 1100 : 2400);
         }
@@ -7119,6 +7112,19 @@ Reste bref et concret, évite les corrections interminables. Ne remets jamais en
         // entièrement de Gemini — pas de secours pré-écrit possible ici (contrairement au mode script
         // du Jeu de rôle) puisque les questions sont par nature imprévisibles à l'avance ; si Gemini
         // est indisponible, message d'erreur clair, même pattern que askGeminiExplainOtherwise.
+        let lessonRec = null;
+        function lessonQuestionMic(notionId) {
+            if (lessonRec) { lessonRec.forceSend = true; lessonRec.finish(true); return; }
+            const input = document.getElementById('lesson-question-input'), btn = document.getElementById('lesson-question-mic');
+            input.value = '';
+            lessonRec = longListen({
+                lang: 'fr', input, silence: 3000,
+                isActive: () => !!document.getElementById('lesson-question-input') && document.getElementById('lesson-view').classList.contains('active'),
+                onState: () => { btn.innerText = '🎙️ Je t\'écoute… touche pour envoyer'; },
+                onEnd: () => { lessonRec = null; btn.innerText = '🎤 Pose ta question en français'; },
+                onSubmit: text => { input.value = text; askGeminiFreeQuestion(notionId); }
+            });
+        }
         async function askGeminiFreeQuestion(notionId) {
             const notion = curriculumNotions[notionId];
             const input = document.getElementById('lesson-question-input');
@@ -7286,7 +7292,7 @@ Reste bref et concret, évite les corrections interminables. Ne remets jamais en
                 <p class="section-subtitle" style="margin-top:0;">${items.length} mots · ${mastered} maîtrisés (${pct}%)${toReview ? ' · ' + toReview + ' à revoir' : ''}${usedWordsCount(items) ? ' · 🗣️ ' + usedWordsCount(items) + " dits à l'oral" : ''}</p>
                 <div class="cat-bar" style="margin-bottom:var(--space-3);"><div class="cat-bar-fill" style="width:${pct}%"></div></div>
                 <div class="hub-grid single">
-                    <div class="hub-card accent" onclick="vocabTrain()"><span class="hub-card-icon">✍️</span><div class="hub-card-title">S'entraîner</div><div class="hub-card-desc">Avec ton tuteur, à l'oral ou à l'écrit : du plus courant au plus rare, par paquets.</div></div>
+                    <div class="hub-card accent" onclick="vocabTrain()"><span class="hub-card-icon">✍️</span><div class="hub-card-title">S'entraîner</div><div class="hub-card-desc">Avec ton tuteur, à l'oral ou avec les cartes : du plus courant au plus rare, par paquets.</div></div>
                     <div class="hub-card" onclick="vocabListen()"><span class="hub-card-icon">🎧</span><div class="hub-card-title">Écouter</div><div class="hub-card-desc">Les mots lus en néerlandais et en français, mains libres.</div></div>
                     <div class="hub-card" onclick="vocabTalk()"><span class="hub-card-icon">💬</span><div class="hub-card-title">En parler</div><div class="hub-card-desc">Une conversation avec ton tuteur qui t'amène à employer 8 de ces mots, puis le bilan des mots placés.</div></div>
                     ${kind === 'file' ? `<div class="hub-card" onclick="showWordList('vocab', '${key}')"><span class="hub-card-icon">📋</span><div class="hub-card-title">Voir la liste</div><div class="hub-card-desc">Chercher, filtrer, sélectionner des mots pour en faire une liste.</div></div>` : ''}
@@ -8296,7 +8302,267 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
         // (ex: "stellen/zetten" en cas d'hésitation sur un synonyme) : si l'une d'elles est bonne, c'est validé.
         // Si les mots sont tous corrects mais juste dans un ordre différent (ex: particule "zich"
         // déplacée), c'est compté "presque bon" plutôt que faux.
+        // ===== Cartes à toucher (à la place du clavier) =====
+        // Joas (19 décembre 2026) : « tout ce qui est à base de clavier disparaît pour le moment au
+        // profit de cartes à cliquer », sauf là où on entraîne vraiment l'écrit (mails, comptes rendus).
+        // Deux cartes seulement : 'mots' (les mots de la phrase mélangés, à toucher dans l'ordre, avec
+        // quelques intrus) et 'choix' (la bonne réponse parmi quatre). Elles rendent un simple texte, qui
+        // suit le même chemin que le micro ; cardResult() dit aux juges de l'app si ce texte vient d'une
+        // carte, et si elle est juste (pas de tolérance d'orthographe : « werkt » n'est pas « werk »).
+        // Le micro reste le moyen principal. Sans reconnaissance vocale (Firefox…), le champ revient.
+        function kbOff() { return !!window.SpeechRecognition; }
+
+        const CARD_SETS = {};
+        let cardSeq = 0;
+        let cardLast = null; // dernière réponse donnée avec des cartes : { text, ok }
+        let cardSaid = null; // réponse toute faite envoyée dans une conversation : pas dite par lui
+
+        function cardResult(given) {
+            if (!cardLast || given === null || given === undefined) return null;
+            const g = String(given).trim();
+            return g && (g === cardLast.text || g === stripArticle(cardLast.text)) ? cardLast.ok : null;
+        }
+        function cardPicked(text) { return !!text && (text === cardSaid || !!(cardLast && cardLast.text === text)); }
+        const CARD_EDGE = /^[\s.,!?;:…«»"“”¿¡()–—]+|[\s.,!?;:…«»"“”()–—]+$/g;
+        const cardKey = s => String(s || '').toLowerCase().replace(/['’`]/g, "'").replace(/[.,!?;:…«»"“”¿¡()–—]/g, ' ').replace(/\s+/g, ' ').trim();
+        const cardShuffle = list => list.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+
+        // Phrase → morceaux : un mot par carte jusqu'à 10 mots, sinon des groupes (8 cartes environ),
+        // coupés de préférence à la ponctuation. Pas de majuscule ni de point : ils donneraient l'ordre.
+        function cardPieces(text) {
+            const toks = String(text || '').replace(/\s+/g, ' ').trim().split(' ').filter(t => /[\p{L}\p{N}€%]/u.test(t));
+            const start = toks.map((t, i) => i === 0 || /[.!?:,]["”»)]?$/.test(toks[i - 1])); // virgule : « Dag Kevin, Ik… » dans un mail
+            const words = toks.map((t, i) => {
+                if (!start[i] || !/^["“«¿¡(]*\p{Lu}/u.test(t)) return t;
+                const bare = t.replace(CARD_EDGE, '');
+                const known = bare.length <= 3 || rpWordLookup(bare) || usedVerbLookup(rpKitNorm(bare)) || /^(goeie|goede|sorry|pardon|haha|hallo|mijnheer|morgen)/i.test(bare) || (studyLangCode() === 'nl' && nlWordValue(bare.toLowerCase()) !== null);
+                return known && !/^\p{Lu}{2,}$/u.test(bare) ? t.replace(/\p{Lu}/u, c => c.toLowerCase()) : t;
+            });
+            if (words.length <= 10) return words.map(w => w.replace(CARD_EDGE, '')).filter(Boolean);
+            const size = Math.ceil(words.length / 8), out = [];
+            let cur = [];
+            words.forEach((w, i) => {
+                cur.push(w);
+                const left = words.length - i - 1;
+                // Jamais à cheval sur deux phrases.
+                if (/[.!?]["”»)]?$/.test(w) || cur.length >= size + 1 || (cur.length >= size && left > 1) || (/[.,!?;:]$/.test(w) && cur.length >= Math.ceil(size / 2) && left > 1)) { out.push(cur); cur = []; }
+            });
+            if (cur.length) { if (cur.length === 1 && out.length && !/[.!?]["”»)]?$/.test(out[out.length - 1].slice(-1)[0])) out[out.length - 1].push(cur[0]); else out.push(cur); }
+            return out.map(g => g.join(' ').replace(CARD_EDGE, '')).filter(Boolean);
+        }
+
+        // Intrus : les confusions courantes de la langue, une autre forme d'un verbe de la phrase, sinon
+        // des petits mots fréquents.
+        const CARD_CONFUSED = {
+            nl: { de: 'het', het: 'de', een: 'de', niet: 'geen', geen: 'niet', dat: 'die', die: 'dat', dit: 'deze', deze: 'dit', naar: 'aan', aan: 'naar', in: 'op', op: 'in', voor: 'om', om: 'voor', omdat: 'want', want: 'omdat', als: 'toen', toen: 'als', heb: 'ben', ben: 'heb', heeft: 'is', is: 'heeft', zijn: 'hebben', hebben: 'zijn', was: 'had', had: 'was', er: 'daar', wel: 'niet', mijn: 'mij', mij: 'mijn', hem: 'hij', ons: 'onze', onze: 'ons', veel: 'heel', heel: 'veel', met: 'bij', bij: 'met', of: 'als', nog: 'al', al: 'nog', jouw: 'jou', je: 'jouw', we: 'ons', ze: 'hun', van: 'uit', uit: 'van', te: 'om' },
+            es: { el: 'la', la: 'el', los: 'las', las: 'los', un: 'una', una: 'un', por: 'para', para: 'por', es: 'está', 'está': 'es', soy: 'estoy', estoy: 'soy', son: 'están', 'están': 'son', eres: 'estás', 'estás': 'eres', ha: 'he', he: 'ha', lo: 'le', le: 'lo', a: 'en', en: 'a', de: 'a', muy: 'mucho', mucho: 'muy', me: 'mi', mi: 'me', tu: 'te', te: 'tu', se: 'me', del: 'de', al: 'a', hay: 'está', que: 'cuando', si: 'que', con: 'sin', sin: 'con', bien: 'bueno', bueno: 'bien' },
+            en: { a: 'the', the: 'a', in: 'on', on: 'in', at: 'in', is: 'has', has: 'is', have: 'am', do: 'make', make: 'do', for: 'since', since: 'for', much: 'many', many: 'much', some: 'any', any: 'some', to: 'for' }
+        };
+        function cardDecoys(pieces, n) {
+            const have = new Set(pieces.map(p => p.toLowerCase())), out = [];
+            const add = w => { const k = String(w || '').toLowerCase(); if (k && out.length < n && !have.has(k)) { have.add(k); out.push(w); return true; } return false; };
+            const map = CARD_CONFUSED[studyLangCode()] || {};
+            const conf = cardShuffle(pieces.filter(p => map[p.toLowerCase()]));
+            if (conf[0]) add(map[conf[0].toLowerCase()]);
+            for (const p of cardShuffle(pieces.filter(x => x.length > 2 && !map[x.toLowerCase()]))) {
+                const item = usedVerbLookup(rpKitNorm(p));
+                const v = item && conjugationData.find(x => x.infinitief === item.nl);
+                if (!v) continue;
+                const forms = buildConjugationGrid(v).flatMap(r => ['present', 'imperfectum'].map(t => String(r[t] || ''))).filter(f => /^[\p{L}]+$/u.test(f));
+                if (cardShuffle(forms).some(add)) break;
+            }
+            if (conf[1]) add(map[conf[1].toLowerCase()]);
+            if (out.length < n) {
+                const common = fullDb.filter(i => ['ADVERBES_NL', 'MOTS_OUTILS_NL', 'ADJECTIFS_NL'].includes(i.file) && (i.freq || 0) >= 5 && /^[\p{L}]+$/u.test(i.nl));
+                cardShuffle(common).some(i => { add(i.nl); return out.length >= n; });
+            }
+            return out;
+        }
+
+        // Cartes « mots dans l'ordre » pour une phrase modèle (première variante si « a / b »).
+        function cardWords(model) {
+            const text = String(model || '').split(/\s\/\s/)[0];
+            const pieces = cardPieces(text);
+            if (!pieces.length) return null;
+            const grouped = pieces.some(p => /\s/.test(p));
+            return { kind: 'mots', pieces, model: pieces.join(' '), extra: grouped ? [] : cardDecoys(pieces, pieces.length <= 2 ? 3 : 2) };
+        }
+        // Cartes « choix » : good = la bonne réponse, bads = les fausses (textes).
+        function cardChoices(good, bads) {
+            const seen = new Set([cardKey(good)]), list = [{ t: String(good), ok: true }];
+            (bads || []).forEach(b => { const k = cardKey(b); if (k && list.length < 4 && !seen.has(k)) { seen.add(k); list.push({ t: String(b), ok: false }); } });
+            return list.length > 1 ? { kind: 'choix', list: cardShuffle(list) } : null;
+        }
+
+        function cardSenses(fr) {
+            return String(fr || '').split(/[/,;(]/).map(s => normalize(s).replace(/[^a-z0-9' ]/g, ' ').replace(/^\s*(les?|la|l'|une?|des|du|de la|se|s'|etre) ?/, '').trim()).filter(Boolean);
+        }
+        function cardItemText(item, toNl) {
+            const s = String(toNl ? item.nl : item.fr).trim(), first = s.split('/')[0].trim();
+            return toNl ? first : (s.length <= 42 ? s : first);
+        }
+        // Même allure que la bonne réponse (majuscule ou non au début) : l'aspect ne doit rien trahir.
+        const cardCaps = s => /\p{Lu}{2}/u.test(s) && !/\p{Ll}/u.test(s);
+        function cardLike(t, good) {
+            if (cardCaps(t)) return t;
+            return /^\p{Lu}/u.test(good) ? t.replace(/^\p{Ll}/u, c => c.toUpperCase()) : t.replace(/^\p{Lu}(?=\p{Ll}|$|\s)/u, c => c.toLowerCase());
+        }
+        // Un mot et trois autres de la même catégorie, de fréquence proche, sans sens commun.
+        function cardWordChoices(item, toNl, pool) {
+            const good = cardItemText(item, toNl), art = nounHasArticle(item), senses = new Set(cardSenses(item.fr));
+            const wc = s => String(s).split(/\s+/).length, n0 = wc(good), f0 = item.freq || 3;
+            const own = item.file ? fullDb.filter(i => i.file === item.file) : [];
+            const src = pool && pool.length >= 8 ? pool : own.length >= 12 ? own : fullDb;
+            const pick = strict => src.filter(i => i && i.nl && i.fr && i !== item && i.id !== item.id && cardKey(i.nl) !== cardKey(item.nl)
+                && (!strict || (nounHasArticle(i) === art && Math.abs(wc(cardItemText(i, toNl)) - n0) <= 1 && cardCaps(i.nl) === cardCaps(item.nl) && /[.!?]$/.test(cardItemText(i, toNl)) === /[.!?]$/.test(good))) && cardItemText(i, toNl).length <= Math.max(45, good.length * 1.6)
+                && !cardSenses(i.fr).some(s => senses.has(s)))
+                .map(i => [Math.abs((i.freq || 3) - f0) + (i.sousCategorie && i.sousCategorie === item.sousCategorie ? 0 : 0.5) + Math.random() * 0.9, i])
+                .sort((a, b) => a[0] - b[0]).slice(0, 12).map(x => cardItemText(x[1], toNl));
+            const bads = pick(true);
+            return cardChoices(good, (bads.length >= 3 ? bads : bads.concat(pick(false))).map(t => cardLike(t, good)));
+        }
+
+        // Une forme conjuguée et trois pièges : autre personne, autre temps, mauvais auxiliaire
+        // (seulement pour les verbes qui n'acceptent pas les deux).
+        const CARD_BOTH_AUX = /^(lopen|rijden|fietsen|wandelen|zwemmen|vliegen|reizen|varen|springen|vergeten|volgen|beginnen|stoppen|starten|veranderen|voorkomen|doorgaan|trouwen|genezen|landen|botsen|naderen|verlopen|aflopen|ophouden|nagaan|rennen|klimmen|stappen|verhuizen|bevallen|smelten|zinken|kruipen|omgaan|aangaan|overkomen|doorlopen|doorrijden|meerijden)$/;
+        function cardConjChoices(q) {
+            const good = q.frq ? q.frq.fullAnswer : q.answer;
+            const pre = good.endsWith(q.answer) ? good.slice(0, good.length - q.answer.length) : '';
+            const rows = buildConjugationGrid(q.verb), row = rows.find(r => r.pronomKey === q.pronomKey) || rows[0];
+            const swap = [];
+            if (studyLangCode() === 'nl' && q.tense === 'perfectum' && !CARD_BOTH_AUX.test(q.verb.infinitief)) {
+                const other = HULPWERKWOORDEN[q.verb.auxiliaire === 'zijn' ? 'hebben' : 'zijn'];
+                swap.push(`${other[q.pronomKey]} ${q.verb.participePasse}`);
+            }
+            const ok = f => f && f !== q.answer && !/(^|\s)-(\s|$)/.test(f) && !/^(zal|zult|zullen) zullen$/.test(f);
+            const persons = cardShuffle(rows.map(r => r[q.tense]).concat(swap).filter(ok));
+            const tenses = cardShuffle(CONJ_TENSES.filter(t => t !== q.tense).map(t => row[t]).filter(ok));
+            return cardChoices(good, persons.slice(0, 2).concat(tenses.slice(0, 1), persons.slice(2), tenses.slice(1)).map(f => pre + f));
+        }
+
+        // Le nombre et trois voisins : deux chiffres échangés (la confusion classique 52 / 25), ou un
+        // chiffre changé. say : il voit le nombre et choisit comment il se dit ; sinon l'inverse.
+        function numVariant(item, s) {
+            const es = studyLangCode() === 'es', words = item.show.replace(/^[\d.,\s]+/, '').trim();
+            if (item.kind === 'article') return { show: s, reading: numSplit(s, [3, 2, 2]).map(nlDigitGroup).join(', ') };
+            if (item.kind === 'tel') {
+                const g = numSplit(s, es ? [3, 2, 2, 2] : [4, 2, 2, 2]);
+                return { show: g.join(' '), reading: g.map(es ? esDigitGroup : nlDigitGroup).join(', ') };
+            }
+            if (item.kind === 'annee') return { show: s, reading: esNumberWords(Number(s)) };
+            if (item.kind === 'prix') {
+                const cents = /,/.test(item.show), e = Number(cents ? s.slice(0, -2) : s), c = cents ? Number(s.slice(-2)) : 0;
+                return es ? { show: e.toLocaleString('es-ES') + (cents ? ',' + s.slice(-2) : '') + ' €', reading: esNumberWords(e, 'm') + (e === 1 ? ' euro' : ' euros') + (c ? ' con ' + esNumberWords(c) : '') }
+                    : { show: e + ',' + s.slice(-2) + ' €', reading: nlNumberWords(e) + ' euro ' + nlBelow100(c) };
+            }
+            const n = Number(s);
+            return es ? { show: n.toLocaleString('es-ES') + ' ' + words, reading: esNumberWords(n, /^(personas|entradas)$/.test(words) ? 'f' : 'm') + (n >= 1e6 && n % 1e6 === 0 ? ' de ' : ' ') + words }
+                : { show: n.toLocaleString('nl-BE') + ' ' + words, reading: nlNumberWords(n) + ' ' + words };
+        }
+        function cardNumChoices(item, say) {
+            const base = item.digits, keep = item.kind === 'tel' ? (studyLangCode() === 'es' ? 1 : 2) : item.kind === 'annee' ? 2 : 0;
+            const min = /quantite|prix/.test(item.kind), seen = new Set([base]), bads = [];
+            for (let k = 0; k < 80 && bads.length < 3; k++) {
+                const d = base.split('');
+                const i = keep + Math.floor(Math.random() * Math.max(1, d.length - keep));
+                const j = i + 1;
+                if (k % 3 !== 2 && j < d.length && d[i] !== d[j]) [d[i], d[j]] = [d[j], d[i]];
+                else d[i] = String((Number(d[i]) + 1 + Math.floor(Math.random() * 8)) % 10);
+                const s = d.join('');
+                if (seen.has(s) || (min && s[0] === '0') || (item.kind === 'prix' && /,/.test(item.show) && s.slice(-2) === '00')) continue;
+                seen.add(s);
+                const v = numVariant(item, s);
+                bads.push(say ? v.reading : v.show);
+            }
+            return cardChoices(say ? item.readings[0] : item.show, bads);
+        }
+
+        // Verbes à particule séparable : la bonne forme parmi les erreurs classiques.
+        function cardSeparableChoices(v, qt) {
+            const good = qt.expected(v), particle = String(v.present.ik || '').split(' ').pop(), stem = String(v.present.ik || '').split(' ')[0];
+            const aux = (HULPWERKWOORDEN[v.auxiliaire] || HULPWERKWOORDEN.hebben).hij, pp = String(v.participePasse || '');
+            const bad = {
+                infinitive_after_modal: [v.present.ik, pp, particle + stem, v.preteritum],
+                present_split: [v.infinitief, particle + stem, v.present.hij, v.preteritum],
+                perfectum: [pp.startsWith(particle + 'ge') ? `${aux} ge${particle}${pp.slice(particle.length + 2)}` : '', `${aux} ${v.infinitief}`, pp.startsWith(particle) ? `${aux} ${pp.slice(particle.length)} ${particle}` : '', `${aux} ${v.present.ik}`]
+            }[qt.key] || [];
+            return cardChoices(good, bad.filter(Boolean));
+        }
+
+        // ----- Affichage -----
+        function cardsHtml(spec, onPick) {
+            if (!spec) return '';
+            cardLast = null;
+            const id = 'k' + (++cardSeq), keys = Object.keys(CARD_SETS);
+            if (keys.length > 10) delete CARD_SETS[keys[0]];
+            const set = CARD_SETS[id] = Object.assign({ onPick, done: false, built: [] }, spec);
+            if (set.kind === 'mots') {
+                set.tiles = cardShuffle(set.pieces.concat(set.extra || []));
+                if (set.tiles.length > 2 && cardKey(set.tiles.join(' ')) === cardKey(set.model)) set.tiles.reverse();
+            }
+            return `<div class="cards" id="cards-${id}" data-noadapt>${cardsInner(id)}</div>`;
+        }
+        function cardsInner(id) {
+            const s = CARD_SETS[id];
+            if (s.kind === 'choix') {
+                const long = s.list.some(c => c.t.length > 24);
+                return `<div class="cards-grid${long ? ' long' : ''}">${s.list.map((c, i) => `<button type="button" class="ccard" onclick="cardPick('${id}', ${i})">${rpEscapeHtml(c.t)}</button>`).join('')}</div>`;
+            }
+            return `<div class="cards-built">${s.built.length ? s.built.map((t, k) => `<button type="button" class="wcard" onclick="cardBack('${id}', ${k})">${rpEscapeHtml(s.tiles[t])}</button>`).join('') : '<span>Touche les mots dans l\'ordre</span>'}</div>
+                <div class="cards-bank">${s.tiles.map((t, i) => `<button type="button" class="wcard${s.built.includes(i) ? ' used' : ''}" ${s.built.includes(i) ? 'disabled' : ''} onclick="cardAdd('${id}', ${i})">${rpEscapeHtml(t)}</button>`).join('')}</div>
+                <button type="button" class="btn btn-green cards-ok" ${s.built.length ? '' : 'disabled'} onclick="cardOk('${id}')">Valider</button>`;
+        }
+        function cardsRefresh(id) {
+            const el = document.getElementById('cards-' + id);
+            if (el && CARD_SETS[id]) el.innerHTML = cardsInner(id);
+        }
+        function cardAdd(id, i) { const s = CARD_SETS[id]; if (!s || s.done || s.built.includes(i)) return; s.built.push(i); cardsRefresh(id); }
+        function cardBack(id, k) { const s = CARD_SETS[id]; if (!s || s.done) return; s.built.splice(k, 1); cardsRefresh(id); }
+        function cardDone(id, text, ok) {
+            const s = CARD_SETS[id], el = document.getElementById('cards-' + id);
+            s.done = true;
+            cardLast = { text: String(text).trim(), ok };
+            if (el) el.classList.add('done');
+            s.onPick(cardLast.text, ok);
+        }
+        function cardOk(id) {
+            const s = CARD_SETS[id];
+            if (!s || s.done || !s.built.length) return;
+            const text = s.built.map(i => s.tiles[i]).join(' ');
+            cardDone(id, text, cardKey(text) === cardKey(s.model));
+        }
+        function cardPick(id, i) {
+            const s = CARD_SETS[id];
+            if (!s || s.done) return;
+            const c = s.list[i], el = document.getElementById('cards-' + id);
+            if (el && c.ok !== null) el.querySelectorAll('.ccard').forEach((b, k) => { if (s.list[k].ok) b.classList.add('good'); else if (k === i) b.classList.add('bad'); });
+            cardDone(id, c.t, c.ok === null ? null : !!c.ok);
+        }
+
+        // Ligne sous une conversation : ce que le micro a entendu (à relire, 🗑️, ➤), jamais le clavier.
+        // Cachée tant qu'elle est vide. Sans reconnaissance vocale : un champ ordinaire.
+        function micRowHtml(id, sendFn, placeholder, attrs) {
+            return `<div class="prof-input-row${kbOff() ? ' mic-row' : ''}" ${attrs || ''}>${kbOff()
+                ? `<textarea id="${id}" class="mic-said" rows="1" readonly inputmode="none" placeholder="…"></textarea>`
+                : `<input type="text" id="${id}" placeholder="${placeholder}" onkeydown="if(event.key==='Enter') ${sendFn}()">`}
+                <button type="button" class="btn btn-green prof-send" onclick="${sendFn}()">➤</button>
+            </div>`;
+        }
+        // Réponse donnée avec une carte : ce que le micro avait commencé à entendre disparaît.
+        function micRowClear(id) { const el = document.getElementById(id); if (el) el.value = ''; }
+        // Là où on entraîne l'écrit (mails) : le champ du micro redevient un vrai champ.
+        function micRowWrite(id, on) {
+            const el = document.getElementById(id), row = el && el.closest('.prof-input-row');
+            if (!row || !kbOff()) return;
+            row.classList.toggle('mic-row', !on);
+            el.readOnly = !on;
+            el.setAttribute('inputmode', on ? 'text' : 'none');
+            el.placeholder = on ? 'Écris ta réponse ici…' : '…';
+        }
+
         function evaluateAnswer(userRaw, nl) {
+            const viaCard = cardResult(userRaw);
+            if (viaCard !== null) return { status: viaCard ? 'correct' : 'wrong', closest: getAcceptedAnswers(nl)[0], distance: viaCard ? 0 : 99 };
             const userCandidates = getAcceptedAnswers(userRaw)
                 .map(u => normalize(u))
                 .filter(Boolean);
@@ -8448,7 +8714,6 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             document.getElementById('ta-timer').innerText = taTimeLeft;
             document.getElementById('ta-feedback').innerText = '';
             nextTAQ();
-            document.getElementById('ta-ans-input').focus();
 
             clearInterval(taInterval);
             taInterval = setInterval(() => {
@@ -8468,12 +8733,11 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             save();
             const { question } = questionFor(taCurrent);
             document.getElementById('ta-q-text').innerText = question;
-            document.getElementById('ta-ans-input').value = '';
+            document.getElementById('ta-cards').innerHTML = cardsHtml(cardWordChoices(taCurrent, state.settings.direction === 'fr2nl'), t => checkTAAns(t));
         }
 
-        function checkTAAns() {
+        function checkTAAns(raw) {
             if (!taCurrent) return;
-            const raw = document.getElementById('ta-ans-input').value;
             const { answerField } = questionFor(taCurrent);
             const correctAnswer = taCurrent[answerField];
             const result = evaluateAnswer(raw, correctAnswer);
@@ -8567,8 +8831,6 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
 
             document.getElementById('anagram-clue').innerText = question;
             document.getElementById('anagram-feedback').innerText = '';
-            document.getElementById('anagram-input').value = '';
-            document.getElementById('anagram-input').focus();
             renderAnagramTiles();
         }
 
@@ -8589,15 +8851,8 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             }
         }
 
-        function submitAnagramTyped() {
-            const typed = normalize(document.getElementById('anagram-input').value);
-            if (!typed) return;
-            finalizeAnagram(typed);
-        }
-
         function clearAnagramAnswer() {
             anagramBuilt = [];
-            document.getElementById('anagram-input').value = '';
             renderAnagramTiles();
         }
 
@@ -8939,8 +9194,6 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
             document.getElementById('test-view').classList.add('active');
             document.getElementById('test-result').innerHTML = '';
-            document.getElementById('test-ans-input').style.display = '';
-            document.querySelector('#test-view .btn-green').style.display = '';
             testSetExtraControls(true);
             loadAdaptiveBand();
         }
@@ -8972,11 +9225,8 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             const item = testQueue[testIndex];
             const { question } = questionFor(item);
             document.getElementById('test-q-text').innerText = question;
-            document.getElementById('test-ans-input').placeholder = state.settings.direction === 'fr2nl'
-                ? 'Traduire en Néerlandais...' : 'Traduire en Français...';
-            document.getElementById('test-ans-input').value = '';
+            document.getElementById('test-cards').innerHTML = cardsHtml(cardWordChoices(item, state.settings.direction === 'fr2nl'), t => testCheckAns(t));
             document.getElementById('test-feedback').innerText = '';
-            document.getElementById('test-ans-input').focus();
             testLocked = false;
             testRefreshStar();
             const label = testMode === 'adaptive' ? `Palier "${FREQ_BANDS[adaptiveBandIdx].label}" — ` : '';
@@ -8985,13 +9235,12 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
 
         let testLocked = false; // vrai entre une réponse et le mot suivant : évite un double comptage
 
-        function testCheckAns() {
+        function testCheckAns(raw) {
             if (testLocked) return;
             const item = testQueue[testIndex];
             if (!item) return;
-            const raw = document.getElementById('test-ans-input').value;
             const { answerField } = questionFor(item);
-            const result = evaluateAnswer(raw, item[answerField]);
+            const result = raw ? evaluateAnswer(raw, item[answerField]) : { status: 'wrong' }; // '' = 🤷 je ne sais pas
             testRecordAnswer(item, result.status !== 'wrong', false);
         }
 
@@ -9057,17 +9306,19 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
 
         // Affiche ou masque les commandes du test (masquées sur l'écran de résultat).
         function testSetExtraControls(visible) {
-            ['test-star-btn', 'test-known-btn'].forEach(id => {
+            ['test-star-btn', 'test-known-btn', 'test-idk-btn'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.style.display = visible ? '' : 'none';
             });
         }
+        // Avec quatre cartes on tombe juste une fois sur quatre au hasard : 4 bonnes sur 5 pour passer.
+        const TEST_PASS = 0.8;
         function checkAdaptiveBandResult() {
             const band = FREQ_BANDS[adaptiveBandIdx];
             const bandResults = testResults.filter(r => freqBand(r.item.freq).idx === band.idx);
             const correctCount = bandResults.filter(r => r.isCorrect).length;
             const accuracy = bandResults.length ? correctCount / bandResults.length : 0;
-            if (accuracy >= 0.6) {
+            if (accuracy >= TEST_PASS) {
                 adaptiveBandIdx++;
                 loadAdaptiveBand();
             } else {
@@ -9115,7 +9366,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
                 </div>`;
             document.getElementById('test-progress').innerText = '';
             document.getElementById('test-q-text').innerText = '';
-            document.getElementById('test-ans-input').style.display = 'none';
+            document.getElementById('test-cards').innerHTML = '';
             document.getElementById('test-feedback').innerText = '';
             document.querySelector('#test-view .btn-green').style.display = 'none';
             testSetExtraControls(false);
@@ -9193,9 +9444,6 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
         }
 
         // Touche Enter
-        document.getElementById('ta-ans-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') checkTAAns(); });
-        document.getElementById('test-ans-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') testCheckAns(); });
-        document.getElementById('anagram-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') submitAnagramTyped(); });
 
 
         // ==================== JEU DE RÔLE VOCAL (Pratique orale) ====================
@@ -9562,6 +9810,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
 
         function rpInitSpeechRecognition() {
             window.SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            document.body.classList.toggle('no-kb', kbOff()); // cartes et micro à la place du clavier
             if (!window.SpeechRecognition) return; // le message d'erreur s'affichera au clic si besoin
 
             rpRecognition = new SpeechRecognition();
@@ -9686,6 +9935,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
                     return;
                 }
                 if (text) {
+                    cardSaid = null;
                     rpAppendUserTurn(text);
                     rpSendToGemini(text);
                 }
@@ -10450,7 +10700,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             const micBtn = document.getElementById('rp-mic-btn');
             if (micBtn) micBtn.style.display = '';
             const textRow = document.getElementById('rp-text-row');
-            if (textRow) textRow.style.display = 'flex';
+            if (textRow) { textRow.style.display = 'flex'; textRow.classList.remove('written'); }
             const helpRow = document.getElementById('rp-help-row');
             if (helpRow) helpRow.style.display = 'flex';
             rpCoachClear();
@@ -10584,9 +10834,8 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
 
         // ----- Aide pendant la conversation : "Je ne sais pas quoi dire" / "Je le dis en français" -----
         // Quatrième usage de Gemini, lui aussi séparé des trois autres : un souffleur. Il voit la
-        // fin de la conversation (pour proposer une réponse qui colle) mais ne parle jamais à la
-        // place de l'apprenant : la phrase proposée est placée dans la zone de texte, à lui de la
-        // dire ou de l'envoyer. Affichage dans le même encart que la correction.
+        // fin de la conversation (pour proposer une réponse qui colle). Les phrases proposées sont des
+        // cartes : il les dit à sa manière au micro, ou touche « ➤ Répondre ça » (sans clavier). Affichage dans le même encart que la correction.
         function rpHelpAvailable() {
             if (!rpCurrentScenario || rpScriptedActive) return false;
             if (!GeminiService.getKey()) {
@@ -10678,11 +10927,13 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             const use = document.createElement('button');
             use.type = 'button';
             use.className = 'rp-coach-btn';
-            use.innerText = '✏️ Mettre dans ma réponse';
+            use.innerText = '➤ Répondre ça';
             use.onclick = () => {
-                const input = document.getElementById('rp-text-input');
-                input.value = phrase;
-                input.focus();
+                if (rpIsRecording && rpRecognition) rpRecognition.stop();
+                document.getElementById('rp-text-input').value = phrase;
+                cardSaid = phrase;
+                rpSendTypedMessage();
+                rpCoachClear();
             };
             actions.append(listen, use);
             card.appendChild(actions);
@@ -10712,7 +10963,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
                     'Il ne sait pas quoi répondre à la dernière réplique de son interlocuteur. Propose 3 réponses possibles en ' + langName + ', différentes par leur contenu (pas trois variantes de la même phrase), courtes (1 à 2 phrases), naturelles à l\'oral, niveau A2-B1. ' +
                     (rpRealInterview && rpCurrentScenario && String(rpCurrentScenario.id || '').startsWith('reel_') && rpHelpCandidateFacts()
                         ? 'C\'est un entretien d\'embauche et l\'apprenant joue SON propre rôle : tire les réponses de ses vrais faits ci-dessous, sans rien inventer ; « fr » donne aussi, en une phrase, l\'idée à dire.\n' + rpHelpCandidateFacts() + '\n'
-                        : 'N\'invente pas de faits précis sur sa vie : reste général ou laisse un blanc entre crochets.\n') +
+                        : 'N\'invente pas de faits précis sur sa vie : reste général, sans blanc ni crochets (il peut envoyer la phrase telle quelle).\n') +
                     'Réponds UNIQUEMENT par un tableau JSON, sans texte autour : [{"phrase":"réponse en ' + langName + '","fr":"traduction française"}]'
                 );
                 const list = rpHelpParseJson(raw);
@@ -10751,7 +11002,8 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             go.className = 'btn btn-green';
             go.innerText = 'Traduire';
             go.onclick = rpHelpTranslate;
-            row.append(input, mic, go);
+            if (kbOff()) { input.readOnly = true; input.inputMode = 'none'; input.placeholder = 'Touche 🎤 et dis-le en français'; row.append(input, mic); }
+            else row.append(input, mic, go);
             const status = document.createElement('div');
             status.id = 'rp-help-status';
             status.className = 'rp-help-fr';
@@ -10759,7 +11011,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             result.id = 'rp-help-result';
             body.append(row, status, result);
             document.getElementById('rp-coach-panel').scrollIntoView({ block: 'nearest' });
-            input.focus();
+            if (kbOff()) rpHelpFrenchDictate(); else input.focus();
         }
 
         // Dictée en français : même moteur de reconnaissance, langue changée le temps de la
@@ -11233,7 +11485,7 @@ Réponds UNIQUEMENT en JSON : {"reponses": [{"id": "", "idee": "", "rep": ""}]}`
                 r.ctx = `répondre à « ${q.nl} » (idée : ${it.idee})`;
                 const say = () => conjAudioSpeak(q.nl, 'nl', 0.9);
                 const given = await routineAskAnswer(r, `<div class="routine-q"><small>${i + 1}/${list.length}</small><div>${rpEscapeHtml(q.nl)}</div><small>${rpEscapeHtml(q.fr)}</small>
-                    ${routinePassive() ? '' : `<button type="button" class="report-link" onclick="const h = document.getElementById('${hid}'); if (h) h.style.display = ''; this.remove();">💡 Mon idée</button><div id="${hid}" style="display:none;" class="canvas-idee">${rpEscapeHtml(it.idee || '').replace(/\n/g, '<br>')}</div>`}</div>`, say, say);
+                    ${routinePassive() ? '' : `<button type="button" class="report-link" onclick="const h = document.getElementById('${hid}'); if (h) h.style.display = ''; this.remove();">💡 Mon idée</button><div id="${hid}" style="display:none;" class="canvas-idee">${rpEscapeHtml(it.idee || '').replace(/\n/g, '<br>')}</div>`}</div>`, say, say, { cards: cardWords(it.rep) });
                 if (given === null) return false;
                 if (given === '__stop') break;
                 if (given === '__passive') {
@@ -11244,7 +11496,8 @@ Réponds UNIQUEMENT en JSON : {"reponses": [{"id": "", "idee": "", "rep": ""}]}`
                 }
                 asked++;
                 let j = { ok: false };
-                if (given && GeminiService.isAvailable()) {
+                if (given && cardResult(given)) j = { ok: true };
+                else if (given && GeminiService.isAvailable()) {
                     const w2 = routineBubble('info', '<span class="report-meta">🤔</span>');
                     try {
                         const a = rpHelpParseJson(await GeminiService.generate(`Entraînement à l'entretien d'embauche en néerlandais (Flandre) pour un apprenant francophone de niveau ${liveLevel()}.
@@ -11487,21 +11740,22 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
                     ${prev && prev.candidate_reply ? `<div class="rp-iv-candidate"><div class="rp-iv-label">Le candidat vient de répondre</div>${rpEscapeHtml(prev.candidate_reply)} ${speakBtnHtml(prev.candidate_reply)}</div>` : ''}
                     <div class="rp-iv-label">Dis en néerlandais</div>
                     <div class="rp-iv-cue">${rpEscapeHtml(turn.fr_cue)}</div>
-                    <textarea id="rp-iv-input" rows="3" placeholder="Ta phrase en néerlandais..." autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+                    ${kbOff() ? '<div class="mic-row"><textarea id="rp-iv-input" class="mic-said" rows="1" readonly inputmode="none" placeholder="…"></textarea></div>'
+                        : '<textarea id="rp-iv-input" rows="3" placeholder="Ta phrase en néerlandais..." autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>'}
                     <button class="btn btn-gray" id="rp-iv-mic-btn" style="margin-top:8px;" onclick="rpIvToggleMic()">🎤 Cliquer pour parler</button>
                     <div id="rp-iv-status" style="font-size:0.8rem; color:var(--text-secondary); min-height:1.2em; margin:6px 0;"></div>
-                    <button class="btn btn-green" id="rp-iv-check-btn" onclick="rpIvCheck()">Vérifier</button>
+                    ${kbOff() ? '' : '<button class="btn btn-green" id="rp-iv-check-btn" onclick="rpIvCheck()">Vérifier</button>'}
+                    ${cardsHtml(cardWords(turn.nl_original), t => rpIvCheck(t))}
                     <button class="btn btn-gray" style="margin-top:8px;" onclick="rpIvReveal()">Voir la phrase de référence</button>
                     <div id="rp-iv-feedback"></div>
                 </div>`;
-            const input = document.getElementById('rp-iv-input');
-            if (input) input.focus();
         }
 
         function rpIvToggleMic() {
             productionToggleVoiceCapture('rp-iv-mic-btn', 'rp-iv-status', (text) => {
                 const input = document.getElementById('rp-iv-input');
-                if (input) input.value = (input.value ? input.value + ' ' : '') + text;
+                if (input) input.value = kbOff() ? text : (input.value ? input.value + ' ' : '') + text;
+                if (kbOff()) rpIvCheck();
             });
         }
 
@@ -11541,13 +11795,14 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
                 </div>`;
         }
 
-        async function rpIvCheck() {
+        async function rpIvCheck(card) {
             const st = rpIvState;
             if (!st || st.checking) return;
-            const attempt = (document.getElementById('rp-iv-input').value || '').trim();
+            const attempt = (card || document.getElementById('rp-iv-input').value || '').trim();
             const fb = document.getElementById('rp-iv-feedback');
-            if (!attempt) { fb.innerHTML = '<p style="color:var(--wrong); font-size:0.85rem;">Écris ou dis d\'abord ta phrase.</p>'; return; }
-            if (!GeminiService.isAvailable()) {
+            if (!attempt) { fb.innerHTML = '<p style="color:var(--wrong); font-size:0.85rem;">Dis d\'abord ta phrase.</p>'; return; }
+            const viaCard = card ? cardResult(card) : null;
+            if (viaCard === null && !GeminiService.isAvailable()) {
                 fb.innerHTML = '<p style="color:var(--wrong); font-size:0.85rem;">La vérification a besoin de Gemini (Profil → 🤖 Intelligence IA). Sans clé, utilise « Voir la phrase de référence » pour te comparer toi-même.</p>';
                 return;
             }
@@ -11555,14 +11810,15 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
             st.checking = true;
             fb.innerHTML = '<p style="font-size:0.85rem; color:var(--text-secondary);">Vérification en cours...</p>';
             try {
-                const res = await rpIvJudge(turn.nl_original, attempt);
+                const res = viaCard ? { verdict: 'correct', commentaire: '' } : !GeminiService.isAvailable() ? { verdict: 'a_revoir', commentaire: '' } : await rpIvJudge(turn.nl_original, attempt);
                 if (rpIvState !== st) return; // l'utilisateur a quitté l'exercice entre-temps
                 const v = RP_IV_VERDICTS[res.verdict];
                 if (v) st.counts[res.verdict]++;
                 const verdictHtml = v
                     ? `<span class="wl-badge ${v.cls}" style="font-size:0.9rem; padding:5px 12px;">${v.label}</span>`
                     : '<span class="wl-badge unseen">Verdict non lisible</span>';
-                document.getElementById('rp-iv-check-btn').style.display = 'none';
+                const checkBtn = document.getElementById('rp-iv-check-btn');
+                if (checkBtn) checkBtn.style.display = 'none';
                 fb.innerHTML = rpIvFeedbackHtml(turn, attempt, verdictHtml, res.commentaire);
             } catch (e) {
                 fb.innerHTML = `<p style="color:var(--wrong); font-size:0.85rem;">Vérification impossible : ${rpEscapeHtml(e.message)}</p>`;
@@ -12051,7 +12307,7 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
                 if (!routineActive(r)) return false;
                 if (fresh.length >= PATH_WORDS || fresh.length + ok.length >= PATH_WORDS + 4) break;
                 r.ctx = `traduire « ${w.fr} »`;
-                const given = await routineAskAnswer(r, `<div class="routine-q"><small>Mot ${fresh.length + ok.length + 1} · à apprendre : ${fresh.length}/${PATH_WORDS}</small><div>${rpEscapeHtml(w.fr)}</div></div>`, String(w.fr).split('/')[0]);
+                const given = await routineAskAnswer(r, `<div class="routine-q"><small>Mot ${fresh.length + ok.length + 1} · à apprendre : ${fresh.length}/${PATH_WORDS}</small><div>${rpEscapeHtml(w.fr)}</div></div>`, String(w.fr).split('/')[0], null, { cards: cardWordChoices(w.item || w, true, w.item ? null : all) });
                 if (given === null) return false;
                 if (given === '__stop') break;
                 const good = !!given && given !== '__passive' && evaluateAnswer(given, w.nl).status !== 'wrong';
@@ -12649,38 +12905,60 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
                 body = `<div class="conj-question-fr" style="font-size:1.05rem;">${rpEscapeHtml(q.q)}</div>
                     <div class="modrp-choices">${q.choices.map((c, i) => `<button class="rp-scenario-btn" onclick="modRpCheck(${i})">${rpEscapeHtml(c)}</button>`).join('')}</div>`;
             } else if (q.type === 'ordre') {
-                const shuffled = q.mots.map((w, i) => ({ w, i })).sort(() => Math.random() - 0.5);
                 body = `<div class="conj-question-hint">Remets dans l'ordre : ${rpEscapeHtml(q.fr || '')}</div>
-                    <div id="modrp-built" class="modrp-built">…</div>
-                    <div class="rpw-chips">${shuffled.map(x => `<button type="button" class="conj-filter-chip" data-w="${rpEscapeHtml(x.w)}" onclick="modRpPick(this)">${rpEscapeHtml(x.w)}</button>`).join('')}</div>
-                    <div class="prep-actions-grid" style="margin-top:10px;"><button class="btn btn-gray" onclick="modRpRenderEx()">↺ Effacer</button><button class="btn btn-green" onclick="modRpCheck()">Vérifier</button></div>`;
+                    ${cardsHtml({ kind: 'mots', pieces: q.mots, model: q.answer }, modRpCard)}`;
             } else {
                 const say = s => `speakNL('${String(s).replace(/\\/g, '').replace(/'/g, "\\'")}')`;
-                const prompt = q.type === 'trou' ? `<div class="conj-question-fr">${rpEscapeHtml(q.phrase)}</div><div class="conj-question-hint">${rpEscapeHtml(q.fr || '')} — complète le mot manquant</div>`
-                    : q.type === 'traduire' ? `<div class="conj-question-fr">${rpEscapeHtml(q.fr)}</div><div class="conj-question-hint">Écris-le ou dis-le en néerlandais</div>`
-                    : q.type === 'dire' ? `<div class="modrp-oral-tag">🗣️ Dis-le à voix haute</div><div class="conj-question-fr">${rpEscapeHtml(q.fr)}</div><div class="conj-question-hint">Appuie sur 🎤 et dis la phrase en néerlandais</div>`
+                const prompt = q.type === 'trou' ? `<div class="conj-question-fr">${rpEscapeHtml(q.phrase)}</div><div class="conj-question-hint">${rpEscapeHtml(q.fr || '')} — quel est le mot manquant ?</div>`
+                    : q.type === 'traduire' ? `<div class="conj-question-fr">${rpEscapeHtml(q.fr)}</div><div class="conj-question-hint">Dis-le en néerlandais, ou remets les cartes dans l'ordre</div>`
+                    : q.type === 'dire' ? `<div class="modrp-oral-tag">🗣️ Dis-le à voix haute</div><div class="conj-question-fr">${rpEscapeHtml(q.fr)}</div><div class="conj-question-hint">Touche 🎤 et dis la phrase en néerlandais, ou remets les cartes dans l'ordre</div>`
                     : q.type === 'repondre' ? `<div class="modrp-oral-tag">💬 Réponds à la question</div><div class="conj-question-fr">🔊 …</div><button class="btn btn-gray" onclick="${say(q.question)}">🔊 Réécouter la question</button>
                         <details class="conj-question-hint"><summary>Voir la question</summary>${rpEscapeHtml(q.question)} — ${rpEscapeHtml(q.question_fr || '')}</details>`
-                    : `<div class="conj-question-hint">Écoute et écris (ou répète) ce que tu entends</div><button class="btn btn-gray" onclick="${say(q.nl)}">🔊 Réécouter</button>`;
+                    : `<div class="conj-question-hint">Écoute, puis répète ou remets les cartes dans l'ordre</div><button class="btn btn-gray" onclick="${say(q.nl)}">🔊 Réécouter</button>`;
                 const oral = q.type === 'dire' || q.type === 'repondre';
-                body = `${prompt}
+                const mic = `<button type="button" class="btn ${oral ? 'btn-green' : 'btn-gray'} modrp-mic" id="modrp-mic" onclick="modRpMic()">🎤</button>`;
+                const first = t => String(t || '').split('/')[0].trim();
+                const low = t => cardLike(t, 'a');
+                const cards = q.type === 'trou' ? cardChoices(low(first(q.answer)), modRpHoleDecoys(q).map(low)) : cardWords(q.type === 'repondre' ? q.exemple : first(q.type === 'traduire' ? q.answer : q.nl));
+                body = kbOff() ? `${prompt}
+                    <div class="modrp-answer-row">${mic}</div>
+                    <div class="mic-row"><textarea id="modrp-input" class="mic-said" rows="1" readonly inputmode="none" placeholder="…"></textarea></div>
+                    ${cardsHtml(cards, modRpCard)}` : `${prompt}
                     <div class="modrp-answer-row">
-                        <input type="text" id="modrp-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${oral ? 'Ce que tu as dit apparaît ici…' : 'En néerlandais…'}" onkeypress="if(event.key==='Enter') modRpCheck()">
-                        <button type="button" class="btn ${oral ? 'btn-green' : 'btn-gray'} modrp-mic" id="modrp-mic" onclick="modRpMic()">🎤</button>
+                        <input type="text" id="modrp-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="En néerlandais…" onkeypress="if(event.key==='Enter') modRpCheck()">${mic}
                     </div>
-                    <button class="btn btn-green" onclick="modRpCheck()">Vérifier</button>`;
+                    <button class="btn btn-green" onclick="modRpCheck()">Vérifier</button>
+                    ${cardsHtml(cards, modRpCard)}`;
             }
             box.innerHTML = `<div class="conj-card">${head}${body}<div class="acc-error" id="modrp-fb" style="margin-top:8px;"></div></div>`;
             if (ex.onRender) { ex.onRender(q); return; }
             if (q.type === 'ecoute') speakNL(q.nl);
             if (q.type === 'repondre') speakNL(q.question);
-            const input = document.getElementById('modrp-input');
-            if (input) input.focus();
+        }
+
+        // Réponse donnée avec les cartes : même vérification que le micro.
+        function modRpCard(text) { if (!modRpEx) return; modRpEx.card = text; modRpEx.heard = null; modRpCheck(); }
+        // Fausses réponses d'un texte à trou : les réponses des autres trous du module, de même taille,
+        // les plus proches d'abord (même étape), puis les confusions courantes.
+        function modRpHoleDecoys(q) {
+            const alts = String(q.answer).split('/').map(cardKey), good = alts[0], wc = good.split(' ').length;
+            const m = modRpData[modRpCurrent], cur = modRpEx && modRpEx.etapeId;
+            const own = [], rest = [];
+            ((m && m.etapes) || []).forEach(e => (e.exercices || []).forEach(x => {
+                if (x === q || x.type !== 'trou') return;
+                const t = String(x.answer).split('/')[0].trim();
+                if (!alts.includes(cardKey(t))) (e.id === cur ? own : rest).push(t);
+            }));
+            const conf = (CARD_CONFUSED[studyLangCode()] || {})[good];
+            const same = t => Math.abs(cardKey(t).split(' ').length - wc) <= 1 && Math.abs(t.length - good.length) <= 6;
+            return [conf].concat(cardShuffle(own.filter(same)), cardShuffle(rest.filter(same)), cardDecoys(good.split(' '), 4)).filter(t => t && !alts.includes(cardKey(t)));
         }
 
         // Reconnaissance vocale tolérante : au moins 75 % des mots attendus entendus (tous pour une
         // phrase de 3 mots ou moins). La dictée oublie souvent ponctuation et petits mots.
         function rpSpeechMatch(heard, target) {
+            const viaCard = cardResult(heard);
+            if (viaCard !== null) return viaCard;
             const words = s => normalize(s).replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(Boolean);
             const t = words(target), h = new Set(words(heard));
             if (!t.length) return false;
@@ -12697,17 +12975,10 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
             const heard = await conjAudioListen();
             if (btn) { btn.innerText = '🎤'; btn.disabled = false; }
             if (heard && heard.denied) { alert('Micro refusé : autorise-le dans le navigateur.'); return; }
-            if (!heard || !heard.length) { if (input) input.placeholder = 'Rien entendu, réessaie ou écris.'; return; }
+            if (!heard || !heard.length) { toast(kbOff() ? 'Rien entendu : réessaie, ou prends les cartes.' : 'Rien entendu : réessaie, ou écris.'); return; }
             if (input) input.value = heard[0];
             if (modRpEx) modRpEx.heard = heard;
             modRpCheck();
-        }
-
-        function modRpPick(btn) {
-            modRpEx.built.push(btn.dataset.w);
-            btn.disabled = true;
-            btn.style.opacity = 0.35;
-            document.getElementById('modrp-built').innerText = modRpEx.built.join(' ');
         }
 
         // Réponse libre que l'app n'a pas reconnue : Gemini vérifie si elle est juste quand même
@@ -12731,20 +13002,23 @@ Réponds UNIQUEMENT en JSON : {"correct": true, "explication_fr": "une phrase co
             const ex = modRpEx;
             if (!ex || ex.checking) return;
             const q = ex.list[ex.i];
+            const typed = ex.card != null ? ex.card : (document.getElementById('modrp-input') || {}).value || '';
+            const viaCard = ex.card != null ? cardResult(ex.card) : null;
+            ex.card = null;
             let ok, expected, supportNote = '';
             if (q.type === 'qcm') { ok = choice === q.answer; expected = q.choices[q.answer]; }
             else if (q.type === 'ordre') {
-                const clean = s => normalize(s).replace(/[.?!,]/g, '').trim();
-                ok = clean(ex.built.join(' ')) === clean(q.answer); expected = q.answer;
+                ok = !!viaCard; expected = q.answer;
             } else if (q.type === 'repondre') {
-                const alts = (ex.heard && ex.heard.length) ? ex.heard : [(document.getElementById('modrp-input') || {}).value || ''];
+                const alts = (ex.heard && ex.heard.length) ? ex.heard : [typed];
                 const need = (q.attendu || []).map(w => normalize(w));
                 const oneOf = (q.un_de || []).map(w => normalize(w));
                 const has = (t, w) => t.includes(' ' + w + ' ') || t.includes(' ' + w);
                 ok = alts.some(a => { const t = ' ' + normalize(a).replace(/[^a-z0-9' ]/g, ' ') + ' '; return need.every(w => has(t, w)) && (!oneOf.length || oneOf.some(w => has(t, w))); });
+                if (viaCard !== null) ok = viaCard;
                 expected = q.exemple || q.attendu.join(' … ');
             } else {
-                const val = (document.getElementById('modrp-input') || {}).value || '';
+                const val = typed;
                 const target = q.type === 'ecoute' || q.type === 'dire' ? q.nl : q.answer;
                 const targets = String(target).split('/').map(s => s.replace(/[.?!]+$/, ''));
                 ok = evaluateAnswer(val.replace(/[.?!]+$/, ''), targets.join('/')).status !== 'wrong'
@@ -12754,7 +13028,7 @@ Réponds UNIQUEMENT en JSON : {"correct": true, "explication_fr": "une phrase co
             ex.checking = true;
             // Gemini en appui pour les réponses libres que l'app n'a pas reconnues.
             if (!ok && ['repondre', 'traduire', 'trou', 'dire'].includes(q.type) && GeminiService.isAvailable()) {
-                const given = (ex.heard && ex.heard[0]) || (document.getElementById('modrp-input') || {}).value || '';
+                const given = (ex.heard && ex.heard[0]) || typed;
                 if (given.trim()) {
                     const fb0 = document.getElementById('modrp-fb');
                     if (fb0) { fb0.style.color = 'var(--text-secondary)'; fb0.innerText = '🤔 Ce n\'est pas la réponse prévue, je vérifie si la tienne est juste aussi…'; }
@@ -13030,6 +13304,8 @@ Réponds UNIQUEMENT en JSON : {"correct": true, "explication_fr": "une phrase co
                 welcome: rpSitAmorce(s),
                 prompt: s._prompt || rpBuildSituationPrompt(s)
             });
+            // Échange par mail ou messagerie : là, on entraîne l'écrit, le champ reste.
+            if (s.canal === 'email' || s.canal === 'chat') document.getElementById('rp-text-row').classList.add('written');
             const banner = document.getElementById('rp-mode-banner');
             const day = rpDayState;
             banner.style.display = '';
@@ -14408,6 +14684,8 @@ Juge d'abord le FOND (décisions, qui fait quoi, pour quand, clair et profession
 
         // Compréhension NL → FR jugée sur le sens (Gemini) ; null = pas de jugement possible.
         async function wrkJudgeFr(nl, fr, given) {
+            const viaCard = cardResult(given);
+            if (viaCard !== null) return { ok: viaCard };
             if (normalize(given) === normalize(fr)) return { ok: true };
             if (!GeminiService.isAvailable()) return { ok: null };
             try {
@@ -14423,6 +14701,14 @@ Réponds UNIQUEMENT en JSON : {"compris": true, "manque_fr": "", "mot_cle": ""}`
                 if (!a || typeof a.compris !== 'boolean') return { ok: null };
                 return { ok: a.compris, manque: String(a.manque_fr || ''), mot: String(a.mot_cle || '') };
             } catch (e) { return { ok: null }; }
+        }
+
+        // Les textes français du fichier (répliques ou mails), pour les fausses réponses des cartes.
+        function wrkFrPool(r) {
+            const d = wrkData || {};
+            if (r.drill === 'mails') return (d.mails || []).map(m => m.fr).filter(Boolean);
+            const s = (d.scenes || [])[r.train && r.train.scene] || { lignes: [] };
+            return (d.scenes || []).filter(x => x !== s).slice(0, 4).concat(s).reverse().flatMap(x => x.lignes.map(l => l.fr)).filter(Boolean);
         }
 
         // Une question de traduction, dans un sens ou dans l'autre. q = { label, src, tgt, dir, voice, srcHtml }
@@ -14445,7 +14731,9 @@ Réponds UNIQUEMENT en JSON : {"compris": true, "manque_fr": "", "mot_cle": ""}`
                 if (res && typeof res === 'object') usedWordsRecord(q.tgt);
                 return res;
             }
-            const given = await routineAskAnswer(r, `<div class="routine-q"><small>${q.label} · dis en français ce que tu as compris</small>${srcHtml}</div>`, say, null, { lang: 'fr' });
+            // Cartes : le bon sens parmi d'autres phrases de la même série, de longueur proche.
+            const others = wrkFrPool(r).filter(t => t !== q.tgt).map(t => [Math.abs(t.length - q.tgt.length) + Math.random() * 25, t]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+            const given = await routineAskAnswer(r, `<div class="routine-q"><small>${q.label} · qu'est-ce que ça veut dire ?</small>${srcHtml}</div>`, say, null, { lang: 'fr', cards: cardChoices(q.tgt, others.slice(0, q.tgt.length > 110 ? 2 : 3)) });
             if (given === null || given === '__stop' || given === '__passive') return given;
             let j = { ok: false };
             if (given) {
@@ -14543,6 +14831,7 @@ Réponds UNIQUEMENT en JSON : {"compris": true, "manque_fr": "", "mot_cle": ""}`
             routineDrill('mails', wrkMailBack, { label: WRK_MAIL_MODES[mode].label.replace(/^\S+\s/, ''), mode });
         }
         async function wrkJudgeReply(m, given) {
+            if (cardResult(given)) return { ok: true };
             if (!GeminiService.isAvailable()) return { ok: null };
             try {
                 const a = rpHelpParseJson(await GeminiService.generate(`Exercice : répondre à un mail de travail en ${studyLang().nom} (administration de production dans une usine en Flandre). Apprenant francophone, niveau ${liveLevel()}.
@@ -14583,7 +14872,7 @@ Réponds UNIQUEMENT en JSON : {"repond": true, "juste": true, "sa_version": "", 
                     r.ctx = `répondre au mail de ${m.de} : « ${m.nl} » (réponse possible : « ${m.reponse_nl} »)`;
                     const html = `<div class="routine-q"><small>${label} · réponds-lui, à l'oral ou à l'écrit</small>${wrkMailHtml(m, m.nl, m.sujet_nl)}${speakBtnHtml(m.nl)}
                         <button type="button" class="report-link" onclick="this.nextElementSibling.style.display = ''; this.remove();">🇫🇷 Le sens</button><div class="report-meta wrk-text" style="display:none;">${rpEscapeHtml(m.fr)}</div></div>`;
-                    const given = await routineAskAnswer(r, html, () => wrkSay(m.nl, 'nl'), null);
+                    const given = await routineAskAnswer(r, html, () => wrkSay(m.nl, 'nl'), null, { cards: cardWords(m.reponse_nl) });
                     if (given === null) return false;
                     if (given === '__stop') break;
                     if (given === '__passive') {
@@ -14887,10 +15176,8 @@ Ne donne jamais de longue correction grammaticale pendant la conversation orale 
                 </div>
                 <div id="prof-chat" class="prof-chat"></div>
                 <div id="prof-next" class="prof-next"></div>
-                <div class="prof-input-row" id="prof-input-row">
-                    <input type="text" id="prof-input" placeholder="Réponds en ${studyLang().nom}…" onkeydown="if(event.key==='Enter') profSendTyped()">
-                    <button type="button" class="btn btn-green prof-send" onclick="profSendTyped()">➤</button>
-                </div>
+                <div id="prof-cards"></div>
+                ${micRowHtml('prof-input', 'profSendTyped', 'Réponds en ' + studyLang().nom + '…', 'id="prof-input-row"')}
                 <div class="prof-mic-row">
                     <button type="button" class="btn btn-green" id="prof-mic" onclick="profMic('nl')">🎤 ${studyLangCode() === 'nl' ? 'Parler' : 'Parler en ' + studyLang().nom}</button>
                     <button type="button" class="btn btn-gray" id="prof-hold" style="display:none;" onclick="profHold()">✋ Je réfléchis</button>
@@ -14971,6 +15258,10 @@ Ne donne jamais de longue correction grammaticale pendant la conversation orale 
         // Après une réplique du prof : en mains libres, le micro s'ouvre tout seul.
         function profAwaitAnswer() {
             if (!profActive()) return;
+            // Exercice du point ciblé : la réponse attendue en cartes, à côté du micro.
+            const box = document.getElementById('prof-cards');
+            const ex = prof.phase === 1 && prof.target && !prof.awaitNext ? prof.target.exercices[prof.exIdx] : null;
+            if (box) box.innerHTML = ex && ex.reponse ? cardsHtml(cardWords(ex.reponse), t => profSubmit(t, false)) : '';
             if (micAuto() && prof.handsfree && window.SpeechRecognition) profMic('nl');
         }
 
@@ -15182,7 +15473,7 @@ Ne donne jamais de longue correction grammaticale pendant la conversation orale 
                 // Mode « je touche pour parler » (par défaut) : ce qui a été entendu reste dans le champ,
                 // à corriger ou effacer (🗑️), puis à envoyer avec ➤. Mains libres : envoi direct.
                 if (!micAuto() && input && !st.forceSend) { micReview(input); return; }
-                longListenLast = { text, at: Date.now() }; input.value = ''; o.onSubmit(text, st);
+                cardSaid = null; longListenLast = { text, at: Date.now() }; input.value = ''; o.onSubmit(text, st);
             };
             // Une voix de l'app démarre : on coupe l'écoute tout de suite (ce qui a déjà été dit est
             // gardé) ; elle reprendra après la voix et sa résonance (startSession attend ttsBusy).
@@ -15482,6 +15773,7 @@ Réponds UNIQUEMENT en JSON : {"fr": false, "ok": true, "corrige": "la phrase co
         }
 
         async function profCorrect(text, msg, div) {
+            if (cardPicked(text)) return;
             const c = await profGemini(profCorrectPrompt(text));
             if (!c || c.error) { usedWordsRecord(text); return; }
             usedWordsRecord(text, c);
@@ -15495,6 +15787,8 @@ Réponds UNIQUEMENT en JSON : {"fr": false, "ok": true, "corrige": "la phrase co
 
         async function profSubmit(text, isFr) {
             if (!prof || prof.ended || prof.busy) return;
+            const cardsBox = document.getElementById('prof-cards');
+            if (cardsBox) cardsBox.innerHTML = '';
             const rulesMsg = courseRulesHeard(text);
             if (rulesMsg) { profAppend({ who: 'info', html: `<span class="report-meta">${rulesMsg}</span>` }); if (isFr) return; }
             if (prof.phase === 1) return profAnswerExercise(text, isFr);
@@ -15695,7 +15989,7 @@ Réponds UNIQUEMENT en JSON : {"titre": "titre court en français", "consigne_fr
 
         // ----- Souffleur : « 💡 Je ne sais pas quoi dire » -----
         // Prompt séparé : propose 3 réponses possibles à la dernière réplique du prof, au niveau
-        // de l'apprenant ; un clic place la phrase dans la zone de texte, sans jamais l'envoyer.
+        // de l'apprenant ; un toucher répond avec cette phrase (pendant un exercice, elle est seulement lue).
         async function profHint() {
             if (!prof || prof.ended || prof.busy) return;
             const lastProf = [...prof.log].reverse().find(m => m.who === 'prof' && m.nl);
@@ -15713,13 +16007,18 @@ Réponds UNIQUEMENT en JSON : [{"nl": "", "fr": ""}]`);
             if (!prof || prof.ended) return;
             const list = Array.isArray(r) ? r.filter(x => x && x.nl) : [];
             if (!list.length) { profAppend({ who: 'info', html: '⚠️ Pas de suggestion pour l\'instant, réessaie.' }); return; }
-            profAppend({ who: 'info', html: `<div class="prof-deb-sec">💡 Tu pourrais dire :</div>${list.map(x => `<button type="button" class="prof-hint" data-nl="${rpEscapeHtml(x.nl)}" onclick="profHintUse(this)"><b>${rpEscapeHtml(x.nl)}</b><br><small>${rpEscapeHtml(x.fr || '')}</small></button>`).join('')}<div class="report-meta">Touche une phrase pour la mettre dans la zone de texte, adapte-la si tu veux, puis envoie-la ou dis-la au micro.</div>` });
+            profAppend({ who: 'info', html: `<div class="prof-deb-sec">💡 Tu pourrais dire :</div>${list.map(x => `<button type="button" class="prof-hint" data-nl="${rpEscapeHtml(x.nl)}" onclick="profHintUse(this)"><b>${rpEscapeHtml(x.nl)}</b><br><small>${rpEscapeHtml(x.fr || '')}</small></button>`).join('')}<div class="report-meta">${ex ? 'Sers-t\'en pour répondre au micro ou avec les cartes.' : 'Touche une phrase pour répondre ça, ou dis-la à ta manière au micro.'}</div>` });
         }
 
         function profHintUse(btn) {
-            const input = document.getElementById('prof-input');
-            if (input) { input.value = btn.dataset.nl; input.focus(); }
-            conjAudioSpeak(btn.dataset.nl, 'nl', PROF_RATE[prof.level]);
+            const nl = btn.dataset.nl;
+            // Pendant un exercice, ce sont des pistes : lues, pas envoyées.
+            if (!prof || prof.ended || prof.busy || prof.phase === 1) { if (prof) conjAudioSpeak(nl, 'nl', PROF_RATE[prof.level]); return; }
+            if (profRec) { const st = profRec; profRec = null; st.finish(false); }
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            micRowClear('prof-input');
+            cardSaid = nl;
+            profSubmit(nl, false);
         }
 
         // ----- Bilan -----
@@ -15925,10 +16224,7 @@ Réponds UNIQUEMENT en JSON : {"forces": ["2 ou 3 points forts précis, avec un 
                 <div id="guide-actions" class="guide-actions"></div>
                 <div id="guide-input-row" style="display:none;">
                     <div id="guide-sugg" class="talk-sugg"></div>
-                    <div class="prof-input-row">
-                        <input type="text" id="guide-input" placeholder="Réponds en néerlandais…" onkeydown="if(event.key==='Enter') guideSendTyped()">
-                        <button type="button" class="btn btn-green prof-send" onclick="guideSendTyped()">➤</button>
-                    </div>
+                    ${micRowHtml('guide-input', 'guideSendTyped', 'Réponds en néerlandais…')}
                     <div class="prof-mic-row">
                         <button type="button" class="btn btn-green" id="guide-mic" onclick="guideMic('nl')">🎤 Parler</button>
                         <button type="button" class="btn btn-gray" id="guide-hold" style="display:none;" onclick="guide && guide.rec && guide.rec.pause()">✋ Je réfléchis</button>
@@ -16272,8 +16568,11 @@ Réponds UNIQUEMENT en JSON : {"forces": ["2 ou 3 points forts précis, avec un 
                     // Saisie libre : micro de conversation ou texte (et 🇫🇷 pour demander la phrase).
                     guide.conv = { busy: false, dialogue: true, history: [], userLines: [] };
                     if (row) row.style.display = '';
+                    const sg = document.getElementById('guide-sugg');
+                    if (sg) { sg.style.display = ''; sg.innerHTML = cardsHtml(cardWords(l.nl), t => guideConvSubmit(t, false)); }
                     if (micAuto() && window.SpeechRecognition && !guide.rec) guideMic('nl');
                     const ans = await guideWaitFor();
+                    if (sg) sg.innerHTML = '';
                     guideStopListen();
                     if (row) row.style.display = 'none';
                     guide.conv = null;
@@ -16371,7 +16670,7 @@ Réponds UNIQUEMENT en JSON : {"ok": true, "explication_fr": "une phrase courte"
             else if (q.type === 'repondre') await conjAudioSpeak(q.question, 'nl', 0.9);
             else if (q.type === 'dire' || q.type === 'traduire') await conjAudioSpeakMixed(q.fr, 1, 0.85, () => guideAlive(token));
             if (!guideAlive(token) || modRpEx !== ex || !window.SpeechRecognition) return;
-            if (['dire', 'repondre', 'traduire', 'ecoute'].includes(q.type) && ex.list[ex.i] === q) modRpMic();
+            if (micAuto() && ['dire', 'repondre', 'traduire', 'ecoute'].includes(q.type) && ex.list[ex.i] === q && !ex.checking) modRpMic();
         }
 
         // ----- Conversation (jeu de rôle d'étape ou examen) dans le chat -----
@@ -16409,8 +16708,8 @@ Réponds UNIQUEMENT en JSON : {"ok": true, "explication_fr": "une phrase courte"
             input.value = '';
             guideConvSubmit(text, /(\bcomment\b|\bpourquoi\b|est-ce|c'est|qu'est|veut dire|\bje ne\b|\bje comprends\b|\bon dit\b|ça|\bquoi\b|\bque\b|\bles\b)/i.test(text));
         }
-        // Suggestions de réponse sous la conversation (comme dans Discuter) : touchées, elles vont
-        // dans la zone de texte et sont lues, à l'apprenant de les dire ou de les envoyer.
+        // Suggestions de réponse sous la conversation (comme dans Discuter) : « ➤ Répondre ça »
+        // les envoie, sinon l'apprenant les dit à sa manière.
         let guideSuggList = [];
         function guideRenderSugg(list) {
             guideSuggList = (list || []).filter(s => s && s.nl).slice(0, 3);
@@ -16419,12 +16718,12 @@ Réponds UNIQUEMENT en JSON : {"ok": true, "explication_fr": "une phrase courte"
         }
         // Idées de réponse affichées EN FRANÇAIS (Joas, 3 novembre 2026 : « la suggestion directement
         // en français », comme le sous-titre du mode spectateur) : il la dit lui-même en néerlandais ;
-        // toucher l'idée montre et fait entendre la version néerlandaise, « Utiliser » la met dans le champ.
+        // toucher l'idée montre et fait entendre la version néerlandaise, « Répondre ça » l'envoie.
         function suggIdeasHtml(list, useFn) {
             if (!list || !list.length) return '';
             return `<div class="sugg-ideas"><div class="sugg-title">💭 Tu pourrais dire…</div>${list.map((s, i) => `<div class="sugg-idea" onclick="suggReveal(this)" data-nl="${rpEscapeHtml(s.nl)}">
                 <div class="sugg-fr">${rpEscapeHtml(s.fr || s.nl)}</div>
-                <div class="sugg-nl">${rpEscapeHtml(s.nl)} <button type="button" class="report-link" onclick="event.stopPropagation(); ${useFn}(${i})">✍️ Utiliser</button></div>
+                <div class="sugg-nl">${rpEscapeHtml(s.nl)} <button type="button" class="sugg-send" onclick="event.stopPropagation(); ${useFn}(${i})">➤ Répondre ça</button></div>
             </div>`).join('')}</div>`;
         }
         function suggReveal(el) {
@@ -16438,10 +16737,11 @@ Réponds UNIQUEMENT en JSON : {"ok": true, "explication_fr": "une phrase courte"
         }
         function guideUseSugg(i) {
             const s = guideSuggList[i];
-            const input = document.getElementById('guide-input');
-            if (!s || !input) return;
-            input.value = s.nl;
-            conjAudioSpeak(s.nl, 'nl', 0.9);
+            if (!s || !guide || !guide.conv || guide.conv.busy) return;
+            guideStopListen();
+            micRowClear('guide-input');
+            cardSaid = s.nl;
+            guideConvSubmit(s.nl, false);
         }
 
         function guideConvSubmit(text, isFr) {
@@ -16472,6 +16772,8 @@ Réponds UNIQUEMENT en JSON : {"ok": true, "explication_fr": "une phrase courte"
                 return done;
             };
             await themSay(jeu.welcome, '', '');
+            // Première réponse : des répliques du dialogue de l'étape en cartes (ensuite, Gemini en propose).
+            if (guideAlive(token)) guideRenderSugg((guide.m.etapes.find(x => x.id === etapeId) || guide.m.etapes[0]).dialogue.filter(l => l.qui === 'B').map(l => ({ nl: l.nl, fr: l.fr })));
             const fallback = langPick(['Oké. En verder?', 'Goed. Vertel nog iets.', 'Interessant! En wat nog meer?'], ['Vale. ¿Y qué más?', 'Muy bien. Cuéntame algo más.', '¡Qué interesante! ¿Y qué más?']);
             let turns = 0, finished = false;
             while (guideAlive(token) && !finished) {
@@ -16790,12 +17092,9 @@ Réponds UNIQUEMENT en JSON : {"ok": true, "explication_fr": "une phrase courte"
                 ${talk.lesson ? '<div id="talk-lesson" class="talk-lesson"></div>' : ''}
                 <div id="talk-chat" class="talk-chat"></div>
                 <div id="talk-sugg" class="talk-sugg"></div>
-                <div id="talk-text-row" class="prof-input-row" style="display:none;">
-                    <input type="text" id="talk-input" placeholder="Écris en ${studyLang().nom}…" onkeydown="if(event.key==='Enter') talkSendTyped()">
-                    <button type="button" class="btn btn-green prof-send" onclick="talkSendTyped()">➤</button>
-                </div>
+                ${micRowHtml('talk-input', 'talkSendTyped', 'Écris en ' + studyLang().nom + '…', `id="talk-text-row"${kbOff() ? '' : ' style="display:none;"'}`)}
                 <div class="talk-bar">
-                    <button type="button" class="talk-side" onclick="talkToggleText()" title="Écrire">⌨️</button>
+                    <button type="button" class="talk-side" ${kbOff() ? 'style="visibility:hidden;" ' : ''}onclick="talkToggleText()" title="Écrire">⌨️</button>
                     <button type="button" class="talk-mic" id="talk-mic" onclick="talkMic(studyLang().micLang)">🎤</button>
                     <span class="talk-side" style="visibility:hidden;"></span>
                 </div>
@@ -16873,12 +17172,12 @@ Réponds UNIQUEMENT en JSON : {"reply_nl": "ta réplique, EN FRANÇAIS", "fin": 
 
         function talkUseSugg(i) {
             const s = talk && talk.suggestions[i];
-            if (!s) return;
-            talkToggleText(true);
-            const input = document.getElementById('talk-input');
-            input.value = s.nl;
-            document.getElementById('talk-mic-hint').innerText = '🇫🇷 ' + (s.fr || '') + ' · dis-la au micro ou envoie-la ➤';
-            conjAudioSpeak(s.nl, 'nl', PROF_RATE[talk.level]);
+            if (!s || talk.busy || talk.ended) return;
+            if (talkRec) { const st = talkRec; talkRec = null; st.finish(false); }
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            micRowClear('talk-input');
+            cardSaid = s.nl;
+            talkSubmit(s.nl, false);
         }
 
         function talkToggleText(force) {
@@ -17302,10 +17601,7 @@ Réponds UNIQUEMENT en JSON : {"memoire": "", "mots": [{"nl": "", "fr": ""}], "t
                 </div>
                 <div id="replay-chat" class="talk-chat"></div>
                 <div id="replay-sugg"></div>
-                <div class="prof-input-row">
-                    <input type="text" id="replay-input" placeholder="Ta réponse, comme tu veux…" onkeydown="if(event.key==='Enter') rpReplaySendTyped()">
-                    <button type="button" class="btn btn-green prof-send" onclick="rpReplaySendTyped()">➤</button>
-                </div>
+                ${micRowHtml('replay-input', 'rpReplaySendTyped', 'Ta réponse, comme tu veux…')}
                 <div class="talk-bar">
                     <button type="button" class="talk-side" onclick="rpReplaySay()" title="Réécouter">🔁</button>
                     <button type="button" class="talk-mic" id="replay-mic" onclick="rpReplayMic()">🎤</button>
@@ -17360,7 +17656,7 @@ Réponds UNIQUEMENT en JSON : {"memoire": "", "mots": [{"nl": "", "fr": ""}], "t
                 <div class="talk-fr">${rpEscapeHtml(t.fr_cue || '')}</div><div class="talk-word"></div>`);
             // Idée de réponse : la piste rédigée + ce qui avait été répondu dans le vrai entretien.
             r.idea = (t.suggestion_fr ? `💡 ${rpEscapeHtml(t.suggestion_fr)}` : '') +
-                (t.candidate_reply ? `<div class="replay-real">🗣️ ${langPick('Ta vraie réponse', 'Une réponse possible')} : « ${rpEscapeHtml(t.candidate_reply)} » ${speakBtnHtml(t.candidate_reply)}</div>` : '');
+                (t.candidate_reply ? `<div class="replay-real">🗣️ ${langPick('Ta vraie réponse', 'Une réponse possible')} : « ${rpEscapeHtml(t.candidate_reply)} » ${speakBtnHtml(t.candidate_reply)} <button type="button" class="sugg-send" data-nl="${rpEscapeHtml(t.candidate_reply)}" onclick="rpReplaySendCard(this.dataset.nl)">➤ Répondre ça</button></div>` : '');
             rpReplayRenderIdea();
             const token = r.token;
             await rpReplaySpeak(t.nl_original, t.speaker || 'Le recruteur', t.lang);
@@ -17454,6 +17750,15 @@ Réponds UNIQUEMENT en JSON : {"reaction": "", "reaction_fr": "", "relance": "",
             if (!text) return;
             input.value = '';
             rpReplayAnswer(text);
+        }
+
+        function rpReplaySendCard(nl) {
+            if (!rpReplay || rpReplay.ended || rpReplay.busy) return;
+            rpReplayStopListen();
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            micRowClear('replay-input');
+            cardSaid = nl;
+            rpReplayAnswer(nl);
         }
 
         function rpReplayStopListen() {
@@ -18019,6 +18324,7 @@ Réponds UNIQUEMENT en JSON :
 
         function usedWordsRecord(text, corr) {
             if (!text || (corr && (corr.tout_fr || corr.fr === true))) return 0;
+            if (cardPicked(text)) return 0; // réponse touchée sur une carte : pas dite par lui
             const fixed = corr && (corr.corrige || corr.natural);
             const okSet = fixed ? new Set(usedTokens(fixed)) : null;
             if (!state.usedWords) state.usedWords = {};
@@ -18205,7 +18511,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": ""}]}`));
                 const q = { kind: 'phrase', fr: x.fr, ex: x.nl, target: x.nl, before: '', after: '', focus: rule.label };
                 r.ctx = `traduire « ${x.fr} » en appliquant la règle « ${rule.label} » (modèle : « ${x.nl} »)`;
                 const say = () => conjAudioSpeak(x.fr, 'fr', 1.05);
-                const given = await routineAskAnswer(r, `<div class="routine-q"><small>${i + 1}/${list.length} · ${rpEscapeHtml(r.train.notion ? r.train.label : rule.label)}</small><div class="chunk-q-fr">${rpEscapeHtml(x.fr)}</div></div>`, say, say);
+                const given = await routineAskAnswer(r, `<div class="routine-q"><small>${i + 1}/${list.length} · ${rpEscapeHtml(r.train.notion ? r.train.label : rule.label)}</small><div class="chunk-q-fr">${rpEscapeHtml(x.fr)}</div></div>`, say, say, { cards: cardWords(x.nl) });
                 if (given === null) return false;
                 if (given === '__stop') break;
                 if (given === '__passive') { routineFeedback(null, x.nl, '', true); if (routineActive(r)) await conjAudioSpeak(x.nl, 'nl', 0.9); continue; }
@@ -18372,7 +18678,7 @@ Réponds UNIQUEMENT en JSON : {"tout_fr": false, "ok": true, "corrige": "la phra
         // Corrige et affiche sous l'élément donné (si la correction active est en marche).
         // question = la réplique à laquelle l'apprenant répond (pour repérer une réponse à côté).
         async function liveCorrectUnder(el, text, level, question) {
-            if (!liveCorrectOn() || !el || !GeminiService.isAvailable()) return null;
+            if (!liveCorrectOn() || !el || cardPicked(text) || !GeminiService.isAvailable()) return null;
             const wait = document.createElement('div');
             wait.className = 'lc-card lc-wait';
             wait.innerText = '✍️ …';
@@ -18465,10 +18771,7 @@ Réponds UNIQUEMENT en JSON : {"reponse_fr": "", "exemple_nl": ""}`;
                 <div class="lc-row" style="margin-bottom:6px;"><button type="button" class="lc-toggle${s.repeat ? ' on' : ''}" onclick="tutorSettings().repeat = !tutorSettings().repeat; save(); this.classList.toggle('on'); this.innerText = '🔁 Me faire répéter : ' + (tutorSettings().repeat ? 'oui' : 'non');">🔁 Me faire répéter : ${s.repeat ? 'oui' : 'non'}</button></div>
                 <div id="tutor-chat" class="prof-chat guide-chat"></div>
                 <div id="tutor-actions" class="guide-actions"></div>
-                <div class="prof-input-row">
-                    <input type="text" id="tutor-input" placeholder="Pose-moi ta question en français…" onkeydown="if(event.key==='Enter') tutorSendTyped()">
-                    <button type="button" class="btn btn-green prof-send" onclick="tutorSendTyped()">➤</button>
-                </div>
+                ${micRowHtml('tutor-input', 'tutorSendTyped', 'Pose-moi ta question en français…')}
                 <div class="prof-mic-row"><button type="button" class="btn btn-gray" id="tutor-mic" onclick="tutorMic()">🎤 Poser une question</button></div>`;
         }
 
@@ -18768,13 +19071,13 @@ Réponds UNIQUEMENT en JSON : {"reponse_fr": "", "exemple_nl": ""}`;
             if (studyLangCode() !== 'nl') return `Crée un exercice d'écoute en ${studyLang().nom} pour un adulte francophone de niveau ${level} (${PROF_LEVEL_DESC[level] || ''}).
 Type : ${LISTEN_TYPES[type].desc}. Écris un texte oral naturel en ${studyLang().nom} (${len} mots), avec deux personnes maximum et des noms inventés. Utilise une variété standard et compréhensible de ${studyLang().nom}.
 Ajoute trois questions de compréhension en ${studyLang().nom} : un détail précis, l'idée principale ou une raison, puis une action ou un avis. Réponses courtes.
-Retourne uniquement le JSON suivant (le champ de texte cible reste nommé "nl" pour compatibilité) : {"titre_fr":"", "contexte_fr":"ce que l'apprenant sait avant l'écoute, sans dévoiler les réponses", "lignes":[{"qui":"A", "nl":""}], "questions":[{"nl":"question en ${studyLang().nom}", "fr":"traduction française", "reponse":"réponse en ${studyLang().nom}", "reponse_fr":"traduction française"}], "resume_modele":"résumé modèle en ${studyLang().nom}", "mots":[{"nl":"mot ou tournure en ${studyLang().nom}", "fr":"sens français"}]}`;
+Retourne uniquement le JSON suivant (le champ de texte cible reste nommé "nl" pour compatibilité) : {"titre_fr":"", "contexte_fr":"ce que l'apprenant sait avant l'écoute, sans dévoiler les réponses", "lignes":[{"qui":"A", "nl":""}], "questions":[{"nl":"question en ${studyLang().nom}", "fr":"traduction française", "reponse":"réponse en ${studyLang().nom}", "reponse_fr":"traduction française", "fausses":["3 réponses fausses mais crédibles, même longueur et même forme que la bonne"]}], "resume_modele":"résumé modèle court en ${studyLang().nom}", "resumes_faux":["2 résumés faux de même longueur, chacun faux sur un point important"], "mots":[{"nl":"mot ou tournure en ${studyLang().nom}", "fr":"sens français"}]}`;
             return `Crée un exercice d'ÉCOUTE de néerlandais pour un adulte francophone qui vit en Flandre, niveau ${level} (CECR ; ${PROF_LEVEL_DESC[level] || ''}).
 Type : ${LISTEN_TYPES[type].desc}.
 Le texte est ORAL et naturel, tel qu'on l'entendrait vraiment en Flandre (néerlandais standard, quelques tournures flamandes courantes bienvenues), ${len} mots. Un dialogue a deux personnes au plus. Noms de personnes et d'entreprises inventés.
 Ensuite 3 questions de compréhension EN NÉERLANDAIS, simples à formuler, variées : une sur un détail précis (heure, lieu, chiffre, nom…), une sur l'idée principale ou le pourquoi, une sur ce qu'il faut faire ou sur l'avis exprimé. Réponses attendues courtes.
-Réponds UNIQUEMENT en JSON : {"titre_fr": "", "contexte_fr": "ce que l'apprenant sait avant d'écouter (qui parle, où, pourquoi), sans dévoiler les réponses", "lignes": [{"qui": "A", "nl": ""}], "questions": [{"nl": "", "fr": "", "reponse": "réponse attendue en néerlandais", "reponse_fr": ""}], "resume_modele": "résumé modèle en 2 ou 3 phrases néerlandaises", "mots": [{"nl": "", "fr": ""}]}
-("lignes" : une ligne par prise de parole, "qui" = A ou B ; "mots" : 5 mots ou tournures utiles du texte, avec de/het pour les noms)`;
+Réponds UNIQUEMENT en JSON : {"titre_fr": "", "contexte_fr": "ce que l'apprenant sait avant d'écouter (qui parle, où, pourquoi), sans dévoiler les réponses", "lignes": [{"qui": "A", "nl": ""}], "questions": [{"nl": "", "fr": "", "reponse": "réponse attendue en néerlandais", "reponse_fr": "", "fausses": ["", "", ""]}], "resume_modele": "résumé modèle en 2 phrases néerlandaises courtes", "resumes_faux": ["", ""], "mots": [{"nl": "", "fr": ""}]}
+("fausses" : 3 réponses fausses mais crédibles en néerlandais, de même longueur et de même forme que la bonne, avec des éléments entendus dans le texte ; "resumes_faux" : 2 résumés faux de même longueur que le bon, chacun faux sur un point important ; "lignes" : une ligne par prise de parole, "qui" = A ou B ; "mots" : 5 mots ou tournures utiles du texte, avec de/het pour les noms)`;
         }
 
         async function listenStart(type) {
@@ -18813,19 +19116,17 @@ Réponds UNIQUEMENT en JSON : {"titre_fr": "", "contexte_fr": "ce que l'apprenan
                 </div>
                 <div class="listen-q">
                     ${inSummary
-                        ? `<div class="listen-step">Pour finir</div><div class="listen-qnl">${studyLangCode() === 'nl' ? 'Vat in twee of drie zinnen samen wat je gehoord hebt.' : studyLangCode() === 'es' ? 'Resume en dos o tres frases lo que has oído.' : 'Summarize what you heard in two or three sentences.'}</div><div class="report-meta">Résume en 2 ou 3 phrases ce que tu as entendu (en ${studyLang().nom}).</div>`
+                        ? `<div class="listen-step">Pour finir</div><div class="listen-qnl">${studyLangCode() === 'nl' ? 'Vat in twee of drie zinnen samen wat je gehoord hebt.' : studyLangCode() === 'es' ? 'Resume en dos o tres frases lo que has oído.' : 'Summarize what you heard in two or three sentences.'}</div><div class="report-meta">Quel résumé est le bon ? Ou fais le tien au micro, en 2 ou 3 phrases.</div>`
                         : `<div class="listen-step">Question ${l.q + 1} / ${d.questions.length}</div><div class="listen-qnl">${rpEscapeHtml(q.nl)} ${speakBtnHtml(q.nl)}</div><details class="listen-qfr"><summary>🇫🇷</summary>${rpEscapeHtml(q.fr || '')}</details>`}
                 </div>
-                <div class="prof-input-row">
-                    <input type="text" id="listen-input" placeholder="${inSummary ? 'Ton résumé…' : 'Ta réponse…'}" onkeydown="if(event.key==='Enter') listenSendTyped()">
-                    <button type="button" class="btn btn-green prof-send" onclick="listenSendTyped()">➤</button>
-                </div>
+                ${cardsHtml(inSummary ? (d.resume_modele ? cardChoices(d.resume_modele, d.resumes_faux) : null) : cardChoices(q.reponse || '', q.fausses), t => listenAnswer(t, true))}
+                ${micRowHtml('listen-input', 'listenSendTyped', inSummary ? 'Ton résumé…' : 'Ta réponse…')}
                 <div class="talk-bar">
                     <span class="talk-side" style="visibility:hidden;"></span>
                     <button type="button" class="talk-mic" id="listen-mic" onclick="listenMic()">🎤</button>
                     <button type="button" class="talk-side" onclick="listenAnswer('')" title="Je ne sais pas">🤷</button>
                 </div>
-                <div id="listen-hint" class="talk-mic-hint">Réponds à l'oral ou à l'écrit, en ${studyLang().nom} si tu peux.</div>`;
+                <div id="listen-hint" class="talk-mic-hint">Touche la bonne carte, ou réponds au micro en ${studyLang().nom}.</div>`;
         }
 
         // Lecture du texte, avec deux voix si c'est un dialogue.
@@ -18875,13 +19176,23 @@ Réponds UNIQUEMENT en JSON : {"titre_fr": "", "contexte_fr": "ce que l'apprenan
             });
         }
 
-        function listenAnswer(text) {
+        // card : réponse touchée sur une carte (l'app sait si elle est juste) ; la couleur reste un instant.
+        function listenAnswer(text, card) {
             const l = listen;
-            if (!l || !l.data) return;
+            if (!l || !l.data || l.pausing) return;
             listenStopRec();
-            if (l.q < l.data.questions.length) { l.answers.push(text); l.q++; listenRender(); return; }
-            l.summary = text;
-            listenJudge();
+            if (card) (l.cards || (l.cards = {}))[l.q] = !!cardResult(text);
+            const go = () => {
+                l.pausing = false;
+                if (!listenActive(l)) return;
+                if (l.q < l.data.questions.length) { l.answers.push(text); l.q++; listenRender(); return; }
+                l.summary = text;
+                listenJudge();
+            };
+            if (!card) { go(); return; }
+            answerFx(!!cardResult(text));
+            l.pausing = true;
+            setTimeout(go, cardResult(text) ? 700 : 1600);
         }
 
         function listenJudgePrompt(l) {
@@ -18911,7 +19222,10 @@ Réponds UNIQUEMENT en JSON : {"questions": [{"verdict": "juste|partiel|faux", "
             const box = document.getElementById('listen-content');
             box.innerHTML = `<div class="listen-head">${LISTEN_TYPES[l.type].icon} ${rpEscapeHtml(l.data.titre_fr || '')}</div><p class="report-meta">Correction…</p>`;
             let r = null;
-            try { r = rpHelpParseJson(await GeminiService.generate(listenJudgePrompt(l))); } catch (e) { r = { error: e.message }; }
+            // Tout juste avec les cartes : rien à faire corriger, pas d'appel Gemini.
+            const allCards = l.cards && l.data.questions.every((x, i) => l.cards[i]) && l.cards[l.data.questions.length];
+            if (allCards) r = { questions: l.data.questions.map(() => ({ verdict: 'juste' })), note: 10 };
+            else try { r = rpHelpParseJson(await GeminiService.generate(listenJudgePrompt(l))); } catch (e) { r = { error: e.message }; }
             if (listen !== l) return;
             const arr = x => Array.isArray(x) ? x : [];
             const qs = arr(r && r.questions);
@@ -18921,7 +19235,7 @@ Réponds UNIQUEMENT en JSON : {"questions": [{"verdict": "juste|partiel|faux", "
             s.n++;
             s.q += l.data.questions.length;
             s.ok += qs.reduce((n, x) => n + (x.verdict === 'juste' ? 1 : x.verdict === 'partiel' ? 0.5 : 0), 0);
-            [...l.answers, l.summary].forEach(a => { if (a) usedWordsRecord(a); });
+            [...l.answers, l.summary].forEach((a, i) => { if (a && !(l.cards && i in l.cards)) usedWordsRecord(a); });
             save();
             const v = { juste: '✅', partiel: '🟡', faux: '❌' };
             const d = l.data;
@@ -18973,7 +19287,7 @@ Réponds UNIQUEMENT en JSON : {"questions": [{"verdict": "juste|partiel|faux", "
         // entraînements (conjStats, mots, chunkStats). État du jour : state.routine.
         const ROUTINE = { conj: 8, conjVerbs: 20, newWords: 6, maxWords: 25, blocs: 6, petitsMots: 4 };
         const ROUTINE_STEPS = {
-            conj: { icon: '🔤', label: 'Conjugaison', whyPassive: "On s'échauffe avec la conjugaison des 20 verbes les plus courants. Je te dis une forme en français, tu as quelques secondes pour la dire dans ta tête, puis je te donne la réponse en néerlandais et son sens.", why: "On s'échauffe avec la conjugaison des 20 verbes les plus courants : à eux seuls, ils font une grande partie des verbes d'une conversation. Chaque jour, je te demande 8 formes, en tournant sur les temps, et celles que tu as ratées reviennent en priorité. Je te donne la forme en français, tu me la dis en néerlandais, à l'oral ou à l'écrit." },
+            conj: { icon: '🔤', label: 'Conjugaison', whyPassive: "On s'échauffe avec la conjugaison des 20 verbes les plus courants. Je te dis une forme en français, tu as quelques secondes pour la dire dans ta tête, puis je te donne la réponse en néerlandais et son sens.", why: "On s'échauffe avec la conjugaison des 20 verbes les plus courants : à eux seuls, ils font une grande partie des verbes d'une conversation. Chaque jour, je te demande 8 formes, en tournant sur les temps, et celles que tu as ratées reviennent en priorité. Je te donne la forme en français, tu me la dis en néerlandais, à l'oral ou avec les cartes." },
             mots: { icon: '📖', label: 'Nouveaux mots', whyPassive: "Maintenant, quelques mots de ton niveau : écoute-les, avec leur sens et un exemple. En mode écoute, je ne te demande rien.", why: "Maintenant, du vocabulaire. Je te propose des mots courants que tu n'as encore jamais travaillés : dis-moi leur traduction. Ceux que tu connais déjà, je les valide tout de suite. Ceux que tu ne connais pas deviennent tes mots du jour, six au plus : je te les présente, tu les réemploies dans la conversation, et je te les redemanderai les jours suivants, à intervalles de plus en plus longs." },
             blocs: { icon: '🧩', label: 'Blocs et petits mots', whyPassive: "Ensuite, les blocs de mots puis les petits mots, dans de vraies phrases. Je te dis la phrase en français, tu as un instant pour la chercher, puis tu l'entends en néerlandais.", why: "Ensuite, les blocs de mots : ce sont les petits morceaux de phrase qui reviennent tout le temps, comme « op tijd » ou « het hangt ervan af ». C'est ce qui rend fluide : ils sortent d'un coup, sans réfléchir. Puis quelques petits mots, prépositions, pronoms, conjonctions : ils ne se traduisent pas seuls, alors on les travaille dans une vraie phrase. Je te donne une phrase en français, tu la traduis à ta manière ; je te dis si le sens est bon, je corrige ta version et je te montre la mienne. Si tu sèches, 💡 te donne la phrase à trou." },
             pratique: { icon: '💬', label: 'Pratique', whyPassive: "Pour finir, une scène à écouter : deux personnes dans une situation de tous les jours. Écoute comme si tu étais dans la pièce.", why: "Pour finir, on parle. C'est là que tout se fixe : je te propose une situation où tu réemploieras tes mots du jour, ou une écoute, ou ta prochaine séance de cours. Choisis ce qui te dit." }
@@ -19048,16 +19362,13 @@ Réponds UNIQUEMENT en JSON : {"questions": [{"verdict": "juste|partiel|faux", "
         function routineChatHtml(p) {
             return `<div id="routine-chat" class="prof-chat guide-chat"></div>
                 <div id="routine-actions" class="guide-actions"></div>
-                <div class="prof-input-row">
-                    <input type="text" id="routine-input" placeholder="Ta réponse… (ou ta question, puis ❓)" onkeydown="if(event.key==='Enter') routineSendTyped()">
-                    <button type="button" class="btn btn-green prof-send" onclick="routineSendTyped()">➤</button>
-                </div>
+                ${micRowHtml('routine-input', 'routineSendTyped', 'Ta réponse… (ou ta question, puis ❓)')}
                 <div class="talk-bar">
-                    <button type="button" class="talk-side" onclick="routineAskTyped()" title="Poser une question au tuteur">❓</button>
+                    <button type="button" class="talk-side" ${kbOff() ? 'style="visibility:hidden;" ' : ''}onclick="routineAskTyped()" title="Poser une question au tuteur">❓</button>
                     <button type="button" class="talk-mic" id="routine-mic" onclick="routineMic(routine && routine.answerLang || 'nl', true)">🎤</button>
                     <button type="button" class="talk-side" id="routine-mic-fr" onclick="routineMic('fr')" title="Parler en français (question au tuteur)">🇫🇷</button>
                 </div>
-                <div class="talk-mic-hint">🎤 pour répondre (ou écris) · 🇫🇷 ou ❓ pour poser une question à ${p.name}</div>`;
+                <div class="talk-mic-hint">🎤 pour le dire toi-même · 🇫🇷 pour poser une question à ${p.name}</div>`;
         }
         function routineBackBtn(label, fn) {
             const b = document.getElementById('routine-back');
@@ -19075,7 +19386,7 @@ Réponds UNIQUEMENT en JSON : {"questions": [{"verdict": "juste|partiel|faux", "
             blocs: {
                 icon: '🧩', label: 'Blocs de mots', run: r => routineBlocs(r, { blocs: 10, petits: 4 }),
                 credit: "Phrases d'exemple : Tatoeba (tatoeba.org), licence CC BY 2.0 FR.",
-                why: "On travaille les blocs de mots : les petits morceaux de phrase qui reviennent tout le temps, comme « op tijd ». Je te dis une phrase en français : traduis-la à ta manière, à l'oral ou à l'écrit. Je te dis si le sens est bon, je corrige ta phrase en gardant tes mots, et je te montre comment je l'aurais dite. Si tu sèches, 💡 te donne la phrase à trou. Ensuite, quelques petits mots, dans une vraie phrase.",
+                why: "On travaille les blocs de mots : les petits morceaux de phrase qui reviennent tout le temps, comme « op tijd ». Je te dis une phrase en français : traduis-la à ta manière, à l'oral ou avec les cartes. Je te dis si le sens est bon, je corrige ta phrase en gardant tes mots, et je te montre comment je l'aurais dite. Si tu sèches, 💡 te donne la phrase à trou. Ensuite, quelques petits mots, dans une vraie phrase.",
                 whyPassive: "On écoute des blocs de mots. Je te dis la phrase en français, puis en néerlandais avec le trou en français ; cherche le bloc dans ta tête, puis écoute la phrase complète."
             },
             revoir: {
@@ -19085,7 +19396,7 @@ Réponds UNIQUEMENT en JSON : {"questions": [{"verdict": "juste|partiel|faux", "
             },
             train: {
                 icon: '✍️', label: "S'entraîner", run: r => routineDrillTrain(r),
-                why: "On travaille ces mots, du plus courant au plus rare, par paquets de dix : un paquet s'ouvre quand le précédent est acquis. Je te dis le mot, tu me le traduis, à l'oral ou à l'écrit. Un mot raté ne revient pas tout de suite : il va dans tes mots à revoir.",
+                why: "On travaille ces mots, du plus courant au plus rare, par paquets de dix : un paquet s'ouvre quand le précédent est acquis. Je te dis le mot, tu me le traduis, à l'oral ou avec les cartes. Un mot raté ne revient pas tout de suite : il va dans tes mots à revoir.",
                 whyPassive: "On écoute ces mots, du plus courant au plus rare : le mot, un instant pour chercher, puis sa traduction."
             },
             ordre: {
@@ -19095,17 +19406,17 @@ Réponds UNIQUEMENT en JSON : {"questions": [{"verdict": "juste|partiel|faux", "
             },
             fond: {
                 icon: '🧱', label: 'Les fondations', back: '← Cours', nav: 'nav-apprendre', run: r => routineDrillFond(r),
-                why: "On pose les fondations : les verbes et les mots qui reviennent tout le temps. Je te donne la forme en français, tu me la dis en néerlandais, à l'oral ou à l'écrit. Ce que tu rates revient en premier ; un palier est acquis quand tu en réussis neuf sur dix.",
+                why: "On pose les fondations : les verbes et les mots qui reviennent tout le temps. Je te donne la forme en français, tu me la dis en néerlandais, à l'oral ou avec les cartes. Ce que tu rates revient en premier ; un palier est acquis quand tu en réussis neuf sur dix.",
                 whyPassive: "On écoute les fondations : la forme en français, un instant pour chercher, puis le néerlandais."
             },
             canevas: {
                 icon: '🗂️', label: 'Mes réponses types', back: '← Mes réponses', nav: 'nav-pratiquer', run: r => routineDrillCanvas(r),
-                why: "Je te pose les questions d'entretien qui reviennent tout le temps. Réponds à ta manière, à l'oral ou à l'écrit ; si tu sèches, 💡 te rappelle ton idée. Je regarde si tu as dit l'essentiel, je corrige ton néerlandais, et tu réentends ta réponse modèle.",
+                why: "Je te pose les questions d'entretien qui reviennent tout le temps. Réponds à ta manière, à l'oral ou avec les cartes ; si tu sèches, 💡 te rappelle ton idée. Je regarde si tu as dit l'essentiel, je corrige ton néerlandais, et tu réentends ta réponse modèle.",
                 whyPassive: "J'écoute avec toi tes réponses types : la question, un instant pour y penser, ton idée en français, puis ta réponse en néerlandais."
             },
             motif: {
                 icon: '🎯', label: 'Une faute à automatiser', back: '← Profil', run: r => routineDrillMotif(r),
-                why: "On travaille une seule faute, celle qui revient chez toi. Je te dis cinq phrases en français qui obligent à appliquer la règle : traduis-les à ta manière, à l'oral ou à l'écrit. Je regarde surtout ce point.",
+                why: "On travaille une seule faute, celle qui revient chez toi. Je te dis cinq phrases en français qui obligent à appliquer la règle : traduis-les à ta manière, à l'oral ou avec les cartes. Je regarde surtout ce point.",
                 whyPassive: "On écoute cinq phrases qui appliquent la règle : le français, un instant pour chercher, puis le néerlandais."
             },
             nombres: {
@@ -19133,7 +19444,7 @@ Réponds UNIQUEMENT en JSON : {"questions": [{"verdict": "juste|partiel|faux", "
                 get why() {
                     return routine && routine.train && routine.train.dir === 'nl2fr'
                         ? "On reprend la scène réplique par réplique. Je te la dis en néerlandais, au débit de la scène : dis-moi en français ce que tu as compris. Pas besoin de traduire mot à mot, c'est le sens qui compte."
-                        : "On reprend la scène réplique par réplique. Je te la dis en français : dis-la en néerlandais, à ta manière, à l'oral ou à l'écrit. 💡 te donne le début. Je juge sur le sens et je corrige en gardant tes mots.";
+                        : "On reprend la scène réplique par réplique. Je te la dis en français : dis-la en néerlandais, à ta manière, à l'oral ou avec les cartes. 💡 te donne le début. Je juge sur le sens et je corrige en gardant tes mots.";
                 },
                 whyPassive: "On écoute la scène réplique par réplique : d'abord une langue, un blanc pour la dire dans ta tête, puis l'autre."
             },
@@ -19299,6 +19610,11 @@ Réponds UNIQUEMENT en JSON : {"lignes": [{"nl": ""}]}`));
         // comme pour les blocs (routineTranslateJudge / routineJudgeFeedback). Phrases gardées dans la
         // liste « 💭 Mes phrases », mots nouveaux dans « ✍️ Mes corrections ».
         const SAY_LIST = '💭 Mes phrases';
+        // Trois idées en cartes, pour qui ne peut pas parler ou ne sait pas quoi dire.
+        const SAY_IDEAS = ['Je suis fatigué, j\'ai mal dormi.', 'Il faut que je fasse les courses après le travail.', 'J\'ai hâte d\'être en week-end.', 'Je ne retrouve plus mes clés.',
+            'On pourrait manger dehors ce soir.', 'Ça m\'énerve quand on ne me répond pas.', 'Je commence à m\'habituer à mon nouveau travail.', 'Il pleut encore, je vais prendre la voiture.',
+            'J\'ai oublié de rappeler quelqu\'un.', 'Je n\'ai pas tout compris, mais j\'ai compris l\'essentiel.', 'Je voudrais parler plus vite et sans réfléchir.', 'Tu me préviens quand c\'est prêt ?',
+            'Je préfère m\'en occuper moi-même.', 'C\'était mieux que ce que je pensais.', 'Je dois encore vérifier quelque chose.', 'Si j\'ai le temps, je passerai demain.'];
         function showSayIt() { routineDrill('dire', showPratiquer); }
         async function routineDrillSay(r) {
             if (routinePassive()) routineTogglePassive();
@@ -19306,7 +19622,7 @@ Réponds UNIQUEMENT en JSON : {"lignes": [{"nl": ""}]}`));
             let n = 0;
             while (routineActive(r)) {
                 const sayAsk = () => conjAudioSpeak(n ? 'Autre chose ?' : 'Je t\'écoute.', 'fr', 1.05);
-                const fr = await routineAskAnswer(r, `<div class="routine-q"><small>💭 En français, ce qui te passe par la tête</small><div>${n ? 'Autre chose ?' : 'Je t\'écoute.'}</div></div>`, sayAsk, null, { lang: 'fr' });
+                const fr = await routineAskAnswer(r, `<div class="routine-q"><small>💭 En français, ce qui te passe par la tête</small><div>${n ? 'Autre chose ?' : 'Je t\'écoute.'}</div></div>`, sayAsk, null, { lang: 'fr', cards: { kind: 'choix', list: cardShuffle(SAY_IDEAS).slice(0, 3).map(t => ({ t, ok: null })) } });
                 if (fr === null) return false;
                 if (fr === '__stop' || fr === '__passive') return n ? true : 'empty';
                 if (!fr) continue;
@@ -19345,7 +19661,7 @@ Réponds UNIQUEMENT en JSON : {"nl": "", "nl_fr": "", "morceaux": [], "astuce_fr
                 const q = { kind: 'phrase', fr, ex: nl, target: nl, before: '', after: '' };
                 for (let essai = 0; essai < 2 && routineActive(r); essai++) {
                     r.ctx = `redire en ${studyLang().nom} « ${fr} » (modèle : « ${nl} »)`;
-                    const given = await routineAskAnswer(r, `<div class="routine-q"><small>À toi</small><div>Redis-le en ${studyLang().nom}, à ta manière.</div></div>`, () => conjAudioSpeak('À toi.', 'fr', 1.05), null);
+                    const given = await routineAskAnswer(r, `<div class="routine-q"><small>À toi</small><div>Redis-le en ${studyLang().nom}, à ta manière.</div></div>`, () => conjAudioSpeak('À toi.', 'fr', 1.05), null, { cards: cardWords(nl) });
                     if (given === null) return false;
                     if (given === '__stop' || given === '__passive') return true;
                     if (!given) { routineBubble('info', `<div class="say-nl"><b>${rpEscapeHtml(nl)}</b></div>`); await conjAudioSpeak(nl, 'nl', 0.8); continue; }
@@ -19391,7 +19707,7 @@ Réponds UNIQUEMENT en JSON : {"nl": "", "nl_fr": "", "morceaux": [], "astuce_fr
                 const qSpoken = String(q).split('/')[0].replace(/\([^)]*\)/g, '').trim();
                 const say = () => conjAudioSpeak(qSpoken, fr2nl ? 'fr' : 'nl', fr2nl ? 1.05 : 0.9);
                 r.ctx = `traduire « ${q} » (réponse : ${answer})`;
-                const given = await routineAskAnswer(r, `<div class="routine-q"><small>Mot ${i + 1}/10 <button type="button" class="report-link" onclick="routineReport()">⚠️ Signaler</button></small><div>${rpEscapeHtml(q)}</div></div>`, say, say, { lang: fr2nl ? 'nl' : 'fr' });
+                const given = await routineAskAnswer(r, `<div class="routine-q"><small>Mot ${i + 1}/10 <button type="button" class="report-link" onclick="routineReport()">⚠️ Signaler</button></small><div>${rpEscapeHtml(q)}</div></div>`, say, say, { lang: fr2nl ? 'nl' : 'fr', cards: cardWordChoices(item, fr2nl) });
                 if (given === null) return false;
                 if (given === '__stop') break;
                 n++;
@@ -19459,7 +19775,7 @@ Réponds UNIQUEMENT en JSON : {"nl": "", "nl_fr": "", "morceaux": [], "astuce_fr
                 n++;
                 const fr = String(item.fr).split('/')[0].trim();
                 r.ctx = `traduire « ${item.fr} » (réponse : ${item.nl})`;
-                const given = await routineAskAnswer(r, `<div class="routine-q"><small>Mot ${n}/${items.length}</small><div>${rpEscapeHtml(item.fr)}</div></div>`, fr, fr);
+                const given = await routineAskAnswer(r, `<div class="routine-q"><small>Mot ${n}/${items.length}</small><div>${rpEscapeHtml(item.fr)}</div></div>`, fr, fr, { cards: cardWordChoices(item, true) });
                 if (given === null) return false;
                 if (given === '__stop') break;
                 if (given === '__passive') {
@@ -19645,10 +19961,10 @@ Réponds UNIQUEMENT en JSON : {"nl": "", "nl_fr": "", "morceaux": [], "astuce_fr
                 r.ctx = `${say ? 'dire' : 'écrire'} le nombre ${item.show} (en néerlandais : ${item.readings[0]})`;
                 const t0 = Date.now();
                 const html = say
-                    ? `<div class="routine-q"><small>${n}/10 · 👀 ${item.label} : dis-le en néerlandais</small><div style="font-size:1.6em; letter-spacing:1px;">${rpEscapeHtml(item.show)}</div></div>`
-                    : `<div class="routine-q"><small>${n}/10 · 👂 ${item.label} : écris ce que tu entends</small><div>${speakBtnHtml(reading)} réécouter</div></div>`;
+                    ? `<div class="routine-q"><small>${n}/10 · 👀 ${item.label} : comment ça se dit ?</small><div style="font-size:1.6em; letter-spacing:1px;">${rpEscapeHtml(item.show)}</div></div>`
+                    : `<div class="routine-q"><small>${n}/10 · 👂 ${item.label} : qu'est-ce que tu entends ?</small><div>${speakBtnHtml(reading)} réécouter</div></div>`;
                 const ask = say ? null : () => conjAudioSpeak(reading, 'nl', 0.9);
-                const given = await routineAskAnswer(r, html, ask, ask);
+                const given = await routineAskAnswer(r, html, ask, ask, { cards: cardNumChoices(say ? item : Object.assign({}, item, { readings: [reading] }), say) });
                 if (given === null) return false;
                 if (given === '__stop') break;
                 if (given === '__passive') {
@@ -19659,11 +19975,12 @@ Réponds UNIQUEMENT en JSON : {"nl": "", "nl_fr": "", "morceaux": [], "astuce_fr
                 asked++;
                 const dt = (Date.now() - t0) / 1000;
                 const cands = given ? numCandidates(given) : [];
-                const good = [item.digits].concat(item.alts || []).some(d => cands.includes(d));
+                const viaCard = cardResult(given);
+                const good = viaCard !== null ? viaCard : [item.digits].concat(item.alts || []).some(d => cands.includes(d));
                 if (good) ok++;
-                if (good && say) times.push(dt);
+                if (good && say && viaCard === null) times.push(dt); // le chrono ne vaut qu'à l'oral
                 routineFeedback(good, say ? item.readings[0] : item.show,
-                    (say && item.readings[1] ? 'ou : ' + rpEscapeHtml(item.readings[1]) + ' · ' : say ? '' : rpEscapeHtml(item.readings[0]) + ' · ') + (good && say ? `⏱️ ${dt.toFixed(1).replace('.', ',')} s` : good ? '' : 'Tu as donné : ' + rpEscapeHtml(given || '—')), true);
+                    (say && item.readings[1] ? 'ou : ' + rpEscapeHtml(item.readings[1]) + ' · ' : say ? '' : rpEscapeHtml(item.readings[0]) + ' · ') + (good && say && viaCard === null ? `⏱️ ${dt.toFixed(1).replace('.', ',')} s` : good ? '' : 'Tu as donné : ' + rpEscapeHtml(given || '—')), true);
                 if (routineActive(r)) await conjAudioSpeak(item.readings[0], 'nl', 0.9);
             }
             r.ctx = null;
@@ -19914,6 +20231,7 @@ Réponds UNIQUEMENT en JSON : {"reponse": ""}`));
         // Pose une question et attend la réponse ; '' = « je ne sais pas ». speakFr / passiveFr : texte
         // français dit à voix haute, ou fonction qui dit la question elle-même (phrase à trou mêlant
         // les deux langues). opt.btns : boutons de réponse en plus (ex. DE / HET), renvoyés tels quels.
+        // opt.cards : cartes à toucher (cardWords, cardChoices…), à la place du clavier.
         async function routineAskAnswer(r, html, speakFr, passiveFr, opt) {
             routineBubble('prof', html);
             const fr = speakFr || (routinePassive() ? passiveFr : null);
@@ -19934,7 +20252,15 @@ Réponds UNIQUEMENT en JSON : {"reponse": ""}`));
             r.answerLang = (opt && opt.lang) || 'nl';
             if (micAuto() && routineActive(r) && window.SpeechRecognition && !r.rec) routineMic(r.answerLang, true);
             const extra = (opt && opt.btns) || [];
-            const v = await routineWait(r, extra.concat([['__idk', '🤷 Je ne sais pas', 'btn-gray'], ['__stop', r.drill ? '⏹ Arrêter' : '⏹ Arrêter cette étape', 'btn-gray']]));
+            const answered = routineWait(r, extra.concat([['__idk', '🤷 Je ne sais pas', 'btn-gray btn-half'], ['__stop', r.drill ? '⏹ Arrêter' : '⏹ Arrêter cette étape', 'btn-gray btn-half']]));
+            const write = r.drill === 'mails' && !(r.train && r.train.mode === 'nl2fr'); // on y entraîne l'écrit
+            micRowWrite('routine-input', write);
+            if (opt && opt.cards && r.waiter) {
+                document.getElementById('routine-actions').insertAdjacentHTML('afterbegin', cardsHtml(opt.cards, t => { micRowClear('routine-input'); routinePick({ text: t }); }));
+                const chat = document.getElementById('routine-chat');
+                if (chat) chat.scrollTop = chat.scrollHeight;
+            }
+            const v = await answered;
             routineStopRec();
             if (v === 'quit') return null;
             if (typeof v === 'string' && extra.some(b => b[0] === v)) { routineBubble('moi', rpEscapeHtml(v)); return v; }
@@ -19983,7 +20309,7 @@ Réponds UNIQUEMENT en JSON : {"reponse": ""}`));
                 q.frq = conjFrQuestion(q.verb, q.tense, q.pronomKey, q.answer, true);
                 r.ctx = `conjuguer « ${q.verb.infinitief} » au ${CONJ_TENSE_NAMES[q.tense]}`;
                 const label = q.frq ? `« ${q.frq.fr} »` : `${q.verb.infinitief} · ${q.pronom}`;
-                const given = await routineAskAnswer(r, `<div class="routine-q"><small>${i + 1}/${qs.length} · ${CONJ_TENSE_NAMES[q.tense]}</small><div>${rpEscapeHtml(label)}</div><small>${rpEscapeHtml(q.verb.infinitief)} (${rpEscapeHtml(q.verb.fr || '')})</small></div>`, q.frq ? q.frq.fr : null);
+                const given = await routineAskAnswer(r, `<div class="routine-q"><small>${i + 1}/${qs.length} · ${CONJ_TENSE_NAMES[q.tense]}</small><div>${rpEscapeHtml(label)}</div><small>${rpEscapeHtml(q.verb.infinitief)} (${rpEscapeHtml(q.verb.fr || '')})</small></div>`, q.frq ? q.frq.fr : null, null, { cards: cardConjChoices(q) });
                 if (given === null) return false;
                 if (given === '__stop') break;
                 const passive = given === '__passive';
@@ -20060,7 +20386,7 @@ Réponds UNIQUEMENT en JSON : {"reponse": ""}`));
                 if (!routineActive(r) || fresh.length + rs.newWords.length >= ROUTINE.newWords || asked >= ROUTINE.maxWords) break;
                 asked++;
                 r.ctx = `traduire « ${item.fr} »`;
-                const given = await routineAskAnswer(r, `<div class="routine-q"><small>Mot ${asked} · niveau ${routineWordLevel()} · nouveaux mots trouvés : ${rs.newWords.length + fresh.length}/${ROUTINE.newWords}</small><div>${rpEscapeHtml(item.fr)}</div></div>`, String(item.fr).split('/')[0]);
+                const given = await routineAskAnswer(r, `<div class="routine-q"><small>Mot ${asked} · niveau ${routineWordLevel()} · nouveaux mots trouvés : ${rs.newWords.length + fresh.length}/${ROUTINE.newWords}</small><div>${rpEscapeHtml(item.fr)}</div></div>`, String(item.fr).split('/')[0], null, { cards: cardWordChoices(item, true) });
                 if (given === null) return false;
                 if (given === '__stop') break;
                 if (given === '__passive') return routinePresentWords(r, pool.slice(pool.indexOf(item), pool.indexOf(item) + ROUTINE.newWords), true);
@@ -20145,7 +20471,7 @@ Réponds UNIQUEMENT en JSON : {"reponse": ""}`));
             for (const w of due) {
                 if (!routineActive(r)) return false;
                 const s = state.routineSpaced[w.id];
-                const given = await routineAskAnswer(r, `<div class="routine-q"><small>Rappel · ${s && s.step ? 'appris il y a un moment' : 'appris hier'}</small><div>${rpEscapeHtml(w.fr)}</div></div>`, String(w.fr).split('/')[0]);
+                const given = await routineAskAnswer(r, `<div class="routine-q"><small>Rappel · ${s && s.step ? 'appris il y a un moment' : 'appris hier'}</small><div>${rpEscapeHtml(w.fr)}</div></div>`, String(w.fr).split('/')[0], null, { cards: cardWordChoices(fullDb.find(i => i.id === w.id) || w, true) });
                 if (given === null) return false;
                 if (given === '__stop') break;
                 const ok = !!given && given !== '__passive' && evaluateAnswer(given, w.nl).status !== 'wrong';
@@ -20191,10 +20517,10 @@ Réponds UNIQUEMENT en JSON : {"reponse": ""}`));
             const passive = routinePassive();
             const html = passive
                 ? `<div class="routine-q"><small>${q.label}</small><div class="chunk-q-fr">${rpEscapeHtml(q.fr)}</div><div class="chunk-q-nl">${hole}</div><small>🇫🇷 le trou : ${rpEscapeHtml(q.gapFr || '')}</small></div>`
-                : `<div class="routine-q"><small>${q.label} · traduis toute la phrase, à ta manière</small><div class="chunk-q-fr">${rpEscapeHtml(q.fr)}</div>
+                : `<div class="routine-q"><small>${q.label} · dis toute la phrase, ou remets les cartes dans l'ordre</small><div class="chunk-q-fr">${rpEscapeHtml(q.fr)}</div>
                     <button type="button" class="report-link" onclick="const h = document.getElementById('${holeId}'); if (h) h.style.display = ''; this.remove();">💡 Indice</button>
                     <div id="${holeId}" style="display:none;">${q.hintHtml || `<div class="chunk-q-nl">${hole}</div><small>🇫🇷 le trou : ${rpEscapeHtml(q.gapFr || '')}</small>`}</div></div>`;
-            const given = await routineAskAnswer(r, html, () => conjAudioSpeak(q.fr, 'fr', 1.05), sayPassive);
+            const given = await routineAskAnswer(r, html, () => conjAudioSpeak(q.fr, 'fr', 1.05), sayPassive, { cards: cardWords(q.ex) });
             const model = rpEscapeHtml(q.before) + '<b>' + rpEscapeHtml(q.target) + '</b>' + rpEscapeHtml(q.after);
             if (given === null || given === '__stop') return given;
             if (given === '__passive') {
@@ -20230,8 +20556,9 @@ Réponds UNIQUEMENT en JSON : {"reponse": ""}`));
         // Jugement d'une traduction libre : d'abord sans Gemini (le bloc seul, ou la phrase modèle à
         // peu près), sinon Gemini juge le sens et la justesse ; sans Gemini, compté faux.
         async function routineTranslateJudge(q, given) {
-            const part = chunkAnswerPart(given, q.before, q.after);
-            if (!q.strictOrder && ((part && evaluateAnswer(part, q.target).status !== 'wrong') || evaluateAnswer(given, q.ex).status !== 'wrong' || rpSpeechMatch(given, q.ex))) return { ok: true };
+            const part = chunkAnswerPart(given, q.before, q.after), viaCard = cardResult(given);
+            if (viaCard) return { ok: true };
+            if (viaCard === null && !q.strictOrder && ((part && evaluateAnswer(part, q.target).status !== 'wrong') || evaluateAnswer(given, q.ex).status !== 'wrong' || rpSpeechMatch(given, q.ex))) return { ok: true };
             if (!GeminiService.isAvailable()) return { ok: false };
             try {
                 const a = rpHelpParseJson(await GeminiService.generate(`Exercice de traduction pour un apprenant francophone de ${studyLang().variante}, niveau ${liveLevel()}.
@@ -20245,7 +20572,7 @@ Le modèle n'est qu'UNE façon de le dire : juge sur le SENS et la justesse, jam
 - "explication_fr" : une phrase courte, en français, sur ce qui n'allait pas (vide si tout est juste).
 - "bloc_fr" : ${q.kind === 'phrase' ? 'vide.' : `s'il n'a pas employé « ${q.target} » alors que sa phrase est juste, une courte phrase en français qui le lui fait remarquer comme une autre façon courante de le dire (sinon vide).`}
 ${q.focus ? `- Point travaillé : « ${q.focus} ». S'il se trompe sur CE point, "juste" = false, et "explication_fr" parle d'abord de ce point.
-` : ''}${q.strictOrder ? `- L'ORDRE DES MOTS est l'objet de l'exercice : une phrase avec les bons mots dans un mauvais ordre n'est PAS juste.
+` : ''}${q.strictOrder || viaCard === false ? `- L'ORDRE DES MOTS est l'objet de l'exercice : une phrase avec les bons mots dans un mauvais ordre n'est PAS juste.
 ` : ''}- ${TUTOR_REGLE_FIELD} (seulement s'il y a une vraie faute, sinon vide)
 Réponds UNIQUEMENT en JSON : {"sens_ok": true, "juste": true, "sa_version": "", "explication_fr": "", "bloc_fr": "", "regle": ""}`));
                 if (!a || typeof a.sens_ok !== 'boolean') return { ok: false };
@@ -20567,7 +20894,7 @@ Réponds UNIQUEMENT en JSON : {"sens_ok": true, "juste": true, "sa_version": "",
                 if (p.words) {
                     const fr = String(x.fr).split('/')[0].trim();
                     r.ctx = `traduire « ${x.fr} » (réponse : ${x.nl})`;
-                    const given = await routineAskAnswer(r, `<div class="routine-q"><small>${i + 1}/${list.length} · mot</small><div>${rpEscapeHtml(x.fr)}</div></div>`, fr, fr);
+                    const given = await routineAskAnswer(r, `<div class="routine-q"><small>${i + 1}/${list.length} · mot</small><div>${rpEscapeHtml(x.fr)}</div></div>`, fr, fr, { cards: cardWordChoices(x, true) });
                     if (given === null) return false;
                     if (given === '__stop') break;
                     if (given === '__passive') { routineFeedback(null, x.nl, '', true); if (routineActive(r)) await conjAudioSpeak(x.nl, 'nl', 0.9); continue; }
@@ -20584,7 +20911,7 @@ Réponds UNIQUEMENT en JSON : {"sens_ok": true, "juste": true, "sa_version": "",
                     x.frq = conjFrQuestion(x.verb, x.tense, x.pronomKey, x.answer, true);
                     r.ctx = `conjuguer « ${x.verb.infinitief} » au ${CONJ_TENSE_NAMES[x.tense]}`;
                     const label = x.frq ? `« ${x.frq.fr} »` : `${x.verb.infinitief} · ${x.pronom}`;
-                    const given = await routineAskAnswer(r, `<div class="routine-q"><small>${i + 1}/${list.length} · ${CONJ_TENSE_NAMES[x.tense]}</small><div>${rpEscapeHtml(label)}</div><small>${rpEscapeHtml(x.verb.infinitief)} (${rpEscapeHtml(x.verb.fr || '')})</small></div>`, x.frq ? x.frq.fr : null, x.frq ? x.frq.fr : null);
+                    const given = await routineAskAnswer(r, `<div class="routine-q"><small>${i + 1}/${list.length} · ${CONJ_TENSE_NAMES[x.tense]}</small><div>${rpEscapeHtml(label)}</div><small>${rpEscapeHtml(x.verb.infinitief)} (${rpEscapeHtml(x.verb.fr || '')})</small></div>`, x.frq ? x.frq.fr : null, x.frq ? x.frq.fr : null, { cards: cardConjChoices(x) });
                     if (given === null) return false;
                     if (given === '__stop') break;
                     const passive = given === '__passive';
@@ -20779,10 +21106,10 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
                     ? `<div class="routine-q"><small>${i + 1}/${n} · décoder</small><div class="wo-calque">🔀 ${woHtml(x.calque)}</div><small>🇫🇷 ${rpEscapeHtml(x.fr)}</small></div>`
                     : kind === 'ord'
                         ? `<div class="routine-q"><small>${i + 1}/${n} · à toi de ranger</small><div>🇫🇷 ${rpEscapeHtml(x.fr)}</div><button type="button" class="report-link" onclick="const h = document.getElementById('${hid}'); if (h) h.style.display = ''; this.remove();">💡 L'ordre néerlandais</button><div id="${hid}" style="display:none;" class="wo-calque">🔀 ${woHtml(x.calque)}</div></div>`
-                        : `<div class="routine-q"><small>${i + 1}/${n} · dis-le</small><div>🎧 Écoute, puis réponds en néerlandais.</div><button type="button" class="report-link" data-fr="${rpEscapeHtml(x.fr)}" onclick="conjAudioSpeak(this.dataset.fr, 'fr', 1.05)">🔁 Réécouter</button> <button type="button" class="report-link" data-fr="${rpEscapeHtml(x.fr)}" onclick="const s = document.createElement('small'); s.textContent = ' ' + this.dataset.fr; this.after(s); this.remove();">👁 Voir</button></div>`;
+                        : `<div class="routine-q"><small>${i + 1}/${n} · dis-le</small><div>🎧 Écoute, puis dis-la en néerlandais.</div><button type="button" class="report-link" data-fr="${rpEscapeHtml(x.fr)}" onclick="conjAudioSpeak(this.dataset.fr, 'fr', 1.05)">🔁 Réécouter</button> <button type="button" class="report-link" data-fr="${rpEscapeHtml(x.fr)}" onclick="const s = document.createElement('small'); s.textContent = ' ' + this.dataset.fr; this.after(s); this.remove();">👁 Voir</button></div>`;
                 const say = () => conjAudioSpeak(kind === 'dec' ? woPlain(x.calque) : x.fr, 'fr', 1.05);
                 r.ctx = `ordre des mots (« ${L.titre} ») : traduire « ${x.fr} » (modèle : « ${plain} »)`;
-                const given = await routineAskAnswer(r, html, say, say);
+                const given = await routineAskAnswer(r, html, say, say, { cards: cardWords(plain) });
                 if (given === null) return false;
                 if (given === '__stop') break;
                 if (given === '__passive') {
@@ -20795,7 +21122,8 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
                 if (given) {
                     const clean = s => normalize(s).replace(/[.,!?;:]/g, '').replace(/\s+/g, ' ').trim();
                     const loc = evaluateAnswer(clean(given), clean(plain));
-                    if (loc.status === 'correct' || (loc.status === 'close' && !loc.particleOrder)) j = { ok: true };
+                    const viaCard = cardResult(given);
+                    if (viaCard || (viaCard === null && (loc.status === 'correct' || (loc.status === 'close' && !loc.particleOrder)))) j = { ok: true };
                     else {
                         const w2 = routineBubble('info', '<span class="report-meta">🤔</span>');
                         j = await routineTranslateJudge(q, given);
@@ -21485,10 +21813,7 @@ ${fmt}`;
                 </div>
                 <div id="buddy-chat" class="buddy-chat"></div>
                 <div id="buddy-sugg" class="talk-sugg"></div>
-                <div class="prof-input-row">
-                    <input type="text" id="buddy-input" placeholder="Demande-moi ce que tu veux…" onkeydown="if(event.key==='Enter') buddySendTyped()">
-                    <button type="button" class="btn btn-green prof-send" onclick="buddySendTyped()">➤</button>
-                </div>
+                ${micRowHtml('buddy-input', 'buddySendTyped', 'Demande-moi ce que tu veux…')}
                 <div class="talk-bar">
                     <button type="button" class="talk-side" onclick="buddySetLang('${s.lang === 'fr' ? 'nl' : 'fr'}')" title="Langue du micro">${s.lang === 'fr' ? '🇫🇷' : '🇳🇱'}</button>
                     <button type="button" class="talk-mic" id="buddy-mic" onclick="buddyMic()">🎤</button>

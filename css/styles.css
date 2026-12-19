@@ -1123,3 +1123,32 @@
         .next-step .ns-foot .btn { flex: 1 1 0; width: auto; margin-top: 0; min-height: 42px; padding: 8px 10px; font-size: 0.9rem; white-space: nowrap; }
         .next-step .ns-mic.listening { background: var(--wrong); color: #fff; }
         .next-step .ns-hint { font-size: 0.78rem; color: var(--text-secondary); margin-top: 6px; }
+
+        /* Cartes à toucher (à la place du clavier) : mots à remettre dans l'ordre, ou choix entre quatre */
+        .cards { width: 100%; box-sizing: border-box; flex: 1 0 100%; text-align: center; margin-top: 8px; }
+        .cards.done { pointer-events: none; }
+        .cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .cards-grid.long { grid-template-columns: 1fr; }
+        .ccard, .wcard { border: 2px solid var(--border); border-bottom-width: 4px; border-radius: 14px; background: var(--card-bg); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; touch-action: manipulation; transition: transform .08s ease; }
+        .ccard { min-height: 58px; padding: 10px 12px; font-size: 1rem; overflow-wrap: anywhere; }
+        .cards-grid.long .ccard { min-height: 48px; font-size: 0.92rem; font-weight: 500; text-align: left; line-height: 1.35; }
+        .wcard { min-height: 44px; padding: 8px 13px; font-size: 1rem; }
+        .ccard:active, .wcard:active { transform: translateY(2px); }
+        .ccard.good { border-color: var(--success); background: color-mix(in srgb, var(--success) 18%, var(--card-bg)); }
+        .ccard.bad { border-color: var(--wrong); background: color-mix(in srgb, var(--wrong) 16%, var(--card-bg)); }
+        .wcard.used { opacity: .18; }
+        .cards-built { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 56px; padding: 6px 8px; border-radius: 14px; background: var(--surface-2); box-sizing: border-box; }
+        .cards-built span { color: var(--text-secondary); font-size: 0.85rem; margin: 0 auto; }
+        .cards-bank { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin: 10px 0 2px; }
+        .cards .cards-ok { margin-top: 8px; }
+        .cards .cards-ok:disabled { opacity: .35; }
+        #routine-actions:has(.cards) { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+        #routine-actions:has(.cards) > .btn-half { flex: 1 1 0; width: auto; margin: 2px 0 0; min-height: 42px; padding: 8px 10px; font-size: 0.88rem; white-space: nowrap; }
+        .guide-chat:has(+ #routine-actions .cards) { height: 36vh; }
+        .guide-chat:has(+ #routine-actions .cards-built) { height: 25vh; min-height: 170px; }
+        /* Ce que le micro a entendu : affiché, jamais tapé */
+        .mic-said { flex: 1; min-width: 0; width: 100%; box-sizing: border-box; margin: 0; resize: none; field-sizing: content; max-height: 30vh; padding: 12px 14px; border: 2px solid var(--border); border-radius: 14px; background: var(--card-bg); color: var(--text); font: inherit; line-height: 1.4; }
+        .mic-said.mic-fr { border-color: #2563eb; }
+        .mic-row:has(.mic-said:placeholder-shown) { display: none; }
+        .no-kb #rp-text-row:not(.written) { display: none !important; }
+        .sugg-send { display: inline-block; margin: 6px 0 2px; border: none; border-radius: 999px; background: var(--primary); color: #fff; font: inherit; font-weight: 700; font-size: 0.84rem; padding: 7px 14px; cursor: pointer; }
