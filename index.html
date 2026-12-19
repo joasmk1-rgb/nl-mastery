@@ -61,7 +61,7 @@
             });
         })();
     </script>
-    <script>window.NLM_V = '202612200250'; document.write('<link rel="stylesheet" href="css/styles.css?v=' + NLM_V + '">');</script>
+    <script>window.NLM_V = '202612200300'; document.write('<link rel="stylesheet" href="css/styles.css?v=' + NLM_V + '">');</script>
     <noscript><link rel="stylesheet" href="css/styles.css"></noscript>
 
     <!-- Firebase (comptes + synchro cloud) -->
@@ -74,7 +74,7 @@
     <header>
         <div class="header-title" onclick="showHome()" role="button" title="Accueil" style="cursor:pointer;">NL <span style="color:var(--primary)">Mastery</span></div>
         <div class="header-stats">
-            <span class="xp-mini-badge" id="xp-mini-badge">⭐ 0 XP</span>
+            <span class="xp-mini-badge" id="xp-mini-badge" role="button" title="Mon usine" style="cursor:pointer;" onclick="showUsine()">⭐ 0 XP</span>
             <div class="xp-badge" id="cecr-badge">A1 • 0%</div>
             <button class="notif-bell-btn" id="notif-bell-btn" onclick="showNotifications()">🔔<span class="notif-badge" id="notif-badge" style="display:none;">0</span></button>
             <button class="notif-bell-btn header-profil-btn" id="nav-profil" onclick="showProfil()" title="Profil, statistiques et réglages">👤</button>
@@ -148,8 +148,8 @@
         <div class="vtab" data-vtab="jeux">
         <p class="section-subtitle" style="margin-top:0;">Les mêmes mots, en jouant.</p>
         <div class="hub-grid" id="vocab-games">
+            <div class="hub-card rush-card" style="grid-column:1 / -1;" onclick="startRush()"><span class="hub-card-icon">⚡</span><div class="hub-card-title">Rush</div><div class="hub-card-desc">60 secondes, 3 vies : bats ton record.</div></div>
             <div class="hub-card" onclick="startMemory()"><span class="hub-card-icon">🧩</span><div class="hub-card-title">Memory</div><div class="hub-card-desc">Associe les mots et leur traduction.</div></div>
-            <div class="hub-card" onclick="showTASelect()"><span class="hub-card-icon">⏱️</span><div class="hub-card-title">Contre-la-montre</div><div class="hub-card-desc">Un maximum de mots avant la fin du chrono.</div></div>
             <div class="hub-card" onclick="startAnagram()"><span class="hub-card-icon">🔀</span><div class="hub-card-title">Mot mélangé</div><div class="hub-card-desc">Reconstitue le mot à partir des lettres.</div></div>
             <div class="hub-card" onclick="showSwipeSelect()"><span class="hub-card-icon">👉</span><div class="hub-card-title">Tri rapide</div><div class="hub-card-desc">Trie en un geste les mots que tu connais.</div></div>
         </div>
@@ -233,27 +233,9 @@
         <div id="memory-result" style="margin-top:20px; width:100%; max-width:400px;"></div>
     </div>
 
-    <div id="ta-select-view" class="view">
-        <button class="back-btn" onclick="showReviser()">← Retour</button>
-        <h2>Choisis une durée</h2>
-        <div class="grid">
-            <div class="card-menu" style="color:var(--wrong)" onclick="startTimeAttack(30)">30 sec</div>
-            <div class="card-menu" style="color:var(--wrong)" onclick="startTimeAttack(60)">1 min</div>
-            <div class="card-menu" style="color:var(--wrong)" onclick="startTimeAttack(180)">3 min</div>
-            <div class="card-menu" style="color:var(--wrong)" onclick="startTimeAttack(300)">5 min</div>
-        </div>
-    </div>
+    <div id="timeattack-view" class="view"></div>
 
-    <div id="timeattack-view" class="view">
-        <button class="back-btn" onclick="showReviser()">← Retour</button>
-        <div id="ta-timer">30</div>
-        <div id="ta-score">Score : 0</div>
-        <div class="study-box">
-            <h1 id="ta-q-text">Mots</h1>
-            <div id="ta-cards"></div>
-            <div id="ta-feedback" style="min-height: 20px; font-weight: bold; margin-top: 10px;"></div>
-        </div>
-    </div>
+    <div id="usine-view" class="view"></div>
 
     <div id="profil-view" class="view">
         <button class="back-btn" onclick="showHome()">← Accueil</button>
@@ -381,7 +363,7 @@
             <div class="howto-card">
                 <div class="howto-title">⏱️ 8. Le volume de pratique</div>
                 <p>C'est le facteur numéro un : un peu chaque jour vaut mieux que beaucoup une fois par semaine.</p>
-                <p class="howto-app">Dans l'app : l'objectif de <b>10 échanges par jour</b> dans Discuter, la série de jours 🔥, et le compagnon 🎙️ qui te propose la suite à tout moment.</p>
+                <p class="howto-app">Dans l'app : l'objectif de <b>10 échanges par jour</b> dans Discuter, la série de jours 🔥, ton <b>usine 🏭</b> qui grandit à chaque bonne réponse, phrase dite ou écoutée, et le compagnon 🎙️ qui te propose la suite à tout moment.</p>
             </div>
 
             <div class="howto-card howto-routine">
