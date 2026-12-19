@@ -8563,6 +8563,74 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             el.readOnly = !on;
             el.setAttribute('inputmode', on ? 'text' : 'none');
             el.placeholder = on ? 'Écris ta réponse ici…' : '…';
+            ansZoneKind(el.closest('.ans-tutor'), on ? 'write' : 'ex');
+        }
+
+        // ===== Cartes OU voix =====
+        // Joas (19 décembre 2026) : « je dois pouvoir choisir si je réponds avec les cartes ou avec la
+        // voix : la surface affiche soit les cartes en grand, soit le micro », sinon pas de vrai focus.
+        // Zone de réponse = .ans-zone (ansZoneAttrs), avec l'interrupteur (ansSwitchHtml) en tête. Classe
+        // m-cards : le micro (.ans-mic) est caché tant qu'il y a des cartes ou des idées de réponse ;
+        // m-voice : gros micro, cartes cachées (🤷 les montre : « choisis quand même »), idées repliées
+        // sous 💡 (peek). Pas de cartes pour une question → le micro ; pas de micro possible → les cartes.
+        // Choix retenu à part pour les exercices ('ex') et les conversations ('conv').
+        // 'write' = les mails, où l'on entraîne l'écrit : « 🃏 Cartes | ⌨️ Écrire » (champ et petit micro).
+        const ANS_DEFAULT = { ex: 'cards', conv: 'voice', write: 'voice' };
+        let ansPeek = false;
+        function ansMode(kind) {
+            if (!kbOff()) return '';
+            const s = (state.settings && state.settings.answerMode) || {};
+            return s[kind] === 'cards' || s[kind] === 'voice' ? s[kind] : ANS_DEFAULT[kind];
+        }
+        function ansZoneAttrs(kind, cls) {
+            const m = ansMode(kind);
+            return `class="ans-zone${cls ? ' ' + cls : ''}${m ? ' m-' + m : ''}${ansPeek ? ' peek' : ''}" data-kind="${kind}"`;
+        }
+        // listen : troisième choix 🎧 Écoute (écran du tuteur), à la place de l'ancien bouton de mode.
+        function ansSwitchHtml(kind, listen) {
+            if (!kbOff() && !listen) return '';
+            const cur = listen && routinePassive() ? 'listen' : ansMode(kind) || 'cards';
+            const b = (m, t) => `<button type="button" data-m="${m}" class="${cur === m ? 'on' : ''}" aria-pressed="${cur === m}" onclick="ansPick(this)">${t}</button>`;
+            return `<div class="ans-switch"${listen ? ' id="routine-mode"' : ''} role="group" aria-label="Comment répondre">${b('cards', '🃏 Cartes')}${kbOff() ? b('voice', '🎤 Voix') : ''}${listen ? b('listen', '🎧 Écoute') : ''}</div>`;
+        }
+        function ansPick(btn) {
+            const zone = btn.closest('.ans-zone'), m = btn.dataset.m;
+            if (!zone) return;
+            if (btn.parentElement.id === 'routine-mode' && (m === 'listen') !== routinePassive()) routineTogglePassive();
+            if (m !== 'listen') {
+                if (!state.settings) state.settings = {};
+                state.settings.answerMode = Object.assign({}, state.settings.answerMode, { [zone.dataset.kind]: m });
+                save();
+                if (m === 'cards') ansStopMics();
+            }
+            ansApply();
+            if (m === 'cards' && zone.id === 'rp-ans-zone' && !zone.classList.contains('busy') && !zone.querySelector('.sugg-idea')) rpAnsIdeas();
+        }
+        function ansApply() {
+            document.querySelectorAll('.ans-zone').forEach(z => {
+                const m = ansMode(z.dataset.kind);
+                z.classList.toggle('m-cards', m === 'cards');
+                z.classList.toggle('m-voice', m === 'voice');
+                z.classList.toggle('passive', z.classList.contains('ans-tutor') && routinePassive());
+                const s = z.querySelector('.ans-switch'), cur = z.classList.contains('passive') ? 'listen' : m || 'cards';
+                if (s) s.querySelectorAll('button').forEach(b => { if (b.dataset.m === 'voice') b.textContent = z.dataset.kind === 'write' ? '⌨️ Écrire' : '🎤 Voix'; b.classList.toggle('on', b.dataset.m === cur); b.setAttribute('aria-pressed', b.dataset.m === cur); });
+            });
+        }
+        // Une zone qui sert à l'exercice puis à la conversation (session guidée).
+        function ansZoneKind(zone, kind) { if (zone) { zone.dataset.kind = kind; ansApply(); } }
+        // 💡 « Que dire ? » : déplie ou replie les idées de réponse au-dessus du micro.
+        function ansTogglePeek() {
+            ansPeek = !ansPeek;
+            document.querySelectorAll('.ans-zone').forEach(z => z.classList.toggle('peek', ansPeek));
+        }
+        // Le micro peut-il démarrer seul (mains libres) ? Pas s'il a choisi les cartes et qu'il y en a.
+        function ansMicFirst(kind, hasCards) { return ansMode(kind) !== 'cards' || !hasCards; }
+        function ansStopMics() {
+            routineStopRec(); guideStopListen(); listenStopRec();
+            if (profRec) profMicFinish(profRec, false);
+            if (talkRec) { const st = talkRec; talkRec = null; st.finish(false); }
+            if (rpIsRecording && rpRecognition && activeVoiceBtnId === 'rp-mic-btn') { voiceTranscriptCallback = () => {}; rpRecognition.stop(); } // rien n'est envoyé
+            document.querySelectorAll('.ans-zone .mic-said[readonly]').forEach(t => { t.value = ''; });
         }
 
         function evaluateAnswer(userRaw, nl) {
@@ -10020,6 +10088,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             }
             rpScriptedActive = true;
             rpScriptedStepIndex = 0;
+            rpAnsSync();
             if (rpIsRecording && rpRecognition) rpRecognition.stop();
 
             const micBtn = document.getElementById('rp-mic-btn');
@@ -10319,7 +10388,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             const btn = document.getElementById(activeVoiceBtnId);
             if (btn) { btn.classList.remove('recording'); btn.innerText = activeVoiceBtnId === 'rp-help-mic-btn' ? '🎤' : "🎤 Cliquer pour parler"; }
             const st = document.getElementById(activeVoiceStatusId);
-            if (st) st.innerText = "Prêt";
+            if (st) st.innerText = activeVoiceStatusId === 'rp-status' ? '' : 'Prêt';
         }
 
         // Mode « d'abord en français » du jeu de rôle (voir « En deux temps ») : l'interlocuteur parle
@@ -10331,7 +10400,8 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             const bar = document.getElementById('rp-fr-bar');
             if (!bar) return;
             const ok = studyLangCode() === 'nl' && rpCurrentScenario && rpCurrentScenario.lang !== 'en' && !rpScriptedActive && !rpCurrentScenario.meeting;
-            const started = rpConversationHistory.length > 1;
+            const started = rpConversationHistory.length > 1 || document.getElementById('rp-step-chat').classList.contains('started');
+            rpAnsSync();
             bar.innerHTML = !ok ? '' : rpFrMode
                 ? `<div class="ts-bar"><span>🇫🇷 En français</span><button type="button" class="btn btn-green" onclick="rpFrFinish()">🏁 J'ai fini : en néerlandais</button><button type="button" class="report-link" onclick="rpFrStop()">Repasser en néerlandais</button></div>`
                 : (started ? '' : `<div class="ts-bar"><button type="button" class="rp-coach-btn" onclick="rpFrStart()">🇫🇷 D'abord en français, puis en néerlandais</button></div>`);
@@ -10786,7 +10856,8 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`;
 
             rpConversationHistory.push({ role: "user", parts: [{ text: userText }] });
-            document.getElementById('rp-status').innerText = "L'IA réfléchit...";
+            document.getElementById('rp-status').innerText = '';
+            rpAnsBusy();
             rpTyping(true);
 
             try {
@@ -10826,14 +10897,15 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
                     rpConversationHistory.push({ role: "model", parts: [{ text: aiResponse }] });
                     rpAppendMessage(aiResponse, 'assistant');
                     rpSpeakText(aiResponse);
-                    document.getElementById('rp-status').innerText = "Prêt";
-                    if (fin) rpSituationDone();
+                    document.getElementById('rp-status').innerText = '';
+                    if (fin) rpSituationDone(); else rpAnsIdeas();
                 } else {
                     throw new Error("Réponse invalide de l'API (pas de contenu retourné, peut-être bloqué par un filtre de sécurité)");
                 }
             } catch (error) {
                 console.error(error);
                 rpTyping(false);
+                rpAnsRestore();
                 // On retire le message de l'utilisateur qui vient d'échouer, pour ne pas fausser
                 // l'historique si la conversation reprend ensuite en mode script.
                 rpConversationHistory.pop();
@@ -11034,7 +11106,8 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             rpAppendMessage(scenario.welcome, 'assistant');
             if (keepFr) rpFrStart(); else rpSpeakText(scenario.welcome);
             rpFrBarRender();
-            document.getElementById('rp-status').innerText = "Prêt";
+            document.getElementById('rp-status').innerText = '';
+            rpAnsStart();
 
             // Gemini non configuré du tout : bascule directe en mode script si ce scénario en a un,
             // plutôt que de laisser l'apprenant taper/parler dans le vide sans réponse possible.
@@ -11061,6 +11134,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
         // Les répliques pré-écrites du mode script n'y passent pas : rien à corriger.
         function rpAppendUserTurn(text) {
             const msgDiv = rpAppendMessage(text, 'user');
+            document.getElementById('rp-step-chat').classList.add('started'); // la situation se replie
             rpFrBarRender();
             if (rpFrMode) return; // en français : ni correction ni mots comptés
             if (rpWordSession) rpWordSession.userTexts.push(text);
@@ -11255,21 +11329,115 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
                 (o ? 'Offre visée : ' + o.titre + ' — ' + o.texte.slice(0, 800) + '\n' : '');
         }
 
+        // Cartes OU voix dans les jeux de rôle (19 décembre 2026) : mêmes cartes d'idées que Discuter
+        // (en français, toucher = la phrase NL, « ➤ Répondre ça »), demandées au souffleur après chaque
+        // réplique SEULEMENT s'il a choisi les cartes. Zone créée ici (et non dans index.html) pour
+        // supporter une index.html plus ancienne pendant une mise en ligne.
+        let rpIdeasTok = 0, rpIdeaList = [];
+        function rpAnsZone() {
+            let z = document.getElementById('rp-ans-zone');
+            if (z) return z;
+            const mic = document.getElementById('rp-mic-btn'), st = document.getElementById('rp-status'), banner = document.getElementById('rp-mode-banner');
+            if (!mic || !st) return null;
+            z = document.createElement('div');
+            z.id = 'rp-ans-zone';
+            z.className = 'ans-zone';
+            z.dataset.kind = 'conv';
+            z.innerHTML = ansSwitchHtml('conv') + '<div id="rp-ideas"></div>';
+            mic.parentElement.insertBefore(z, mic);
+            mic.classList.add('ans-mic');
+            z.append(mic, st);
+            // La situation se replie dès la première réponse ; un toucher la rouvre.
+            // Le fil change de hauteur (cartes, micro, situation repliée) : il reste calé sur la fin.
+            const hist = document.getElementById('rp-chat-history');
+            if (hist && window.ResizeObserver) new ResizeObserver(() => { hist.scrollTop = hist.querySelector('.rp-message.user') ? hist.scrollHeight : 0; }).observe(hist);
+            if (banner) banner.addEventListener('click', e => { if (!e.target.closest('button, a, summary')) banner.classList.toggle('open'); });
+            ansApply();
+            return z;
+        }
+        function rpAnsCan() {
+            const row = document.getElementById('rp-text-row');
+            return !!(rpCurrentScenario && rpCurrentScenario.lang !== 'en' && !rpScriptedActive && !rpFrMode && GeminiService.getKey() && !(row && row.classList.contains('written')));
+        }
+        // Pas d'interrupteur quand il n'y a pas de cartes possibles (en français, script, mail).
+        function rpAnsSync() {
+            const z = rpAnsZone();
+            if (!z) return;
+            z.classList.toggle('no-sw', !rpAnsCan());
+            if (!rpAnsCan()) { rpIdeasTok++; z.classList.remove('busy'); document.getElementById('rp-ideas').innerHTML = ''; }
+        }
+        function rpAnsStart() {
+            const banner = document.getElementById('rp-mode-banner');
+            document.getElementById('rp-step-chat').classList.remove('started');
+            if (banner) banner.classList.remove('open');
+            document.getElementById('roleplay-view').scrollTop = 0;
+            rpIdeaList = [];
+            rpAnsBusy();
+            // Après l'appelant, qui pose encore la situation (et le champ d'un échange par mail).
+            setTimeout(() => { ansApply(); rpAnsSync(); rpAnsIdeas(); }, 0);
+        }
+        function rpAnsBusy() {
+            const z = rpAnsZone();
+            if (!z) return;
+            rpIdeasTok++;
+            z.classList.add('busy');
+            document.getElementById('rp-ideas').innerHTML = '';
+        }
+        function rpAnsRestore() {
+            const z = rpAnsZone();
+            if (!z) return;
+            z.classList.remove('busy');
+            document.getElementById('rp-ideas').innerHTML = suggIdeasHtml(rpIdeaList, 'rpIdeaUse');
+        }
+        async function rpAnsIdeas(other) {
+            const z = rpAnsZone(), box = document.getElementById('rp-ideas');
+            if (!z || !box) return;
+            const tok = ++rpIdeasTok, seen = other ? rpIdeaList : [];
+            const cards = ansMode('conv') === 'cards' && rpAnsCan();
+            z.classList.toggle('busy', cards);
+            rpIdeaList = [];
+            box.innerHTML = cards ? '<div class="sugg-title">💭 Je prépare tes cartes…</div>' : '';
+            if (!cards) return;
+            let list = null;
+            try { list = rpHelpParseJson(await rpHelpIdeas(seen)); } catch (e) { console.warn('Cartes du jeu de rôle :', e); }
+            if (tok !== rpIdeasTok) return;
+            rpIdeaList = (Array.isArray(list) ? list : []).filter(s => s && s.phrase).slice(0, 3).map(s => ({ nl: String(s.phrase), fr: String(s.fr || '') }));
+            rpAnsRestore();
+            if (!rpIdeaList.length) box.innerHTML = '<div class="sugg-title">Pas de cartes cette fois : réponds au micro.</div>';
+            // Au début il lit encore la situation : on ne fait pas bouger la page.
+            if (document.getElementById('rp-step-chat').classList.contains('started')) document.getElementById('rp-chat-history').scrollIntoView({ block: 'start' });
+        }
+        function rpIdeaUse(i) {
+            const s = rpIdeaList[i];
+            if (!s) return;
+            ansStopMics();
+            document.getElementById('rp-text-input').value = s.nl;
+            cardSaid = s.nl;
+            rpSendTypedMessage();
+            rpCoachClear();
+        }
+        function rpHelpIdeas(seen) {
+            const langName = RP_LANG_NAMES[rpCurrentScenario.lang || 'nl'];
+            return GeminiService.generate(
+                'Tu es le souffleur d\'un francophone qui apprend le ' + langName + ' et s\'exerce dans un jeu de rôle. Situation : ' + rpCurrentScenario.label + '.\n' +
+                'Derniers échanges :\n"""' + rpHelpTranscript() + '"""\n\n' +
+                'Il ne sait pas quoi répondre à la dernière réplique de son interlocuteur. Propose 3 réponses possibles en ' + langName + ', différentes par leur contenu (pas trois variantes de la même phrase), courtes (1 à 2 phrases), naturelles à l\'oral, niveau A2-B1. ' +
+                (rpRealInterview && rpCurrentScenario && String(rpCurrentScenario.id || '').startsWith('reel_') && rpHelpCandidateFacts()
+                    ? 'C\'est un entretien d\'embauche et l\'apprenant joue SON propre rôle : tire les réponses de ses vrais faits ci-dessous, sans rien inventer ; « fr » donne aussi, en une phrase, l\'idée à dire.\n' + rpHelpCandidateFacts() + '\n'
+                    : 'N\'invente pas de faits précis sur sa vie : reste général, sans blanc ni crochets (il peut envoyer la phrase telle quelle).\n') +
+                (seen && seen.length ? 'Propose AUTRE CHOSE que ces réponses déjà proposées : ' + seen.map(x => x.nl).join(' / ') + '\n' : '') +
+                'Réponds UNIQUEMENT par un tableau JSON, sans texte autour : [{"phrase":"réponse en ' + langName + '","fr":"traduction française"}]'
+            );
+        }
+
         async function rpHelpSuggest() {
             if (!rpHelpAvailable()) return;
+            if (ansMode('conv') === 'cards' && rpAnsCan()) { rpAnsIdeas(true); return; } // trois autres cartes
             const body = rpHelpOpenPanel('💡 Ce que tu pourrais dire');
             body.innerText = 'Je cherche des idées...';
             const langName = RP_LANG_NAMES[rpCurrentScenario.lang || 'nl'];
             try {
-                const raw = await GeminiService.generate(
-                    'Tu es le souffleur d\'un francophone qui apprend le ' + langName + ' et s\'exerce dans un jeu de rôle. Situation : ' + rpCurrentScenario.label + '.\n' +
-                    'Derniers échanges :\n"""' + rpHelpTranscript() + '"""\n\n' +
-                    'Il ne sait pas quoi répondre à la dernière réplique de son interlocuteur. Propose 3 réponses possibles en ' + langName + ', différentes par leur contenu (pas trois variantes de la même phrase), courtes (1 à 2 phrases), naturelles à l\'oral, niveau A2-B1. ' +
-                    (rpRealInterview && rpCurrentScenario && String(rpCurrentScenario.id || '').startsWith('reel_') && rpHelpCandidateFacts()
-                        ? 'C\'est un entretien d\'embauche et l\'apprenant joue SON propre rôle : tire les réponses de ses vrais faits ci-dessous, sans rien inventer ; « fr » donne aussi, en une phrase, l\'idée à dire.\n' + rpHelpCandidateFacts() + '\n'
-                        : 'N\'invente pas de faits précis sur sa vie : reste général, sans blanc ni crochets (il peut envoyer la phrase telle quelle).\n') +
-                    'Réponds UNIQUEMENT par un tableau JSON, sans texte autour : [{"phrase":"réponse en ' + langName + '","fr":"traduction française"}]'
-                );
+                const raw = await rpHelpIdeas();
                 const list = rpHelpParseJson(raw);
                 body.innerHTML = '';
                 if (Array.isArray(list) && list.length) {
@@ -12044,12 +12212,13 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
                     ${prev && prev.candidate_reply ? `<div class="rp-iv-candidate"><div class="rp-iv-label">Le candidat vient de répondre</div>${rpEscapeHtml(prev.candidate_reply)} ${speakBtnHtml(prev.candidate_reply)}</div>` : ''}
                     <div class="rp-iv-label">Dis en néerlandais</div>
                     <div class="rp-iv-cue">${rpEscapeHtml(turn.fr_cue)}</div>
+                    <div ${ansZoneAttrs('ex', 'ans-iv')}>${ansSwitchHtml('ex')}
                     ${kbOff() ? '<div class="mic-row"><textarea id="rp-iv-input" class="mic-said" rows="1" readonly inputmode="none" placeholder="…"></textarea></div>'
                         : '<textarea id="rp-iv-input" rows="3" placeholder="Ta phrase en néerlandais..." autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>'}
-                    <button class="btn btn-gray" id="rp-iv-mic-btn" style="margin-top:8px;" onclick="rpIvToggleMic()">🎤 Cliquer pour parler</button>
+                    <button class="btn btn-green ans-mic" id="rp-iv-mic-btn" style="margin-top:8px;" onclick="rpIvToggleMic()">🎤 Cliquer pour parler</button>
                     <div id="rp-iv-status" style="font-size:0.8rem; color:var(--text-secondary); min-height:1.2em; margin:6px 0;"></div>
                     ${kbOff() ? '' : '<button class="btn btn-green" id="rp-iv-check-btn" onclick="rpIvCheck()">Vérifier</button>'}
-                    ${cardsHtml(cardWords(turn.nl_original), t => rpIvCheck(t), { idk: false })}
+                    ${cardsHtml(cardWords(turn.nl_original), t => rpIvCheck(t), { idk: false })}</div>
                     <button class="btn btn-gray" style="margin-top:8px;" onclick="rpIvReveal()">Voir la phrase de référence</button>
                     <div id="rp-iv-feedback"></div>
                 </div>`;
@@ -13213,21 +13382,23 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
                     ${cardsHtml({ kind: 'mots', pieces: q.mots, model: q.answer }, modRpCard)}`;
             } else {
                 const say = s => `speakNL('${String(s).replace(/\\/g, '').replace(/'/g, "\\'")}')`;
+                const how = `<span class="only-voice">Touche 🎤 et dis la phrase en néerlandais.</span> <span class="only-cards">Remets les mots dans l'ordre.</span>`;
                 const prompt = q.type === 'trou' ? `<div class="conj-question-fr">${rpEscapeHtml(q.phrase)}</div><div class="conj-question-hint">${rpEscapeHtml(q.fr || '')} — quel est le mot manquant ?</div>`
-                    : q.type === 'traduire' ? `<div class="conj-question-fr">${rpEscapeHtml(q.fr)}</div><div class="conj-question-hint">Dis-le en néerlandais, ou remets les cartes dans l'ordre</div>`
-                    : q.type === 'dire' ? `<div class="modrp-oral-tag">🗣️ Dis-le à voix haute</div><div class="conj-question-fr">${rpEscapeHtml(q.fr)}</div><div class="conj-question-hint">Touche 🎤 et dis la phrase en néerlandais, ou remets les cartes dans l'ordre</div>`
+                    : q.type === 'traduire' ? `<div class="conj-question-fr">${rpEscapeHtml(q.fr)}</div><div class="conj-question-hint">${how}</div>`
+                    : q.type === 'dire' ? `<div class="modrp-oral-tag">🗣️ Dis-le en néerlandais</div><div class="conj-question-fr">${rpEscapeHtml(q.fr)}</div><div class="conj-question-hint">${how}</div>`
                     : q.type === 'repondre' ? `<div class="modrp-oral-tag">💬 Réponds à la question</div><div class="conj-question-fr">🔊 …</div><button class="btn btn-gray" onclick="${say(q.question)}">🔊 Réécouter la question</button>
                         <details class="conj-question-hint"><summary>Voir la question</summary>${rpEscapeHtml(q.question)} — ${rpEscapeHtml(q.question_fr || '')}</details>`
-                    : `<div class="conj-question-hint">Écoute, puis répète ou remets les cartes dans l'ordre</div><button class="btn btn-gray" onclick="${say(q.nl)}">🔊 Réécouter</button>`;
+                    : `<div class="conj-question-hint">Écoute. ${how}</div><button class="btn btn-gray" onclick="${say(q.nl)}">🔊 Réécouter</button>`;
                 const oral = q.type === 'dire' || q.type === 'repondre';
                 const mic = `<button type="button" class="btn ${oral ? 'btn-green' : 'btn-gray'} modrp-mic" id="modrp-mic" onclick="modRpMic()">🎤</button>`;
                 const first = t => String(t || '').split('/')[0].trim();
                 const low = t => cardLike(t, 'a');
                 const cards = q.type === 'trou' ? cardChoices(low(first(q.answer)), modRpHoleDecoys(q).map(low)) : cardWords(q.type === 'repondre' ? q.exemple : first(q.type === 'traduire' ? q.answer : q.nl));
-                body = kbOff() ? `${prompt}
-                    <div class="modrp-answer-row">${mic}</div>
+                body = kbOff() ? `<div ${ansZoneAttrs('ex', 'ans-modrp')}>${prompt}
+                    ${ansSwitchHtml('ex')}
                     <div class="mic-row"><textarea id="modrp-input" class="mic-said" rows="1" readonly inputmode="none" placeholder="…"></textarea></div>
-                    ${cardsHtml(cards, modRpCard)}` : `${prompt}
+                    <div class="talk-bar ans-mic"><button type="button" class="talk-mic" id="modrp-mic" onclick="modRpMic()">🎤</button></div>
+                    ${cardsHtml(cards, modRpCard)}</div>` : `${prompt}
                     <div class="modrp-answer-row">
                         <input type="text" id="modrp-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="En néerlandais…" onkeypress="if(event.key==='Enter') modRpCheck()">${mic}
                     </div>
@@ -13275,11 +13446,14 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
             const btn = document.getElementById('modrp-mic');
             const input = document.getElementById('modrp-input');
             if (!window.SpeechRecognition) { alert("La reconnaissance vocale n'est pas disponible dans ce navigateur (utilise Chrome). Tu peux écrire ta réponse."); return; }
-            if (btn) { btn.innerText = '👂'; btn.disabled = true; }
+            if (btn) { btn.innerText = '👂'; btn.disabled = true; btn.classList.add('listening'); }
+            const ex0 = modRpEx, i0 = ex0 && ex0.i;
             const heard = await conjAudioListen();
-            if (btn) { btn.innerText = '🎤'; btn.disabled = false; }
+            if (btn) { btn.innerText = '🎤'; btn.disabled = false; btn.classList.remove('listening'); }
+            // Entre-temps : réponse donnée avec les cartes, question suivante ou passage aux cartes.
+            if (modRpEx !== ex0 || (ex0 && (ex0.i !== i0 || ex0.checking)) || (btn && !btn.offsetParent)) return;
             if (heard && heard.denied) { alert('Micro refusé : autorise-le dans le navigateur.'); return; }
-            if (!heard || !heard.length) { toast(kbOff() ? 'Rien entendu : réessaie, ou prends les cartes.' : 'Rien entendu : réessaie, ou écris.'); return; }
+            if (!heard || !heard.length) { toast(kbOff() ? 'Rien entendu : réessaie, ou passe aux cartes 🃏.' : 'Rien entendu : réessaie, ou écris.'); return; }
             if (input) input.value = heard[0];
             if (modRpEx) modRpEx.heard = heard;
             modRpCheck();
@@ -13353,6 +13527,7 @@ Réponds UNIQUEMENT en JSON : {"correct": true, "explication_fr": "une phrase co
             fb.style.color = ok ? 'var(--success)' : lucky ? 'var(--text)' : 'var(--wrong)';
             fb.innerHTML = (ok ? '✅ ' : lucky ? CARD_LUCKY : '❌ Réponse : ') + rpEscapeHtml(expected) + ' ' + speakBtnHtml(expected) + supportNote +
                 (ok ? '' : ' ' + reportBtnHtml({ kind: 'module', ref: modRpCurrent + ':' + ex.etapeId, nl: expected, fr: q.fr || q.q || '', context: 'exercice ' + q.type }));
+            fb.scrollIntoView({ block: 'nearest' });
             setTimeout(() => { ex.checking = false; ex.i++; modRpRenderEx(); }, ok ? (supportNote ? 2600 : 1100) : 2600);
         }
 
@@ -14837,6 +15012,10 @@ Juge d'abord le FOND (décisions, qui fait quoi, pour quand, clair et profession
             NEXT_STEP_REG.set(token, { opts, ctx, said: true, done: false });
             r.atEnd = true;
             r.answerLang = 'fr';
+            routineFocus(false, true);
+            micRowWrite('routine-input', false);
+            const endHint = document.getElementById('routine-hint');
+            if (endHint) endHint.innerText = 'Touche ton choix, ou dis-le en français';
             try {
                 if (ctx.silent) routineBubble('prof guide-voice', `<div>${rpEscapeHtml(nextStepQuestion(ctx, opts))}</div>`);
                 else await routineSay(r, nextStepQuestion(ctx, opts));
@@ -15482,13 +15661,17 @@ Ne donne jamais de longue correction grammaticale pendant la conversation orale 
                 </div>
                 <div id="prof-chat" class="prof-chat"></div>
                 <div id="prof-next" class="prof-next"></div>
-                <div id="prof-cards"></div>
-                ${micRowHtml('prof-input', 'profSendTyped', 'Réponds en ' + studyLang().nom + '…', 'id="prof-input-row"')}
-                <div class="prof-mic-row">
-                    <button type="button" class="btn btn-green" id="prof-mic" onclick="profMic('nl')">🎤 ${studyLangCode() === 'nl' ? 'Parler' : 'Parler en ' + studyLang().nom}</button>
-                    <button type="button" class="btn btn-gray" id="prof-hold" style="display:none;" onclick="profHold()">✋ Je réfléchis</button>
-                    <button type="button" class="btn btn-gray" id="prof-mic-fr" onclick="profMic('fr')">🇫🇷 En français</button>
-                    <button type="button" class="btn btn-gray prof-hint-btn" onclick="profHint()" title="Je ne sais pas quoi dire">💡</button>
+                <div id="prof-zone" ${ansZoneAttrs('ex', 'sw-auto')}>
+                    ${ansSwitchHtml('ex')}
+                    <div id="prof-cards"></div>
+                    ${micRowHtml('prof-input', 'profSendTyped', 'Réponds en ' + studyLang().nom + '…', 'id="prof-input-row"')}
+                    <div class="talk-bar">
+                        <button type="button" class="talk-side" onclick="profHint()" title="Je ne sais pas quoi dire">💡<span class="lbl">Que dire ?</span></button>
+                        <button type="button" class="talk-mic ans-mic" id="prof-mic" onclick="profMic('nl')">🎤</button>
+                        <button type="button" class="talk-side" id="prof-mic-fr" onclick="profMic('fr')" title="Parler en français">🇫🇷<span class="lbl">En français</span></button>
+                    </div>
+                    <div class="talk-mic-hint ans-mic" id="prof-mic-hint">Touche 🎤 et parle</div>
+                    <button type="button" class="cards-idk ans-hold" id="prof-hold" style="display:none;" onclick="profHold()">✋ Je réfléchis</button>
                 </div>`;
             profRenderPhases();
             (prof.log || []).forEach(m => profAppend(m, true));
@@ -15567,18 +15750,20 @@ Ne donne jamais de longue correction grammaticale pendant la conversation orale 
             // Exercice du point ciblé : la réponse attendue en cartes, à côté du micro.
             const box = document.getElementById('prof-cards');
             const ex = prof.phase === 1 && prof.target && !prof.awaitNext ? prof.target.exercices[prof.exIdx] : null;
-            if (box) box.innerHTML = ex && ex.reponse ? cardsHtml(cardWords(ex.reponse), t => profSubmit(t, false), { idk: false }) : '';
-            if (micAuto() && prof.handsfree && window.SpeechRecognition) profMic('nl');
+            const spec = ex && ex.reponse ? cardWords(ex.reponse) : null, zone = document.getElementById('prof-zone');
+            if (box) box.innerHTML = spec ? cardsHtml(spec, t => profSubmit(t, false), { idk: false }) : '';
+            if (zone) zone.classList.toggle('no-mic', prof.phase === 1 && (!ex || !!spec)); // entre deux exercices : pas de micro qui clignote en mode cartes
+            if (micAuto() && ansMicFirst('ex', !!spec) && prof.handsfree && window.SpeechRecognition) profMic('nl');
         }
 
         // countdown : secondes avant l'envoi automatique (affichées dans le bouton), hold : envoi
         // automatique suspendu par « ✋ Je réfléchis ».
         function profMicState(lang, countdown, hold) {
-            const nl = document.getElementById('prof-mic'), fr = document.getElementById('prof-mic-fr'), wait = document.getElementById('prof-hold');
-            const manual = profSettings().silence === 0 || hold;
-            const label = countdown ? `📤 Envoi dans ${countdown}… (touche pour envoyer)` : (manual ? '🎙️ J\'écoute… touche pour envoyer' : '🎙️ J\'écoute… (touche pour envoyer)');
-            if (nl) nl.innerText = lang === 'nl' ? label : '🎤 Parler';
-            if (fr) fr.innerText = lang === 'fr' ? label.replace('J\'écoute', 'J\'écoute en français') : '🇫🇷 En français';
+            const nl = document.getElementById('prof-mic'), fr = document.getElementById('prof-mic-fr'), wait = document.getElementById('prof-hold'), hint = document.getElementById('prof-mic-hint');
+            const manual = !micAuto() || profSettings().silence === 0 || hold;
+            if (nl) nl.classList.toggle('listening', lang === 'nl');
+            if (fr) fr.classList.toggle('listening', lang === 'fr');
+            if (hint) hint.innerText = ansMicHint(lang, countdown);
             if (wait) wait.style.display = lang && !manual ? '' : 'none';
         }
 
@@ -16378,8 +16563,7 @@ Réponds UNIQUEMENT en JSON : {"forces": ["2 ou 3 points forts précis, avec un 
             save();
             prof.ended = true;
             profStopAudio();
-            document.getElementById('prof-input-row').style.display = 'none';
-            document.querySelector('#prof-content .prof-mic-row').style.display = 'none';
+            document.getElementById('prof-zone').style.display = 'none';
             document.querySelector('#prof-content .prof-top-actions').style.display = 'none';
             profAppend({ who: 'info', html: profDebriefHtml(lesson) + usedSessionHtml() + `
                 ${nextStepHtml({ kind: 'prof', again: { label: '🔁 Nouveau cours', say: 'un nouveau cours', run: () => { prof = null; profRenderSetup(); } },
@@ -16523,18 +16707,18 @@ Réponds UNIQUEMENT en JSON : {"forces": ["2 ou 3 points forts précis, avec un 
                         <button type="button" class="rp-coach-btn" data-audio-pause onclick="conjAudioTogglePause()">⏸ Pause</button>
                         <button type="button" class="rp-coach-btn" onclick="guideSkip()">⏭ Passer</button>
                         ${courseRulesBtnHtml()}
-                        <button type="button" class="rp-coach-btn" onclick="guideQuit(); showModuleRp('${id}')">📋 Sommaire</button>
+                        <button type="button" class="rp-coach-btn guide-toc" onclick="guideQuit(); showModuleRp('${id}')">📋 Sommaire</button>
                     </div>
                 </div>
                 <div id="guide-chat" class="prof-chat guide-chat"></div>
                 <div id="guide-actions" class="guide-actions"></div>
-                <div id="guide-input-row" style="display:none;">
+                <div id="guide-input-row" style="display:none;" ${ansZoneAttrs('conv')}>
+                    ${ansSwitchHtml('conv')}
                     <div id="guide-sugg" class="talk-sugg"></div>
                     ${micRowHtml('guide-input', 'guideSendTyped', 'Réponds en néerlandais…')}
-                    <div class="prof-mic-row">
-                        <button type="button" class="btn btn-green" id="guide-mic" onclick="guideMic('nl')">🎤 Parler</button>
-                        <button type="button" class="btn btn-gray" id="guide-hold" style="display:none;" onclick="guide && guide.rec && guide.rec.pause()">✋ Je réfléchis</button>
-                    </div>
+                    <div class="talk-bar ans-mic"><button type="button" class="talk-mic" id="guide-mic" onclick="guideMic('nl')">🎤</button></div>
+                    <div class="talk-mic-hint ans-mic" id="guide-hint">Touche 🎤 et parle</div>
+                    <button type="button" class="cards-idk ans-hold" id="guide-hold" style="display:none;" onclick="guide && guide.rec && guide.rec.pause()">✋ Je réfléchis</button>
                     ${tutorBarHtml({ suggest: 'guideToggleSugg()', french: "guideMic('fr')", frenchId: 'guide-mic-fr', review: null })}
                     <div id="guide-conv-extra"></div>
                 </div>`;
@@ -16873,10 +17057,13 @@ Réponds UNIQUEMENT en JSON : {"forces": ["2 ou 3 points forts précis, avec un 
                     asked++;
                     // Saisie libre : micro de conversation ou texte (et 🇫🇷 pour demander la phrase).
                     guide.conv = { busy: false, dialogue: true, history: [], userLines: [] };
+                    ansZoneKind(row, 'ex');
                     if (row) row.style.display = '';
                     const sg = document.getElementById('guide-sugg');
-                    if (sg) { sg.style.display = ''; sg.innerHTML = cardsHtml(cardWords(l.nl), t => guideConvSubmit(t, false), { idk: false }); }
-                    if (micAuto() && window.SpeechRecognition && !guide.rec) guideMic('nl');
+                    if (sg) { sg.innerHTML = cardsHtml(cardWords(l.nl), t => guideConvSubmit(t, false), { idk: false }); }
+                    const chatEl = document.getElementById('guide-chat');
+                    if (el && chatEl) el.scrollIntoView({ block: 'nearest' }); // la zone de réponse vient de prendre de la place
+                    if (micAuto() && ansMicFirst('ex', true) && window.SpeechRecognition && !guide.rec) guideMic('nl');
                     const ans = await guideWaitFor();
                     if (sg) sg.innerHTML = '';
                     guideStopListen();
@@ -16943,7 +17130,7 @@ Réponds UNIQUEMENT en JSON : {"ok": true, "explication_fr": "une phrase courte"
         // Une série d'exercices dans le chat (moteur des exercices de module) ; rend { score, results }.
         async function guideRunExercises(e, list, token) {
             const boxId = 'guide-ex-' + Math.floor(Math.random() * 1e9);
-            guideBubble('info', `<div id="${boxId}"></div>`);
+            guideBubble('info', `<div id="${boxId}" class="guide-ex"></div>`);
             const done = guideWaitFor();
             modRpEx = {
                 etapeId: e.id, list, i: 0, score: 0, built: [], results: [], boxId,
@@ -16956,11 +17143,9 @@ Réponds UNIQUEMENT en JSON : {"ok": true, "explication_fr": "une phrase courte"
                 }
             };
             modRpRenderEx();
-            const chat = document.getElementById('guide-chat');
-            chat.scrollTop = chat.scrollHeight;
             const ex = await done;
             const box = document.getElementById(boxId);
-            if (box) { box.removeAttribute('id'); box.innerHTML = ex && ex !== '__skip__' ? `<div class="report-meta">Exercices : ${ex.score}/${list.length}</div>` : ''; }
+            if (box) { box.removeAttribute('id'); box.className = ''; box.innerHTML = ex && ex !== '__skip__' ? `<div class="report-meta">Exercices : ${ex.score}/${list.length}</div>` : ''; }
             if (!ex || ex === '__skip__') { modRpEx = null; return null; }
             modRpEx = null;
             return { score: ex.score, results: ex.results || [] };
@@ -16969,27 +17154,31 @@ Réponds UNIQUEMENT en JSON : {"ok": true, "explication_fr": "une phrase courte"
         // Lecture de la consigne et micro automatique pour les exercices oraux.
         async function guideExerciseVoice(q, token) {
             const chat = document.getElementById('guide-chat');
-            if (chat) chat.scrollTop = chat.scrollHeight;
+            if (chat) chat.scrollTop = 0; // l'exercice est seul à l'écran : la question d'abord
             if (!guideAlive(token)) return;
             const ex = modRpEx;
             if (q.type === 'ecoute') await conjAudioSpeak(q.nl, 'nl', 0.85);
             else if (q.type === 'repondre') await conjAudioSpeak(q.question, 'nl', 0.9);
             else if (q.type === 'dire' || q.type === 'traduire') await conjAudioSpeakMixed(q.fr, 1, 0.85, () => guideAlive(token));
             if (!guideAlive(token) || modRpEx !== ex || !window.SpeechRecognition) return;
-            if (micAuto() && ['dire', 'repondre', 'traduire', 'ecoute'].includes(q.type) && ex.list[ex.i] === q && !ex.checking) modRpMic();
+            if (micAuto() && ansMicFirst('ex', true) && ['dire', 'repondre', 'traduire', 'ecoute'].includes(q.type) && ex.list[ex.i] === q && !ex.checking) modRpMic();
         }
 
         // ----- Conversation (jeu de rôle d'étape ou examen) dans le chat -----
         // Prompt du personnage = celui des modules (modRpRolePrompt) + réponse en JSON avec un champ
         // « fr » quand l'apprenant parle français. Sans Gemini (examen seulement), le guide relance.
+        // Texte sous le gros micro (session guidée, cours particulier).
+        function ansMicHint(lang, cd) {
+            return !lang ? 'Touche 🎤 et parle' : cd ? `Envoi dans ${cd}… (touche pour envoyer)` : micAuto() ? 'J\'écoute… (touche pour envoyer)' : 'J\'écoute… retouche 🎤 quand tu as fini';
+        }
         function guideStopListen() {
             if (guide && guide.rec) { const r = guide.rec; guide.rec = null; r.finish(false); }
         }
         function guideMicState(lang, cd, hold) {
-            const nl = document.getElementById('guide-mic'), fr = document.getElementById('guide-mic-fr'), wait = document.getElementById('guide-hold');
-            const manual = profSettings().silence === 0 || hold;
-            const label = cd ? `📤 Envoi dans ${cd}… (touche pour envoyer)` : (manual ? '🎙️ J\'écoute… touche pour envoyer' : '🎙️ J\'écoute… (touche pour envoyer)');
-            if (nl) nl.innerText = lang === 'nl' ? label : '🎤 Parler';
+            const nl = document.getElementById('guide-mic'), fr = document.getElementById('guide-mic-fr'), wait = document.getElementById('guide-hold'), hint = document.getElementById('guide-hint');
+            const manual = !micAuto() || profSettings().silence === 0 || hold;
+            if (nl) nl.classList.toggle('listening', lang === 'nl');
+            if (hint) hint.innerText = ansMicHint(lang, cd);
             if (fr) fr.innerHTML = lang === 'fr' ? '🎙️<span>' + (cd ? 'Envoi ' + cd + '…' : 'J\'écoute…') + '</span>' : '🇫🇷<span>En français</span>';
             if (wait) wait.style.display = lang && !manual ? '' : 'none';
         }
@@ -17037,10 +17226,7 @@ Réponds UNIQUEMENT en JSON : {"ok": true, "explication_fr": "une phrase courte"
             el.classList.toggle('show', open);
             if (open) conjAudioSpeak(el.dataset.nl, 'nl', 0.9);
         }
-        function guideToggleSugg() {
-            const el = document.getElementById('guide-sugg');
-            if (el) el.style.display = el.style.display === 'none' ? '' : 'none';
-        }
+        function guideToggleSugg() { ansTogglePeek(); }
         function guideUseSugg(i) {
             const s = guideSuggList[i];
             if (!s || !guide || !guide.conv || guide.conv.busy) return;
@@ -17063,6 +17249,7 @@ Réponds UNIQUEMENT en JSON : {"ok": true, "explication_fr": "une phrase courte"
             const conv = { busy: false, history: [{ who: 'them', nl: jeu.welcome }], userLines: [] };
             guide.conv = conv;
             const row = document.getElementById('guide-input-row');
+            ansZoneKind(row, 'conv');
             row.style.display = '';
             document.getElementById('guide-conv-extra').innerHTML = kind === 'exam'
                 ? `<button class="btn btn-gray" style="margin-top:8px;" onclick="guideResolve('__fin__')">🏁 J'ai fini : évaluer ma présentation</button>` : '';
@@ -17083,7 +17270,7 @@ Réponds UNIQUEMENT en JSON : {"ok": true, "explication_fr": "une phrase courte"
             const fallback = langPick(['Oké. En verder?', 'Goed. Vertel nog iets.', 'Interessant! En wat nog meer?'], ['Vale. ¿Y qué más?', 'Muy bien. Cuéntame algo más.', '¡Qué interesante! ¿Y qué más?']);
             let turns = 0, finished = false;
             while (guideAlive(token) && !finished) {
-                if (micAuto() && window.SpeechRecognition && !guide.rec) guideMic('nl');
+                if (micAuto() && ansMicFirst('conv', guideSuggList.length > 0) && window.SpeechRecognition && !guide.rec) guideMic('nl');
                 const ans = await guideWaitFor();
                 guideStopListen();
                 if (!guideAlive(token) || ans === null || ans === '__skip__') break;
@@ -17094,6 +17281,7 @@ Réponds UNIQUEMENT en JSON : {"ok": true, "explication_fr": "une phrase courte"
                 if (!ans.isFr) { conv.userLines.push(ans.text); turns++; }
                 const closing = !!maxTurns && turns >= maxTurns;
                 conv.busy = true;
+                row.classList.add('busy');
                 let reply = null, early = null;
                 const dots = GeminiService.getKey() ? guideBubble('prof typing', '<span></span><span></span><span></span>') : null;
                 const onText = txt => {
@@ -17135,6 +17323,7 @@ Réponds UNIQUEMENT en JSON : {"ok": true, "explication_fr": "une phrase courte"
                 }
                 if (!reply || !reply.nl) reply = early ? { nl: '' } : { nl: fallback[turns % fallback.length], fr: '', nl_fr: '' };
                 conv.busy = false;
+                row.classList.remove('busy');
                 if (!guideAlive(token)) break;
                 if (early) {
                     if (reply.nl_fr && early.div && (!reply.nl || reply.nl === early.nl)) early.div.insertAdjacentHTML('beforeend', `<details class="prof-trad"><summary>Traduction</summary>${rpEscapeHtml(reply.nl_fr)}</details>`);
@@ -17397,14 +17586,17 @@ Réponds UNIQUEMENT en JSON : {"ok": true, "explication_fr": "une phrase courte"
                 </div>
                 ${talk.lesson ? '<div id="talk-lesson" class="talk-lesson"></div>' : ''}
                 <div id="talk-chat" class="talk-chat"></div>
-                <div id="talk-sugg" class="talk-sugg"></div>
-                ${micRowHtml('talk-input', 'talkSendTyped', 'Écris en ' + studyLang().nom + '…', `id="talk-text-row"${kbOff() ? '' : ' style="display:none;"'}`)}
-                <div class="talk-bar">
-                    <button type="button" class="talk-side" ${kbOff() ? 'style="visibility:hidden;" ' : ''}onclick="talkToggleText()" title="Écrire">⌨️</button>
-                    <button type="button" class="talk-mic" id="talk-mic" onclick="talkMic(studyLang().micLang)">🎤</button>
-                    <span class="talk-side" style="visibility:hidden;"></span>
+                <div id="talk-zone" ${ansZoneAttrs('conv')}>
+                    ${ansSwitchHtml('conv')}
+                    <div id="talk-sugg" class="talk-sugg"></div>
+                    ${micRowHtml('talk-input', 'talkSendTyped', 'Écris en ' + studyLang().nom + '…', `id="talk-text-row"${kbOff() ? '' : ' style="display:none;"'}`)}
+                    <div class="talk-bar ans-mic">
+                        ${kbOff() ? '' : '<button type="button" class="talk-side" onclick="talkToggleText()" title="Écrire">⌨️</button>'}
+                        <button type="button" class="talk-mic" id="talk-mic" onclick="talkMic(studyLang().micLang)">🎤</button>
+                        ${kbOff() ? '' : '<span class="talk-side" style="visibility:hidden;"></span>'}
+                    </div>
+                    <div id="talk-mic-hint" class="talk-mic-hint ans-mic">Touche le micro pour parler</div>
                 </div>
-                <div id="talk-mic-hint" class="talk-mic-hint">Touche le micro pour parler</div>
                 ${tutorBarHtml({ suggest: 'talkToggleSugg()', french: "talkMic('fr')", frenchId: 'talk-fr', review: "tutorOpen('talk')" })}`;
             talk.log.forEach(m => talkAppend(m, true));
             talkRenderSugg();
@@ -17471,10 +17663,7 @@ Réponds UNIQUEMENT en JSON : {"reply_nl": "ta réplique, EN FRANÇAIS", "fin": 
             el.innerHTML = suggIdeasHtml(talk.suggestions || [], 'talkUseSugg');
         }
 
-        function talkToggleSugg() {
-            const el = document.getElementById('talk-sugg');
-            if (el) el.style.display = el.style.display === 'none' ? '' : 'none';
-        }
+        function talkToggleSugg() { ansTogglePeek(); }
 
         function talkUseSugg(i) {
             const s = talk && talk.suggestions[i];
@@ -17547,6 +17736,8 @@ Réponds UNIQUEMENT en JSON, dans cet ordre : {"fr_help": "", "reply_nl": "", "r
 
         function talkThinking(on) {
             talk.busy = on;
+            const zone = document.getElementById('talk-zone');
+            if (zone) zone.classList.toggle('busy', on);
             const old = document.getElementById('talk-typing');
             if (old) old.remove();
             const chat = document.getElementById('talk-chat');
@@ -17616,7 +17807,7 @@ Réponds UNIQUEMENT en JSON, dans cet ordre : {"fr_help": "", "reply_nl": "", "r
             if (!talkActive() || talk !== t0) return;
             // Le partenaire a conclu : le récap s'enchaîne tout seul (on peut encore continuer).
             if (r.fin === true && talk.userCount > 0) { talkEnd(); return; }
-            if (micAuto() && talk.handsfree && window.SpeechRecognition && !talkRec) talkMic(studyLang().micLang);
+            if (micAuto() && ansMicFirst('conv', talk.suggestions.length > 0) && talk.handsfree && window.SpeechRecognition && !talkRec) talkMic(studyLang().micLang);
         }
 
         // La réplique du partenaire : bulle + voix (l'aide en français d'abord). Les points d'attente
@@ -17681,7 +17872,7 @@ Réponds UNIQUEMENT en JSON, dans cet ordre : {"fr_help": "", "reply_nl": "", "r
             const mic = document.getElementById('talk-mic'), fr = document.getElementById('talk-fr'), hint = document.getElementById('talk-mic-hint');
             if (mic) mic.classList.toggle('listening', !!lang && lang !== 'fr');
             if (fr) fr.classList.toggle('listening', lang === 'fr');
-            if (hint && lang) hint.innerText = cd ? `Envoi dans ${cd}… (touche le micro pour envoyer)` : (lang === 'fr' ? 'J\'écoute en français…' : (hold ? 'J\'écoute… touche le micro pour envoyer' : 'J\'écoute… (touche le micro pour envoyer)'));
+            if (hint && lang) hint.innerText = cd ? `Envoi dans ${cd}… (touche le micro pour envoyer)` : (lang === 'fr' ? 'J\'écoute en français…' : (hold ? 'J\'écoute… touche le micro pour envoyer' : micAuto() ? 'J\'écoute… (touche le micro pour envoyer)' : 'J\'écoute… retouche 🎤 quand tu as fini'));
             if (hint && !lang && hint.innerText.startsWith('J\'écoute')) hint.innerText = 'Touche le micro pour parler';
         }
 
@@ -17715,7 +17906,7 @@ Réponds UNIQUEMENT en JSON, dans cet ordre : {"fr_help": "", "reply_nl": "", "r
             t.ended = true;
             if (!t.userCount) { talk = null; talkRenderSetup(); return; }
             if (t.frMode) {
-                const bar = document.querySelector('#talk-content .talk-bar');
+                const bar = document.getElementById('talk-zone');
                 if (bar) bar.style.display = 'none';
                 const sugg = document.getElementById('talk-sugg');
                 if (sugg) sugg.innerHTML = '';
@@ -17755,7 +17946,7 @@ Réponds UNIQUEMENT en JSON : {"memoire": "", "mots": [{"nl": "", "fr": ""}], "t
                 ${nextStepHtml({ kind: 'talk', again: { label: '💬 Nouvelle conversation', say: 'une nouvelle conversation', run: () => { talk = null; talkRenderSetup(); } },
                     recos: [nextStepTutor('talk'), { id: 'resume', label: '🔁 On continue encore un peu', say: 'continuer encore un peu', keys: /continu|encore un peu/, run: () => talkResume() }] })}
             </div>` });
-            const bar = document.querySelector('#talk-content .talk-bar');
+            const bar = document.getElementById('talk-zone');
             if (bar) bar.style.display = 'none';
             const sugg = document.getElementById('talk-sugg');
             if (sugg) sugg.innerHTML = '';
@@ -17786,10 +17977,10 @@ Réponds UNIQUEMENT en JSON : {"memoire": "", "mots": [{"nl": "", "fr": ""}], "t
             if (!t || !t.ended) return;
             t.ended = false;
             t.extra = t.userCount;
-            const bar = document.querySelector('#talk-content .talk-bar');
+            const bar = document.getElementById('talk-zone');
             if (bar) bar.style.display = '';
             talkAppend({ who: 'info', html: `🔁 On continue ! Réponds à ${rpEscapeHtml(t.p.name)} quand tu veux.` });
-            if (micAuto() && t.handsfree && window.SpeechRecognition && !talkRec) talkMic(studyLang().micLang);
+            if (micAuto() && ansMicFirst('conv', t.suggestions.length > 0) && t.handsfree && window.SpeechRecognition && !talkRec) talkMic(studyLang().micLang);
         }
 
         const TALK_WORDS_LIST = '💬 Mes discussions';
@@ -18699,7 +18890,7 @@ Réponds UNIQUEMENT en JSON :
         // ses actions ; une action absente laisse le bouton grisé pour garder la même disposition.
         function tutorBarHtml(o) {
             const b = (fn, icon, label, id) => `<button type="button" class="tbar-btn"${id ? ` id="${id}"` : ''} ${fn ? `onclick="${fn}"` : 'disabled'}>${icon}<span>${label}</span></button>`;
-            return `<div class="tutor-bar">${b(o.suggest, '💡', 'Que dire ?', o.suggestId)}${b(o.french, '🇫🇷', 'En français', o.frenchId)}${liveCorrectToggleHtml()}${b(o.review, '🧑‍🏫', 'Revoir', null)}</div>`;
+            return `<div class="tutor-bar">${b(o.suggest, '💡', 'Que dire ?', o.suggestId).replace('tbar-btn', 'tbar-btn tbar-sugg')}${b(o.french, '🇫🇷', 'En français', o.frenchId)}${liveCorrectToggleHtml()}${b(o.review, '🧑‍🏫', 'Revoir', null)}</div>`;
         }
 
         // ===== Mémoire du tuteur (fautes récurrentes, toutes activités confondues) =====
@@ -19423,17 +19614,20 @@ Réponds UNIQUEMENT en JSON : {"titre_fr": "", "contexte_fr": "ce que l'apprenan
                 </div>
                 <div class="listen-q">
                     ${inSummary
-                        ? `<div class="listen-step">Pour finir</div><div class="listen-qnl">${studyLangCode() === 'nl' ? 'Vat in twee of drie zinnen samen wat je gehoord hebt.' : studyLangCode() === 'es' ? 'Resume en dos o tres frases lo que has oído.' : 'Summarize what you heard in two or three sentences.'}</div><div class="report-meta">Quel résumé est le bon ? Ou fais le tien au micro, en 2 ou 3 phrases.</div>`
+                        ? `<div class="listen-step">Pour finir</div><div class="listen-qnl">${studyLangCode() === 'nl' ? 'Vat in twee of drie zinnen samen wat je gehoord hebt.' : studyLangCode() === 'es' ? 'Resume en dos o tres frases lo que has oído.' : 'Summarize what you heard in two or three sentences.'}</div><div class="report-meta">Choisis le bon résumé, ou fais le tien à voix haute, en 2 ou 3 phrases.</div>`
                         : `<div class="listen-step">Question ${l.q + 1} / ${d.questions.length}</div><div class="listen-qnl">${rpEscapeHtml(q.nl)} ${speakBtnHtml(q.nl)}</div><details class="listen-qfr"><summary>🇫🇷</summary>${rpEscapeHtml(q.fr || '')}</details>`}
                 </div>
-                ${cardsHtml(inSummary ? (d.resume_modele ? cardChoices(d.resume_modele, d.resumes_faux) : null) : cardChoices(q.reponse || '', q.fausses), t => listenAnswer(t, true), { idk: false })}
-                ${micRowHtml('listen-input', 'listenSendTyped', inSummary ? 'Ton résumé…' : 'Ta réponse…')}
-                <div class="talk-bar">
-                    <span class="talk-side" style="visibility:hidden;"></span>
-                    <button type="button" class="talk-mic" id="listen-mic" onclick="listenMic()">🎤</button>
-                    <button type="button" class="talk-side" onclick="listenIdk()" title="Je ne sais pas">🤷</button>
-                </div>
-                <div id="listen-hint" class="talk-mic-hint">Touche la bonne carte, ou réponds au micro en ${studyLang().nom}.</div>`;
+                <div ${ansZoneAttrs('ex')}>
+                    ${ansSwitchHtml('ex')}
+                    ${cardsHtml(inSummary ? (d.resume_modele ? cardChoices(d.resume_modele, d.resumes_faux) : null) : cardChoices(q.reponse || '', q.fausses), t => listenAnswer(t, true), { idk: false })}
+                    ${micRowHtml('listen-input', 'listenSendTyped', inSummary ? 'Ton résumé…' : 'Ta réponse…')}
+                    <div class="talk-bar">
+                        <span class="talk-side" style="visibility:hidden;"></span>
+                        <button type="button" class="talk-mic ans-mic" id="listen-mic" onclick="listenMic()">🎤</button>
+                        <button type="button" class="talk-side" onclick="listenIdk()" title="Je ne sais pas">🤷<span class="lbl">Je ne sais pas</span></button>
+                    </div>
+                    <div id="listen-hint" class="talk-mic-hint ans-mic">Touche 🎤 et réponds en ${studyLang().nom}.</div>
+                </div>`;
         }
 
         // Lecture du texte, avec deux voix si c'est un dialogue.
@@ -19477,7 +19671,7 @@ Réponds UNIQUEMENT en JSON : {"titre_fr": "", "contexte_fr": "ce que l'apprenan
             listenRec = longListen({
                 lang: 'nl', input: document.getElementById('listen-input'), silence: profSettings().silence,
                 isActive: () => listenActive(),
-                onState: (st, cd) => { if (mic) mic.classList.add('listening'); if (hint) hint.innerText = cd ? `Envoi dans ${cd}…` : "J'écoute… (touche le micro pour envoyer)"; },
+                onState: (st, cd) => { if (mic) mic.classList.add('listening'); if (hint) hint.innerText = cd ? `Envoi dans ${cd}…` : micAuto() ? "J'écoute… (touche le micro pour envoyer)" : "J'écoute… retouche 🎤 quand tu as fini"; },
                 onEnd: st => { if (listenRec === st) listenRec = null; if (mic) mic.classList.remove('listening'); },
                 onSubmit: text => listenAnswer(text)
             });
@@ -19624,13 +19818,14 @@ Réponds UNIQUEMENT en JSON : {"questions": [{"verdict": "juste|partiel|faux", "
         // pas si l'apprenant savait). Bascule à tout moment (state.settings.routinePassive).
         const ROUTINE_THINK_MS = 3500;
         function routinePassive() { return !!(state.settings && state.settings.routinePassive); }
-        function routineModeHtml() { return `<button type="button" class="routine-mode${routinePassive() ? ' on' : ''}" id="routine-mode" onclick="routineTogglePassive()">${routinePassive() ? '🎧 Mode écoute' : '🎤 Mode actif'}</button>`; }
+        function routineModeHtml() { return ansSwitchHtml('ex', true); } // 🃏 Cartes | 🎤 Voix | 🎧 Écoute
         function routineTogglePassive() {
             if (!state.settings) state.settings = {};
             state.settings.routinePassive = !routinePassive();
             save();
             const b = document.getElementById('routine-mode');
             if (b) b.outerHTML = routineModeHtml();
+            ansApply();
             const r = routine;
             if (r && routinePassive()) { routineStopRec(); if (r.waiter) routinePick(r.busy ? '__passive' : 'flow'); }
         }
@@ -19655,7 +19850,7 @@ Réponds UNIQUEMENT en JSON : {"questions": [{"verdict": "juste|partiel|faux", "
             const p = routineTutor(), rs = routineState();
             routineBackBtn('← Accueil', showHome);
             document.getElementById('routine-content').innerHTML = `
-                <div class="routine-head"><div><b>☀️ Ma routine du jour</b><small>avec ${p.emoji} ${p.name} · 15 à 20 minutes</small></div><div class="routine-head-btns">${speedBtnHtml()}${routineModeHtml()}</div></div>
+                <div class="routine-head"><div><b>☀️ Ma routine du jour</b><small>avec ${p.emoji} ${p.name} · 15 à 20 minutes</small></div><div class="routine-head-btns">${speedBtnHtml()}</div></div>
                 <div class="routine-steps" id="routine-steps"></div>
                 ${routineChatHtml(p)}`;
             routineRenderSteps();
@@ -19670,14 +19865,39 @@ Réponds UNIQUEMENT en JSON : {"questions": [{"verdict": "juste|partiel|faux", "
         // Zone de conversation commune (routine et entraînements avec le tuteur).
         function routineChatHtml(p) {
             return `<div id="routine-chat" class="prof-chat guide-chat"></div>
-                <div id="routine-actions" class="guide-actions"></div>
-                ${micRowHtml('routine-input', 'routineSendTyped', 'Ta réponse… (ou ta question, puis ❓)')}
-                <div class="talk-bar">
-                    <button type="button" class="talk-side" ${kbOff() ? 'style="visibility:hidden;" ' : ''}onclick="routineAskTyped()" title="Poser une question au tuteur">❓</button>
-                    <button type="button" class="talk-mic" id="routine-mic" onclick="routineMic(routine && routine.answerLang || 'nl', true)">🎤</button>
-                    <button type="button" class="talk-side" id="routine-mic-fr" onclick="routineMic('fr')" title="Parler en français (question au tuteur)">🇫🇷</button>
-                </div>
-                <div class="talk-mic-hint">🎤 pour le dire toi-même · 🇫🇷 pour poser une question à ${p.name}</div>`;
+                <div id="routine-zone" ${ansZoneAttrs('ex', 'ans-tutor' + (routinePassive() ? ' passive' : ''))}>
+                    ${routineModeHtml()}
+                    <div id="routine-actions" class="guide-actions"></div>
+                    ${micRowHtml('routine-input', 'routineSendTyped', 'Ta réponse… (ou ta question, puis ❓)')}
+                    <div class="talk-bar">
+                        <button type="button" class="talk-side" ${kbOff() ? 'style="visibility:hidden;" ' : ''}onclick="routineAskTyped()" title="Poser une question au tuteur">❓</button>
+                        <button type="button" class="talk-mic ans-mic" id="routine-mic" onclick="routineMic(routine && routine.answerLang || 'nl', true)">🎤</button>
+                        <button type="button" class="talk-side" id="routine-mic-fr" onclick="routineMic('fr')" title="Parler en français (question à ${p.name})">🇫🇷<span class="lbl">Poser une question</span></button>
+                    </div>
+                    <div class="talk-mic-hint ans-mic" id="routine-hint">Touche 🎤 et réponds</div>
+                </div>`;
+        }
+        // Une question à la fois (focus) : tout ce qui précède disparaît, sauf le retour de la réponse
+        // d'avant, en petit ; « ⌃ Plus haut » le remontre. end : fin de série, l'échange réapparaît
+        // en entier et le micro (en français) répond à « Et maintenant ? ».
+        function routineFocus(on, end) {
+            const box = document.getElementById('routine-content'), chat = document.getElementById('routine-chat'), zone = document.getElementById('routine-zone');
+            if (!box || !chat) return;
+            box.classList.toggle('focus', !!on);
+            chat.classList.remove('all');
+            if (zone) zone.classList.toggle('live', !!(on || end));
+            if (on) {
+                const list = [...chat.children].filter(d => !d.classList.contains('past-more'));
+                const from = list.map(d => d.classList.contains('moi') || d.classList.contains('ask')).lastIndexOf(true);
+                list.forEach((d, i) => { d.classList.add('past'); d.classList.toggle('keep', from >= 0 && i > from && d.classList.contains('info')); });
+                if (list.length && !chat.querySelector('.past-more')) chat.insertAdjacentHTML('afterbegin', '<button type="button" class="past-more" onclick="const c = this.parentElement; c.classList.toggle(\'all\'); c.scrollTop = c.scrollHeight;">⌃ Plus haut</button>');
+            }
+            chat.scrollTop = chat.scrollHeight;
+        }
+        // Entre deux questions, la zone de réponse garde sa hauteur : rien ne saute à l'écran.
+        function routineHold() {
+            const zone = document.getElementById('routine-zone');
+            if (zone && document.getElementById('routine-content').classList.contains('focus')) zone.style.minHeight = zone.offsetHeight + 'px';
         }
         function routineBackBtn(label, fn) {
             const b = document.getElementById('routine-back');
@@ -19785,13 +20005,14 @@ Réponds UNIQUEMENT en JSON : {"questions": [{"verdict": "juste|partiel|faux", "
             const p = routineTutor();
             routineBackBtn((train && train.back) || d.back || (back ? '← Retour' : '← Vocabulaire'), r.back);
             document.getElementById('routine-content').innerHTML = `
-                <div class="routine-head"><div><b>${d.icon} ${rpEscapeHtml(train ? train.label : d.label)}</b><small>avec ${p.emoji} ${p.name}${k === 'train' ? ' · ' + (state.settings.direction === 'fr2nl' ? '🇫🇷 → 🇳🇱' : '🇳🇱 → 🇫🇷') : ''}</small></div><div class="routine-head-btns">${speedBtnHtml()}${routineModeHtml()}</div></div>
+                <div class="routine-head"><div><b>${d.icon} ${rpEscapeHtml(train ? train.label : d.label)}</b><small>avec ${p.emoji} ${p.name}${k === 'train' ? ' · ' + (state.settings.direction === 'fr2nl' ? '🇫🇷 → 🇳🇱' : '🇳🇱 → 🇫🇷') : ''}</small></div><div class="routine-head-btns">${speedBtnHtml()}</div></div>
                 ${routineChatHtml(p)}
                 ${d.credit ? `<p class="rp-real-hint" style="text-align:center;">${d.credit}</p>` : ''}`;
             routineDrillLoop(r, true);
         }
         async function routineDrillLoop(r, first) {
             const d = ROUTINE_DRILLS[r.drill];
+            routineFocus(true);
             if (first) await routineSay(r, routinePassive() && d.whyPassive ? d.whyPassive : (r.train && r.train.why) || d.why);
             if (!routineActive(r)) return;
             r.busy = true;
@@ -20061,7 +20282,10 @@ Réponds UNIQUEMENT en JSON : {"nl": "", "nl_fr": "", "morceaux": [], "astuce_fr
             r.ctx = null;
             if (!routineActive(r)) return false;
             if (!n && !routinePassive()) {
-                await routineSay(r, t.orderedItems.length ? "Bravo, tu maîtrises tous les mots débloqués ici pour l'instant !" : "Il n'y a pas de mots ici.");
+                // Paquet bloqué par des mots ratés : le dire (l'app disait « Bravo, tu maîtrises tout »).
+                const todo = getUnlockedItems(t.sourceKey, t.orderedItems).filter(x => (state.stats.wrongCount[dirKey(x.id)] || 0) > 0).length;
+                await routineSay(r, todo ? `Il te reste ${todo} mot${todo > 1 ? 's' : ''} raté${todo > 1 ? 's' : ''} dans ce paquet. Passe par tes mots à revoir : le paquet suivant s'ouvrira après.`
+                    : t.orderedItems.length ? "Bravo, tu maîtrises tous les mots débloqués ici pour l'instant !" : "Il n'y a pas de mots ici.");
                 return 'empty';
             }
             if (!routinePassive() && n) await routineSay(r, `${score} sur ${n}.`);
@@ -20323,7 +20547,7 @@ Réponds UNIQUEMENT en JSON : {"nl": "", "nl_fr": "", "morceaux": [], "astuce_fr
                 const item = items[i], word = stripArticle(item.nl), art = correctArticleFor(item);
                 r.ctx = `de ou het : « ${word} » (réponse : ${art})`;
                 const say = () => conjAudioSpeak(word, 'nl', 0.9);
-                const given = await routineAskAnswer(r, `<div class="routine-q"><small>${i + 1}/${items.length} · de ou het ?</small><div>${rpEscapeHtml(word)}</div><small>${rpEscapeHtml(item.fr)}</small></div>`, say, say, { btns: langArticles().list.map((a, k) => [a, a.toUpperCase(), k ? 'btn-red' : '']) });
+                const given = await routineAskAnswer(r, `<div class="routine-q"><small>${i + 1}/${items.length} · de ou het ?</small><div>${rpEscapeHtml(word)}</div><small>${rpEscapeHtml(item.fr)}</small></div>`, say, say, { cards: { kind: 'choix', list: langArticles().list.map(a => ({ t: a, ok: a === art })) } });
                 if (given === null) return false;
                 if (given === '__stop') break;
                 if (given === '__passive') {
@@ -20402,6 +20626,7 @@ Réponds UNIQUEMENT en JSON : {"sens": ["passage 1", "passage 2"]} (même ordre,
         // Menu : laisse-toi porter, ou choisir une étape.
         async function routineMenu(r) {
             if (!routineActive(r)) return;
+            routineFocus(false);
             const rs = routineState();
             const left = Object.keys(ROUTINE_STEPS).filter(k => !rs.done[k]);
             if (routinePassive() && left.length) { r.flow = true; routineNext(r); return; }
@@ -20439,6 +20664,7 @@ Réponds UNIQUEMENT en JSON : {"sens": ["passage 1", "passage 2"]} (même ordre,
             r.busy = true;
             r.step = k;
             routineRenderSteps();
+            routineFocus(true);
             routineBubble('info', `<div class="prof-phase-title">${ROUTINE_STEPS[k].icon} ${ROUTINE_STEPS[k].label}</div>`);
             await routineSay(r, routinePassive() && ROUTINE_STEPS[k].whyPassive ? ROUTINE_STEPS[k].whyPassive : ROUTINE_STEPS[k].why);
             let ok = true;
@@ -20461,6 +20687,7 @@ Réponds UNIQUEMENT en JSON : {"sens": ["passage 1", "passage 2"]} (même ordre,
             div.innerHTML = html;
             chat.appendChild(div);
             chat.scrollTop = chat.scrollHeight;
+            if (chat.parentElement.classList.contains('focus')) document.getElementById('routine-view').scrollTop = 0;
             return div;
         }
         async function routineSay(r, fr) {
@@ -20472,7 +20699,10 @@ Réponds UNIQUEMENT en JSON : {"sens": ["passage 1", "passage 2"]} (même ordre,
             return new Promise(res => {
                 if (!routineActive(r)) return res('quit');
                 r.waiter = res;
+                document.getElementById('routine-zone').style.minHeight = '';
                 document.getElementById('routine-actions').innerHTML = (btns || []).map(([v, l, cls]) => `<button type="button" class="btn ${cls || 'btn-green'}" onclick="routinePick('${v}')">${l}</button>`).join('');
+                const chat = document.getElementById('routine-chat');
+                if (chat) chat.scrollTop = chat.scrollHeight; // les boutons ont pris de la place
             });
         }
         function routinePick(v) {
@@ -20486,6 +20716,7 @@ Réponds UNIQUEMENT en JSON : {"sens": ["passage 1", "passage 2"]} (même ordre,
             }
             const w = r.waiter;
             r.waiter = null;
+            routineHold();
             if (el) el.innerHTML = '';
             w(v);
         }
@@ -20546,7 +20777,10 @@ Réponds UNIQUEMENT en JSON : {"reponse": ""}`));
         // les deux langues). opt.btns : boutons de réponse en plus (ex. DE / HET), renvoyés tels quels.
         // opt.cards : cartes à toucher (cardWords, cardChoices…), à la place du clavier.
         async function routineAskAnswer(r, html, speakFr, passiveFr, opt) {
-            routineBubble('prof', html);
+            routineFocus(true);
+            const ask = routineBubble('prof ask', html);
+            const size = ask ? ask.textContent.replace(/\s+/g, ' ').trim().length : 0;
+            if (size > 70) ask.classList.add(size > 190 || ask.querySelector('.wrk-text') ? 'long' : 'mid');
             const fr = speakFr || (routinePassive() ? passiveFr : null);
             if (fr && routineActive(r)) { if (typeof fr === 'function') await fr(); else await conjAudioSpeak(fr, 'fr', 1.05); }
             if (routinePassive()) {
@@ -20557,23 +20791,29 @@ Réponds UNIQUEMENT en JSON : {"reponse": ""}`));
                 r.waiter = v => { stop = v === '__stop' || v === 'quit' ? v : stop; };
                 while (routineActive(r) && Date.now() - t0 < ROUTINE_THINK_MS / voiceSpeed() && !stop) await new Promise(res => setTimeout(res, 150));
                 r.waiter = null;
+                routineHold();
                 document.getElementById('routine-actions').innerHTML = '';
                 if (!routineActive(r) || stop === 'quit') return null;
                 if (stop === '__stop') return '__stop';
                 return '__passive';
             }
             r.answerLang = (opt && opt.lang) || 'nl';
-            if (micAuto() && routineActive(r) && window.SpeechRecognition && !r.rec) routineMic(r.answerLang, true);
             const extra = (opt && opt.btns) || [];
-            const answered = routineWait(r, extra.concat([['__idk', '🤷 Je ne sais pas', 'btn-gray btn-half'], ['__stop', r.drill ? '⏹ Arrêter' : '⏹ Arrêter cette étape', 'btn-gray btn-half']]));
+            const zone = document.getElementById('routine-zone'), hint = document.getElementById('routine-hint');
+            const hasCards = !!(opt && opt.cards) || extra.length > 0;
+            if (zone) zone.classList.toggle('mic-need', !hasCards); // pas de cartes : le micro, même en mode cartes
+            if (hint) hint.innerText = `Touche 🎤 et réponds en ${r.answerLang === 'fr' ? 'français' : studyLang().nom}`;
             const write = r.drill === 'mails' && !(r.train && r.train.mode === 'nl2fr'); // on y entraîne l'écrit
             micRowWrite('routine-input', write);
+            if (micAuto() && ansMicFirst(write ? 'write' : 'ex', hasCards) && routineActive(r) && window.SpeechRecognition && !r.rec) routineMic(r.answerLang, true);
+            const answered = routineWait(r, extra.concat([['__idk', '🤷 Je ne sais pas', 'btn-gray btn-half'], ['__stop', r.drill ? '⏹ Arrêter' : '⏹ Arrêter cette étape', 'btn-gray btn-half']]));
             if (opt && opt.cards && r.waiter) {
                 document.getElementById('routine-actions').insertAdjacentHTML('afterbegin', cardsHtml(opt.cards, (t, ok, guessed) => { micRowClear('routine-input'); routinePick({ text: t, guessed }); }, { idk: false }));
                 const chat = document.getElementById('routine-chat');
                 if (chat) chat.scrollTop = chat.scrollHeight;
             }
             const v = await answered;
+            if (zone) zone.classList.remove('mic-need');
             routineStopRec();
             if (v === 'quit') return null;
             if (typeof v === 'string' && extra.some(b => b[0] === v)) { routineBubble('moi', rpEscapeHtml(v)); return v; }
@@ -20832,7 +21072,7 @@ Réponds UNIQUEMENT en JSON : {"reponse": ""}`));
             const passive = routinePassive();
             const html = passive
                 ? `<div class="routine-q"><small>${q.label}</small><div class="chunk-q-fr">${rpEscapeHtml(q.fr)}</div><div class="chunk-q-nl">${hole}</div><small>🇫🇷 le trou : ${rpEscapeHtml(q.gapFr || '')}</small></div>`
-                : `<div class="routine-q"><small>${q.label} · dis toute la phrase, ou remets les cartes dans l'ordre</small><div class="chunk-q-fr">${rpEscapeHtml(q.fr)}</div>
+                : `<div class="routine-q"><small>${q.label}</small><div class="chunk-q-fr">${rpEscapeHtml(q.fr)}</div>
                     <button type="button" class="report-link" onclick="const h = document.getElementById('${holeId}'); if (h) h.style.display = ''; this.remove();">💡 Indice</button>
                     <div id="${holeId}" style="display:none;">${q.hintHtml || `<div class="chunk-q-nl">${hole}</div><small>🇫🇷 le trou : ${rpEscapeHtml(q.gapFr || '')}</small>`}</div></div>`;
             const given = await routineAskAnswer(r, html, () => conjAudioSpeak(q.fr, 'fr', 1.05), sayPassive, { cards: cardWords(q.ex) });

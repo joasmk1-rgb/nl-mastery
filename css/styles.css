@@ -725,7 +725,9 @@
         .talk-head { display: flex; align-items: center; gap: 10px; width: 100%; margin-bottom: 8px; }
         .talk-head-txt { flex: 1; display: flex; flex-direction: column; }
         .talk-head-txt small { color: var(--text-secondary); font-size: 0.75rem; }
-        .talk-head .rp-coach-btn { margin: 0; }
+        .talk-head .rp-coach-btn { margin: 0; white-space: nowrap; }
+        .talk-head:has(#talk-fr-first) { flex-wrap: wrap; } /* l'en-tête dépassait de l'écran */
+        .talk-head #talk-fr-first { order: 9; }
         .talk-chat { width: 100%; height: 44vh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 6px 2px; box-sizing: border-box; }
         .talk-msg { max-width: 85%; padding: 10px 14px; border-radius: 18px; line-height: 1.45; font-size: 0.95rem; }
         .talk-msg.them { align-self: flex-start; background: var(--card-bg); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
@@ -949,7 +951,7 @@
         .audio-timer { font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); margin-left: 6px; }
         .wa-mark { display: flex; gap: 10px; margin-top: 10px; }
         .wa-mark .btn { margin: 0; flex: 1; }
-        .mic-clear { margin: 0; padding: 0 12px; flex: 0 0 auto; }
+        .mic-clear { width: auto; margin: 0; padding: 0 16px; flex: 0 0 auto; }
 
         /* ===================== PASSE VISUELLE « SOBRE ET MODERNE » (1er novembre 2026) =====================
            Choix de Joas : sobre et moderne plutôt que ludique. Mêmes noms de variables (rien ne casse) :
@@ -1123,7 +1125,7 @@
         .cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
         .cards-grid.long { grid-template-columns: 1fr; }
         .ccard, .wcard { border: 2px solid var(--border); border-bottom-width: 4px; border-radius: 14px; background: var(--card-bg); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; touch-action: manipulation; transition: transform .08s ease; }
-        .ccard { min-height: 58px; padding: 10px 12px; font-size: 1rem; overflow-wrap: anywhere; }
+        .ccard { min-height: 70px; padding: 10px 12px; font-size: 1.1rem; overflow-wrap: anywhere; }
         .cards-grid.long .ccard { min-height: 48px; font-size: 0.92rem; font-weight: 500; text-align: left; line-height: 1.35; }
         .wcard { min-height: 44px; padding: 8px 13px; font-size: 1rem; }
         .ccard:active, .wcard:active { transform: translateY(2px); }
@@ -1140,10 +1142,129 @@
         .cards.done .cards-idk { visibility: hidden; }
         .cards-hint { color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 8px; }
         .cards.guess .ccard { border-style: dashed; }
-        #routine-actions:has(.cards) { flex-direction: row; flex-wrap: wrap; gap: 8px; }
-        #routine-actions:has(.cards) > .btn-half { flex: 1 1 0; width: auto; margin: 2px 0 0; min-height: 42px; padding: 8px 10px; font-size: 0.88rem; white-space: nowrap; }
-        .guide-chat:has(+ #routine-actions .cards) { height: 36vh; }
-        .guide-chat:has(+ #routine-actions .cards-built) { height: 25vh; min-height: 170px; }
+        #routine-actions:has(.btn-half) { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+        #routine-actions:has(.btn-half) > .btn-half { flex: 1 1 0; width: auto; margin: 2px 0 0; min-height: 42px; padding: 8px 10px; font-size: 0.88rem; white-space: nowrap; }
+
+        /* ===== Cartes OU voix : une seule surface de réponse à la fois ===== */
+        .ans-zone { width: 100%; box-sizing: border-box; }
+        .ans-switch { display: flex; width: fit-content; max-width: 100%; box-sizing: border-box; margin: 10px auto 8px; padding: 3px; gap: 2px; border-radius: 999px; background: var(--surface-2); }
+        .ans-switch button { border: none; background: none; color: var(--text-secondary); font: inherit; font-size: 0.88rem; font-weight: 600; min-height: 38px; padding: 6px 15px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+        .ans-switch button.on { background: var(--primary); color: #fff; }
+        .ans-zone.sw-auto:not(.no-mic):not(:has(.cards)) .ans-switch { display: none; }
+        /* Cartes : le micro disparaît dès qu'il y a de quoi toucher */
+        .ans-zone:is(.m-cards:has(.cards), .m-cards:has(.sugg-idea), .m-cards.no-mic, .m-cards.busy, .ans-tutor.m-cards:not(.mic-need), .ans-tutor.passive, .ans-tutor:not(.live)) .ans-mic { display: none; }
+        .ans-zone .ccard { min-height: clamp(74px, 12vh, 112px); font-size: 1.22rem; }
+        .ans-zone .cards-grid { gap: 10px; }
+        .ans-zone .cards-grid.long .ccard { min-height: 60px; font-size: 1.02rem; }
+        .ans-zone .wcard { min-height: 52px; padding: 9px 16px; font-size: 1.12rem; }
+        .ans-zone .cards-built { min-height: 68px; }
+        .ans-zone .cards-bank { gap: 9px; margin: 12px 0 4px; }
+        .ans-zone .sugg-idea { background: var(--card-bg); }
+        .ans-zone.m-cards .sugg-ideas { gap: 9px; }
+        .ans-zone.m-cards .sugg-idea { border: 2px solid var(--border); border-bottom-width: 4px; border-radius: 14px; padding: 13px 15px; }
+        .ans-zone.m-cards .sugg-idea.show { border-color: var(--primary); }
+        .ans-zone.m-cards .sugg-fr { font-size: 1.04rem; font-weight: 600; }
+        .ans-zone.m-cards .sugg-nl { font-size: 1rem; }
+        .ans-zone.m-cards .sugg-send { font-size: 0.95rem; padding: 10px 18px; }
+        .ans-zone.m-cards .tbar-sugg, .ans-zone.m-cards ~ .tutor-bar .tbar-sugg { opacity: .35; pointer-events: none; }
+        /* Voix : un gros micro, les cartes attendent derrière 🤷, les idées derrière 💡 */
+        .ans-zone.m-voice .cards:not(.guess) > :not(.cards-idk) { display: none; }
+        .ans-zone.m-voice:has(.cards.guess) .ans-mic { display: none; }
+        .ans-zone.m-voice:not(.peek) .sugg-ideas { display: none; }
+        .ans-zone.m-cards .only-voice, .ans-zone.m-voice .only-cards { display: none; }
+        .ans-zone .talk-bar { margin-top: 10px; }
+        .ans-zone .talk-mic { width: clamp(96px, 17vh, 136px); height: clamp(96px, 17vh, 136px); font-size: clamp(2.5rem, 7.4vh, 3.6rem); flex: none; }
+        #routine-content:not(.focus) .ans-zone .talk-mic { width: 74px; height: 74px; font-size: 2rem; }
+        .ans-zone .talk-mic-hint { font-size: 0.88rem; margin-top: 10px; }
+        /* Ce que le micro a entendu : toute la largeur, puis 🗑️ et un vrai bouton Envoyer */
+        .ans-zone .prof-input-row:has(.mic-said) { flex-wrap: wrap; }
+        .ans-zone .mic-said { font-size: 1.15rem; flex: 1 0 100%; }
+        .ans-zone .mic-row .mic-said { text-align: center; }
+        .ans-zone .prof-input-row:has(.mic-said) .prof-send { flex: 1 1 0; }
+        .ans-zone .prof-input-row:has(.mic-said) .prof-send::after { content: ' Envoyer'; }
+        .ans-zone[data-kind="write"] .mic-said { min-height: 96px; font-size: 1.05rem; }
+        .ans-zone[data-kind="write"] .talk-mic.talk-mic { width: 62px; height: 62px; font-size: 1.6rem; }
+        .ans-zone[data-kind="write"].m-cards:has(.cards) .prof-input-row { display: none; }
+        .routine-q > div, .guide-ex .conj-question-fr { text-wrap: balance; }
+        .ans-hold { display: block; margin: 0 auto; }
+        .ans-iv #rp-iv-mic-btn { min-height: 112px; font-size: 1.25rem; border-radius: 22px; }
+        /* Boutons à côté du micro : ronds avec lui, petites étiquettes sans lui */
+        .talk-side .lbl { display: none; }
+        .ans-zone:is(.m-cards:has(.cards), .m-cards.no-mic, .ans-tutor.m-cards:not(.mic-need), .ans-tutor.passive, .ans-tutor:not(.live)) .talk-side { width: auto; height: auto; min-height: 40px; padding: 6px 14px; border: none; background: none; border-radius: 999px; font: inherit; font-size: 0.88rem; color: var(--text-secondary); }
+        .ans-zone:is(.m-cards:has(.cards), .m-cards.no-mic, .ans-tutor.m-cards:not(.mic-need), .ans-tutor.passive, .ans-tutor:not(.live)) .talk-side .lbl { display: inline; margin-left: 6px; }
+        .ans-zone:is(.m-cards:has(.cards), .m-cards.no-mic, .ans-tutor.m-cards:not(.mic-need), .ans-tutor.passive, .ans-tutor:not(.live)) .talk-side[style*="hidden"] { display: none; }
+        .talk-side.listening .lbl { font-size: 0; }
+        .talk-side.listening .lbl::after { content: "J'écoute… retouche quand tu as fini"; font-size: 0.88rem; color: #ef4444; }
+        /* Conversation et séance : le chat prend la place qui reste, la zone de réponse reste en bas */
+        #routine-content:has(> .prof-chat), #guide-content:has(> .prof-chat), #prof-content:has(> .prof-chat), #talk-content:has(> .talk-chat) { flex: 1 1 0; display: flex; flex-direction: column; }
+        #routine-content > .prof-chat, #guide-content > .prof-chat, #prof-content > .prof-chat, #talk-content > .talk-chat { flex: 1 1 0; height: auto; min-height: 150px; }
+        #routine-zone { display: flex; flex-direction: column; flex: none; }
+        #prof-content .prof-ex-enonce { font-size: 1.3rem; line-height: 1.35; }
+        .focus .ans-tutor.m-voice:not(:has(.cards.guess)) #routine-actions { order: 5; margin-top: 4px; }
+        body:has(#routine-view.active .focus) .bottom-nav, body:has(#modguide-view.active .prof-chat) .bottom-nav,
+        body:has(#prof-view.active .ans-zone:not([style*="none"])) .bottom-nav, body:has(#talk-view.active .ans-zone:not([style*="none"])) .bottom-nav { display: none; }
+        /* Écran du tuteur : une question à la fois, en grand */
+        .past-more { display: none; order: -1; align-self: center; border: none; background: none; color: var(--text-secondary); font: inherit; font-size: 0.8rem; padding: 6px 14px; cursor: pointer; }
+        .focus .past-more { display: block; }
+        .focus .routine-steps, .focus > .rp-real-hint { display: none; }
+        .focus > .prof-chat { border-color: transparent; background: none; padding: 4px 2px; }
+        #routine-content.focus > .prof-chat:not(.all) { flex: 1 0 auto; min-height: 104px; overflow: visible; }
+        .focus > .routine-head small { display: none; }
+        .focus > .prof-chat::before, .focus > .prof-chat::after { content: ''; flex: 1 1 0; }
+        .focus .prof-chat:not(.all) > .past:not(.keep) { display: none; }
+        .focus .prof-chat > .past.keep { text-align: center; font-size: 0.82rem; opacity: .85; padding-bottom: 8px; border-bottom: 1px solid var(--border); border-radius: 0; }
+        .focus .prof-chat > .ask:not(.past) { align-self: stretch; max-width: none; background: none; border: none; padding: 8px 4px; text-align: center; }
+        .focus .ask:not(.past) .routine-q > div { font-size: 1.8rem; line-height: 1.3; }
+        .focus .ask.mid:not(.past) .routine-q > div { font-size: 1.42rem; line-height: 1.4; }
+        .focus .ask.long:not(.past) { text-align: left; }
+        .focus .ask.long:not(.past) .routine-q > div { font-size: 1.12rem; line-height: 1.5; }
+        .focus .ask:not(.past) .routine-q small { font-size: 0.84rem; }
+        .focus .prof-chat > .info:not(.past) .routine-fb { text-align: center; font-size: 1.15rem; }
+        .focus .prof-chat > .info:not(.past) .routine-fb .report-meta { font-size: 0.92rem; }
+        /* Petits téléphones : tout tient sans défiler, ou presque */
+        @media (max-height: 720px) {
+            #routine-view .back-btn, #modguide-view .back-btn, #prof-view .back-btn, #talk-view .back-btn { margin-bottom: 2px; }
+            .ans-switch { margin: 4px auto 4px; }
+            .ans-switch button { min-height: 34px; padding: 4px 13px; }
+            .ans-zone .ccard { min-height: 62px; font-size: 1.1rem; }
+            .ans-zone .cards-grid.long .ccard { min-height: 50px; font-size: 0.95rem; }
+            .ans-zone .wcard { min-height: 44px; padding: 6px 12px; font-size: 1.02rem; }
+            .ans-zone .cards-built { min-height: 56px; }
+            .ans-zone .cards-bank { gap: 7px; margin: 8px 0 2px; }
+            .focus .past-more { padding: 0 14px; }
+            #rp-step-chat:not(.started) > div#rp-mode-banner { max-height: 18vh; }
+            .focus .ask:not(.past) .routine-q > div { font-size: 1.5rem; }
+            .focus .ask.mid:not(.past) .routine-q > div { font-size: 1.25rem; }
+            .focus .ask.long:not(.past) .routine-q > div { font-size: 1.05rem; }
+        }
+        /* Jeu de rôle : la conversation seule à l'écran, le gros micro OU les cartes toujours visibles */
+        body:has(#roleplay-view.active #rp-step-chat[style*="display: flex"]) header, body:has(#roleplay-view.active #rp-step-chat[style*="display: flex"]) .bottom-nav { display: none !important; }
+        #roleplay-view:has(> #rp-step-chat[style*="display: flex"]) { padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: 12px; }
+        #roleplay-view:has(> #rp-step-chat[style*="display: flex"]) > :not(#rp-step-chat) { display: none; }
+        #roleplay-view > #rp-step-chat[style*="display: flex"] { flex: 1 1 0; }
+        #rp-step-chat .back-btn { margin-bottom: 4px; flex: none; }
+        #rp-step-chat #rp-chat-history { flex: 1 1 0; height: auto; min-height: 170px; margin: 8px 0 0; }
+        #rp-step-chat > :not(#rp-chat-history) { flex: none; }
+        #rp-step-chat:not(.started) > #rp-mode-banner { max-height: 26vh; overflow-y: auto; }
+        #rp-step-chat.started > #rp-mode-banner { cursor: pointer; }
+        #rp-step-chat.started > #rp-mode-banner::before { content: '📋 La situation ▾'; display: block; text-align: center; font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); padding: 6px; }
+        #rp-step-chat.started > #rp-mode-banner.open::before { content: '📋 Replier ▴'; }
+        #rp-step-chat.started > #rp-mode-banner:not(.open) > * { display: none; }
+        #rp-ans-zone, #rp-fr-bar { max-width: 520px; }
+        #rp-ans-zone.no-sw .ans-switch { display: none; }
+        #rp-ans-zone #rp-mic-btn { min-height: clamp(76px, 13vh, 112px); font-size: 1.25rem; border-radius: 22px; margin: 4px 0 0; }
+        #rp-ans-zone.no-sw #rp-mic-btn { margin-top: 10px; }
+        #rp-ans-zone #rp-status:empty { display: none; }
+        #rp-step-chat #rp-help-row { flex-wrap: nowrap; gap: 0; margin-top: 6px; }
+        #rp-step-chat #rp-day-nav { margin-top: 8px; }
+        @media (min-width: 1300px) { #rp-ans-zone, #rp-fr-bar { max-width: 860px; } }
+        /* Exercices d'un module dans la session guidée : l'exercice seul, sans le reste du chat */
+        .guide-chat:has(.guide-ex) { border-color: transparent; background: none; padding: 0 2px; }
+        .guide-chat:has(.guide-ex) > *:not(:has(.guide-ex)), .guide-head:has(~ .guide-chat .guide-ex) .guide-toc { display: none; }
+        .guide-chat:has(.guide-ex)::before, .guide-chat:has(.guide-ex)::after { content: ''; flex: 1 1 0; }
+        .guide-ex .conj-card { background: none; box-shadow: none; border: none; padding: 0; margin: 0; text-align: center; }
+        .guide-ex .conj-question-fr { font-size: 1.5rem !important; line-height: 1.35; }
+        .guide-ex .conj-question-hint { font-size: 0.9rem; }
         /* Ce que le micro a entendu : affiché, jamais tapé */
         .mic-said { flex: 1; min-width: 0; width: 100%; box-sizing: border-box; margin: 0; resize: none; field-sizing: content; max-height: 30vh; padding: 12px 14px; border: 2px solid var(--border); border-radius: 14px; background: var(--card-bg); color: var(--text); font: inherit; line-height: 1.4; }
         .mic-said.mic-fr { border-color: #2563eb; }
