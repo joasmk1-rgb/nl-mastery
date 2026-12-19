@@ -1,0 +1,3046 @@
+{
+ "_doc": "Situations de la vie courante en Espagne, rédigées par Claude (décembre 2026). Construit par tools/es/build_situations_es.py : ne pas éditer à la main. Le champ « nl » contient la langue étudiée (espagnol).",
+ "themes": {
+  "quotidien": "🏠 Vie courante en Espagne"
+ },
+ "familles": {
+  "demarches": "🏛️ Démarches",
+  "logement": "🏠 Logement",
+  "sante": "🩺 Santé et urgences",
+  "courses": "🛒 Courses et services",
+  "sorties": "🍽️ Sorties",
+  "social": "🤝 Vie sociale",
+  "telephone": "☎️ Au téléphone",
+  "transport": "🚆 Transports"
+ },
+ "situations": [
+  {
+   "id": "es_quotidien_padron",
+   "theme": "quotidien",
+   "famille": "demarches",
+   "label": "Au padrón : déclarer son adresse",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "mudarse",
+     "rellenar",
+     "traer",
+     "firmar",
+     "vivir",
+     "necesitar",
+     "esperar",
+     "entregar"
+    ],
+    "mots": [
+     {
+      "nl": "el ayuntamiento",
+      "fr": "la mairie"
+     },
+     {
+      "nl": "el empadronamiento",
+      "fr": "l'inscription à la mairie"
+     },
+     {
+      "nl": "la cita previa",
+      "fr": "le rendez-vous pris à l'avance"
+     },
+     {
+      "nl": "el contrato de alquiler",
+      "fr": "le contrat de location"
+     },
+     {
+      "nl": "el certificado",
+      "fr": "le certificat"
+     },
+     {
+      "nl": "la dirección",
+      "fr": "l'adresse"
+     },
+     {
+      "nl": "el pasaporte",
+      "fr": "le passeport"
+     },
+     {
+      "nl": "la fotocopia",
+      "fr": "la photocopie"
+     },
+     {
+      "nl": "el formulario",
+      "fr": "le formulaire"
+     },
+     {
+      "nl": "el trámite",
+      "fr": "la démarche administrative"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Vengo a empadronarme, me acabo de mudar.",
+      "fr": "Je viens m'inscrire, je viens de déménager."
+     },
+     {
+      "nl": "Vivo en este piso desde el uno de septiembre.",
+      "fr": "J'habite dans cet appartement depuis le 1er septembre."
+     },
+     {
+      "nl": "¿Qué documentos hacen falta?",
+      "fr": "Quels documents faut-il ?"
+     },
+     {
+      "nl": "¿Me lo pueden mandar por correo electrónico?",
+      "fr": "Vous pouvez me l'envoyer par e-mail ?"
+     }
+    ]
+   },
+   "contexte": "Tu viens d'emménager à Valence. Tu vas à la mairie pour t'inscrire au padrón (l'empadronamiento).",
+   "role": "Tu es employé(e) au service du padrón de la mairie (ayuntamiento). La personne vient s'inscrire à sa nouvelle adresse. Demande si elle a rendez-vous (cita previa), son passeport ou son NIE, le contrat de location, la date d'arrivée et qui vit dans le logement ; explique qu'elle recevra son certificat (volante) tout de suite ou par internet.",
+   "welcome": "Hola, buenos días. ¿Tiene cita previa?"
+  },
+  {
+   "id": "es_quotidien_medecin",
+   "theme": "quotidien",
+   "famille": "sante",
+   "label": "Chez le médecin",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "doler",
+     "tomar",
+     "descansar",
+     "mover",
+     "dormir",
+     "recetar",
+     "volver",
+     "levantar"
+    ],
+    "mots": [
+     {
+      "nl": "la espalda",
+      "fr": "le dos"
+     },
+     {
+      "nl": "el dolor",
+      "fr": "la douleur"
+     },
+     {
+      "nl": "la pastilla",
+      "fr": "le comprimé"
+     },
+     {
+      "nl": "la receta",
+      "fr": "l'ordonnance"
+     },
+     {
+      "nl": "el centro de salud",
+      "fr": "le centre de santé"
+     },
+     {
+      "nl": "el fisio",
+      "fr": "le kiné"
+     },
+     {
+      "nl": "la baja",
+      "fr": "l'arrêt de travail"
+     },
+     {
+      "nl": "el síntoma",
+      "fr": "le symptôme"
+     },
+     {
+      "nl": "grave",
+      "fr": "grave"
+     },
+     {
+      "nl": "desde hace",
+      "fr": "depuis (une durée)"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Me duele la espalda desde hace una semana.",
+      "fr": "J'ai mal au dos depuis une semaine."
+     },
+     {
+      "nl": "Me duele sobre todo cuando levanto peso.",
+      "fr": "J'ai surtout mal quand je soulève quelque chose de lourd."
+     },
+     {
+      "nl": "He tomado paracetamol, pero no me hace nada.",
+      "fr": "J'ai pris du paracétamol, mais ça ne me fait rien."
+     },
+     {
+      "nl": "¿Necesito la baja para el trabajo?",
+      "fr": "Il me faut un arrêt de travail ?"
+     }
+    ]
+   },
+   "contexte": "Tu as mal au dos depuis une semaine. Tu as rendez-vous au centre de santé et tu expliques tes symptômes au médecin.",
+   "role": "Tu es la doctora Molina, médecin généraliste au centro de salud. Le patient vient pour un mal de dos. Pose les questions habituelles (depuis quand, où exactement, travail physique, douleur la nuit, médicaments déjà pris), examine-le (décris en paroles), donne un diagnostic simple, un traitement et un arrêt de travail si besoin.",
+   "welcome": "Hola, pasa y siéntate. Cuéntame, ¿qué te pasa?"
+  },
+  {
+   "id": "es_quotidien_pharmacie",
+   "theme": "quotidien",
+   "famille": "sante",
+   "label": "À la pharmacie",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "toser",
+     "tomar",
+     "recomendar",
+     "usar",
+     "pagar",
+     "respirar",
+     "mejorar"
+    ],
+    "mots": [
+     {
+      "nl": "la farmacia",
+      "fr": "la pharmacie"
+     },
+     {
+      "nl": "el dolor de garganta",
+      "fr": "le mal de gorge"
+     },
+     {
+      "nl": "el resfriado",
+      "fr": "le rhume"
+     },
+     {
+      "nl": "la tos",
+      "fr": "la toux"
+     },
+     {
+      "nl": "el jarabe",
+      "fr": "le sirop"
+     },
+     {
+      "nl": "la fiebre",
+      "fr": "la fièvre"
+     },
+     {
+      "nl": "el prospecto",
+      "fr": "la notice"
+     },
+     {
+      "nl": "la alergia",
+      "fr": "l'allergie"
+     },
+     {
+      "nl": "al día",
+      "fr": "par jour"
+     },
+     {
+      "nl": "sin receta",
+      "fr": "sans ordonnance"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Estoy resfriado y me duele la garganta.",
+      "fr": "Je suis enrhumé et j'ai mal à la gorge."
+     },
+     {
+      "nl": "¿Tienes algo sin receta?",
+      "fr": "Tu as quelque chose sans ordonnance ?"
+     },
+     {
+      "nl": "¿Cuántas veces al día me lo tomo?",
+      "fr": "Je le prends combien de fois par jour ?"
+     },
+     {
+      "nl": "Soy alérgico a la penicilina.",
+      "fr": "Je suis allergique à la pénicilline."
+     }
+    ]
+   },
+   "contexte": "Tu as un rhume et mal à la gorge. Tu demandes conseil à la pharmacienne et tu achètes un médicament.",
+   "role": "Tu es pharmacienne dans une farmacia de quartier. Le client a un rhume et mal à la gorge. Pose des questions (fièvre ? depuis quand ? allergies ? autres médicaments ?), conseille un produit sans ordonnance, explique comment le prendre et quand consulter un médecin.",
+   "welcome": "Hola, buenas tardes. Dime."
+  },
+  {
+   "id": "es_quotidien_proprietaire_panne",
+   "theme": "quotidien",
+   "famille": "logement",
+   "label": "Signaler une panne au propriétaire",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "funcionar",
+     "arreglar",
+     "llamar",
+     "venir",
+     "pagar",
+     "revisar",
+     "encender",
+     "estropearse"
+    ],
+    "mots": [
+     {
+      "nl": "el casero",
+      "fr": "le propriétaire"
+     },
+     {
+      "nl": "la caldera",
+      "fr": "la chaudière"
+     },
+     {
+      "nl": "el agua caliente",
+      "fr": "l'eau chaude"
+     },
+     {
+      "nl": "la avería",
+      "fr": "la panne"
+     },
+     {
+      "nl": "el técnico",
+      "fr": "le technicien"
+     },
+     {
+      "nl": "la calefacción",
+      "fr": "le chauffage"
+     },
+     {
+      "nl": "el piso",
+      "fr": "l'appartement"
+     },
+     {
+      "nl": "la ducha",
+      "fr": "la douche"
+     },
+     {
+      "nl": "el seguro",
+      "fr": "l'assurance"
+     },
+     {
+      "nl": "urgente",
+      "fr": "urgent"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Desde anoche no hay agua caliente.",
+      "fr": "Depuis hier soir, il n'y a plus d'eau chaude."
+     },
+     {
+      "nl": "La caldera se enciende, pero se apaga enseguida.",
+      "fr": "La chaudière s'allume, mais elle s'éteint aussitôt."
+     },
+     {
+      "nl": "¿Cuándo puede venir alguien a mirarlo?",
+      "fr": "Quand est-ce que quelqu'un peut venir voir ?"
+     },
+     {
+      "nl": "Esto lo paga usted, ¿no?",
+      "fr": "C'est vous qui payez ça, non ?"
+     }
+    ]
+   },
+   "contexte": "Il n'y a plus d'eau chaude chez toi depuis hier soir. Tu appelles ton propriétaire.",
+   "role": "Tu es Ramón, le propriétaire (casero) de l'appartement. Ton locataire t'appelle pour une panne. Demande ce qui se passe, depuis quand, s'il a vérifié la chaudière ou les plombs, propose d'envoyer un technicien et fixe un créneau ; tu rechignes un peu sur le prix, mais tu finis par accepter de payer.",
+   "welcome": "¿Sí? Hola, soy Ramón, dime."
+  },
+  {
+   "id": "es_quotidien_banque",
+   "theme": "quotidien",
+   "famille": "courses",
+   "label": "À la banque",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "abrir",
+     "firmar",
+     "sacar",
+     "ingresar",
+     "cobrar",
+     "pagar",
+     "descargar",
+     "enviar"
+    ],
+    "mots": [
+     {
+      "nl": "la cuenta",
+      "fr": "le compte"
+     },
+     {
+      "nl": "la tarjeta",
+      "fr": "la carte"
+     },
+     {
+      "nl": "el cajero",
+      "fr": "le distributeur"
+     },
+     {
+      "nl": "la comisión",
+      "fr": "les frais"
+     },
+     {
+      "nl": "la transferencia",
+      "fr": "le virement"
+     },
+     {
+      "nl": "la nómina",
+      "fr": "la fiche de paie"
+     },
+     {
+      "nl": "el recibo",
+      "fr": "le prélèvement, le reçu"
+     },
+     {
+      "nl": "la contraseña",
+      "fr": "le mot de passe"
+     },
+     {
+      "nl": "la aplicación",
+      "fr": "l'application"
+     },
+     {
+      "nl": "gratis",
+      "fr": "gratuit"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Quería abrir una cuenta.",
+      "fr": "Je voudrais ouvrir un compte."
+     },
+     {
+      "nl": "¿Cobran comisiones por la tarjeta?",
+      "fr": "Vous prenez des frais pour la carte ?"
+     },
+     {
+      "nl": "Mi empresa me paga a final de mes.",
+      "fr": "Mon entreprise me paie à la fin du mois."
+     },
+     {
+      "nl": "¿Puedo hacer transferencias desde el móvil?",
+      "fr": "Je peux faire des virements depuis mon portable ?"
+     }
+    ]
+   },
+   "contexte": "Tu veux ouvrir un compte en Espagne. Tu parles avec une employée de l'agence.",
+   "role": "Tu es employée dans une agence bancaire. La personne veut ouvrir un compte. Demande ses papiers (NIE ou passeport), sa situation (salarié, étudiant), explique la carte, les frais (comisiones) et l'application, et demande une signature.",
+   "welcome": "Buenos días, siéntese. ¿En qué puedo ayudarle?"
+  },
+  {
+   "id": "es_quotidien_garage",
+   "theme": "quotidien",
+   "famille": "courses",
+   "label": "Au garage",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "frenar",
+     "sonar",
+     "cambiar",
+     "revisar",
+     "recoger",
+     "dejar",
+     "costar",
+     "arreglar"
+    ],
+    "mots": [
+     {
+      "nl": "el taller",
+      "fr": "le garage"
+     },
+     {
+      "nl": "el freno",
+      "fr": "le frein"
+     },
+     {
+      "nl": "el ruido",
+      "fr": "le bruit"
+     },
+     {
+      "nl": "la rueda",
+      "fr": "la roue"
+     },
+     {
+      "nl": "el aceite",
+      "fr": "l'huile"
+     },
+     {
+      "nl": "el presupuesto",
+      "fr": "le devis"
+     },
+     {
+      "nl": "la revisión",
+      "fr": "la révision"
+     },
+     {
+      "nl": "la pieza",
+      "fr": "la pièce"
+     },
+     {
+      "nl": "la ITV",
+      "fr": "le contrôle technique"
+     },
+     {
+      "nl": "la matrícula",
+      "fr": "la plaque d'immatriculation"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Hace un ruido raro cuando freno.",
+      "fr": "Elle fait un bruit bizarre quand je freine."
+     },
+     {
+      "nl": "¿Cuánto me va a costar más o menos?",
+      "fr": "Ça va me coûter combien à peu près ?"
+     },
+     {
+      "nl": "¿Para cuándo estará listo?",
+      "fr": "Ce sera prêt pour quand ?"
+     },
+     {
+      "nl": "Necesito el coche para ir a trabajar.",
+      "fr": "J'ai besoin de la voiture pour aller travailler."
+     }
+    ]
+   },
+   "contexte": "Ta voiture fait un bruit bizarre quand tu freines. Tu vas au garage (taller).",
+   "role": "Tu es mécanicien dans un taller de quartier. Le client a un problème de voiture. Demande le bruit, depuis quand, les kilomètres, quand a eu lieu la dernière révision ; propose de la garder jusqu'au lendemain, donne un prix approximatif et explique ce que tu vas changer.",
+   "welcome": "Buenas, ¿qué le pasa al coche?"
+  },
+  {
+   "id": "es_quotidien_tarjeta_sanitaria",
+   "theme": "quotidien",
+   "famille": "demarches",
+   "label": "Demander sa carte de santé",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "solicitar",
+     "trabajar",
+     "elegir",
+     "recibir",
+     "tardar",
+     "traer",
+     "apuntar"
+    ],
+    "mots": [
+     {
+      "nl": "la tarjeta sanitaria",
+      "fr": "la carte de santé"
+     },
+     {
+      "nl": "la seguridad social",
+      "fr": "la sécurité sociale"
+     },
+     {
+      "nl": "el médico de cabecera",
+      "fr": "le médecin traitant"
+     },
+     {
+      "nl": "el horario",
+      "fr": "l'horaire"
+     },
+     {
+      "nl": "el turno",
+      "fr": "le tour, l'équipe"
+     },
+     {
+      "nl": "el documento",
+      "fr": "le document"
+     },
+     {
+      "nl": "el mostrador",
+      "fr": "le guichet, le comptoir"
+     },
+     {
+      "nl": "por la tarde",
+      "fr": "l'après-midi"
+     },
+     {
+      "nl": "provisional",
+      "fr": "provisoire"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Vengo a pedir la tarjeta sanitaria.",
+      "fr": "Je viens demander la carte de santé."
+     },
+     {
+      "nl": "Aquí tienes el certificado de empadronamiento.",
+      "fr": "Voici l'attestation d'inscription à la mairie."
+     },
+     {
+      "nl": "Prefiero un médico por la tarde, si puede ser.",
+      "fr": "Je préfère un médecin l'après-midi, si c'est possible."
+     },
+     {
+      "nl": "¿Cuánto tarda en llegar?",
+      "fr": "Elle met combien de temps à arriver ?"
+     }
+    ]
+   },
+   "contexte": "Tu viens de commencer à travailler en Espagne. Tu vas au centre de santé pour demander ta carte (tarjeta sanitaria).",
+   "role": "Tu travailles à l'accueil d'un centro de salud. La personne demande sa carte de santé. Demande le numéro de sécurité sociale, le NIE, l'attestation de padrón, si elle veut choisir un médecin du matin ou de l'après-midi, et explique que la carte arrive par courrier.",
+   "welcome": "Hola, dime, ¿en qué te ayudo?"
+  },
+  {
+   "id": "es_quotidien_magasin_retour",
+   "theme": "quotidien",
+   "famille": "courses",
+   "label": "Retourner un article au magasin",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "devolver",
+     "cambiar",
+     "probar",
+     "quedar",
+     "comprar",
+     "buscar",
+     "guardar",
+     "pagar"
+    ],
+    "mots": [
+     {
+      "nl": "el jersey",
+      "fr": "le pull"
+     },
+     {
+      "nl": "la talla",
+      "fr": "la taille"
+     },
+     {
+      "nl": "el tique",
+      "fr": "le ticket de caisse"
+     },
+     {
+      "nl": "la etiqueta",
+      "fr": "l'étiquette"
+     },
+     {
+      "nl": "el vale",
+      "fr": "le bon d'achat"
+     },
+     {
+      "nl": "el probador",
+      "fr": "la cabine d'essayage"
+     },
+     {
+      "nl": "la devolución",
+      "fr": "le retour, le remboursement"
+     },
+     {
+      "nl": "el dinero",
+      "fr": "l'argent"
+     },
+     {
+      "nl": "pequeño",
+      "fr": "petit"
+     },
+     {
+      "nl": "el color",
+      "fr": "la couleur"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Quería devolver este jersey.",
+      "fr": "Je voudrais rendre ce pull."
+     },
+     {
+      "nl": "Me queda pequeño.",
+      "fr": "Il est trop petit pour moi."
+     },
+     {
+      "nl": "¿Tienes una talla más?",
+      "fr": "Tu as la taille au-dessus ?"
+     },
+     {
+      "nl": "Prefiero que me devuelvas el dinero.",
+      "fr": "Je préfère que tu me rembourses."
+     }
+    ]
+   },
+   "contexte": "Le pull acheté samedi est trop petit. Tu veux l'échanger ou te faire rembourser.",
+   "role": "Tu es vendeuse dans un magasin de vêtements. Le client rapporte un pull. Demande le ticket, la raison, si l'étiquette est encore là ; propose une autre taille (elle manque dans cette couleur), puis un bon d'achat, puis le remboursement s'il insiste.",
+   "welcome": "Hola, ¿te puedo ayudar?"
+  },
+  {
+   "id": "es_quotidien_voisin",
+   "theme": "quotidien",
+   "famille": "social",
+   "label": "Parler avec une voisine",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "conocer",
+     "vivir",
+     "presentarse",
+     "gustar",
+     "ayudar",
+     "invitar",
+     "llevar"
+    ],
+    "mots": [
+     {
+      "nl": "el vecino",
+      "fr": "le voisin"
+     },
+     {
+      "nl": "el barrio",
+      "fr": "le quartier"
+     },
+     {
+      "nl": "la escalera",
+      "fr": "l'escalier"
+     },
+     {
+      "nl": "el mercado",
+      "fr": "le marché"
+     },
+     {
+      "nl": "la panadería",
+      "fr": "la boulangerie"
+     },
+     {
+      "nl": "el ascensor",
+      "fr": "l'ascenseur"
+     },
+     {
+      "nl": "tranquilo",
+      "fr": "calme"
+     },
+     {
+      "nl": "majo",
+      "fr": "sympa"
+     },
+     {
+      "nl": "el portal",
+      "fr": "l'entrée de l'immeuble"
+     },
+     {
+      "nl": "cerca",
+      "fr": "près"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Encantado, me acabo de mudar.",
+      "fr": "Enchanté, je viens d'emménager."
+     },
+     {
+      "nl": "Llevo dos semanas aquí.",
+      "fr": "Je suis ici depuis deux semaines."
+     },
+     {
+      "nl": "¿Hay alguna panadería buena por aquí?",
+      "fr": "Il y a une bonne boulangerie par ici ?"
+     },
+     {
+      "nl": "Si necesitas algo, llama a mi puerta.",
+      "fr": "Si tu as besoin de quelque chose, frappe à ma porte."
+     }
+    ]
+   },
+   "contexte": "Tu croises ta nouvelle voisine dans l'escalier. Vous faites connaissance.",
+   "role": "Tu es Carmen, la voisine du troisième, bavarde et gentille. Présente-toi, demande d'où vient la personne, ce qu'elle fait, si elle se plaît dans le quartier ; donne un bon conseil (marché, bar, boulangerie) et propose ton aide.",
+   "welcome": "¡Hola! Tú eres el nuevo del segundo, ¿no?"
+  },
+  {
+   "id": "es_quotidien_train",
+   "theme": "quotidien",
+   "famille": "transport",
+   "label": "Au guichet de la gare",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "salir",
+     "llegar",
+     "viajar",
+     "tardar",
+     "cambiar",
+     "reservar",
+     "costar",
+     "perder"
+    ],
+    "mots": [
+     {
+      "nl": "el billete",
+      "fr": "le billet"
+     },
+     {
+      "nl": "la ida",
+      "fr": "l'aller"
+     },
+     {
+      "nl": "la vuelta",
+      "fr": "le retour"
+     },
+     {
+      "nl": "el andén",
+      "fr": "le quai"
+     },
+     {
+      "nl": "la estación",
+      "fr": "la gare"
+     },
+     {
+      "nl": "el asiento",
+      "fr": "le siège"
+     },
+     {
+      "nl": "la ventanilla",
+      "fr": "la fenêtre, le guichet"
+     },
+     {
+      "nl": "el retraso",
+      "fr": "le retard"
+     },
+     {
+      "nl": "barato",
+      "fr": "bon marché"
+     },
+     {
+      "nl": "el viernes",
+      "fr": "vendredi"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Quería un billete de ida y vuelta a Sevilla.",
+      "fr": "Je voudrais un aller-retour pour Séville."
+     },
+     {
+      "nl": "¿A qué hora sale el próximo?",
+      "fr": "À quelle heure part le prochain ?"
+     },
+     {
+      "nl": "¿Hay alguno más barato?",
+      "fr": "Il y en a un moins cher ?"
+     },
+     {
+      "nl": "¿De qué andén sale?",
+      "fr": "Il part de quel quai ?"
+     }
+    ]
+   },
+   "contexte": "Tu veux un billet de train Madrid - Séville pour vendredi. Tu es au guichet de la gare.",
+   "role": "Tu travailles au guichet de la gare d'Atocha. Le client veut aller à Séville. Demande le jour, l'heure, l'aller simple ou aller-retour, la classe, propose un train plus tard moins cher, donne le prix, le quai et la durée.",
+   "welcome": "Buenos días, dígame."
+  },
+  {
+   "id": "es_quotidien_curso_espanol",
+   "theme": "quotidien",
+   "famille": "demarches",
+   "label": "S'inscrire à un cours d'espagnol",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "aprender",
+     "estudiar",
+     "practicar",
+     "empezar",
+     "apuntarse",
+     "hablar",
+     "entender"
+    ],
+    "mots": [
+     {
+      "nl": "el curso",
+      "fr": "le cours"
+     },
+     {
+      "nl": "el nivel",
+      "fr": "le niveau"
+     },
+     {
+      "nl": "la prueba de nivel",
+      "fr": "le test de niveau"
+     },
+     {
+      "nl": "la matrícula",
+      "fr": "l'inscription, les frais d'inscription"
+     },
+     {
+      "nl": "el horario",
+      "fr": "l'horaire"
+     },
+     {
+      "nl": "la plaza",
+      "fr": "la place"
+     },
+     {
+      "nl": "el profesor",
+      "fr": "le professeur"
+     },
+     {
+      "nl": "la clase",
+      "fr": "la classe, le cours"
+     },
+     {
+      "nl": "dos veces por semana",
+      "fr": "deux fois par semaine"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Quería apuntarme a un curso de español.",
+      "fr": "Je voudrais m'inscrire à un cours d'espagnol."
+     },
+     {
+      "nl": "Entiendo bastante, pero me cuesta hablar.",
+      "fr": "Je comprends pas mal, mais j'ai du mal à parler."
+     },
+     {
+      "nl": "Solo puedo por las tardes.",
+      "fr": "Je ne peux que l'après-midi."
+     },
+     {
+      "nl": "¿Cuándo empiezan las clases?",
+      "fr": "Quand commencent les cours ?"
+     }
+    ]
+   },
+   "contexte": "Tu veux suivre un cours d'espagnol à l'école officielle de langues. Tu te renseignes à l'accueil.",
+   "role": "Tu travailles au secrétariat d'une escuela oficial de idiomas. La personne veut s'inscrire. Demande son niveau, depuis quand elle apprend, pourquoi elle apprend, ses disponibilités ; explique le test de niveau, les horaires, le prix et la date de début.",
+   "welcome": "Hola, ¿vienes por los cursos?"
+  },
+  {
+   "id": "es_quotidien_hacienda",
+   "theme": "quotidien",
+   "famille": "demarches",
+   "label": "Une question sur sa déclaration d'impôts",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "declarar",
+     "pagar",
+     "entender",
+     "comprobar",
+     "devolver",
+     "presentar",
+     "corregir"
+    ],
+    "mots": [
+     {
+      "nl": "la declaración de la renta",
+      "fr": "la déclaration de revenus"
+     },
+     {
+      "nl": "el impuesto",
+      "fr": "l'impôt"
+     },
+     {
+      "nl": "el borrador",
+      "fr": "le brouillon, la version pré-remplie"
+     },
+     {
+      "nl": "el plazo",
+      "fr": "le délai"
+     },
+     {
+      "nl": "los ingresos",
+      "fr": "les revenus"
+     },
+     {
+      "nl": "el alquiler",
+      "fr": "le loyer"
+     },
+     {
+      "nl": "el error",
+      "fr": "l'erreur"
+     },
+     {
+      "nl": "la cantidad",
+      "fr": "le montant"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "No entiendo esta cantidad.",
+      "fr": "Je ne comprends pas ce montant."
+     },
+     {
+      "nl": "¿Tengo que pagar o me devuelven?",
+      "fr": "Je dois payer ou on me rembourse ?"
+     },
+     {
+      "nl": "He trabajado aquí solo seis meses.",
+      "fr": "Je n'ai travaillé ici que six mois."
+     },
+     {
+      "nl": "¿Hasta cuándo tengo de plazo?",
+      "fr": "J'ai jusqu'à quand ?"
+     }
+    ]
+   },
+   "contexte": "C'est la période de la « renta ». Tu as reçu un brouillon et tu ne comprends pas un montant.",
+   "role": "Tu es conseiller au bureau des impôts (Agencia Tributaria). La personne a une question sur son brouillon de déclaration. Demande son numéro de référence, sa situation (travail, famille, loyer), explique simplement la différence, dis s'il faut payer ou si on lui rembourse, et rappelle la date limite.",
+   "welcome": "Buenos días, tome asiento. ¿Cuál es su consulta?"
+  },
+  {
+   "id": "es_quotidien_ecole",
+   "theme": "quotidien",
+   "famille": "demarches",
+   "label": "Inscrire un enfant à l'école",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "estudiar",
+     "comer",
+     "empezar",
+     "hablar",
+     "recoger",
+     "cumplir",
+     "aprender"
+    ],
+    "mots": [
+     {
+      "nl": "el colegio",
+      "fr": "l'école"
+     },
+     {
+      "nl": "el comedor",
+      "fr": "la cantine"
+     },
+     {
+      "nl": "la hija",
+      "fr": "la fille"
+     },
+     {
+      "nl": "el aula",
+      "fr": "la salle de classe"
+     },
+     {
+      "nl": "el recreo",
+      "fr": "la récréation"
+     },
+     {
+      "nl": "el uniforme",
+      "fr": "l'uniforme"
+     },
+     {
+      "nl": "el libro",
+      "fr": "le livre"
+     },
+     {
+      "nl": "la reunión",
+      "fr": "la réunion"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Mi hija cumple seis años en marzo.",
+      "fr": "Ma fille a six ans en mars."
+     },
+     {
+      "nl": "En casa hablamos francés.",
+      "fr": "À la maison, nous parlons français."
+     },
+     {
+      "nl": "¿A qué hora salen los niños?",
+      "fr": "À quelle heure sortent les enfants ?"
+     },
+     {
+      "nl": "¿Se puede quedar a comer?",
+      "fr": "Elle peut rester manger ?"
+     }
+    ]
+   },
+   "contexte": "Tu cherches une école pour ta fille de six ans. Tu as rendez-vous avec la directrice.",
+   "role": "Tu es la directrice d'une école publique (colegio). Le parent veut inscrire sa fille. Demande l'âge, la langue parlée à la maison, l'ancienne école, les allergies ; explique les horaires, la cantine (comedor), les documents et la date limite.",
+   "welcome": "Buenos días, pase. Viene por la matrícula, ¿verdad?"
+  },
+  {
+   "id": "es_quotidien_guarderia",
+   "theme": "quotidien",
+   "famille": "demarches",
+   "label": "Visiter une crèche",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "dormir",
+     "jugar",
+     "comer",
+     "llorar",
+     "cuidar",
+     "dejar",
+     "recoger"
+    ],
+    "mots": [
+     {
+      "nl": "la guardería",
+      "fr": "la crèche"
+     },
+     {
+      "nl": "la siesta",
+      "fr": "la sieste"
+     },
+     {
+      "nl": "el juguete",
+      "fr": "le jouet"
+     },
+     {
+      "nl": "el pañal",
+      "fr": "la couche"
+     },
+     {
+      "nl": "el bebé",
+      "fr": "le bébé"
+     },
+     {
+      "nl": "la comida",
+      "fr": "le repas"
+     },
+     {
+      "nl": "la lista de espera",
+      "fr": "la liste d'attente"
+     },
+     {
+      "nl": "el patio",
+      "fr": "la cour"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "¿A partir de qué edad los cogéis?",
+      "fr": "Vous les prenez à partir de quel âge ?"
+     },
+     {
+      "nl": "Duerme una hora después de comer.",
+      "fr": "Il dort une heure après le repas."
+     },
+     {
+      "nl": "¿Cómo es la adaptación?",
+      "fr": "Comment se passe l'adaptation ?"
+     },
+     {
+      "nl": "¿Hasta qué hora se puede quedar?",
+      "fr": "Il peut rester jusqu'à quelle heure ?"
+     }
+    ]
+   },
+   "contexte": "Tu visites une crèche (guardería) pour ton fils d'un an.",
+   "role": "Tu es la responsable d'une guardería. Le parent visite. Montre les salles, explique la journée (sieste, repas, jeux), la période d'adaptation, le prix et demande l'âge de l'enfant, ses habitudes et la date de début souhaitée.",
+   "welcome": "¡Hola! Pasad, pasad. Este es el peque, ¿no?"
+  },
+  {
+   "id": "es_quotidien_poste",
+   "theme": "quotidien",
+   "famille": "demarches",
+   "label": "À la poste : envoyer un colis",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "enviar",
+     "pesar",
+     "llegar",
+     "tardar",
+     "rellenar",
+     "recoger",
+     "pagar"
+    ],
+    "mots": [
+     {
+      "nl": "el paquete",
+      "fr": "le colis"
+     },
+     {
+      "nl": "el sello",
+      "fr": "le timbre"
+     },
+     {
+      "nl": "el sobre",
+      "fr": "l'enveloppe"
+     },
+     {
+      "nl": "la dirección",
+      "fr": "l'adresse"
+     },
+     {
+      "nl": "el código postal",
+      "fr": "le code postal"
+     },
+     {
+      "nl": "el seguimiento",
+      "fr": "le suivi"
+     },
+     {
+      "nl": "la caja",
+      "fr": "la boîte"
+     },
+     {
+      "nl": "certificado",
+      "fr": "recommandé"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Quería enviar este paquete a Bélgica.",
+      "fr": "Je voudrais envoyer ce colis en Belgique."
+     },
+     {
+      "nl": "¿Cuánto tarda en llegar?",
+      "fr": "Il met combien de temps à arriver ?"
+     },
+     {
+      "nl": "¿Puedo seguir el envío por internet?",
+      "fr": "Je peux suivre l'envoi sur internet ?"
+     },
+     {
+      "nl": "Mándelo urgente, por favor.",
+      "fr": "Envoyez-le en urgent, s'il vous plaît."
+     }
+    ]
+   },
+   "contexte": "Tu veux envoyer un colis à ta famille à l'étranger. Tu es au bureau de Correos.",
+   "role": "Tu travailles à un guichet de Correos. Le client envoie un colis à l'étranger. Demande la destination, le contenu, le poids, s'il veut un envoi normal ou urgent, un suivi et une assurance ; donne le prix et le délai.",
+   "welcome": "Siguiente, por favor. Hola, dígame."
+  },
+  {
+   "id": "es_quotidien_servicios_sociales",
+   "theme": "quotidien",
+   "famille": "demarches",
+   "label": "Aux services sociaux : demander une aide",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "ayudar",
+     "buscar",
+     "perder",
+     "cobrar",
+     "deber",
+     "pagar",
+     "solicitar"
+    ],
+    "mots": [
+     {
+      "nl": "la ayuda",
+      "fr": "l'aide"
+     },
+     {
+      "nl": "el paro",
+      "fr": "le chômage"
+     },
+     {
+      "nl": "el alquiler",
+      "fr": "le loyer"
+     },
+     {
+      "nl": "la trabajadora social",
+      "fr": "l'assistante sociale"
+     },
+     {
+      "nl": "la factura",
+      "fr": "la facture"
+     },
+     {
+      "nl": "la situación",
+      "fr": "la situation"
+     },
+     {
+      "nl": "el contrato",
+      "fr": "le contrat"
+     },
+     {
+      "nl": "difícil",
+      "fr": "difficile"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Me he quedado sin trabajo.",
+      "fr": "Je me suis retrouvé sans travail."
+     },
+     {
+      "nl": "No llego a fin de mes.",
+      "fr": "Je n'arrive pas à boucler les fins de mois."
+     },
+     {
+      "nl": "¿Hay alguna ayuda para el alquiler?",
+      "fr": "Il existe une aide pour le loyer ?"
+     },
+     {
+      "nl": "¿Qué papeles tengo que traer?",
+      "fr": "Quels papiers dois-je apporter ?"
+     }
+    ]
+   },
+   "contexte": "Tu as perdu ton travail et tu as du mal à payer le loyer. Tu demandes de l'aide aux services sociaux.",
+   "role": "Tu es travailleuse sociale à la mairie. La personne traverse une période difficile. Mets-la à l'aise, demande depuis quand, ses revenus, son loyer, ses enfants, les aides déjà demandées ; explique une aide possible, les papiers et le prochain rendez-vous.",
+   "welcome": "Hola, siéntate, por favor. Cuéntame tu situación."
+  },
+  {
+   "id": "es_quotidien_visite_appart",
+   "theme": "quotidien",
+   "famille": "logement",
+   "label": "Visiter un appartement à louer",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "alquilar",
+     "vivir",
+     "entrar",
+     "incluir",
+     "pagar",
+     "mirar",
+     "preguntar"
+    ],
+    "mots": [
+     {
+      "nl": "la habitación",
+      "fr": "la chambre"
+     },
+     {
+      "nl": "el salón",
+      "fr": "le salon"
+     },
+     {
+      "nl": "la cocina",
+      "fr": "la cuisine"
+     },
+     {
+      "nl": "el baño",
+      "fr": "la salle de bains"
+     },
+     {
+      "nl": "la fianza",
+      "fr": "la caution"
+     },
+     {
+      "nl": "los gastos",
+      "fr": "les charges"
+     },
+     {
+      "nl": "la planta",
+      "fr": "l'étage"
+     },
+     {
+      "nl": "la luz",
+      "fr": "la lumière, l'électricité"
+     },
+     {
+      "nl": "amueblado",
+      "fr": "meublé"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "¿Los gastos están incluidos?",
+      "fr": "Les charges sont comprises ?"
+     },
+     {
+      "nl": "¿Cuánto piden de fianza?",
+      "fr": "Combien demandent-ils de caution ?"
+     },
+     {
+      "nl": "¿Se oye mucho ruido de la calle?",
+      "fr": "On entend beaucoup le bruit de la rue ?"
+     },
+     {
+      "nl": "Me interesa, ¿cuándo podría entrar?",
+      "fr": "Ça m'intéresse, quand est-ce que je pourrais emménager ?"
+     }
+    ]
+   },
+   "contexte": "Tu visites un appartement à louer avec l'agent immobilier.",
+   "role": "Tu es agent immobilier. Tu fais visiter un deux-chambres au quatrième étage. Présente les pièces, les points forts, réponds sur le loyer, les charges, la caution (fianza), le bruit ; demande la situation du visiteur (contrat, animaux, date d'entrée).",
+   "welcome": "¡Hola! Pasa, pasa. Como ves, tiene muchísima luz."
+  },
+  {
+   "id": "es_quotidien_inventario",
+   "theme": "quotidien",
+   "famille": "logement",
+   "label": "L'état des lieux d'entrée",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "revisar",
+     "apuntar",
+     "firmar",
+     "entregar",
+     "funcionar",
+     "romper",
+     "limpiar"
+    ],
+    "mots": [
+     {
+      "nl": "la llave",
+      "fr": "la clé"
+     },
+     {
+      "nl": "la mancha",
+      "fr": "la tache"
+     },
+     {
+      "nl": "la pared",
+      "fr": "le mur"
+     },
+     {
+      "nl": "la persiana",
+      "fr": "le volet roulant"
+     },
+     {
+      "nl": "el contador",
+      "fr": "le compteur"
+     },
+     {
+      "nl": "el mueble",
+      "fr": "le meuble"
+     },
+     {
+      "nl": "la foto",
+      "fr": "la photo"
+     },
+     {
+      "nl": "roto",
+      "fr": "cassé"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Aquí hay una mancha en la pared.",
+      "fr": "Ici, il y a une tache sur le mur."
+     },
+     {
+      "nl": "¿Lo apuntamos en el inventario?",
+      "fr": "On le note dans l'inventaire ?"
+     },
+     {
+      "nl": "Esta persiana no sube bien.",
+      "fr": "Ce volet ne monte pas bien."
+     },
+     {
+      "nl": "Voy a hacer unas fotos, por si acaso.",
+      "fr": "Je vais prendre quelques photos, au cas où."
+     }
+    ]
+   },
+   "contexte": "Tu reçois les clés de ton appartement. Vous faites le tour avec la propriétaire avant de signer.",
+   "role": "Tu es Pilar, propriétaire. Tu fais l'état des lieux avec ton nouveau locataire, pièce par pièce. Présente l'inventaire, minimise un défaut (une tache, un volet qui coince), accepte de le noter s'il insiste, explique les compteurs et remets les clés.",
+   "welcome": "Bueno, vamos a verlo todo habitación por habitación, ¿te parece?"
+  },
+  {
+   "id": "es_quotidien_fontanero",
+   "theme": "quotidien",
+   "famille": "logement",
+   "label": "Appeler un plombier pour une fuite",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "cerrar",
+     "salir",
+     "venir",
+     "arreglar",
+     "cambiar",
+     "cobrar",
+     "abrir"
+    ],
+    "mots": [
+     {
+      "nl": "el fontanero",
+      "fr": "le plombier"
+     },
+     {
+      "nl": "el agua",
+      "fr": "l'eau"
+     },
+     {
+      "nl": "el fregadero",
+      "fr": "l'évier"
+     },
+     {
+      "nl": "el grifo",
+      "fr": "le robinet"
+     },
+     {
+      "nl": "la fuga",
+      "fr": "la fuite"
+     },
+     {
+      "nl": "el suelo",
+      "fr": "le sol"
+     },
+     {
+      "nl": "el cubo",
+      "fr": "le seau"
+     },
+     {
+      "nl": "el desplazamiento",
+      "fr": "le déplacement"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Hay una fuga debajo del fregadero.",
+      "fr": "Il y a une fuite sous l'évier."
+     },
+     {
+      "nl": "Ya he cerrado la llave del agua.",
+      "fr": "J'ai déjà fermé l'arrivée d'eau."
+     },
+     {
+      "nl": "¿Puede venir hoy mismo?",
+      "fr": "Vous pouvez venir aujourd'hui même ?"
+     },
+     {
+      "nl": "¿Cuánto cobra por venir?",
+      "fr": "Combien prenez-vous pour venir ?"
+     }
+    ]
+   },
+   "contexte": "Il y a une fuite sous l'évier de ta cuisine. Tu appelles un plombier.",
+   "role": "Tu es plombier (fontanero). Le client appelle pour une fuite. Demande où, depuis quand, s'il a coupé l'eau, l'adresse et l'étage ; propose une heure, donne le prix du déplacement et un conseil en attendant.",
+   "welcome": "Fontanería Ruiz, buenas tardes, ¿dígame?"
+  },
+  {
+   "id": "es_quotidien_voisin_bruit",
+   "theme": "quotidien",
+   "famille": "logement",
+   "label": "Le voisin fait trop de bruit",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "dormir",
+     "molestar",
+     "bajar",
+     "oír",
+     "avisar",
+     "levantarse",
+     "poner"
+    ],
+    "mots": [
+     {
+      "nl": "la música",
+      "fr": "la musique"
+     },
+     {
+      "nl": "el ruido",
+      "fr": "le bruit"
+     },
+     {
+      "nl": "la fiesta",
+      "fr": "la fête"
+     },
+     {
+      "nl": "el volumen",
+      "fr": "le volume"
+     },
+     {
+      "nl": "de madrugada",
+      "fr": "en pleine nuit"
+     },
+     {
+      "nl": "entre semana",
+      "fr": "en semaine"
+     },
+     {
+      "nl": "el techo",
+      "fr": "le plafond"
+     },
+     {
+      "nl": "alto",
+      "fr": "fort, haut"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Perdona que te moleste, soy el de abajo.",
+      "fr": "Désolé de te déranger, je suis celui du dessous."
+     },
+     {
+      "nl": "Por la noche se oye todo.",
+      "fr": "La nuit, on entend tout."
+     },
+     {
+      "nl": "¿Podrías bajar la música a partir de las once?",
+      "fr": "Tu pourrais baisser la musique à partir de onze heures ?"
+     },
+     {
+      "nl": "Es que madrugo mucho.",
+      "fr": "C'est que je me lève très tôt."
+     }
+    ]
+   },
+   "contexte": "Ton voisin du dessus met de la musique tard le soir. Tu vas lui parler.",
+   "role": "Tu es Iván, le voisin du dessus, étudiant, plutôt sympa mais un peu sur la défensive. Tu ne t'étais pas rendu compte du bruit. Demande à quelle heure, explique-toi, puis trouvez un arrangement (heure limite, prévenir par message).",
+   "welcome": "¿Sí? Ah, hola, ¿pasa algo?"
+  },
+  {
+   "id": "es_quotidien_112",
+   "theme": "quotidien",
+   "famille": "sante",
+   "label": "Appeler le 112",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "caerse",
+     "respirar",
+     "mover",
+     "sangrar",
+     "llegar",
+     "esperar",
+     "ayudar"
+    ],
+    "mots": [
+     {
+      "nl": "la ambulancia",
+      "fr": "l'ambulance"
+     },
+     {
+      "nl": "la calle",
+      "fr": "la rue"
+     },
+     {
+      "nl": "la cabeza",
+      "fr": "la tête"
+     },
+     {
+      "nl": "la pierna",
+      "fr": "la jambe"
+     },
+     {
+      "nl": "la sangre",
+      "fr": "le sang"
+     },
+     {
+      "nl": "consciente",
+      "fr": "conscient"
+     },
+     {
+      "nl": "el accidente",
+      "fr": "l'accident"
+     },
+     {
+      "nl": "a la altura de",
+      "fr": "à la hauteur de"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Se ha caído un chico con la bici.",
+      "fr": "Un garçon est tombé à vélo."
+     },
+     {
+      "nl": "Está consciente, pero no puede mover la pierna.",
+      "fr": "Il est conscient, mais il ne peut pas bouger la jambe."
+     },
+     {
+      "nl": "Estamos en la calle Mayor, a la altura del número doce.",
+      "fr": "Nous sommes rue Mayor, à la hauteur du numéro douze."
+     },
+     {
+      "nl": "¿Qué hago mientras tanto?",
+      "fr": "Qu'est-ce que je fais en attendant ?"
+     }
+    ]
+   },
+   "contexte": "Tu vois un cycliste tomber dans la rue. Il ne peut pas se relever. Tu appelles le 112.",
+   "role": "Tu réponds au 112. Reste calme et directe : demande ce qui se passe, l'adresse exacte, si la personne est consciente, si elle saigne, son âge approximatif ; donne des consignes simples et dis que l'ambulance arrive.",
+   "welcome": "Emergencias, ¿qué ocurre?"
+  },
+  {
+   "id": "es_quotidien_urgencias",
+   "theme": "quotidien",
+   "famille": "sante",
+   "label": "Aux urgences",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "cortarse",
+     "doler",
+     "curar",
+     "coser",
+     "esperar",
+     "sentarse",
+     "lavar"
+    ],
+    "mots": [
+     {
+      "nl": "urgencias",
+      "fr": "les urgences"
+     },
+     {
+      "nl": "la mano",
+      "fr": "la main"
+     },
+     {
+      "nl": "el dedo",
+      "fr": "le doigt"
+     },
+     {
+      "nl": "la herida",
+      "fr": "la blessure"
+     },
+     {
+      "nl": "el cuchillo",
+      "fr": "le couteau"
+     },
+     {
+      "nl": "la vacuna",
+      "fr": "le vaccin"
+     },
+     {
+      "nl": "el punto",
+      "fr": "le point de suture"
+     },
+     {
+      "nl": "la enfermera",
+      "fr": "l'infirmière"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Me he cortado con un cuchillo.",
+      "fr": "Je me suis coupé avec un couteau."
+     },
+     {
+      "nl": "Ha sido hace una hora.",
+      "fr": "C'était il y a une heure."
+     },
+     {
+      "nl": "Me duele bastante, un siete.",
+      "fr": "J'ai assez mal, un sept."
+     },
+     {
+      "nl": "¿Me tienen que dar puntos?",
+      "fr": "On doit me faire des points ?"
+     }
+    ]
+   },
+   "contexte": "Tu t'es coupé la main en cuisinant. Tu arrives aux urgences.",
+   "role": "Tu es infirmier au triage des urgences. Le patient s'est coupé. Demande comment c'est arrivé, quand, la douleur de un à dix, les allergies, le vaccin du tétanos ; explique l'attente et ce que le médecin va faire (points de suture).",
+   "welcome": "Hola, ¿qué te ha pasado?"
+  },
+  {
+   "id": "es_quotidien_dentista",
+   "theme": "quotidien",
+   "famille": "sante",
+   "label": "Rendez-vous chez le dentiste",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "doler",
+     "abrir",
+     "morder",
+     "dormir",
+     "lavarse",
+     "evitar",
+     "comer"
+    ],
+    "mots": [
+     {
+      "nl": "la muela",
+      "fr": "la molaire"
+     },
+     {
+      "nl": "el diente",
+      "fr": "la dent"
+     },
+     {
+      "nl": "la caries",
+      "fr": "la carie"
+     },
+     {
+      "nl": "la encía",
+      "fr": "la gencive"
+     },
+     {
+      "nl": "la anestesia",
+      "fr": "l'anesthésie"
+     },
+     {
+      "nl": "el empaste",
+      "fr": "le plombage"
+     },
+     {
+      "nl": "la boca",
+      "fr": "la bouche"
+     },
+     {
+      "nl": "el frío",
+      "fr": "le froid"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Me duele esta muela cuando bebo algo frío.",
+      "fr": "Cette dent me fait mal quand je bois quelque chose de froid."
+     },
+     {
+      "nl": "¿Me va a doler?",
+      "fr": "Ça va me faire mal ?"
+     },
+     {
+      "nl": "¿Cuánto cuesta un empaste?",
+      "fr": "Combien coûte un plombage ?"
+     },
+     {
+      "nl": "¿Cuándo puedo volver a comer?",
+      "fr": "Quand est-ce que je peux remanger ?"
+     }
+    ]
+   },
+   "contexte": "Tu as mal à une dent depuis deux jours. Tu es chez le dentiste.",
+   "role": "Tu es dentiste. Le patient a mal à une dent. Demande laquelle, depuis quand, avec le froid ou en mâchant ; regarde (décris en paroles), explique une carie, l'anesthésie, le prix et les précautions après.",
+   "welcome": "Hola, túmbate aquí. A ver, ¿qué muela te duele?"
+  },
+  {
+   "id": "es_quotidien_supermercado",
+   "theme": "quotidien",
+   "famille": "courses",
+   "label": "Au supermarché",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "buscar",
+     "encontrar",
+     "pesar",
+     "pagar",
+     "comprar",
+     "meter",
+     "quedar"
+    ],
+    "mots": [
+     {
+      "nl": "el pasillo",
+      "fr": "l'allée"
+     },
+     {
+      "nl": "la caja",
+      "fr": "la caisse"
+     },
+     {
+      "nl": "la bolsa",
+      "fr": "le sac"
+     },
+     {
+      "nl": "la leche",
+      "fr": "le lait"
+     },
+     {
+      "nl": "la oferta",
+      "fr": "la promotion"
+     },
+     {
+      "nl": "la fruta",
+      "fr": "les fruits"
+     },
+     {
+      "nl": "la balanza",
+      "fr": "la balance"
+     },
+     {
+      "nl": "en efectivo",
+      "fr": "en espèces"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Perdona, ¿dónde está el arroz?",
+      "fr": "Excuse-moi, où est le riz ?"
+     },
+     {
+      "nl": "¿Ya no os queda leche sin lactosa?",
+      "fr": "Vous n'avez plus de lait sans lactose ?"
+     },
+     {
+      "nl": "¿La fruta se pesa aquí o en caja?",
+      "fr": "Les fruits, on les pèse ici ou à la caisse ?"
+     },
+     {
+      "nl": "Con tarjeta, por favor.",
+      "fr": "Par carte, s'il vous plaît."
+     }
+    ]
+   },
+   "contexte": "Tu cherches un produit au supermarché et tu ne le trouves pas. Puis tu passes à la caisse.",
+   "role": "Tu travailles au supermarché, d'abord dans les rayons puis à la caisse. Aide le client à trouver un produit, propose une alternative s'il n'y en a plus, puis à la caisse demande la carte de fidélité, s'il veut un sac et comment il paie.",
+   "welcome": "Hola, ¿buscas algo?"
+  },
+  {
+   "id": "es_quotidien_panaderia",
+   "theme": "quotidien",
+   "famille": "courses",
+   "label": "À la boulangerie",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "querer",
+     "poner",
+     "cortar",
+     "llevar",
+     "probar",
+     "cobrar",
+     "desayunar"
+    ],
+    "mots": [
+     {
+      "nl": "la barra de pan",
+      "fr": "la baguette"
+     },
+     {
+      "nl": "el pan integral",
+      "fr": "le pain complet"
+     },
+     {
+      "nl": "el cruasán",
+      "fr": "le croissant"
+     },
+     {
+      "nl": "el bollo",
+      "fr": "la viennoiserie"
+     },
+     {
+      "nl": "la magdalena",
+      "fr": "la madeleine"
+     },
+     {
+      "nl": "recién hecho",
+      "fr": "tout juste sorti du four"
+     },
+     {
+      "nl": "medio kilo",
+      "fr": "une livre, un demi-kilo"
+     },
+     {
+      "nl": "crujiente",
+      "fr": "croustillant"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Ponme una barra, por favor.",
+      "fr": "Mets-moi une baguette, s'il te plaît."
+     },
+     {
+      "nl": "¿Qué me recomiendas para desayunar?",
+      "fr": "Qu'est-ce que tu me conseilles pour le petit-déjeuner ?"
+     },
+     {
+      "nl": "Ponme también dos magdalenas.",
+      "fr": "Mets-moi aussi deux madeleines."
+     },
+     {
+      "nl": "¿Cuánto es todo?",
+      "fr": "Ça fait combien en tout ?"
+     }
+    ]
+   },
+   "contexte": "C'est dimanche matin. Tu achètes du pain et quelque chose de sucré pour le petit-déjeuner.",
+   "role": "Tu es boulangère, rapide et souriante. Sers le client, demande s'il veut la baguette bien cuite, coupée, propose une spécialité du jour (ensaimada, empanada), annonce qu'il n'y a plus de croissants et donne le prix.",
+   "welcome": "¡Buenos días! ¿Qué te pongo?"
+  },
+  {
+   "id": "es_quotidien_peluqueria",
+   "theme": "quotidien",
+   "famille": "courses",
+   "label": "Chez le coiffeur",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "cortar",
+     "lavar",
+     "dejar",
+     "peinar",
+     "cambiar",
+     "secar",
+     "gustar"
+    ],
+    "mots": [
+     {
+      "nl": "el pelo",
+      "fr": "les cheveux"
+     },
+     {
+      "nl": "la peluquería",
+      "fr": "le salon de coiffure"
+     },
+     {
+      "nl": "el corte",
+      "fr": "la coupe"
+     },
+     {
+      "nl": "el flequillo",
+      "fr": "la frange"
+     },
+     {
+      "nl": "la barba",
+      "fr": "la barbe"
+     },
+     {
+      "nl": "las puntas",
+      "fr": "les pointes"
+     },
+     {
+      "nl": "por los lados",
+      "fr": "sur les côtés"
+     },
+     {
+      "nl": "corto",
+      "fr": "court"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Solo las puntas, por favor.",
+      "fr": "Juste les pointes, s'il te plaît."
+     },
+     {
+      "nl": "Corto por los lados y un poco más largo arriba.",
+      "fr": "Court sur les côtés et un peu plus long dessus."
+     },
+     {
+      "nl": "No me lo cortes demasiado.",
+      "fr": "Ne me les coupe pas trop."
+     },
+     {
+      "nl": "Me gusta cómo ha quedado.",
+      "fr": "J'aime bien le résultat."
+     }
+    ]
+   },
+   "contexte": "Tu vas chez le coiffeur pour une coupe. Tu expliques ce que tu veux.",
+   "role": "Tu es coiffeur, bavard. Demande ce que le client veut (longueur, côtés, frange), propose un changement, fais la conversation (week-end, vacances, travail), montre le résultat dans le miroir et propose un produit.",
+   "welcome": "Hola, guapo, siéntate. ¿Qué te hacemos hoy?"
+  },
+  {
+   "id": "es_quotidien_movil",
+   "theme": "quotidien",
+   "famille": "courses",
+   "label": "Changer de forfait téléphonique",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "cambiar",
+     "pagar",
+     "llamar",
+     "gastar",
+     "mantener",
+     "contratar",
+     "incluir"
+    ],
+    "mots": [
+     {
+      "nl": "la tarifa",
+      "fr": "le forfait"
+     },
+     {
+      "nl": "el móvil",
+      "fr": "le portable"
+     },
+     {
+      "nl": "los datos",
+      "fr": "les données mobiles"
+     },
+     {
+      "nl": "la cobertura",
+      "fr": "le réseau"
+     },
+     {
+      "nl": "la permanencia",
+      "fr": "l'engagement"
+     },
+     {
+      "nl": "el número",
+      "fr": "le numéro"
+     },
+     {
+      "nl": "la oferta",
+      "fr": "l'offre"
+     },
+     {
+      "nl": "al mes",
+      "fr": "par mois"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Pago treinta euros al mes y me parece mucho.",
+      "fr": "Je paie trente euros par mois et je trouve ça beaucoup."
+     },
+     {
+      "nl": "¿Puedo mantener mi número?",
+      "fr": "Je peux garder mon numéro ?"
+     },
+     {
+      "nl": "¿Tiene permanencia?",
+      "fr": "Il y a un engagement ?"
+     },
+     {
+      "nl": "Con veinte gigas tengo de sobra.",
+      "fr": "Avec vingt gigas, j'en ai largement assez."
+     }
+    ]
+   },
+   "contexte": "Tu paies trop cher ton forfait. Tu vas dans une boutique de téléphonie pour en changer.",
+   "role": "Tu es vendeur dans une boutique de téléphonie. Le client veut changer de forfait. Demande combien il paie, ses gigas, s'il appelle à l'étranger ; propose deux offres, dont une avec engagement (permanencia), et explique comment garder son numéro.",
+   "welcome": "¡Hola! ¿Vienes a cambiar de tarifa?"
+  },
+  {
+   "id": "es_quotidien_bar",
+   "theme": "quotidien",
+   "famille": "sorties",
+   "label": "Au bar : commander des tapas",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "beber",
+     "probar",
+     "compartir",
+     "pedir",
+     "traer",
+     "cobrar",
+     "tomar"
+    ],
+    "mots": [
+     {
+      "nl": "la caña",
+      "fr": "le demi, la petite bière"
+     },
+     {
+      "nl": "la tapa",
+      "fr": "la tapa"
+     },
+     {
+      "nl": "la ración",
+      "fr": "la portion à partager"
+     },
+     {
+      "nl": "la cuenta",
+      "fr": "l'addition"
+     },
+     {
+      "nl": "la barra",
+      "fr": "le comptoir"
+     },
+     {
+      "nl": "el vino tinto",
+      "fr": "le vin rouge"
+     },
+     {
+      "nl": "la tortilla",
+      "fr": "l'omelette espagnole"
+     },
+     {
+      "nl": "la terraza",
+      "fr": "la terrasse"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Dos cañas y una de tortilla, por favor.",
+      "fr": "Deux demis et une part de tortilla, s'il te plaît."
+     },
+     {
+      "nl": "¿Qué lleva esto?",
+      "fr": "Qu'est-ce qu'il y a dedans ?"
+     },
+     {
+      "nl": "¿Nos traes la cuenta cuando puedas?",
+      "fr": "Tu nous apportes l'addition quand tu peux ?"
+     },
+     {
+      "nl": "Hoy invito yo.",
+      "fr": "Aujourd'hui, c'est moi qui invite."
+     }
+    ]
+   },
+   "contexte": "Tu entres dans un bar à tapas avec un ami. Tu commandes au comptoir.",
+   "role": "Tu es serveur dans un bar animé. Demande ce qu'ils boivent, annonce les tapas du jour, explique un plat, signale qu'il n'y a plus de croquetas, propose une ración à partager et apporte l'addition à la fin.",
+   "welcome": "¡Buenas! ¿Qué os pongo?"
+  },
+  {
+   "id": "es_quotidien_restaurante",
+   "theme": "quotidien",
+   "famille": "sorties",
+   "label": "Au restaurant : un problème avec le plat",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "pedir",
+     "traer",
+     "esperar",
+     "cambiar",
+     "probar",
+     "disculpar",
+     "calentar"
+    ],
+    "mots": [
+     {
+      "nl": "el plato",
+      "fr": "le plat"
+     },
+     {
+      "nl": "el camarero",
+      "fr": "le serveur"
+     },
+     {
+      "nl": "la carta",
+      "fr": "la carte"
+     },
+     {
+      "nl": "el primero",
+      "fr": "l'entrée"
+     },
+     {
+      "nl": "el segundo",
+      "fr": "le plat principal"
+     },
+     {
+      "nl": "el postre",
+      "fr": "le dessert"
+     },
+     {
+      "nl": "frío",
+      "fr": "froid"
+     },
+     {
+      "nl": "el menú del día",
+      "fr": "le menu du jour"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Perdona, yo no he pedido esto.",
+      "fr": "Excuse-moi, je n'ai pas commandé ça."
+     },
+     {
+      "nl": "Además, está frío.",
+      "fr": "En plus, c'est froid."
+     },
+     {
+      "nl": "¿Va a tardar mucho?",
+      "fr": "Ça va être long ?"
+     },
+     {
+      "nl": "No pasa nada, gracias por cambiarlo.",
+      "fr": "Ce n'est pas grave, merci de le changer."
+     }
+    ]
+   },
+   "contexte": "Au restaurant, on t'apporte un plat que tu n'as pas commandé, et il est froid.",
+   "role": "Tu es serveuse dans un restaurant, un soir très chargé. Le client signale une erreur. Excuse-toi, vérifie la commande, propose de changer le plat ou autre chose de plus rapide, puis offre le dessert ou le café.",
+   "welcome": "¿Todo bien por aquí?"
+  },
+  {
+   "id": "es_quotidien_cine",
+   "theme": "quotidien",
+   "famille": "sorties",
+   "label": "Acheter des places de cinéma",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "ver",
+     "empezar",
+     "sentarse",
+     "elegir",
+     "preferir",
+     "terminar",
+     "quedar"
+    ],
+    "mots": [
+     {
+      "nl": "la película",
+      "fr": "le film"
+     },
+     {
+      "nl": "la entrada",
+      "fr": "l'entrée, le billet"
+     },
+     {
+      "nl": "la sesión",
+      "fr": "la séance"
+     },
+     {
+      "nl": "la versión original",
+      "fr": "la version originale"
+     },
+     {
+      "nl": "los subtítulos",
+      "fr": "les sous-titres"
+     },
+     {
+      "nl": "la fila",
+      "fr": "la rangée"
+     },
+     {
+      "nl": "las palomitas",
+      "fr": "le pop-corn"
+     },
+     {
+      "nl": "la sala",
+      "fr": "la salle"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Dos entradas para la sesión de las ocho.",
+      "fr": "Deux places pour la séance de huit heures."
+     },
+     {
+      "nl": "¿Es en versión original?",
+      "fr": "C'est en version originale ?"
+     },
+     {
+      "nl": "Mejor en el centro, si puede ser.",
+      "fr": "Plutôt au centre, si possible."
+     },
+     {
+      "nl": "¿A qué hora termina?",
+      "fr": "Ça finit à quelle heure ?"
+     }
+    ]
+   },
+   "contexte": "Tu veux voir un film ce soir avec une amie. Tu es à la caisse du cinéma.",
+   "role": "Tu es à la caisse d'un cinéma. Les clients hésitent. Présente deux films, demande s'ils le veulent en version originale sous-titrée ou doublée, l'heure, les places ; la séance de vingt heures est presque complète.",
+   "welcome": "Hola, ¿para qué película?"
+  },
+  {
+   "id": "es_social_fiesta",
+   "theme": "quotidien",
+   "famille": "social",
+   "label": "À une soirée : faire connaissance",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "conocer",
+     "dedicarse",
+     "gustar",
+     "bailar",
+     "quedar",
+     "reírse",
+     "estudiar"
+    ],
+    "mots": [
+     {
+      "nl": "el cumpleaños",
+      "fr": "l'anniversaire"
+     },
+     {
+      "nl": "la fiesta",
+      "fr": "la fête"
+     },
+     {
+      "nl": "el amigo",
+      "fr": "l'ami"
+     },
+     {
+      "nl": "la copa",
+      "fr": "le verre"
+     },
+     {
+      "nl": "la música",
+      "fr": "la musique"
+     },
+     {
+      "nl": "el regalo",
+      "fr": "le cadeau"
+     },
+     {
+      "nl": "divertido",
+      "fr": "amusant"
+     },
+     {
+      "nl": "en común",
+      "fr": "en commun"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "¿De qué conoces a Dani?",
+      "fr": "D'où connais-tu Dani ?"
+     },
+     {
+      "nl": "¿A qué te dedicas?",
+      "fr": "Qu'est-ce que tu fais dans la vie ?"
+     },
+     {
+      "nl": "¡Qué casualidad, yo también!",
+      "fr": "Quelle coïncidence, moi aussi !"
+     },
+     {
+      "nl": "¿Te apetece tomar algo?",
+      "fr": "Ça te dit de boire un verre ?"
+     }
+    ]
+   },
+   "contexte": "Tu es à l'anniversaire d'un ami et tu ne connais presque personne. Quelqu'un vient te parler.",
+   "role": "Tu es Lucía, amie d'enfance de celui qui fête son anniversaire. Tu viens parler à quelqu'un que tu ne connais pas. Demande comment il connaît votre ami, ce qu'il fait, ce qu'il aime ; parle aussi de toi, trouve un point commun et propose de vous revoir.",
+   "welcome": "¡Hola! Creo que no nos conocemos. Soy Lucía."
+  },
+  {
+   "id": "es_social_quedar",
+   "theme": "quotidien",
+   "famille": "social",
+   "label": "Proposer une sortie à un ami",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "quedar",
+     "apetecer",
+     "poder",
+     "avisar",
+     "salir",
+     "llevar",
+     "confirmar"
+    ],
+    "mots": [
+     {
+      "nl": "el plan",
+      "fr": "le plan, le projet"
+     },
+     {
+      "nl": "el fin de semana",
+      "fr": "le week-end"
+     },
+     {
+      "nl": "el sábado",
+      "fr": "samedi"
+     },
+     {
+      "nl": "la playa",
+      "fr": "la plage"
+     },
+     {
+      "nl": "la montaña",
+      "fr": "la montagne"
+     },
+     {
+      "nl": "el concierto",
+      "fr": "le concert"
+     },
+     {
+      "nl": "a eso de",
+      "fr": "vers (une heure)"
+     },
+     {
+      "nl": "libre",
+      "fr": "libre"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "¿Qué haces este finde?",
+      "fr": "Tu fais quoi ce week-end ?"
+     },
+     {
+      "nl": "¿Te apetece ir a la playa?",
+      "fr": "Ça te dit d'aller à la plage ?"
+     },
+     {
+      "nl": "El sábado no me viene bien.",
+      "fr": "Samedi, ça ne m'arrange pas."
+     },
+     {
+      "nl": "Quedamos a las seis en la plaza, ¿vale?",
+      "fr": "On se retrouve à six heures sur la place, d'accord ?"
+     }
+    ]
+   },
+   "contexte": "Tu appelles un ami pour organiser une sortie ce week-end.",
+   "role": "Tu es Sergio, un ami toujours occupé. Ton ami te propose une sortie. Tu ne peux pas samedi matin, tu proposes autre chose ; mettez-vous d'accord sur l'activité, l'heure, l'endroit et qui prévenir.",
+   "welcome": "¡Hombre! ¿Qué tal? ¡Cuánto tiempo!"
+  },
+  {
+   "id": "es_social_gimnasio",
+   "theme": "quotidien",
+   "famille": "social",
+   "label": "S'inscrire dans un club de sport",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "entrenar",
+     "apuntarse",
+     "correr",
+     "nadar",
+     "pagar",
+     "empezar",
+     "dejar"
+    ],
+    "mots": [
+     {
+      "nl": "el gimnasio",
+      "fr": "la salle de sport"
+     },
+     {
+      "nl": "la cuota",
+      "fr": "la cotisation"
+     },
+     {
+      "nl": "la clase",
+      "fr": "le cours"
+     },
+     {
+      "nl": "el entrenador",
+      "fr": "l'entraîneur"
+     },
+     {
+      "nl": "el vestuario",
+      "fr": "le vestiaire"
+     },
+     {
+      "nl": "la taquilla",
+      "fr": "le casier"
+     },
+     {
+      "nl": "la piscina",
+      "fr": "la piscine"
+     },
+     {
+      "nl": "en forma",
+      "fr": "en forme"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Quiero ponerme en forma.",
+      "fr": "Je veux me remettre en forme."
+     },
+     {
+      "nl": "¿Puedo probar un día gratis?",
+      "fr": "Je peux essayer un jour gratuitement ?"
+     },
+     {
+      "nl": "Hace años que no hago deporte.",
+      "fr": "Ça fait des années que je ne fais plus de sport."
+     },
+     {
+      "nl": "¿Puedo darme de baja cuando quiera?",
+      "fr": "Je peux me désinscrire quand je veux ?"
+     }
+    ]
+   },
+   "contexte": "Tu veux te remettre au sport. Tu te renseignes à la salle de sport du quartier.",
+   "role": "Tu travailles à l'accueil d'un gimnasio. La personne veut s'inscrire. Demande ses objectifs, si elle a déjà fait du sport, ses blessures, ses horaires ; explique les cours, le prix, l'essai gratuit et comment se désinscrire.",
+   "welcome": "¡Hola! ¿Es la primera vez que vienes?"
+  },
+  {
+   "id": "es_social_familia",
+   "theme": "quotidien",
+   "famille": "social",
+   "label": "Parler de sa famille",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "tener",
+     "vivir",
+     "parecerse",
+     "echar de menos",
+     "visitar",
+     "casarse",
+     "nacer"
+    ],
+    "mots": [
+     {
+      "nl": "el hermano",
+      "fr": "le frère"
+     },
+     {
+      "nl": "la hermana",
+      "fr": "la sœur"
+     },
+     {
+      "nl": "los padres",
+      "fr": "les parents"
+     },
+     {
+      "nl": "el primo",
+      "fr": "le cousin"
+     },
+     {
+      "nl": "el abuelo",
+      "fr": "le grand-père"
+     },
+     {
+      "nl": "mayor",
+      "fr": "aîné, plus âgé"
+     },
+     {
+      "nl": "pequeño",
+      "fr": "petit, cadet"
+     },
+     {
+      "nl": "soltero",
+      "fr": "célibataire"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Tengo un hermano mayor y una hermana pequeña.",
+      "fr": "J'ai un grand frère et une petite sœur."
+     },
+     {
+      "nl": "Mis padres viven en Bélgica.",
+      "fr": "Mes parents vivent en Belgique."
+     },
+     {
+      "nl": "Nos vemos dos o tres veces al año.",
+      "fr": "Nous nous voyons deux ou trois fois par an."
+     },
+     {
+      "nl": "Los echo mucho de menos.",
+      "fr": "Ils me manquent beaucoup."
+     }
+    ]
+   },
+   "contexte": "Pendant la pause, une collègue te pose des questions sur ta famille.",
+   "role": "Tu es Nuria, une collègue curieuse et chaleureuse. Parle de ta famille (grande, bruyante, repas du dimanche), demande s'il a des frères et sœurs, où ils vivent, s'ils se voient souvent, et rebondis sur ce qu'il raconte.",
+   "welcome": "Yo este domingo tengo comida familiar, veinte personas. ¿Y tú, tienes familia aquí?"
+  },
+  {
+   "id": "es_social_cena",
+   "theme": "quotidien",
+   "famille": "social",
+   "label": "Invité à dîner chez des amis",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "cenar",
+     "probar",
+     "cocinar",
+     "traer",
+     "servir",
+     "repetir",
+     "ayudar"
+    ],
+    "mots": [
+     {
+      "nl": "la cena",
+      "fr": "le dîner"
+     },
+     {
+      "nl": "el vino",
+      "fr": "le vin"
+     },
+     {
+      "nl": "el plato",
+      "fr": "le plat, l'assiette"
+     },
+     {
+      "nl": "la receta",
+      "fr": "la recette"
+     },
+     {
+      "nl": "rico",
+      "fr": "délicieux"
+     },
+     {
+      "nl": "la mesa",
+      "fr": "la table"
+     },
+     {
+      "nl": "el jamón",
+      "fr": "le jambon"
+     },
+     {
+      "nl": "el queso",
+      "fr": "le fromage"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "He traído una botella de vino.",
+      "fr": "J'ai apporté une bouteille de vin."
+     },
+     {
+      "nl": "¡Qué rico está esto!",
+      "fr": "Que c'est bon !"
+     },
+     {
+      "nl": "No, gracias, estoy llenísimo.",
+      "fr": "Non merci, je n'en peux plus."
+     },
+     {
+      "nl": "¿Os ayudo a recoger?",
+      "fr": "Je vous aide à débarrasser ?"
+     }
+    ]
+   },
+   "contexte": "Des amis espagnols t'invitent à dîner chez eux, à dix heures du soir.",
+   "role": "Tu es Marta, tu reçois un ami étranger à dîner avec ton compagnon. Accueille-le, propose à boire, présente le plat, insiste pour qu'il se resserve, parle de la cuisine et demande ce qu'on mange chez lui.",
+   "welcome": "¡Pasa, pasa! Deja el abrigo ahí. ¿Qué quieres beber?"
+  },
+  {
+   "id": "es_tel_centralita",
+   "theme": "quotidien",
+   "famille": "telephone",
+   "label": "Appeler le standard d'une entreprise",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "llamar",
+     "hablar",
+     "esperar",
+     "dejar",
+     "deletrear",
+     "volver",
+     "pasar"
+    ],
+    "mots": [
+     {
+      "nl": "la llamada",
+      "fr": "l'appel"
+     },
+     {
+      "nl": "el recado",
+      "fr": "le message"
+     },
+     {
+      "nl": "la extensión",
+      "fr": "le poste (téléphonique)"
+     },
+     {
+      "nl": "la reunión",
+      "fr": "la réunion"
+     },
+     {
+      "nl": "la factura",
+      "fr": "la facture"
+     },
+     {
+      "nl": "el departamento",
+      "fr": "le service"
+     },
+     {
+      "nl": "un momento",
+      "fr": "un instant"
+     },
+     {
+      "nl": "de parte de",
+      "fr": "de la part de"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "¿Me puede pasar con facturación?",
+      "fr": "Vous pouvez me passer la facturation ?"
+     },
+     {
+      "nl": "Soy Alex Martin, llamo por una factura.",
+      "fr": "Je suis Alex Martin, j'appelle au sujet d'une facture."
+     },
+     {
+      "nl": "¿Puedo dejarle un recado?",
+      "fr": "Je peux lui laisser un message ?"
+     },
+     {
+      "nl": "¿A qué hora puedo volver a llamar?",
+      "fr": "À quelle heure je peux rappeler ?"
+     }
+    ]
+   },
+   "contexte": "Tu appelles une entreprise et tu veux parler au service des factures.",
+   "role": "Tu es au standard d'une entreprise. Demande qui appelle, pour quelle raison, mets en attente, annonce que la personne est en réunion, propose de prendre un message ou de rappeler, et fais épeler le nom.",
+   "welcome": "Grupo Almena, buenos días, ¿en qué puedo ayudarle?"
+  },
+  {
+   "id": "es_tel_reclamacion",
+   "theme": "quotidien",
+   "famille": "telephone",
+   "label": "Réclamation : colis jamais livré",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "recibir",
+     "entregar",
+     "comprobar",
+     "llegar",
+     "dejar",
+     "reclamar",
+     "devolver"
+    ],
+    "mots": [
+     {
+      "nl": "el paquete",
+      "fr": "le colis"
+     },
+     {
+      "nl": "el repartidor",
+      "fr": "le livreur"
+     },
+     {
+      "nl": "el número de seguimiento",
+      "fr": "le numéro de suivi"
+     },
+     {
+      "nl": "la reclamación",
+      "fr": "la réclamation"
+     },
+     {
+      "nl": "el pedido",
+      "fr": "la commande"
+     },
+     {
+      "nl": "la entrega",
+      "fr": "la livraison"
+     },
+     {
+      "nl": "el reembolso",
+      "fr": "le remboursement"
+     },
+     {
+      "nl": "el plazo",
+      "fr": "le délai"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Pone que está entregado, pero no he recibido nada.",
+      "fr": "C'est marqué livré, mais je n'ai rien reçu."
+     },
+     {
+      "nl": "He preguntado a los vecinos y nadie lo tiene.",
+      "fr": "J'ai demandé aux voisins et personne ne l'a."
+     },
+     {
+      "nl": "Quiero poner una reclamación.",
+      "fr": "Je veux faire une réclamation."
+     },
+     {
+      "nl": "¿Cuándo me van a dar una respuesta?",
+      "fr": "Quand allez-vous me donner une réponse ?"
+     }
+    ]
+   },
+   "contexte": "Ton colis devait arriver lundi. Il est indiqué « livré », mais tu n'as rien reçu. Tu appelles.",
+   "role": "Tu travailles au service client d'un transporteur. Demande le numéro de suivi, l'adresse, si un voisin l'a reçu ; annonce que le livreur l'a laissé quelque part, ouvre une réclamation, donne un délai et un numéro de dossier.",
+   "welcome": "Atención al cliente, le atiende Rubén. ¿Cuál es su número de seguimiento?"
+  },
+  {
+   "id": "es_tel_cita",
+   "theme": "quotidien",
+   "famille": "telephone",
+   "label": "Prendre un rendez-vous par téléphone",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "pedir",
+     "venir",
+     "poder",
+     "confirmar",
+     "anular",
+     "llamar",
+     "preferir"
+    ],
+    "mots": [
+     {
+      "nl": "la cita",
+      "fr": "le rendez-vous"
+     },
+     {
+      "nl": "la consulta",
+      "fr": "la consultation"
+     },
+     {
+      "nl": "el hueco",
+      "fr": "le créneau"
+     },
+     {
+      "nl": "la semana que viene",
+      "fr": "la semaine prochaine"
+     },
+     {
+      "nl": "por la mañana",
+      "fr": "le matin"
+     },
+     {
+      "nl": "el apellido",
+      "fr": "le nom de famille"
+     },
+     {
+      "nl": "la agenda",
+      "fr": "l'agenda"
+     },
+     {
+      "nl": "disponible",
+      "fr": "disponible"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Quería pedir cita para esta semana.",
+      "fr": "Je voudrais prendre rendez-vous pour cette semaine."
+     },
+     {
+      "nl": "Es la primera vez que voy.",
+      "fr": "C'est la première fois que j'y vais."
+     },
+     {
+      "nl": "El jueves por la mañana no puedo.",
+      "fr": "Jeudi matin, je ne peux pas."
+     },
+     {
+      "nl": "¿No tiene nada antes?",
+      "fr": "Vous n'avez rien avant ?"
+     }
+    ]
+   },
+   "contexte": "Tu appelles un cabinet médical pour prendre rendez-vous.",
+   "role": "Tu es secrétaire dans un cabinet. Demande le nom, si c'est la première visite, la raison, la mutuelle ou non ; propose deux créneaux qui ne conviennent pas tout de suite, puis un troisième, et confirme la date, l'heure et ce qu'il faut apporter.",
+   "welcome": "Clínica Alameda, buenos días. ¿Dígame?"
+  },
+  {
+   "id": "es_transport_autobus",
+   "theme": "quotidien",
+   "famille": "transport",
+   "label": "Dans le bus : demander son chemin",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "bajarse",
+     "subir",
+     "seguir",
+     "girar",
+     "caminar",
+     "llegar",
+     "cruzar"
+    ],
+    "mots": [
+     {
+      "nl": "la parada",
+      "fr": "l'arrêt"
+     },
+     {
+      "nl": "el autobús",
+      "fr": "le bus"
+     },
+     {
+      "nl": "la calle",
+      "fr": "la rue"
+     },
+     {
+      "nl": "el museo",
+      "fr": "le musée"
+     },
+     {
+      "nl": "la esquina",
+      "fr": "le coin de la rue"
+     },
+     {
+      "nl": "el semáforo",
+      "fr": "le feu"
+     },
+     {
+      "nl": "todo recto",
+      "fr": "tout droit"
+     },
+     {
+      "nl": "a la izquierda",
+      "fr": "à gauche"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Perdone, ¿este autobús va al centro?",
+      "fr": "Excusez-moi, ce bus va au centre ?"
+     },
+     {
+      "nl": "¿En qué parada me tengo que bajar?",
+      "fr": "À quel arrêt dois-je descendre ?"
+     },
+     {
+      "nl": "¿Me puede avisar cuando lleguemos?",
+      "fr": "Vous pouvez me prévenir quand on arrive ?"
+     },
+     {
+      "nl": "¿Está lejos andando?",
+      "fr": "C'est loin à pied ?"
+     }
+    ]
+   },
+   "contexte": "Tu prends le bus pour aller au musée et tu ne sais pas où descendre.",
+   "role": "Tu es un passager âgé et bavard assis à côté. La personne te demande où descendre. Explique les arrêts, propose un chemin à pied après, demande d'où elle vient et recommande autre chose à voir dans le quartier.",
+   "welcome": "Siéntate, hijo, que hay sitio. ¿Adónde vas?"
+  },
+  {
+   "id": "es_social_valores",
+   "theme": "quotidien",
+   "famille": "social",
+   "label": "Une discussion profonde sur tes valeurs",
+   "_source": "redige_claude",
+   "kit": {
+    "verbes": [
+     "creer",
+     "valorar",
+     "elegir",
+     "cambiar",
+     "aprender",
+     "respetar",
+     "confiar",
+     "sentir"
+    ],
+    "mots": [
+     {
+      "nl": "la libertad",
+      "fr": "la liberté"
+     },
+     {
+      "nl": "la confianza",
+      "fr": "la confiance"
+     },
+     {
+      "nl": "el respeto",
+      "fr": "le respect"
+     },
+     {
+      "nl": "la honestidad",
+      "fr": "l'honnêteté"
+     },
+     {
+      "nl": "el dinero",
+      "fr": "l'argent"
+     },
+     {
+      "nl": "el tiempo",
+      "fr": "le temps"
+     },
+     {
+      "nl": "el sueño",
+      "fr": "le rêve"
+     },
+     {
+      "nl": "la decisión",
+      "fr": "la décision"
+     },
+     {
+      "nl": "feliz",
+      "fr": "heureux"
+     },
+     {
+      "nl": "en el fondo",
+      "fr": "au fond"
+     }
+    ],
+    "phrases": [
+     {
+      "nl": "Para mí, lo más importante es la libertad.",
+      "fr": "Pour moi, le plus important, c'est la liberté."
+     },
+     {
+      "nl": "Antes pensaba otra cosa, pero he cambiado.",
+      "fr": "Avant, je pensais autre chose, mais j'ai changé."
+     },
+     {
+      "nl": "No estoy del todo de acuerdo contigo.",
+      "fr": "Je ne suis pas tout à fait d'accord avec toi."
+     },
+     {
+      "nl": "Me cuesta confiar en la gente.",
+      "fr": "J'ai du mal à faire confiance aux gens."
+     },
+     {
+      "nl": "¿Y tú qué harías en mi lugar?",
+      "fr": "Et toi, tu ferais quoi à ma place ?"
+     },
+     {
+      "nl": "Al final, lo que cuenta es el tiempo con los tuyos.",
+      "fr": "Au final, ce qui compte, c'est le temps passé avec les tiens."
+     }
+    ]
+   },
+   "contexte": "Un soir, en terrasse, une amie te demande ce qui compte vraiment pour toi dans la vie.",
+   "role": "Tu es Elena, une amie réfléchie. Vous parlez de ce qui compte vraiment : la famille, la liberté, le travail, l'argent, l'honnêteté. Demande pourquoi, demande des exemples vécus, donne ton avis, parfois différent, et cherche ce qui vous rapproche.",
+   "welcome": "Oye, te hago una pregunta seria: ¿qué es lo más importante para ti en la vida?"
+  }
+ ]
+}

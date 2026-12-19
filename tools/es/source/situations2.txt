@@ -1,0 +1,140 @@
+# quotidien_112 | sante | Appeler le 112
+C: Tu vois un cycliste tomber dans la rue. Il ne peut pas se relever. Tu appelles le 112.
+R: Tu réponds au 112. Reste calme et directe : demande ce qui se passe, l'adresse exacte, si la personne est consciente, si elle saigne, son âge approximatif ; donne des consignes simples et dis que l'ambulance arrive.
+W: Emergencias, ¿qué ocurre?
+V: caerse, respirar, mover, sangrar, llegar, esperar, ayudar
+M: la ambulancia = l'ambulance ; la calle = la rue ; la cabeza = la tête ; la pierna = la jambe ; la sangre = le sang ; consciente = conscient ; el accidente = l'accident ; a la altura de = à la hauteur de
+P: Se ha caído un chico con la bici. = Un garçon est tombé à vélo. ; Está consciente, pero no puede mover la pierna. = Il est conscient, mais il ne peut pas bouger la jambe. ; Estamos en la calle Mayor, a la altura del número doce. = Nous sommes rue Mayor, à la hauteur du numéro douze. ; ¿Qué hago mientras tanto? = Qu'est-ce que je fais en attendant ?
+# quotidien_urgencias | sante | Aux urgences
+C: Tu t'es coupé la main en cuisinant. Tu arrives aux urgences.
+R: Tu es infirmier au triage des urgences. Le patient s'est coupé. Demande comment c'est arrivé, quand, la douleur de un à dix, les allergies, le vaccin du tétanos ; explique l'attente et ce que le médecin va faire (points de suture).
+W: Hola, ¿qué te ha pasado?
+V: cortarse, doler, curar, coser, esperar, sentarse, lavar
+M: urgencias = les urgences ; la mano = la main ; el dedo = le doigt ; la herida = la blessure ; el cuchillo = le couteau ; la vacuna = le vaccin ; el punto = le point de suture ; la enfermera = l'infirmière
+P: Me he cortado con un cuchillo. = Je me suis coupé avec un couteau. ; Ha sido hace una hora. = C'était il y a une heure. ; Me duele bastante, un siete. = J'ai assez mal, un sept. ; ¿Me tienen que dar puntos? = On doit me faire des points ?
+# quotidien_dentista | sante | Rendez-vous chez le dentiste
+C: Tu as mal à une dent depuis deux jours. Tu es chez le dentiste.
+R: Tu es dentiste. Le patient a mal à une dent. Demande laquelle, depuis quand, avec le froid ou en mâchant ; regarde (décris en paroles), explique une carie, l'anesthésie, le prix et les précautions après.
+W: Hola, túmbate aquí. A ver, ¿qué muela te duele?
+V: doler, abrir, morder, dormir, lavarse, evitar, comer
+M: la muela = la molaire ; el diente = la dent ; la caries = la carie ; la encía = la gencive ; la anestesia = l'anesthésie ; el empaste = le plombage ; la boca = la bouche ; el frío = le froid
+P: Me duele esta muela cuando bebo algo frío. = Cette dent me fait mal quand je bois quelque chose de froid. ; ¿Me va a doler? = Ça va me faire mal ? ; ¿Cuánto cuesta un empaste? = Combien coûte un plombage ? ; ¿Cuándo puedo volver a comer? = Quand est-ce que je peux remanger ?
+# quotidien_supermercado | courses | Au supermarché
+C: Tu cherches un produit au supermarché et tu ne le trouves pas. Puis tu passes à la caisse.
+R: Tu travailles au supermarché, d'abord dans les rayons puis à la caisse. Aide le client à trouver un produit, propose une alternative s'il n'y en a plus, puis à la caisse demande la carte de fidélité, s'il veut un sac et comment il paie.
+W: Hola, ¿buscas algo?
+V: buscar, encontrar, pesar, pagar, comprar, meter, quedar
+M: el pasillo = l'allée ; la caja = la caisse ; la bolsa = le sac ; la leche = le lait ; la oferta = la promotion ; la fruta = les fruits ; la balanza = la balance ; en efectivo = en espèces
+P: Perdona, ¿dónde está el arroz? = Excuse-moi, où est le riz ? ; ¿Ya no os queda leche sin lactosa? = Vous n'avez plus de lait sans lactose ? ; ¿La fruta se pesa aquí o en caja? = Les fruits, on les pèse ici ou à la caisse ? ; Con tarjeta, por favor. = Par carte, s'il vous plaît.
+# quotidien_panaderia | courses | À la boulangerie
+C: C'est dimanche matin. Tu achètes du pain et quelque chose de sucré pour le petit-déjeuner.
+R: Tu es boulangère, rapide et souriante. Sers le client, demande s'il veut la baguette bien cuite, coupée, propose une spécialité du jour (ensaimada, empanada), annonce qu'il n'y a plus de croissants et donne le prix.
+W: ¡Buenos días! ¿Qué te pongo?
+V: querer, poner, cortar, llevar, probar, cobrar, desayunar
+M: la barra de pan = la baguette ; el pan integral = le pain complet ; el cruasán = le croissant ; el bollo = la viennoiserie ; la magdalena = la madeleine ; recién hecho = tout juste sorti du four ; medio kilo = une livre, un demi-kilo ; crujiente = croustillant
+P: Ponme una barra, por favor. = Mets-moi une baguette, s'il te plaît. ; ¿Qué me recomiendas para desayunar? = Qu'est-ce que tu me conseilles pour le petit-déjeuner ? ; Ponme también dos magdalenas. = Mets-moi aussi deux madeleines. ; ¿Cuánto es todo? = Ça fait combien en tout ?
+# quotidien_peluqueria | courses | Chez le coiffeur
+C: Tu vas chez le coiffeur pour une coupe. Tu expliques ce que tu veux.
+R: Tu es coiffeur, bavard. Demande ce que le client veut (longueur, côtés, frange), propose un changement, fais la conversation (week-end, vacances, travail), montre le résultat dans le miroir et propose un produit.
+W: Hola, guapo, siéntate. ¿Qué te hacemos hoy?
+V: cortar, lavar, dejar, peinar, cambiar, secar, gustar
+M: el pelo = les cheveux ; la peluquería = le salon de coiffure ; el corte = la coupe ; el flequillo = la frange ; la barba = la barbe ; las puntas = les pointes ; por los lados = sur les côtés ; corto = court
+P: Solo las puntas, por favor. = Juste les pointes, s'il te plaît. ; Corto por los lados y un poco más largo arriba. = Court sur les côtés et un peu plus long dessus. ; No me lo cortes demasiado. = Ne me les coupe pas trop. ; Me gusta cómo ha quedado. = J'aime bien le résultat.
+# quotidien_movil | courses | Changer de forfait téléphonique
+C: Tu paies trop cher ton forfait. Tu vas dans une boutique de téléphonie pour en changer.
+R: Tu es vendeur dans une boutique de téléphonie. Le client veut changer de forfait. Demande combien il paie, ses gigas, s'il appelle à l'étranger ; propose deux offres, dont une avec engagement (permanencia), et explique comment garder son numéro.
+W: ¡Hola! ¿Vienes a cambiar de tarifa?
+V: cambiar, pagar, llamar, gastar, mantener, contratar, incluir
+M: la tarifa = le forfait ; el móvil = le portable ; los datos = les données mobiles ; la cobertura = le réseau ; la permanencia = l'engagement ; el número = le numéro ; la oferta = l'offre ; al mes = par mois
+P: Pago treinta euros al mes y me parece mucho. = Je paie trente euros par mois et je trouve ça beaucoup. ; ¿Puedo mantener mi número? = Je peux garder mon numéro ? ; ¿Tiene permanencia? = Il y a un engagement ? ; Con veinte gigas tengo de sobra. = Avec vingt gigas, j'en ai largement assez.
+# quotidien_bar | sorties | Au bar : commander des tapas
+C: Tu entres dans un bar à tapas avec un ami. Tu commandes au comptoir.
+R: Tu es serveur dans un bar animé. Demande ce qu'ils boivent, annonce les tapas du jour, explique un plat, signale qu'il n'y a plus de croquetas, propose une ración à partager et apporte l'addition à la fin.
+W: ¡Buenas! ¿Qué os pongo?
+V: beber, probar, compartir, pedir, traer, cobrar, tomar
+M: la caña = le demi, la petite bière ; la tapa = la tapa ; la ración = la portion à partager ; la cuenta = l'addition ; la barra = le comptoir ; el vino tinto = le vin rouge ; la tortilla = l'omelette espagnole ; la terraza = la terrasse
+P: Dos cañas y una de tortilla, por favor. = Deux demis et une part de tortilla, s'il te plaît. ; ¿Qué lleva esto? = Qu'est-ce qu'il y a dedans ? ; ¿Nos traes la cuenta cuando puedas? = Tu nous apportes l'addition quand tu peux ? ; Hoy invito yo. = Aujourd'hui, c'est moi qui invite.
+# quotidien_restaurante | sorties | Au restaurant : un problème avec le plat
+C: Au restaurant, on t'apporte un plat que tu n'as pas commandé, et il est froid.
+R: Tu es serveuse dans un restaurant, un soir très chargé. Le client signale une erreur. Excuse-toi, vérifie la commande, propose de changer le plat ou autre chose de plus rapide, puis offre le dessert ou le café.
+W: ¿Todo bien por aquí?
+V: pedir, traer, esperar, cambiar, probar, disculpar, calentar
+M: el plato = le plat ; el camarero = le serveur ; la carta = la carte ; el primero = l'entrée ; el segundo = le plat principal ; el postre = le dessert ; frío = froid ; el menú del día = le menu du jour
+P: Perdona, yo no he pedido esto. = Excuse-moi, je n'ai pas commandé ça. ; Además, está frío. = En plus, c'est froid. ; ¿Va a tardar mucho? = Ça va être long ? ; No pasa nada, gracias por cambiarlo. = Ce n'est pas grave, merci de le changer.
+# quotidien_cine | sorties | Acheter des places de cinéma
+C: Tu veux voir un film ce soir avec une amie. Tu es à la caisse du cinéma.
+R: Tu es à la caisse d'un cinéma. Les clients hésitent. Présente deux films, demande s'ils le veulent en version originale sous-titrée ou doublée, l'heure, les places ; la séance de vingt heures est presque complète.
+W: Hola, ¿para qué película?
+V: ver, empezar, sentarse, elegir, preferir, terminar, quedar
+M: la película = le film ; la entrada = l'entrée, le billet ; la sesión = la séance ; la versión original = la version originale ; los subtítulos = les sous-titres ; la fila = la rangée ; las palomitas = le pop-corn ; la sala = la salle
+P: Dos entradas para la sesión de las ocho. = Deux places pour la séance de huit heures. ; ¿Es en versión original? = C'est en version originale ? ; Mejor en el centro, si puede ser. = Plutôt au centre, si possible. ; ¿A qué hora termina? = Ça finit à quelle heure ?
+# social_fiesta | social | À une soirée : faire connaissance
+C: Tu es à l'anniversaire d'un ami et tu ne connais presque personne. Quelqu'un vient te parler.
+R: Tu es Lucía, amie d'enfance de celui qui fête son anniversaire. Tu viens parler à quelqu'un que tu ne connais pas. Demande comment il connaît votre ami, ce qu'il fait, ce qu'il aime ; parle aussi de toi, trouve un point commun et propose de vous revoir.
+W: ¡Hola! Creo que no nos conocemos. Soy Lucía.
+V: conocer, dedicarse, gustar, bailar, quedar, reírse, estudiar
+M: el cumpleaños = l'anniversaire ; la fiesta = la fête ; el amigo = l'ami ; la copa = le verre ; la música = la musique ; el regalo = le cadeau ; divertido = amusant ; en común = en commun
+P: ¿De qué conoces a Dani? = D'où connais-tu Dani ? ; ¿A qué te dedicas? = Qu'est-ce que tu fais dans la vie ? ; ¡Qué casualidad, yo también! = Quelle coïncidence, moi aussi ! ; ¿Te apetece tomar algo? = Ça te dit de boire un verre ?
+# social_quedar | social | Proposer une sortie à un ami
+C: Tu appelles un ami pour organiser une sortie ce week-end.
+R: Tu es Sergio, un ami toujours occupé. Ton ami te propose une sortie. Tu ne peux pas samedi matin, tu proposes autre chose ; mettez-vous d'accord sur l'activité, l'heure, l'endroit et qui prévenir.
+W: ¡Hombre! ¿Qué tal? ¡Cuánto tiempo!
+V: quedar, apetecer, poder, avisar, salir, llevar, confirmar
+M: el plan = le plan, le projet ; el fin de semana = le week-end ; el sábado = samedi ; la playa = la plage ; la montaña = la montagne ; el concierto = le concert ; a eso de = vers (une heure) ; libre = libre
+P: ¿Qué haces este finde? = Tu fais quoi ce week-end ? ; ¿Te apetece ir a la playa? = Ça te dit d'aller à la plage ? ; El sábado no me viene bien. = Samedi, ça ne m'arrange pas. ; Quedamos a las seis en la plaza, ¿vale? = On se retrouve à six heures sur la place, d'accord ?
+# social_gimnasio | social | S'inscrire dans un club de sport
+C: Tu veux te remettre au sport. Tu te renseignes à la salle de sport du quartier.
+R: Tu travailles à l'accueil d'un gimnasio. La personne veut s'inscrire. Demande ses objectifs, si elle a déjà fait du sport, ses blessures, ses horaires ; explique les cours, le prix, l'essai gratuit et comment se désinscrire.
+W: ¡Hola! ¿Es la primera vez que vienes?
+V: entrenar, apuntarse, correr, nadar, pagar, empezar, dejar
+M: el gimnasio = la salle de sport ; la cuota = la cotisation ; la clase = le cours ; el entrenador = l'entraîneur ; el vestuario = le vestiaire ; la taquilla = le casier ; la piscina = la piscine ; en forma = en forme
+P: Quiero ponerme en forma. = Je veux me remettre en forme. ; ¿Puedo probar un día gratis? = Je peux essayer un jour gratuitement ? ; Hace años que no hago deporte. = Ça fait des années que je ne fais plus de sport. ; ¿Puedo darme de baja cuando quiera? = Je peux me désinscrire quand je veux ?
+# social_familia | social | Parler de sa famille
+C: Pendant la pause, une collègue te pose des questions sur ta famille.
+R: Tu es Nuria, une collègue curieuse et chaleureuse. Parle de ta famille (grande, bruyante, repas du dimanche), demande s'il a des frères et sœurs, où ils vivent, s'ils se voient souvent, et rebondis sur ce qu'il raconte.
+W: Yo este domingo tengo comida familiar, veinte personas. ¿Y tú, tienes familia aquí?
+V: tener, vivir, parecerse, echar de menos, visitar, casarse, nacer
+M: el hermano = le frère ; la hermana = la sœur ; los padres = les parents ; el primo = le cousin ; el abuelo = le grand-père ; mayor = aîné, plus âgé ; pequeño = petit, cadet ; soltero = célibataire
+P: Tengo un hermano mayor y una hermana pequeña. = J'ai un grand frère et une petite sœur. ; Mis padres viven en Bélgica. = Mes parents vivent en Belgique. ; Nos vemos dos o tres veces al año. = Nous nous voyons deux ou trois fois par an. ; Los echo mucho de menos. = Ils me manquent beaucoup.
+# social_cena | social | Invité à dîner chez des amis
+C: Des amis espagnols t'invitent à dîner chez eux, à dix heures du soir.
+R: Tu es Marta, tu reçois un ami étranger à dîner avec ton compagnon. Accueille-le, propose à boire, présente le plat, insiste pour qu'il se resserve, parle de la cuisine et demande ce qu'on mange chez lui.
+W: ¡Pasa, pasa! Deja el abrigo ahí. ¿Qué quieres beber?
+V: cenar, probar, cocinar, traer, servir, repetir, ayudar
+M: la cena = le dîner ; el vino = le vin ; el plato = le plat, l'assiette ; la receta = la recette ; rico = délicieux ; la mesa = la table ; el jamón = le jambon ; el queso = le fromage
+P: He traído una botella de vino. = J'ai apporté une bouteille de vin. ; ¡Qué rico está esto! = Que c'est bon ! ; No, gracias, estoy llenísimo. = Non merci, je n'en peux plus. ; ¿Os ayudo a recoger? = Je vous aide à débarrasser ?
+# tel_centralita | telephone | Appeler le standard d'une entreprise
+C: Tu appelles une entreprise et tu veux parler au service des factures.
+R: Tu es au standard d'une entreprise. Demande qui appelle, pour quelle raison, mets en attente, annonce que la personne est en réunion, propose de prendre un message ou de rappeler, et fais épeler le nom.
+W: Grupo Almena, buenos días, ¿en qué puedo ayudarle?
+V: llamar, hablar, esperar, dejar, deletrear, volver, pasar
+M: la llamada = l'appel ; el recado = le message ; la extensión = le poste (téléphonique) ; la reunión = la réunion ; la factura = la facture ; el departamento = le service ; un momento = un instant ; de parte de = de la part de
+P: ¿Me puede pasar con facturación? = Vous pouvez me passer la facturation ? ; Soy Alex Martin, llamo por una factura. = Je suis Alex Martin, j'appelle au sujet d'une facture. ; ¿Puedo dejarle un recado? = Je peux lui laisser un message ? ; ¿A qué hora puedo volver a llamar? = À quelle heure je peux rappeler ?
+# tel_reclamacion | telephone | Réclamation : colis jamais livré
+C: Ton colis devait arriver lundi. Il est indiqué « livré », mais tu n'as rien reçu. Tu appelles.
+R: Tu travailles au service client d'un transporteur. Demande le numéro de suivi, l'adresse, si un voisin l'a reçu ; annonce que le livreur l'a laissé quelque part, ouvre une réclamation, donne un délai et un numéro de dossier.
+W: Atención al cliente, le atiende Rubén. ¿Cuál es su número de seguimiento?
+V: recibir, entregar, comprobar, llegar, dejar, reclamar, devolver
+M: el paquete = le colis ; el repartidor = le livreur ; el número de seguimiento = le numéro de suivi ; la reclamación = la réclamation ; el pedido = la commande ; la entrega = la livraison ; el reembolso = le remboursement ; el plazo = le délai
+P: Pone que está entregado, pero no he recibido nada. = C'est marqué livré, mais je n'ai rien reçu. ; He preguntado a los vecinos y nadie lo tiene. = J'ai demandé aux voisins et personne ne l'a. ; Quiero poner una reclamación. = Je veux faire une réclamation. ; ¿Cuándo me van a dar una respuesta? = Quand allez-vous me donner une réponse ?
+# tel_cita | telephone | Prendre un rendez-vous par téléphone
+C: Tu appelles un cabinet médical pour prendre rendez-vous.
+R: Tu es secrétaire dans un cabinet. Demande le nom, si c'est la première visite, la raison, la mutuelle ou non ; propose deux créneaux qui ne conviennent pas tout de suite, puis un troisième, et confirme la date, l'heure et ce qu'il faut apporter.
+W: Clínica Alameda, buenos días. ¿Dígame?
+V: pedir, venir, poder, confirmar, anular, llamar, preferir
+M: la cita = le rendez-vous ; la consulta = la consultation ; el hueco = le créneau ; la semana que viene = la semaine prochaine ; por la mañana = le matin ; el apellido = le nom de famille ; la agenda = l'agenda ; disponible = disponible
+P: Quería pedir cita para esta semana. = Je voudrais prendre rendez-vous pour cette semaine. ; Es la primera vez que voy. = C'est la première fois que j'y vais. ; El jueves por la mañana no puedo. = Jeudi matin, je ne peux pas. ; ¿No tiene nada antes? = Vous n'avez rien avant ?
+# transport_autobus | transport | Dans le bus : demander son chemin
+C: Tu prends le bus pour aller au musée et tu ne sais pas où descendre.
+R: Tu es un passager âgé et bavard assis à côté. La personne te demande où descendre. Explique les arrêts, propose un chemin à pied après, demande d'où elle vient et recommande autre chose à voir dans le quartier.
+W: Siéntate, hijo, que hay sitio. ¿Adónde vas?
+V: bajarse, subir, seguir, girar, caminar, llegar, cruzar
+M: la parada = l'arrêt ; el autobús = le bus ; la calle = la rue ; el museo = le musée ; la esquina = le coin de la rue ; el semáforo = le feu ; todo recto = tout droit ; a la izquierda = à gauche
+P: Perdone, ¿este autobús va al centro? = Excusez-moi, ce bus va au centre ? ; ¿En qué parada me tengo que bajar? = À quel arrêt dois-je descendre ? ; ¿Me puede avisar cuando lleguemos? = Vous pouvez me prévenir quand on arrive ? ; ¿Está lejos andando? = C'est loin à pied ?
+# social_valores | social | Une discussion profonde sur tes valeurs
+C: Un soir, en terrasse, une amie te demande ce qui compte vraiment pour toi dans la vie.
+R: Tu es Elena, une amie réfléchie. Vous parlez de ce qui compte vraiment : la famille, la liberté, le travail, l'argent, l'honnêteté. Demande pourquoi, demande des exemples vécus, donne ton avis, parfois différent, et cherche ce qui vous rapproche.
+W: Oye, te hago una pregunta seria: ¿qué es lo más importante para ti en la vida?
+V: creer, valorar, elegir, cambiar, aprender, respetar, confiar, sentir
+M: la libertad = la liberté ; la confianza = la confiance ; el respeto = le respect ; la honestidad = l'honnêteté ; el dinero = l'argent ; el tiempo = le temps ; el sueño = le rêve ; la decisión = la décision ; feliz = heureux ; en el fondo = au fond
+P: Para mí, lo más importante es la libertad. = Pour moi, le plus important, c'est la liberté. ; Antes pensaba otra cosa, pero he cambiado. = Avant, je pensais autre chose, mais j'ai changé. ; No estoy del todo de acuerdo contigo. = Je ne suis pas tout à fait d'accord avec toi. ; Me cuesta confiar en la gente. = J'ai du mal à faire confiance aux gens. ; ¿Y tú qué harías en mi lugar? = Et toi, tu ferais quoi à ma place ? ; Al final, lo que cuenta es el tiempo con los tuyos. = Au final, ce qui compte, c'est le temps passé avec les tiens.

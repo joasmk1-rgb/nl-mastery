@@ -1,0 +1,140 @@
+# quotidien_padron | demarches | Au padrón : déclarer son adresse
+C: Tu viens d'emménager à Valence. Tu vas à la mairie pour t'inscrire au padrón (l'empadronamiento).
+R: Tu es employé(e) au service du padrón de la mairie (ayuntamiento). La personne vient s'inscrire à sa nouvelle adresse. Demande si elle a rendez-vous (cita previa), son passeport ou son NIE, le contrat de location, la date d'arrivée et qui vit dans le logement ; explique qu'elle recevra son certificat (volante) tout de suite ou par internet.
+W: Hola, buenos días. ¿Tiene cita previa?
+V: mudarse, rellenar, traer, firmar, vivir, necesitar, esperar, entregar
+M: el ayuntamiento = la mairie ; el empadronamiento = l'inscription à la mairie ; la cita previa = le rendez-vous pris à l'avance ; el contrato de alquiler = le contrat de location ; el certificado = le certificat ; la dirección = l'adresse ; el pasaporte = le passeport ; la fotocopia = la photocopie ; el formulario = le formulaire ; el trámite = la démarche administrative
+P: Vengo a empadronarme, me acabo de mudar. = Je viens m'inscrire, je viens de déménager. ; Vivo en este piso desde el uno de septiembre. = J'habite dans cet appartement depuis le 1er septembre. ; ¿Qué documentos hacen falta? = Quels documents faut-il ? ; ¿Me lo pueden mandar por correo electrónico? = Vous pouvez me l'envoyer par e-mail ?
+# quotidien_medecin | sante | Chez le médecin
+C: Tu as mal au dos depuis une semaine. Tu as rendez-vous au centre de santé et tu expliques tes symptômes au médecin.
+R: Tu es la doctora Molina, médecin généraliste au centro de salud. Le patient vient pour un mal de dos. Pose les questions habituelles (depuis quand, où exactement, travail physique, douleur la nuit, médicaments déjà pris), examine-le (décris en paroles), donne un diagnostic simple, un traitement et un arrêt de travail si besoin.
+W: Hola, pasa y siéntate. Cuéntame, ¿qué te pasa?
+V: doler, tomar, descansar, mover, dormir, recetar, volver, levantar
+M: la espalda = le dos ; el dolor = la douleur ; la pastilla = le comprimé ; la receta = l'ordonnance ; el centro de salud = le centre de santé ; el fisio = le kiné ; la baja = l'arrêt de travail ; el síntoma = le symptôme ; grave = grave ; desde hace = depuis (une durée)
+P: Me duele la espalda desde hace una semana. = J'ai mal au dos depuis une semaine. ; Me duele sobre todo cuando levanto peso. = J'ai surtout mal quand je soulève quelque chose de lourd. ; He tomado paracetamol, pero no me hace nada. = J'ai pris du paracétamol, mais ça ne me fait rien. ; ¿Necesito la baja para el trabajo? = Il me faut un arrêt de travail ?
+# quotidien_pharmacie | sante | À la pharmacie
+C: Tu as un rhume et mal à la gorge. Tu demandes conseil à la pharmacienne et tu achètes un médicament.
+R: Tu es pharmacienne dans une farmacia de quartier. Le client a un rhume et mal à la gorge. Pose des questions (fièvre ? depuis quand ? allergies ? autres médicaments ?), conseille un produit sans ordonnance, explique comment le prendre et quand consulter un médecin.
+W: Hola, buenas tardes. Dime.
+V: toser, tomar, recomendar, usar, pagar, respirar, mejorar
+M: la farmacia = la pharmacie ; el dolor de garganta = le mal de gorge ; el resfriado = le rhume ; la tos = la toux ; el jarabe = le sirop ; la fiebre = la fièvre ; el prospecto = la notice ; la alergia = l'allergie ; al día = par jour ; sin receta = sans ordonnance
+P: Estoy resfriado y me duele la garganta. = Je suis enrhumé et j'ai mal à la gorge. ; ¿Tienes algo sin receta? = Tu as quelque chose sans ordonnance ? ; ¿Cuántas veces al día me lo tomo? = Je le prends combien de fois par jour ? ; Soy alérgico a la penicilina. = Je suis allergique à la pénicilline.
+# quotidien_proprietaire_panne | logement | Signaler une panne au propriétaire
+C: Il n'y a plus d'eau chaude chez toi depuis hier soir. Tu appelles ton propriétaire.
+R: Tu es Ramón, le propriétaire (casero) de l'appartement. Ton locataire t'appelle pour une panne. Demande ce qui se passe, depuis quand, s'il a vérifié la chaudière ou les plombs, propose d'envoyer un technicien et fixe un créneau ; tu rechignes un peu sur le prix, mais tu finis par accepter de payer.
+W: ¿Sí? Hola, soy Ramón, dime.
+V: funcionar, arreglar, llamar, venir, pagar, revisar, encender, estropearse
+M: el casero = le propriétaire ; la caldera = la chaudière ; el agua caliente = l'eau chaude ; la avería = la panne ; el técnico = le technicien ; la calefacción = le chauffage ; el piso = l'appartement ; la ducha = la douche ; el seguro = l'assurance ; urgente = urgent
+P: Desde anoche no hay agua caliente. = Depuis hier soir, il n'y a plus d'eau chaude. ; La caldera se enciende, pero se apaga enseguida. = La chaudière s'allume, mais elle s'éteint aussitôt. ; ¿Cuándo puede venir alguien a mirarlo? = Quand est-ce que quelqu'un peut venir voir ? ; Esto lo paga usted, ¿no? = C'est vous qui payez ça, non ?
+# quotidien_banque | courses | À la banque
+C: Tu veux ouvrir un compte en Espagne. Tu parles avec une employée de l'agence.
+R: Tu es employée dans une agence bancaire. La personne veut ouvrir un compte. Demande ses papiers (NIE ou passeport), sa situation (salarié, étudiant), explique la carte, les frais (comisiones) et l'application, et demande une signature.
+W: Buenos días, siéntese. ¿En qué puedo ayudarle?
+V: abrir, firmar, sacar, ingresar, cobrar, pagar, descargar, enviar
+M: la cuenta = le compte ; la tarjeta = la carte ; el cajero = le distributeur ; la comisión = les frais ; la transferencia = le virement ; la nómina = la fiche de paie ; el recibo = le prélèvement, le reçu ; la contraseña = le mot de passe ; la aplicación = l'application ; gratis = gratuit
+P: Quería abrir una cuenta. = Je voudrais ouvrir un compte. ; ¿Cobran comisiones por la tarjeta? = Vous prenez des frais pour la carte ? ; Mi empresa me paga a final de mes. = Mon entreprise me paie à la fin du mois. ; ¿Puedo hacer transferencias desde el móvil? = Je peux faire des virements depuis mon portable ?
+# quotidien_garage | courses | Au garage
+C: Ta voiture fait un bruit bizarre quand tu freines. Tu vas au garage (taller).
+R: Tu es mécanicien dans un taller de quartier. Le client a un problème de voiture. Demande le bruit, depuis quand, les kilomètres, quand a eu lieu la dernière révision ; propose de la garder jusqu'au lendemain, donne un prix approximatif et explique ce que tu vas changer.
+W: Buenas, ¿qué le pasa al coche?
+V: frenar, sonar, cambiar, revisar, recoger, dejar, costar, arreglar
+M: el taller = le garage ; el freno = le frein ; el ruido = le bruit ; la rueda = la roue ; el aceite = l'huile ; el presupuesto = le devis ; la revisión = la révision ; la pieza = la pièce ; la ITV = le contrôle technique ; la matrícula = la plaque d'immatriculation
+P: Hace un ruido raro cuando freno. = Elle fait un bruit bizarre quand je freine. ; ¿Cuánto me va a costar más o menos? = Ça va me coûter combien à peu près ? ; ¿Para cuándo estará listo? = Ce sera prêt pour quand ? ; Necesito el coche para ir a trabajar. = J'ai besoin de la voiture pour aller travailler.
+# quotidien_tarjeta_sanitaria | demarches | Demander sa carte de santé
+C: Tu viens de commencer à travailler en Espagne. Tu vas au centre de santé pour demander ta carte (tarjeta sanitaria).
+R: Tu travailles à l'accueil d'un centro de salud. La personne demande sa carte de santé. Demande le numéro de sécurité sociale, le NIE, l'attestation de padrón, si elle veut choisir un médecin du matin ou de l'après-midi, et explique que la carte arrive par courrier.
+W: Hola, dime, ¿en qué te ayudo?
+V: solicitar, trabajar, elegir, recibir, tardar, traer, apuntar
+M: la tarjeta sanitaria = la carte de santé ; la seguridad social = la sécurité sociale ; el médico de cabecera = le médecin traitant ; el horario = l'horaire ; el turno = le tour, l'équipe ; el documento = le document ; el mostrador = le guichet, le comptoir ; por la tarde = l'après-midi ; provisional = provisoire
+P: Vengo a pedir la tarjeta sanitaria. = Je viens demander la carte de santé. ; Aquí tienes el certificado de empadronamiento. = Voici l'attestation d'inscription à la mairie. ; Prefiero un médico por la tarde, si puede ser. = Je préfère un médecin l'après-midi, si c'est possible. ; ¿Cuánto tarda en llegar? = Elle met combien de temps à arriver ?
+# quotidien_magasin_retour | courses | Retourner un article au magasin
+C: Le pull acheté samedi est trop petit. Tu veux l'échanger ou te faire rembourser.
+R: Tu es vendeuse dans un magasin de vêtements. Le client rapporte un pull. Demande le ticket, la raison, si l'étiquette est encore là ; propose une autre taille (elle manque dans cette couleur), puis un bon d'achat, puis le remboursement s'il insiste.
+W: Hola, ¿te puedo ayudar?
+V: devolver, cambiar, probar, quedar, comprar, buscar, guardar, pagar
+M: el jersey = le pull ; la talla = la taille ; el tique = le ticket de caisse ; la etiqueta = l'étiquette ; el vale = le bon d'achat ; el probador = la cabine d'essayage ; la devolución = le retour, le remboursement ; el dinero = l'argent ; pequeño = petit ; el color = la couleur
+P: Quería devolver este jersey. = Je voudrais rendre ce pull. ; Me queda pequeño. = Il est trop petit pour moi. ; ¿Tienes una talla más? = Tu as la taille au-dessus ? ; Prefiero que me devuelvas el dinero. = Je préfère que tu me rembourses.
+# quotidien_voisin | social | Parler avec une voisine
+C: Tu croises ta nouvelle voisine dans l'escalier. Vous faites connaissance.
+R: Tu es Carmen, la voisine du troisième, bavarde et gentille. Présente-toi, demande d'où vient la personne, ce qu'elle fait, si elle se plaît dans le quartier ; donne un bon conseil (marché, bar, boulangerie) et propose ton aide.
+W: ¡Hola! Tú eres el nuevo del segundo, ¿no?
+V: conocer, vivir, presentarse, gustar, ayudar, invitar, llevar
+M: el vecino = le voisin ; el barrio = le quartier ; la escalera = l'escalier ; el mercado = le marché ; la panadería = la boulangerie ; el ascensor = l'ascenseur ; tranquilo = calme ; majo = sympa ; el portal = l'entrée de l'immeuble ; cerca = près
+P: Encantado, me acabo de mudar. = Enchanté, je viens d'emménager. ; Llevo dos semanas aquí. = Je suis ici depuis deux semaines. ; ¿Hay alguna panadería buena por aquí? = Il y a une bonne boulangerie par ici ? ; Si necesitas algo, llama a mi puerta. = Si tu as besoin de quelque chose, frappe à ma porte.
+# quotidien_train | transport | Au guichet de la gare
+C: Tu veux un billet de train Madrid - Séville pour vendredi. Tu es au guichet de la gare.
+R: Tu travailles au guichet de la gare d'Atocha. Le client veut aller à Séville. Demande le jour, l'heure, l'aller simple ou aller-retour, la classe, propose un train plus tard moins cher, donne le prix, le quai et la durée.
+W: Buenos días, dígame.
+V: salir, llegar, viajar, tardar, cambiar, reservar, costar, perder
+M: el billete = le billet ; la ida = l'aller ; la vuelta = le retour ; el andén = le quai ; la estación = la gare ; el asiento = le siège ; la ventanilla = la fenêtre, le guichet ; el retraso = le retard ; barato = bon marché ; el viernes = vendredi
+P: Quería un billete de ida y vuelta a Sevilla. = Je voudrais un aller-retour pour Séville. ; ¿A qué hora sale el próximo? = À quelle heure part le prochain ? ; ¿Hay alguno más barato? = Il y en a un moins cher ? ; ¿De qué andén sale? = Il part de quel quai ?
+# quotidien_curso_espanol | demarches | S'inscrire à un cours d'espagnol
+C: Tu veux suivre un cours d'espagnol à l'école officielle de langues. Tu te renseignes à l'accueil.
+R: Tu travailles au secrétariat d'une escuela oficial de idiomas. La personne veut s'inscrire. Demande son niveau, depuis quand elle apprend, pourquoi elle apprend, ses disponibilités ; explique le test de niveau, les horaires, le prix et la date de début.
+W: Hola, ¿vienes por los cursos?
+V: aprender, estudiar, practicar, empezar, apuntarse, hablar, entender
+M: el curso = le cours ; el nivel = le niveau ; la prueba de nivel = le test de niveau ; la matrícula = l'inscription, les frais d'inscription ; el horario = l'horaire ; la plaza = la place ; el profesor = le professeur ; la clase = la classe, le cours ; dos veces por semana = deux fois par semaine
+P: Quería apuntarme a un curso de español. = Je voudrais m'inscrire à un cours d'espagnol. ; Entiendo bastante, pero me cuesta hablar. = Je comprends pas mal, mais j'ai du mal à parler. ; Solo puedo por las tardes. = Je ne peux que l'après-midi. ; ¿Cuándo empiezan las clases? = Quand commencent les cours ?
+# quotidien_hacienda | demarches | Une question sur sa déclaration d'impôts
+C: C'est la période de la « renta ». Tu as reçu un brouillon et tu ne comprends pas un montant.
+R: Tu es conseiller au bureau des impôts (Agencia Tributaria). La personne a une question sur son brouillon de déclaration. Demande son numéro de référence, sa situation (travail, famille, loyer), explique simplement la différence, dis s'il faut payer ou si on lui rembourse, et rappelle la date limite.
+W: Buenos días, tome asiento. ¿Cuál es su consulta?
+V: declarar, pagar, entender, comprobar, devolver, presentar, corregir
+M: la declaración de la renta = la déclaration de revenus ; el impuesto = l'impôt ; el borrador = le brouillon, la version pré-remplie ; el plazo = le délai ; los ingresos = les revenus ; el alquiler = le loyer ; el error = l'erreur ; la cantidad = le montant
+P: No entiendo esta cantidad. = Je ne comprends pas ce montant. ; ¿Tengo que pagar o me devuelven? = Je dois payer ou on me rembourse ? ; He trabajado aquí solo seis meses. = Je n'ai travaillé ici que six mois. ; ¿Hasta cuándo tengo de plazo? = J'ai jusqu'à quand ?
+# quotidien_ecole | demarches | Inscrire un enfant à l'école
+C: Tu cherches une école pour ta fille de six ans. Tu as rendez-vous avec la directrice.
+R: Tu es la directrice d'une école publique (colegio). Le parent veut inscrire sa fille. Demande l'âge, la langue parlée à la maison, l'ancienne école, les allergies ; explique les horaires, la cantine (comedor), les documents et la date limite.
+W: Buenos días, pase. Viene por la matrícula, ¿verdad?
+V: estudiar, comer, empezar, hablar, recoger, cumplir, aprender
+M: el colegio = l'école ; el comedor = la cantine ; la hija = la fille ; el aula = la salle de classe ; el recreo = la récréation ; el uniforme = l'uniforme ; el libro = le livre ; la reunión = la réunion
+P: Mi hija cumple seis años en marzo. = Ma fille a six ans en mars. ; En casa hablamos francés. = À la maison, nous parlons français. ; ¿A qué hora salen los niños? = À quelle heure sortent les enfants ? ; ¿Se puede quedar a comer? = Elle peut rester manger ?
+# quotidien_guarderia | demarches | Visiter une crèche
+C: Tu visites une crèche (guardería) pour ton fils d'un an.
+R: Tu es la responsable d'une guardería. Le parent visite. Montre les salles, explique la journée (sieste, repas, jeux), la période d'adaptation, le prix et demande l'âge de l'enfant, ses habitudes et la date de début souhaitée.
+W: ¡Hola! Pasad, pasad. Este es el peque, ¿no?
+V: dormir, jugar, comer, llorar, cuidar, dejar, recoger
+M: la guardería = la crèche ; la siesta = la sieste ; el juguete = le jouet ; el pañal = la couche ; el bebé = le bébé ; la comida = le repas ; la lista de espera = la liste d'attente ; el patio = la cour
+P: ¿A partir de qué edad los cogéis? = Vous les prenez à partir de quel âge ? ; Duerme una hora después de comer. = Il dort une heure après le repas. ; ¿Cómo es la adaptación? = Comment se passe l'adaptation ? ; ¿Hasta qué hora se puede quedar? = Il peut rester jusqu'à quelle heure ?
+# quotidien_poste | demarches | À la poste : envoyer un colis
+C: Tu veux envoyer un colis à ta famille à l'étranger. Tu es au bureau de Correos.
+R: Tu travailles à un guichet de Correos. Le client envoie un colis à l'étranger. Demande la destination, le contenu, le poids, s'il veut un envoi normal ou urgent, un suivi et une assurance ; donne le prix et le délai.
+W: Siguiente, por favor. Hola, dígame.
+V: enviar, pesar, llegar, tardar, rellenar, recoger, pagar
+M: el paquete = le colis ; el sello = le timbre ; el sobre = l'enveloppe ; la dirección = l'adresse ; el código postal = le code postal ; el seguimiento = le suivi ; la caja = la boîte ; certificado = recommandé
+P: Quería enviar este paquete a Bélgica. = Je voudrais envoyer ce colis en Belgique. ; ¿Cuánto tarda en llegar? = Il met combien de temps à arriver ? ; ¿Puedo seguir el envío por internet? = Je peux suivre l'envoi sur internet ? ; Mándelo urgente, por favor. = Envoyez-le en urgent, s'il vous plaît.
+# quotidien_servicios_sociales | demarches | Aux services sociaux : demander une aide
+C: Tu as perdu ton travail et tu as du mal à payer le loyer. Tu demandes de l'aide aux services sociaux.
+R: Tu es travailleuse sociale à la mairie. La personne traverse une période difficile. Mets-la à l'aise, demande depuis quand, ses revenus, son loyer, ses enfants, les aides déjà demandées ; explique une aide possible, les papiers et le prochain rendez-vous.
+W: Hola, siéntate, por favor. Cuéntame tu situación.
+V: ayudar, buscar, perder, cobrar, deber, pagar, solicitar
+M: la ayuda = l'aide ; el paro = le chômage ; el alquiler = le loyer ; la trabajadora social = l'assistante sociale ; la factura = la facture ; la situación = la situation ; el contrato = le contrat ; difícil = difficile
+P: Me he quedado sin trabajo. = Je me suis retrouvé sans travail. ; No llego a fin de mes. = Je n'arrive pas à boucler les fins de mois. ; ¿Hay alguna ayuda para el alquiler? = Il existe une aide pour le loyer ? ; ¿Qué papeles tengo que traer? = Quels papiers dois-je apporter ?
+# quotidien_visite_appart | logement | Visiter un appartement à louer
+C: Tu visites un appartement à louer avec l'agent immobilier.
+R: Tu es agent immobilier. Tu fais visiter un deux-chambres au quatrième étage. Présente les pièces, les points forts, réponds sur le loyer, les charges, la caution (fianza), le bruit ; demande la situation du visiteur (contrat, animaux, date d'entrée).
+W: ¡Hola! Pasa, pasa. Como ves, tiene muchísima luz.
+V: alquilar, vivir, entrar, incluir, pagar, mirar, preguntar
+M: la habitación = la chambre ; el salón = le salon ; la cocina = la cuisine ; el baño = la salle de bains ; la fianza = la caution ; los gastos = les charges ; la planta = l'étage ; la luz = la lumière, l'électricité ; amueblado = meublé
+P: ¿Los gastos están incluidos? = Les charges sont comprises ? ; ¿Cuánto piden de fianza? = Combien demandent-ils de caution ? ; ¿Se oye mucho ruido de la calle? = On entend beaucoup le bruit de la rue ? ; Me interesa, ¿cuándo podría entrar? = Ça m'intéresse, quand est-ce que je pourrais emménager ?
+# quotidien_inventario | logement | L'état des lieux d'entrée
+C: Tu reçois les clés de ton appartement. Vous faites le tour avec la propriétaire avant de signer.
+R: Tu es Pilar, propriétaire. Tu fais l'état des lieux avec ton nouveau locataire, pièce par pièce. Présente l'inventaire, minimise un défaut (une tache, un volet qui coince), accepte de le noter s'il insiste, explique les compteurs et remets les clés.
+W: Bueno, vamos a verlo todo habitación por habitación, ¿te parece?
+V: revisar, apuntar, firmar, entregar, funcionar, romper, limpiar
+M: la llave = la clé ; la mancha = la tache ; la pared = le mur ; la persiana = le volet roulant ; el contador = le compteur ; el mueble = le meuble ; la foto = la photo ; roto = cassé
+P: Aquí hay una mancha en la pared. = Ici, il y a une tache sur le mur. ; ¿Lo apuntamos en el inventario? = On le note dans l'inventaire ? ; Esta persiana no sube bien. = Ce volet ne monte pas bien. ; Voy a hacer unas fotos, por si acaso. = Je vais prendre quelques photos, au cas où.
+# quotidien_fontanero | logement | Appeler un plombier pour une fuite
+C: Il y a une fuite sous l'évier de ta cuisine. Tu appelles un plombier.
+R: Tu es plombier (fontanero). Le client appelle pour une fuite. Demande où, depuis quand, s'il a coupé l'eau, l'adresse et l'étage ; propose une heure, donne le prix du déplacement et un conseil en attendant.
+W: Fontanería Ruiz, buenas tardes, ¿dígame?
+V: cerrar, salir, venir, arreglar, cambiar, cobrar, abrir
+M: el fontanero = le plombier ; el agua = l'eau ; el fregadero = l'évier ; el grifo = le robinet ; la fuga = la fuite ; el suelo = le sol ; el cubo = le seau ; el desplazamiento = le déplacement
+P: Hay una fuga debajo del fregadero. = Il y a une fuite sous l'évier. ; Ya he cerrado la llave del agua. = J'ai déjà fermé l'arrivée d'eau. ; ¿Puede venir hoy mismo? = Vous pouvez venir aujourd'hui même ? ; ¿Cuánto cobra por venir? = Combien prenez-vous pour venir ?
+# quotidien_voisin_bruit | logement | Le voisin fait trop de bruit
+C: Ton voisin du dessus met de la musique tard le soir. Tu vas lui parler.
+R: Tu es Iván, le voisin du dessus, étudiant, plutôt sympa mais un peu sur la défensive. Tu ne t'étais pas rendu compte du bruit. Demande à quelle heure, explique-toi, puis trouvez un arrangement (heure limite, prévenir par message).
+W: ¿Sí? Ah, hola, ¿pasa algo?
+V: dormir, molestar, bajar, oír, avisar, levantarse, poner
+M: la música = la musique ; el ruido = le bruit ; la fiesta = la fête ; el volumen = le volume ; de madrugada = en pleine nuit ; entre semana = en semaine ; el techo = le plafond ; alto = fort, haut
+P: Perdona que te moleste, soy el de abajo. = Désolé de te déranger, je suis celui du dessous. ; Por la noche se oye todo. = La nuit, on entend tout. ; ¿Podrías bajar la música a partir de las once? = Tu pourrais baisser la musique à partir de onze heures ? ; Es que madrugo mucho. = C'est que je me lève très tôt.

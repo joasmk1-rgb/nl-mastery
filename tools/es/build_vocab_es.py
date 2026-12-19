@@ -1,120 +1,128 @@
 #!/usr/bin/env python3
-"""Build a 3,000-entry Spanish-French list from ELELex and Apertium candidates."""
-from __future__ import annotations
+"""Construit data/es/VOCAB_ES.csv à partir des listes rédigées dans tools/es/source/*.txt.
 
-import csv
-import re
-import unicodedata
-import xml.etree.ElementTree as ET
-from collections import defaultdict
+Décembre 2026 : remplace la première version (traductions Apertium non vérifiées). Les mots et
+leurs traductions sont rédigés à la main (espagnol d'Espagne) ; seuls le niveau et la fréquence
+sont calculés (ELELex pour le niveau, wordfreq + ELELex pour la fréquence, échelle Zipf comme
+les CSV néerlandais).
+
+Format des sources : « ## catégorie | sous-catégorie » puis une ligne « espagnol=français ».
+Une précision entre parenthèses dans l'espagnol sert seulement à distinguer deux sens : elle est
+retirée, et les deux traductions sont réunies si c'est le même mot dans la même catégorie.
+
+IDENTIFIANTS : la colonne id est l'identifiant utilisé par la progression (ES:<catégorie>:<mot>).
+Il ne dépend pas de la ligne : on peut ajouter ou déplacer des mots sans rien casser, mais
+corriger l'ESPAGNOL d'un mot lui fait perdre sa progression.
+
+Usage : python tools/es/build_vocab_es.py"""
+import csv, math, re, sys
 from pathlib import Path
+from wordfreq import zipf_frequency
 
 ROOT = Path(__file__).resolve().parents[2]
-ELELEX = ROOT / "data/reference/ELELex.tsv"
-DICT = ROOT / "data/reference/sources_es/apertium_fra_spa.dix"
-EXISTING = ROOT / "data/es"
-OUTPUT = ROOT / "data/es/VOCAB_ES.csv"
-LIMIT = 3000
-LEVELS = ["a1", "a2", "b1", "b2", "c1"]
+LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1']
+TAGS = {'nom': 'N', 'verbe': 'V', 'adjectif': 'A', 'adverbe': 'R'}
+MULTI_LEVEL = {'Salutations & politesse': 'A1', 'Phrases de survie': 'A1', "Expressions d'opinion": 'A2',
+               'Expressions de temps': 'A2', 'Connecteurs discursifs': 'B1', 'Expressions de quantité': 'A2',
+               'Expressions idiomatiques': 'B1'}
 
 
-def clean(value: str) -> str:
-    return re.sub(r"\s+", " ", value.replace("_", " ")).strip().lower()
+# Les verbes pronominaux sont absents des listes de fréquence (« me levanto » y compte pour levantar) :
+# fréquence estimée à la main pour les plus courants.
+PRON_FREQ = {'llamarse': 5.6, 'irse': 5.5, 'quedarse': 5.3, 'sentirse': 5.2, 'ponerse': 5.1, 'levantarse': 5.0, 'acordarse': 5.0,
+             'sentarse': 4.9, 'encontrarse': 4.9, 'reírse': 4.8, 'casarse': 4.8, 'convertirse': 4.7, 'hacerse': 4.7, 'preocuparse': 4.7,
+             'despertarse': 4.6, 'acostarse': 4.6, 'caerse': 4.6, 'equivocarse': 4.6, 'dedicarse': 4.6, 'dormirse': 4.5, 'ducharse': 4.5,
+             'vestirse': 4.5, 'callarse': 4.5, 'enfadarse': 4.5, 'divertirse': 4.5, 'quejarse': 4.5, 'parecerse': 4.5, 'alegrarse': 4.5,
+             'enterarse': 4.5, 'volverse': 4.5, 'acercarse': 4.5, 'aburrirse': 4.4, 'despedirse': 4.4, 'lavarse': 4.4, 'quitarse': 4.4,
+             'reunirse': 4.4, 'enamorarse': 4.4, 'conocerse': 4.3, 'mudarse': 4.3, 'marcharse': 4.3, 'detenerse': 4.2, 'relajarse': 4.2}
 
 
-def dictionary() -> dict[str, list[tuple[str, str]]]:
-    out: dict[str, list[tuple[str, str]]] = defaultdict(list)
-    root = ET.parse(DICT).getroot()
-    for entry in root.iter("e"):
-        pair = entry.find("p")
-        if pair is None:
-            continue
-        left, right = pair.find("l"), pair.find("r")
-        if left is None or right is None:
-            continue
-        fr, es = clean("".join(left.itertext())), clean("".join(right.itertext()))
-        if not fr or not es or len(fr) > 80 or len(es) > 50:
-            continue
-        tags = {x.attrib.get("n", "") for x in right.findall("s")}
-        category = ("verbe" if "vblex" in tags else "nom" if "n" in tags
-                    else "adjectif" if "adj" in tags else "adverbe" if "adv" in tags
-                    else "mot-outil")
-        out[es].append((fr, category))
+def bare(es):
+    return re.sub(r'^(el|la|los|las|un|una)\s+', '', es.lower()).strip('¿?¡!. ')
+
+
+def lexicon():
+    out = {}
+    with open(ROOT / 'data/reference/ELELex.tsv', encoding='utf-8-sig') as f:
+        for r in csv.DictReader(f, delimiter='\t'):
+            w, t = r['word'].replace('_', ' ').lower(), r['tag'][:1]
+            docs = [float(r['nb_doc@' + l.lower()] or 0) for l in LEVELS]
+            freq = float(r['total_freq@total'] or 0)
+            lv = next((l for l, d in zip(LEVELS, docs) if d >= 3), None)
+            if lv is None:
+                lv = LEVELS[max(range(5), key=lambda i: docs[i])]
+            old = out.get((w, t))
+            if not old or old[0] < freq:
+                out[(w, t)] = (freq, lv)
     return out
 
 
-def main() -> None:
-    translations = dictionary()
-    overrides: dict[str, tuple[str, str]] = {}
-    file_categories = {"NOMES.csv": "nom", "VERBESES.csv": "verbe", "ADJES.csv": "adjectif"}
-    for filename, category in file_categories.items():
-        with (EXISTING / filename).open(encoding="utf-8-sig", newline="") as f:
-            for row in csv.DictReader(f, delimiter=";"):
-                fr = clean(row.get("fr", ""))
-                for es in (clean(x) for x in row.get("es", "").split("/")):
-                    if es and fr:
-                        overrides[es] = (fr, category)
-
-    candidates: dict[str, dict[str, str | float]] = {}
-    with ELELEX.open(encoding="utf-8-sig", newline="") as f:
-        for row in csv.DictReader(f, delimiter="\t"):
-            word = clean(row.get("word", ""))
-            tag = row.get("tag", "")
-            if not word or len(word) > 45 or not re.fullmatch(r"[a-záéíóúüñ]+(?: [a-záéíóúüñ]+)?", word):
+def main():
+    lex = lexicon()
+    rows, index = [], {}
+    for path in ['noms', 'verbes', 'adjectifs_adverbes', 'mots_outils_expressions', 'complements']:
+        p = ROOT / 'tools/es/source' / (path + '.txt')
+        if not p.exists():
+            continue
+        cat = sub = ''
+        for n, line in enumerate(p.read_text(encoding='utf-8').splitlines(), 1):
+            line = line.strip()
+            if not line:
                 continue
-            if tag.startswith("NP"):
+            if line.startswith('##'):
+                cat, sub = [x.strip() for x in line[2:].split('|')]
                 continue
-            if tag.startswith(("NC", "NP")):
-                category = "nom"
-            elif tag.startswith(("AQ", "AO")):
-                category = "adjectif"
-            elif tag.startswith(("VM", "VA", "VS")):
-                category = "verbe"
-            elif tag.startswith(("RG", "RN")):
-                category = "adverbe"
+            if line.count('=') != 1 or ';' in line:
+                sys.exit(f'{p.name}:{n} ligne illisible : {line}')
+            es, fr = [x.strip() for x in line.split('=')]
+            es = re.sub(r'\s*\([^)]*\)', '', es).strip()
+            key = (cat, es.lower())
+            if key in index:                                   # même mot, autre sens : on réunit
+                row = index[key]
+                for s in fr.split(' / '):
+                    if s not in row['fr'].split(' / '):
+                        row['fr'] += ' / ' + s
+                continue
+            word = bare(es)
+            if cat == 'verbe' and word.endswith('se') and ' ' not in word:
+                alt = word[:-2]
             else:
-                category = "mot-outil"
-            frs = overrides.get(word)
-            pairs = translations.get(word, [])
-            fr = frs[0] if frs else " / ".join(dict.fromkeys(x[0] for x in pairs[:3]))
-            if not fr:
-                continue
-            docs = {level: float(row.get(f"nb_doc@{level}") or 0) for level in LEVELS}
-            levels = [level for level in LEVELS if docs[level] >= 3]
-            if not levels and not any(docs.values()):
-                continue
-            level = (levels[0] if levels else max(LEVELS, key=lambda x: docs[x])).upper()
-            freq = float(row.get("total_freq@total") or 0)
-            # For homographs, prefer the entry with an existing translation and stronger corpus frequency.
-            old = candidates.get(word)
-            score = freq + (1e12 if frs else 0)
-            if old and float(old["score"]) >= score:
-                continue
-            candidates[word] = {"fr": fr, "categorie": frs[1] if frs else (pairs[0][1] if pairs else category),
-                                "freq": freq, "niveauCECR": level, "level_rank": LEVELS.index(level.lower()), "score": score,
-                                "source": "existante" if frs else "apertium_a_verifier"}
-
-    # Preserve the complete starter lists even when ELELex does not contain a lemma.
-    for word, (fr, category) in overrides.items():
-        if word not in candidates:
-            candidates[word] = {"fr": fr, "categorie": category, "freq": 0,
-                                "niveauCECR": "B2", "level_rank": 3, "score": 1e12,
-                                "source": "existante"}
-
-    ordered = sorted(candidates.items(), key=lambda p: (p[1]["source"] != "existante",
-                                                       int(p[1]["level_rank"]), -float(p[1]["freq"]), p[0]))[:LIMIT]
-    rows = [{"id": f"S{i}", "fr": value["fr"], "es": word, "freq": f"{value['freq']:.4f}",
-             "categorie": value["categorie"], "niveauCECR": value["niveauCECR"],
-             "niveauCECRSource": "elelex", "traductionSource": value["source"]}
-            for i, (word, value) in enumerate(ordered, 1)]
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    with OUTPUT.open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]), delimiter=";", lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
-    print(f"{len(rows)} Spanish words written; {sum(r['traductionSource']=='existante' for r in rows)} existing translations; "
-          f"{sum(r['traductionSource']!='existante' for r in rows)} Apertium candidates")
+                alt = word
+            hit = lex.get((word, TAGS.get(cat, ''))) or lex.get((alt, TAGS.get(cat, '')))
+            if not hit and cat in ('mot-outil', 'adverbe'):
+                hits = [v for (w, _), v in lex.items() if w == word]
+                hit = max(hits) if hits else None
+            z = zipf_frequency(word, 'es')
+            if hit and hit[0] > 0:
+                ze = math.log10(hit[0]) + 3
+                z = max(z, ze) if cat == 'verbe' and word == alt else z if z <= ze else 0.75 * z + 0.25 * ze
+                if word != alt:
+                    z = PRON_FREQ.get(word) or min(ze - 0.8, 4.1)
+            if cat == 'expression':                            # wordfreq surestime les suites de mots
+                z = 5.5 if MULTI_LEVEL.get(sub) == 'A1' else max(3.5, min(z, 5.5) - 0.5)
+            elif ' ' in word:
+                z -= 0.4
+            src, lv = 'elelex', hit[1] if hit else None
+            if cat in ('expression', 'locution') or not lv:
+                src = 'estimation'
+                lv = MULTI_LEVEL.get(sub) or ('A1' if z >= 5.3 else 'A2' if z >= 4.3 else 'B1' if z >= 3.3 else 'B2')
+                if cat == 'locution':
+                    lv = 'B1' if z >= 4.2 else 'B2'
+            elif z < 3.3 and lv == 'A1':
+                lv = 'A2'
+            tier = 'Essentiel' if z >= 4.9 else 'Courant' if z >= 3.4 else 'Spécialisé'
+            row = {'id': f'ES:{cat}:{es.lower()}', 'fr': fr, 'es': es, 'freq': f'{z:.2f}', 'categorie': cat,
+                   'priorite_frequence': tier, 'niveauCECR': lv, 'niveauCECRSource': src,
+                   'sousCategorie': sub, 'sousCategorieSource': 'manuel' if sub else ''}
+            rows.append(row)
+            index[key] = row
+    with open(ROOT / 'data/es/VOCAB_ES.csv', 'w', encoding='utf-8', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]), delimiter=';', lineterminator='\n', quoting=csv.QUOTE_NONE, escapechar='\\')
+        w.writeheader()
+        w.writerows(rows)
+    from collections import Counter
+    print(len(rows), Counter(r['categorie'] for r in rows), Counter(r['niveauCECR'] for r in rows), Counter(r['priorite_frequence'] for r in rows))
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

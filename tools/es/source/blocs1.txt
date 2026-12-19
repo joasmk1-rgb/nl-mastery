@@ -1,0 +1,313 @@
+ser|es que|Es que no me apetece.|C'est juste que je n'en ai pas envie.
+ser|soy de|Soy de Bélgica, de cerca de Lieja.|Je viens de Belgique, de près de Liège.
+ser|puede ser|Puede ser, no lo sé.|C'est possible, je ne sais pas.
+estar|estoy en|Estoy en casa, ¿vienes?|Je suis à la maison, tu viens ?
+estar|está bien|Está bien, no te preocupes.|C'est bon, ne t'inquiète pas.
+estar|¿cómo estás?|Hola, ¿cómo estás?|Salut, comment vas-tu ?
+haber|hay que|Hay que salir ya.|Il faut partir maintenant.
+haber|no hay|No hay sitio.|Il n'y a pas de place.
+haber|¿hay algo?|¿Hay algo de comer?|Il y a quelque chose à manger ?
+tener|tengo que|Tengo que irme.|Je dois m'en aller.
+tener|tengo ganas de|Tengo ganas de verte.|J'ai envie de te voir.
+tener|¿cuántos años tienes?|¿Cuántos años tienes?|Quel âge as-tu ?
+hacer|hace frío|Hoy hace frío.|Il fait froid aujourd'hui.
+hacer|¿qué haces?|¿Qué haces esta noche?|Tu fais quoi ce soir ?
+hacer|hace mucho|Hace mucho que no te veo.|Ça fait longtemps que je ne t'ai pas vu.
+decir|¿qué dices?|¿Qué dices? No te oigo.|Qu'est-ce que tu dis ? Je ne t'entends pas.
+decir|se dice|¿Cómo se dice esto en español?|Comment on dit ça en espagnol ?
+decir|quiero decir|No es eso lo que quiero decir.|Ce n'est pas ce que je veux dire.
+ir|voy a|Voy a llamar a mi madre.|Je vais appeler ma mère.
+ir|me voy|Me voy, que es tarde.|Je m'en vais, il est tard.
+ir|vamos a|¿Vamos a tomar algo?|On va boire un verre ?
+venir|ven aquí|Ven aquí un momento.|Viens ici un instant.
+venir|que viene|Nos vemos la semana que viene.|On se voit la semaine prochaine.
+poder|¿puedo?|¿Puedo pasar?|Je peux entrer ?
+poder|no puedo más|Ya no puedo más, estoy muerto.|Je n'en peux plus, je suis mort.
+poder|¿me puedes?|¿Me puedes ayudar?|Tu peux m'aider ?
+querer|quiero que|Quiero que vengas.|Je veux que tu viennes.
+querer|te quiero|Te quiero mucho.|Je t'aime beaucoup.
+querer|¿quieres?|¿Quieres un café?|Tu veux un café ?
+deber|deberías|Deberías descansar un poco.|Tu devrais te reposer un peu.
+deber|debe de estar|Debe de estar en el trabajo.|Il doit être au travail.
+saber|no lo sé|No lo sé, pregúntale a Ana.|Je ne sais pas, demande à Ana.
+saber|¿sabes si?|¿Sabes si está abierto?|Tu sais si c'est ouvert ?
+saber|que yo sepa|Que yo sepa, no ha llamado.|Que je sache, il n'a pas appelé.
+conocer|¿conoces a?|¿Conoces a mi hermano?|Tu connais mon frère ?
+conocer|nos conocimos|Nos conocimos en una fiesta.|On s'est rencontrés à une fête.
+ver|a ver|A ver, enséñamelo.|Voyons, montre-moi ça.
+ver|nos vemos|Nos vemos a las ocho.|On se voit à huit heures.
+ver|ya veo|Ya veo, es complicado.|Je vois, c'est compliqué.
+mirar|mira esto|Mira esto, es increíble.|Regarde ça, c'est incroyable.
+oír|¿me oyes?|¿Me oyes bien?|Tu m'entends bien ?
+oír|he oído que|He oído que te mudas.|J'ai entendu dire que tu déménages.
+escuchar|escúchame|Escúchame un segundo.|Écoute-moi une seconde.
+dar|me da igual|Me da igual, elige tú.|Ça m'est égal, choisis.
+dar|dame|Dame cinco minutos.|Donne-moi cinq minutes.
+dar|me di cuenta|Me di cuenta demasiado tarde.|Je m'en suis rendu compte trop tard.
+poner|ponme|Ponme una caña, por favor.|Mets-moi une pression, s'il te plaît.
+poner|poner la tele|¿Puedo poner la tele?|Je peux allumer la télé ?
+tomar|tomar algo|¿Quedamos para tomar algo?|On se voit pour boire un verre ?
+tomar|tomar el sol|Voy a tomar el sol en la terraza.|Je vais prendre le soleil sur la terrasse.
+coger|coger el metro|Voy a coger el metro.|Je vais prendre le métro.
+coger|coge el teléfono|No me coge el teléfono.|Il ne répond pas au téléphone.
+dejar|déjame|Déjame en paz.|Laisse-moi tranquille.
+dejar|dejar de|Quiero dejar de fumar.|Je veux arrêter de fumer.
+dejar|¿me dejas?|¿Me dejas tu boli?|Tu me prêtes ton stylo ?
+llevar|llevo un año|Llevo un año viviendo aquí.|Ça fait un an que je vis ici.
+llevar|te llevo|Si quieres, te llevo en coche.|Si tu veux, je t'emmène en voiture.
+llevar|para llevar|¿Es para tomar aquí o para llevar?|C'est sur place ou à emporter ?
+traer|tráeme|Tráeme un vaso de agua, por favor.|Apporte-moi un verre d'eau, s'il te plaît.
+hablar|hablar con|Tengo que hablar con mi jefe.|Je dois parler avec mon chef.
+hablar|ya hablaremos|Ya hablaremos mañana.|On en reparlera demain.
+contar|cuéntame|Cuéntame, ¿qué tal el viaje?|Raconte-moi, c'était comment le voyage ?
+contar|cuenta conmigo|Para lo que necesites, cuenta conmigo.|Pour tout ce dont tu as besoin, compte sur moi.
+preguntar|ha preguntado por|Alguien ha preguntado por ti.|Quelqu'un t'a demandé.
+pedir|pedimos la cuenta|¿Pedimos la cuenta?|On demande l'addition ?
+pedir|te pido|Solo te pido una cosa.|Je te demande juste une chose.
+responder|no me responde|Le escribo y no me responde.|Je lui écris et il ne me répond pas.
+contestar|no contesta|He llamado, pero no contesta.|J'ai appelé, mais il ne répond pas.
+explicar|explícamelo|Explícamelo otra vez, anda.|Explique-le-moi encore une fois, allez.
+llamar|te llamo|Te llamo esta tarde.|Je t'appelle cet après-midi.
+llamar|me ha llamado|Me ha llamado el casero.|Le propriétaire m'a appelé.
+llamarse|¿cómo te llamas?|Perdona, ¿cómo te llamas?|Excuse-moi, comment tu t'appelles ?
+pensar|pienso que|Pienso que tienes razón.|Je pense que tu as raison.
+pensar|pensarlo|Tengo que pensarlo.|Je dois y réfléchir.
+creer|creo que sí|Creo que sí, pero no estoy seguro.|Je crois que oui, mais je ne suis pas sûr.
+creer|no me lo creo|¡No me lo creo!|Je n'y crois pas !
+creer|no creo que|No creo que venga.|Je ne crois pas qu'il vienne.
+parecer|me parece bien|Me parece bien, adelante.|Ça me va, vas-y.
+parecer|parece que|Parece que va a llover.|On dirait qu'il va pleuvoir.
+entender|no entiendo nada|Lo siento, no entiendo nada.|Désolé, je ne comprends rien.
+entender|¿me entiendes?|No es fácil, ¿me entiendes?|Ce n'est pas facile, tu me comprends ?
+comprender|lo comprendo|Lo comprendo perfectamente.|Je le comprends parfaitement.
+recordar|no recuerdo|No recuerdo su nombre.|Je ne me rappelle pas son nom.
+acordarse|¿te acuerdas?|¿Te acuerdas de aquel verano?|Tu te souviens de cet été-là ?
+acordarse|no me acuerdo|No me acuerdo de nada.|Je ne me souviens de rien.
+olvidar|no te olvides|No te olvides de las llaves.|N'oublie pas les clés.
+olvidar|se me olvidó|Se me olvidó comprar pan.|J'ai oublié d'acheter du pain.
+aprender|aprender a|Quiero aprender a cocinar.|Je veux apprendre à cuisiner.
+enseñar|te enseño|Ven, te enseño el piso.|Viens, je te montre l'appartement.
+estudiar|estudio español|Estudio español por las noches.|J'étudie l'espagnol le soir.
+leer|leer un rato|Me gusta leer un rato antes de dormir.|J'aime lire un peu avant de dormir.
+escribir|escríbeme|Escríbeme cuando llegues.|Écris-moi quand tu arrives.
+trabajar|trabajo en|Trabajo en una fábrica.|Je travaille dans une usine.
+trabajar|trabajar desde casa|Los viernes puedo trabajar desde casa.|Le vendredi, je peux travailler de chez moi.
+vivir|vivo con|Vivo con mi pareja.|Je vis avec ma compagne / mon compagnon.
+morir|me muero de|Me muero de hambre.|Je meurs de faim.
+nacer|nací en|Nací en Bruselas en el 95.|Je suis né à Bruxelles en 95.
+crecer|crecí en|Crecí en un pueblo pequeño.|J'ai grandi dans un petit village.
+pasar|¿qué pasa?|¿Qué pasa, tío?|Quoi de neuf, mec ?
+pasar|no pasa nada|No pasa nada, tranquilo.|Ce n'est rien, t'inquiète.
+pasar|pásame|Pásame la sal, por favor.|Passe-moi le sel, s'il te plaît.
+quedar|¿quedamos?|¿Quedamos el sábado?|On se voit samedi ?
+quedar|queda poco|Ya queda poco para las vacaciones.|Les vacances approchent.
+quedar|te queda bien|Esa chaqueta te queda bien.|Cette veste te va bien.
+quedarse|me quedo en|Hoy me quedo en casa.|Aujourd'hui, je reste à la maison.
+quedarse|me he quedado sin|Me he quedado sin batería.|Je n'ai plus de batterie.
+llegar|llego tarde|Perdona, llego tarde.|Désolé, je suis en retard.
+llegar|¿a qué hora llegas?|¿A qué hora llegas mañana?|Tu arrives à quelle heure demain ?
+salir|salgo del trabajo|Salgo del trabajo a las cinco.|Je sors du travail à cinq heures.
+salir|salgo con|Esta noche salgo con unos amigos.|Ce soir, je sors avec des amis.
+salir|me salió bien|El examen me salió bien.|L'examen s'est bien passé.
+entrar|entrar en|No se puede entrar en la cocina.|On ne peut pas entrer dans la cuisine.
+volver|vuelvo enseguida|Espera, vuelvo enseguida.|Attends, je reviens tout de suite.
+volver|lo vuelvo a|No lo vuelvo a hacer.|Je ne le referai pas.
+volver|volver a casa|Quiero volver a casa.|Je veux rentrer à la maison.
+irse|me tengo que ir|Me tengo que ir, lo siento.|Je dois y aller, désolé.
+irse|¿ya te vas?|¿Ya te vas? Es pronto.|Tu pars déjà ? Il est tôt.
+subir|subir las escaleras|Estoy harto de subir las escaleras.|J'en ai marre de monter les escaliers.
+bajar|ahora bajo|Espérame abajo, ahora bajo.|Attends-moi en bas, je descends.
+andar|ir andando|Podemos ir andando, está cerca.|On peut y aller à pied, c'est près.
+correr|salgo a correr|Los domingos salgo a correr.|Le dimanche, je vais courir.
+viajar|viajar por|Me gustaría viajar por España.|J'aimerais voyager à travers l'Espagne.
+conducir|no puedo conducir|He bebido, no puedo conducir.|J'ai bu, je ne peux pas conduire.
+nadar|voy a nadar|Voy a nadar dos veces por semana.|Je vais nager deux fois par semaine.
+bailar|¿bailas?|¿Bailas conmigo?|Tu danses avec moi ?
+jugar|juego al fútbol|Los jueves juego al fútbol.|Le jeudi, je joue au foot.
+jugar|juegan con|Los niños juegan con el perro.|Les enfants jouent avec le chien.
+tocar|me toca a mí|Ahora me toca a mí.|Maintenant, c'est mon tour.
+tocar|tocar la guitarra|Estoy aprendiendo a tocar la guitarra.|J'apprends à jouer de la guitare.
+comer|¿comemos?|¿Comemos juntos mañana?|On mange ensemble demain ?
+comer|comemos fuera|Hoy comemos fuera.|Aujourd'hui, on mange dehors.
+beber|¿qué quieres beber?|¿Qué quieres beber?|Qu'est-ce que tu veux boire ?
+desayunar|desayuno en|Siempre desayuno en el bar.|Je prends toujours mon petit-déjeuner au bar.
+cenar|cenamos en casa|¿Cenamos en casa?|On dîne à la maison ?
+cocinar|no sé cocinar|No sé cocinar, la verdad.|Je ne sais pas cuisiner, à vrai dire.
+probar|prueba esto|Prueba esto, está buenísimo.|Goûte ça, c'est délicieux.
+probar|probármelo|¿Puedo probármelo?|Je peux l'essayer ?
+gustar|me gusta|Me gusta mucho esta ciudad.|J'aime beaucoup cette ville.
+gustar|me gustaría|Me gustaría reservar una mesa.|J'aimerais réserver une table.
+gustar|no me gusta que|No me gusta que me griten.|Je n'aime pas qu'on me crie dessus.
+encantar|me encanta|Me encanta el mar.|J'adore la mer.
+odiar|odio madrugar|Odio madrugar.|Je déteste me lever tôt.
+preferir|prefiero|Prefiero quedarme en casa.|Je préfère rester à la maison.
+necesitar|necesito que|Necesito que me ayudes.|J'ai besoin que tu m'aides.
+buscar|busco piso|Busco piso en el centro.|Je cherche un appartement dans le centre.
+encontrar|no encuentro|No encuentro mis gafas.|Je ne trouve pas mes lunettes.
+encontrarse|me encuentro mal|Hoy me encuentro mal.|Je ne me sens pas bien aujourd'hui.
+perder|he perdido|He perdido el móvil.|J'ai perdu mon portable.
+perder|perder el tiempo|No quiero perder el tiempo.|Je ne veux pas perdre mon temps.
+ganar|ganar más|Quiere cambiar de trabajo para ganar más.|Il veut changer de travail pour gagner plus.
+comprar|voy a comprar|Voy a comprar el pan.|Je vais acheter le pain.
+vender|se vende|Se vende piso con terraza.|Appartement avec terrasse à vendre.
+pagar|pago yo|Hoy pago yo.|Aujourd'hui, c'est moi qui paie.
+pagar|pagar con tarjeta|¿Puedo pagar con tarjeta?|Je peux payer par carte ?
+costar|¿cuánto cuesta?|¿Cuánto cuesta esta camisa?|Combien coûte cette chemise ?
+costar|me cuesta|Me cuesta entender a los andaluces.|J'ai du mal à comprendre les Andalous.
+gastar|gastamos demasiado|Gastamos demasiado en comida.|On dépense trop en nourriture.
+ahorrar|ahorrando para|Estoy ahorrando para un coche.|J'économise pour une voiture.
+alquilar|alquilar un coche|Queremos alquilar un coche.|On veut louer une voiture.
+prestar|¿me prestas?|¿Me prestas veinte euros?|Tu me prêtes vingt euros ?
+devolver|te lo devuelvo|Te lo devuelvo mañana.|Je te le rends demain.
+regalar|me regalaron|Me regalaron este reloj.|On m'a offert cette montre.
+recibir|¿has recibido?|¿Has recibido mi mensaje?|Tu as reçu mon message ?
+enviar|te lo envío|Te lo envío por correo.|Je te l'envoie par mail.
+mandar|mándame|Mándame la dirección.|Envoie-moi l'adresse.
+recoger|te recojo|Te recojo a las nueve.|Je passe te prendre à neuf heures.
+abrir|¿a qué hora abren?|¿A qué hora abren?|Ils ouvrent à quelle heure ?
+cerrar|cierra la puerta|Cierra la puerta, que hace frío.|Ferme la porte, il fait froid.
+empezar|empiezo a|Empiezo a trabajar el lunes.|Je commence à travailler lundi.
+empezar|¿cuándo empieza?|¿Cuándo empieza la película?|Quand commence le film ?
+terminar|ya he terminado|Ya he terminado, ¿nos vamos?|J'ai fini, on y va ?
+acabar|acabo de|Acabo de llegar.|Je viens d'arriver.
+seguir|sigue recto|Sigue recto y gira a la derecha.|Continue tout droit et tourne à droite.
+seguir|sigo sin|Sigo sin entenderlo.|Je ne comprends toujours pas.
+parar|para un momento|Para un momento, por favor.|Arrête-toi un instant, s'il te plaît.
+esperar|espera un momento|Espera un momento, ya voy.|Attends un instant, j'arrive.
+esperar|espero que|Espero que te guste.|J'espère que ça te plaît.
+intentar|voy a intentarlo|No prometo nada, pero voy a intentarlo.|Je ne promets rien, mais je vais essayer.
+conseguir|no consigo|No consigo dormir.|Je n'arrive pas à dormir.
+decidir|no me decido|No me decido entre los dos.|Je n'arrive pas à me décider entre les deux.
+elegir|elige tú|Elige tú, a mí me da igual.|Choisis, toi, moi ça m'est égal.
+cambiar|cambiar de|Quiero cambiar de trabajo.|Je veux changer de travail.
+cambiar|he cambiado de idea|He cambiado de idea.|J'ai changé d'avis.
+usar|se usa|¿Cómo se usa esto?|Comment ça s'utilise ?
+ayudar|¿te ayudo?|¿Te ayudo con las bolsas?|Je t'aide avec les sacs ?
+cuidar|cuida a|Mi madre cuida a los niños.|Ma mère garde les enfants.
+servir|no sirve para nada|Este aparato no sirve para nada.|Cet appareil ne sert à rien.
+funcionar|no funciona|El ascensor no funciona.|L'ascenseur ne marche pas.
+arreglar|arreglar el coche|Tengo que llevar a arreglar el coche.|Je dois faire réparer la voiture.
+romper|se ha roto|Se ha roto la lavadora.|La machine à laver est cassée.
+limpiar|limpiar la casa|El sábado toca limpiar la casa.|Samedi, c'est ménage.
+lavar|lavar la ropa|Tengo que lavar la ropa.|Je dois laver le linge.
+ordenar|ordena tu cuarto|Ordena tu cuarto, por favor.|Range ta chambre, s'il te plaît.
+cortar|cortarme el pelo|Quiero cortarme el pelo.|Je veux me faire couper les cheveux.
+tirar|tirar a la basura|Esto lo puedes tirar a la basura.|Ça, tu peux le jeter à la poubelle.
+levantarse|me levanto a|Me levanto a las seis y media.|Je me lève à six heures et demie.
+acostarse|me acuesto|Me acuesto bastante tarde.|Je me couche assez tard.
+sentarse|siéntate|Siéntate aquí, a mi lado.|Assieds-toi ici, à côté de moi.
+despertarse|me desperté|Me desperté a las cuatro y ya no dormí.|Je me suis réveillé à quatre heures et je n'ai plus dormi.
+dormir|he dormido fatal|He dormido fatal.|J'ai très mal dormi.
+dormirse|me dormí|Me dormí viendo la tele.|Je me suis endormi devant la télé.
+descansar|descansar un poco|Necesito descansar un poco.|J'ai besoin de me reposer un peu.
+ducharse|me ducho|Me ducho y nos vamos.|Je me douche et on y va.
+vestirse|me visto|Me visto en cinco minutos.|Je m'habille en cinq minutes.
+ponerse|ponte|Ponte el abrigo, que hace frío.|Mets ton manteau, il fait froid.
+ponerse|se puso a|Se puso a llorar.|Il s'est mis à pleurer.
+quitarse|quitarse los zapatos|¿Hay que quitarse los zapatos?|Il faut enlever ses chaussures ?
+sentirse|me siento|Me siento mucho mejor.|Je me sens beaucoup mieux.
+sentir|lo siento|Lo siento, ha sido culpa mía.|Désolé, c'était ma faute.
+llorar|no llores|No llores, que no es nada.|Ne pleure pas, ce n'est rien.
+reírse|no te rías de|No te rías de mí.|Ne te moque pas de moi.
+gritar|no me grites|No me grites, por favor.|Ne me crie pas dessus, s'il te plaît.
+callarse|cállate|Cállate un momento, no oigo nada.|Tais-toi un instant, je n'entends rien.
+doler|me duele|Me duele la espalda.|J'ai mal au dos.
+enfadarse|no te enfades|No te enfades conmigo.|Ne te fâche pas contre moi.
+preocuparse|no te preocupes|No te preocupes, ya lo arreglo yo.|Ne t'inquiète pas, je m'en occupe.
+alegrarse|me alegro de|Me alegro de verte.|Je suis content de te voir.
+aburrirse|me aburro|Me aburro en las reuniones.|Je m'ennuie en réunion.
+divertirse|divertirnos un rato|Solo queremos divertirnos un rato.|On veut juste s'amuser un peu.
+casarse|se casan|Se casan en septiembre.|Ils se marient en septembre.
+invitar|te invito|Venga, te invito a una cerveza.|Allez, je t'offre une bière.
+celebrar|celebrar tu cumpleaños|¿Dónde vas a celebrar tu cumpleaños?|Où vas-tu fêter ton anniversaire ?
+presentar|te presento a|Te presento a mi mujer.|Je te présente ma femme.
+acompañar|¿me acompañas?|¿Me acompañas a la estación?|Tu m'accompagnes à la gare ?
+compartir|comparto piso|Comparto piso con dos chicas.|Je suis en colocation avec deux filles.
+perdonar|perdona que|Perdona que te moleste.|Excuse-moi de te déranger.
+agradecer|te lo agradezco|Te lo agradezco mucho.|Je t'en suis très reconnaissant.
+prometer|te lo prometo|Mañana lo hago, te lo prometo.|Je le fais demain, je te le promets.
+mentir|me ha mentido|Me ha mentido otra vez.|Il m'a encore menti.
+confiar|confiar en|Puedes confiar en ella.|Tu peux lui faire confiance.
+dudar|lo dudo|¿Ganar ellos? Lo dudo mucho.|Eux, gagner ? J'en doute fort.
+suponer|supongo que|Supongo que sí.|Je suppose que oui.
+imaginar|me imagino|Me imagino que estarás cansado.|J'imagine que tu dois être fatigué.
+proponer|te propongo|Te propongo una cosa.|Je te propose quelque chose.
+aconsejar|te aconsejo que|Te aconsejo que llames antes.|Je te conseille d'appeler avant.
+recomendar|¿qué me recomiendas?|¿Qué me recomiendas de segundo?|Qu'est-ce que tu me recommandes comme plat ?
+permitir|no se permite|Aquí no se permite fumar.|Il n'est pas permis de fumer ici.
+prohibir|está prohibido|Está prohibido aparcar aquí.|Il est interdit de se garer ici.
+aceptar|¿aceptan tarjetas?|¿Aceptan tarjetas?|Vous acceptez les cartes ?
+confirmar|te lo confirmo|Te lo confirmo esta tarde.|Je te le confirme cet après-midi.
+comprobar|voy a comprobarlo|Un segundo, voy a comprobarlo.|Une seconde, je vais vérifier.
+revisar|revisar el correo|Tengo que revisar el correo.|Je dois regarder mes mails.
+repetir|¿lo puedes repetir?|Perdona, ¿lo puedes repetir?|Pardon, tu peux répéter ?
+significar|¿qué significa?|¿Qué significa esta palabra?|Que veut dire ce mot ?
+apuntarse|me apunto|¿Vais al cine? ¡Me apunto!|Vous allez au cinéma ? J'en suis !
+rellenar|rellenar el formulario|Tiene que rellenar el formulario.|Vous devez remplir le formulaire.
+firmar|firme aquí|Firme aquí, por favor.|Signez ici, s'il vous plaît.
+despedir|lo han despedido|Lo han despedido del trabajo.|Il s'est fait licencier.
+organizar|organizar una fiesta|Vamos a organizar una fiesta sorpresa.|On va organiser une fête surprise.
+preparar|preparo la cena|Yo preparo la cena y tú pones la mesa.|Je prépare le dîner et toi tu mets la table.
+reservar|he reservado|He reservado una mesa para dos.|J'ai réservé une table pour deux.
+cancelar|han cancelado|Han cancelado el vuelo.|Ils ont annulé le vol.
+durar|¿cuánto dura?|¿Cuánto dura el viaje?|Combien de temps dure le voyage ?
+tardar|tardo poco|Tardo poco, diez minutos.|Je n'en ai pas pour longtemps, dix minutes.
+tardar|se tarda|¿Cuánto se tarda en llegar?|On met combien de temps pour y arriver ?
+faltar|falta mucho|¿Falta mucho para llegar?|On arrive bientôt ?
+faltar|me falta|Me falta un euro.|Il me manque un euro.
+caerse|se me ha caído|Se me ha caído el móvil.|J'ai fait tomber mon portable.
+aparecer|no apareció|Lo esperé una hora y no apareció.|Je l'ai attendu une heure et il n'est pas venu.
+mostrar|¿me muestra?|¿Me muestra su pasaporte?|Vous me montrez votre passeport ?
+descubrir|he descubierto|He descubierto un bar genial.|J'ai découvert un bar génial.
+subirse|subirme al tren|Casi no consigo subirme al tren.|J'ai failli ne pas réussir à monter dans le train.
+sacar|sacar dinero|Tengo que sacar dinero.|Je dois retirer de l'argent.
+sacar|nos sacas una foto|¿Nos sacas una foto?|Tu nous prends en photo ?
+meter|mételo en|Mételo en la nevera.|Mets-le au frigo.
+guardar|guárdame sitio|Guárdame sitio, que llego tarde.|Garde-moi une place, je serai en retard.
+encender|enciende la luz|Enciende la luz, no veo nada.|Allume la lumière, je ne vois rien.
+apagar|apaga el móvil|Apaga el móvil, va a empezar.|Éteins ton portable, ça va commencer.
+cargar|cargar el móvil|¿Dónde puedo cargar el móvil?|Où est-ce que je peux charger mon portable ?
+importar|no importa|No importa, ya lo haré mañana.|Ce n'est pas grave, je le ferai demain.
+importar|¿te importa?|¿Te importa si abro la ventana?|Ça te dérange si j'ouvre la fenêtre ?
+valer|¿cuánto vale?|¿Cuánto vale esto?|Combien ça vaut ?
+molestar|no molestes|No molestes a tu hermana.|N'embête pas ta sœur.
+sorprender|no me sorprende|La verdad, no me sorprende.|Franchement, ça ne me surprend pas.
+aprovechar|aprovecha|Aprovecha, que hoy hace sol.|Profites-en, il fait beau aujourd'hui.
+disfrutar|disfruta de|Disfruta de las vacaciones.|Profite bien de tes vacances.
+relajarse|relájate|Relájate, no hay prisa.|Détends-toi, il n'y a pas le feu.
+evitar|para evitar|Salimos pronto para evitar el atasco.|On part tôt pour éviter les bouchons.
+cruzar|cruza la calle|Cruza la calle y está enfrente.|Traverse la rue, c'est en face.
+girar|gira a la izquierda|En el semáforo, gira a la izquierda.|Au feu, tourne à gauche.
+aparcar|no hay dónde aparcar|En el centro no hay dónde aparcar.|Dans le centre, il n'y a nulle part où se garer.
+acercarse|acércate|Acércate, que no te oigo.|Approche-toi, je ne t'entends pas.
+mudarse|me mudo|Me mudo a finales de mes.|Je déménage à la fin du mois.
+aprobar|he aprobado|¡He aprobado el examen!|J'ai réussi l'examen !
+suspender|he suspendido|He suspendido matemáticas.|J'ai raté les maths.
+quejarse|siempre se queja|Siempre se queja de todo.|Il se plaint toujours de tout.
+encargarse|yo me encargo|Tranquilo, yo me encargo.|T'inquiète, je m'en charge.
+dedicarse|¿a qué te dedicas?|¿Y tú a qué te dedicas?|Et toi, tu fais quoi dans la vie ?
+depender|depende del|Depende del tiempo que haga.|Ça dépend du temps qu'il fera.
+equivocarse|me he equivocado|Perdón, me he equivocado.|Pardon, je me suis trompé.
+fijarse|fíjate|Fíjate en el precio.|Fais attention au prix.
+soportar|no lo soporto|No lo soporto, de verdad.|Je ne le supporte pas, vraiment.
+aguantar|no aguanto más|No aguanto más este calor.|Je ne supporte plus cette chaleur.
+acostumbrarse|te acostumbras|Al final te acostumbras.|On finit par s'habituer.
+atreverse|no me atrevo|No me atrevo a decírselo.|Je n'ose pas le lui dire.
+echar de menos|te echo de menos|Te echo de menos, vuelve pronto.|Tu me manques, reviens vite.
+apetecer|¿te apetece?|¿Te apetece dar una vuelta?|Ça te dit de faire un tour ?
+caer bien|me cae muy bien|Tu hermano me cae muy bien.|J'aime beaucoup ton frère.
+atender|¿le atienden?|¿Le atienden?|On s'occupe de vous ?
+avisar|avísame|Avísame cuando salgas.|Préviens-moi quand tu pars.
+charlar|charlando un rato|Nos quedamos charlando un rato.|On est restés bavarder un moment.
+enterarse|me he enterado|Me he enterado por tu hermana.|Je l'ai appris par ta sœur.
+enterarse|no me entero|Habla tan rápido que no me entero.|Il parle si vite que je ne pige rien.
+convertirse|se ha convertido en|El barrio se ha convertido en una zona de moda.|Le quartier est devenu un endroit à la mode.
+volverse|volver loco|Con este ruido me voy a volver loco.|Avec ce bruit, je vais devenir fou.
+hacerse|se hace tarde|Vámonos, que se hace tarde.|Allons-y, il se fait tard.
+parecerse|te pareces mucho a|Te pareces mucho a tu padre.|Tu ressembles beaucoup à ton père.
+llover|está lloviendo|Coge el paraguas, está lloviendo.|Prends le parapluie, il pleut.
+cobrar|¿me cobras?|¿Me cobras, por favor?|Je peux payer, s'il te plaît ?
+recuperar|recuperarse|Ha tardado un mes en recuperarse.|Il a mis un mois à se remettre.
+controlar|lo tengo controlado|Tranquilo, lo tengo controlado.|T'inquiète, je gère.
+reunirse|nos reunimos|Nos reunimos todos los lunes.|On se réunit tous les lundis.
+solucionar|ya está solucionado|Ya está solucionado.|C'est réglé.

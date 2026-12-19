@@ -1,0 +1,359 @@
+vez|a la vez|No habléis todos a la vez.|Ne parlez pas tous en même temps.
+vez|otra vez|¿Otra vez pizza?|Encore une pizza ?
+vez|en vez de|Vamos a pie en vez de coger el coche.|On y va à pied au lieu de prendre la voiture.
+vez|cada vez más|La vida está cada vez más cara.|La vie est de plus en plus chère.
+día|todos los días|Voy al gimnasio todos los días.|Je vais à la salle tous les jours.
+día|buenos días|Buenos días, ¿qué le pongo?|Bonjour, qu'est-ce que je vous sers ?
+día|el otro día|El otro día vi a tu prima.|L'autre jour, j'ai vu ta cousine.
+tiempo|no tengo tiempo|Hoy no tengo tiempo.|Je n'ai pas le temps aujourd'hui.
+tiempo|hace buen tiempo|Si hace buen tiempo, vamos a la playa.|S'il fait beau, on va à la plage.
+tiempo|¿cuánto tiempo?|¿Cuánto tiempo te quedas?|Tu restes combien de temps ?
+hora|a última hora|Me lo dijo a última hora.|Il me l'a dit à la dernière minute.
+hora|ya es hora de|Ya es hora de cenar.|Il est l'heure de dîner.
+hora|¿a qué hora?|¿A qué hora sale el tren?|À quelle heure part le train ?
+rato|dentro de un rato|Te llamo dentro de un rato.|Je t'appelle dans un moment.
+rato|hace un rato|Se ha ido hace un rato.|Il est parti il y a un moment.
+momento|de momento|De momento, todo va bien.|Pour l'instant, tout va bien.
+momento|en este momento|En este momento no puede ponerse.|Il ne peut pas prendre l'appel pour le moment.
+semana|entre semana|Entre semana no salgo.|En semaine, je ne sors pas.
+semana|la semana que viene|Empiezo la semana que viene.|Je commence la semaine prochaine.
+fin de semana|este fin de semana|¿Qué haces este fin de semana?|Qu'est-ce que tu fais ce week-end ?
+mes|a finales de mes|Nos pagan a finales de mes.|On est payés à la fin du mois.
+año|el año pasado|El año pasado estuvimos en Cádiz.|L'année dernière, on était à Cadix.
+año|cumple diez años|Mañana mi hija cumple diez años.|Demain, ma fille a dix ans.
+mañana|por la mañana|Por la mañana no soy persona.|Le matin, je ne suis bon à rien.
+mañana|mañana por la tarde|¿Puedes mañana por la tarde?|Tu peux demain après-midi ?
+tarde|por la tarde|Por la tarde estoy en la oficina.|L'après-midi, je suis au bureau.
+tarde|se hace tarde|Nos vamos, que se hace tarde.|On y va, il se fait tard.
+noche|esta noche|¿Salimos esta noche?|On sort ce soir ?
+noche|toda la noche|Ha estado toda la noche tosiendo.|Il a toussé toute la nuit.
+cita|pedir cita|Quería pedir cita con el médico.|Je voudrais prendre rendez-vous avec le médecin.
+prisa|tengo prisa|Lo siento, tengo prisa.|Désolé, je suis pressé.
+vacaciones|de vacaciones|Estamos de vacaciones hasta el lunes.|On est en vacances jusqu'à lundi.
+cumpleaños|feliz cumpleaños|¡Feliz cumpleaños! ¿Cuántos caen?|Joyeux anniversaire ! Ça te fait combien ?
+final|al final|Al final no fuimos.|Finalement, on n'y est pas allés.
+principio|al principio|Al principio no me gustaba.|Au début, ça ne me plaisait pas.
+gente|hay mucha gente|Los sábados hay mucha gente.|Le samedi, il y a beaucoup de monde.
+gente|la gente dice|La gente dice muchas tonterías.|Les gens disent beaucoup de bêtises.
+persona|una persona mayor|Le cedí el asiento a una persona mayor.|J'ai cédé ma place à une personne âgée.
+amigo|un amigo mío|Es un amigo mío del trabajo.|C'est un ami à moi, du travail.
+novio|tiene novio|¿Sabías que tiene novio?|Tu savais qu'elle a un copain ?
+pareja|mi pareja y yo|Mi pareja y yo buscamos piso.|Mon conjoint et moi cherchons un appartement.
+padres|mis padres|El domingo como con mis padres.|Dimanche, je mange avec mes parents.
+hijo|tengo dos hijos|Tengo dos hijos, de tres y seis años.|J'ai deux enfants, de trois et six ans.
+hermano|hermano mayor|Mi hermano mayor vive en Valencia.|Mon grand frère vit à Valence.
+familia|en familia|La Navidad la pasamos en familia.|On passe Noël en famille.
+vecino|el vecino de arriba|El vecino de arriba hace mucho ruido.|Le voisin du dessus fait beaucoup de bruit.
+compañero|compañero de trabajo|Es un compañero de trabajo muy majo.|C'est un collègue très sympa.
+jefe|mi jefe|Mi jefe está de buen humor hoy.|Mon chef est de bonne humeur aujourd'hui.
+niño|de niño|De niño quería ser bombero.|Petit, je voulais être pompier.
+médico|ir al médico|Deberías ir al médico.|Tu devrais aller chez le médecin.
+camarero|llamar al camarero|¿Puedes llamar al camarero?|Tu peux appeler le serveur ?
+cuerpo|me duele todo el cuerpo|Creo que tengo gripe, me duele todo el cuerpo.|Je crois que j'ai la grippe, j'ai mal partout.
+cabeza|dolor de cabeza|Tengo un dolor de cabeza horrible.|J'ai un mal de tête horrible.
+mano|me echas una mano|¿Me echas una mano con esto?|Tu me donnes un coup de main pour ça ?
+mano|de segunda mano|Me he comprado un coche de segunda mano.|Je me suis acheté une voiture d'occasion.
+cara|buena cara|No tienes buena cara, ¿estás bien?|Tu n'as pas bonne mine, ça va ?
+ojo|ojo con|Ojo con el escalón.|Attention à la marche.
+pie|de pie|Hemos estado dos horas de pie.|On est restés debout deux heures.
+salud|por salud|He dejado de fumar por salud.|J'ai arrêté de fumer pour ma santé.
+dolor|un dolor de|Tengo un dolor de muelas terrible.|J'ai un mal de dents terrible.
+fiebre|tener fiebre|Creo que voy a tener fiebre.|Je crois que je vais avoir de la fièvre.
+resfriado|coger un resfriado|Ponte algo, que vas a coger un resfriado.|Couvre-toi, tu vas attraper un rhume.
+sueño|tengo sueño|Tengo sueño, me voy a la cama.|J'ai sommeil, je vais au lit.
+hambre|tengo hambre|¿Comemos ya? Tengo hambre.|On mange ? J'ai faim.
+sed|tengo mucha sed|Tengo mucha sed, ¿hay agua?|J'ai très soif, il y a de l'eau ?
+vida|así es la vida|¿Qué le vamos a hacer? Así es la vida.|Que veux-tu y faire ? C'est la vie.
+comida|comida rápida|No me gusta la comida rápida.|Je n'aime pas la restauration rapide.
+desayuno|el desayuno incluido|¿Está el desayuno incluido?|Le petit-déjeuner est compris ?
+cena|para la cena|¿Qué hay para la cena?|Qu'est-ce qu'il y a pour le dîner ?
+plato|plato del día|¿Cuál es el plato del día?|Quel est le plat du jour ?
+agua|un vaso de agua|¿Me das un vaso de agua?|Tu me donnes un verre d'eau ?
+agua|agua del grifo|¿El agua del grifo se puede beber?|L'eau du robinet est potable ?
+café|un café con leche|Un café con leche, por favor.|Un café au lait, s'il vous plaît.
+cerveza|una cerveza fría|Me tomaría una cerveza fría.|Je boirais bien une bière fraîche.
+vino|una copa de vino|¿Te pongo una copa de vino?|Je te sers un verre de vin ?
+pan|una barra de pan|Compra una barra de pan.|Achète une baguette.
+bocadillo|un bocadillo de|Un bocadillo de jamón, por favor.|Un sandwich au jambon, s'il vous plaît.
+carne|no como carne|No como carne desde hace un año.|Je ne mange plus de viande depuis un an.
+verdura|comer verdura|Hay que comer verdura.|Il faut manger des légumes.
+postre|de postre|¿Qué hay de postre?|Qu'est-ce qu'il y a comme dessert ?
+cuenta|la cuenta|La cuenta, cuando puedas.|L'addition, quand tu peux.
+cuenta|tener en cuenta|Hay que tener en cuenta el precio.|Il faut tenir compte du prix.
+propina|dejar propina|¿Hay que dejar propina?|Il faut laisser un pourboire ?
+casa|en casa|Esta tarde estoy en casa.|Cet après-midi, je suis à la maison.
+casa|irme a casa|Estoy cansado, quiero irme a casa.|Je suis fatigué, je veux rentrer.
+piso|un piso de|Es un piso de dos habitaciones.|C'est un appartement de deux chambres.
+habitación|una habitación doble|Quería una habitación doble para dos noches.|Je voudrais une chambre double pour deux nuits.
+cocina|en la cocina|Está en la cocina, al lado del horno.|C'est dans la cuisine, à côté du four.
+baño|¿dónde está el baño?|Perdona, ¿dónde está el baño?|Excuse-moi, où sont les toilettes ?
+puerta|llaman a la puerta|Llaman a la puerta, ¿abres tú?|On sonne à la porte, tu ouvres ?
+llave|las llaves|¿Has visto las llaves?|Tu as vu les clés ?
+mesa|una mesa para|Una mesa para cuatro, por favor.|Une table pour quatre, s'il vous plaît.
+cama|me quedo en la cama|Los domingos me quedo en la cama hasta las once.|Le dimanche, je reste au lit jusqu'à onze heures.
+luz|se ha ido la luz|Se ha ido la luz en todo el edificio.|Il y a une coupure de courant dans tout l'immeuble.
+basura|bajas la basura|¿Bajas la basura, por favor?|Tu descends la poubelle, s'il te plaît ?
+alquiler|pagar el alquiler|No llego a pagar el alquiler.|Je n'arrive pas à payer le loyer.
+ropa|ropa limpia|No me queda ropa limpia.|Je n'ai plus de vêtements propres.
+zapato|un par de zapatos|Necesito un par de zapatos negros.|J'ai besoin d'une paire de chaussures noires.
+talla|una talla más|¿Tiene una talla más grande?|Vous avez une taille au-dessus ?
+gafas|sin gafas|Sin gafas no veo nada.|Sans lunettes, je ne vois rien.
+móvil|número de móvil|¿Me das tu número de móvil?|Tu me donnes ton numéro de portable ?
+teléfono|por teléfono|Lo hablamos por teléfono.|On en parle par téléphone.
+ordenador|con el ordenador|Llevo todo el día con el ordenador.|Je suis sur l'ordinateur depuis ce matin.
+libro|un buen libro|¿Me recomiendas un buen libro?|Tu me conseilles un bon livre ?
+regalo|hacer un regalo|Quiero hacer un regalo a mi madre.|Je veux faire un cadeau à ma mère.
+cosa|una cosa|Oye, te quiero preguntar una cosa.|Dis, je veux te demander un truc.
+cosa|otra cosa|Eso es otra cosa.|Ça, c'est autre chose.
+cosa|cosas que hacer|Tengo muchas cosas que hacer.|J'ai plein de choses à faire.
+sitio|en otro sitio|Vamos a cenar en otro sitio.|Allons dîner ailleurs.
+sitio|¿hay sitio?|¿Hay sitio para uno más?|Il y a de la place pour un de plus ?
+lugar|en tu lugar|Yo, en tu lugar, no iría.|À ta place, je n'irais pas.
+ciudad|en el centro de la ciudad|Vive en el centro de la ciudad.|Il vit dans le centre-ville.
+pueblo|de pueblo|Soy de pueblo y me encanta.|Je viens d'un village et j'adore ça.
+barrio|en mi barrio|En mi barrio hay de todo.|Dans mon quartier, il y a de tout.
+calle|en la calle|Los niños juegan en la calle.|Les enfants jouent dans la rue.
+tienda|la tienda de la esquina|Lo compré en la tienda de la esquina.|Je l'ai acheté au magasin du coin.
+banco|ir al banco|Tengo que ir al banco antes de las dos.|Je dois aller à la banque avant deux heures.
+hospital|en el hospital|Mi abuela está en el hospital.|Ma grand-mère est à l'hôpital.
+playa|ir a la playa|Este verano queremos ir a la playa.|Cet été, on veut aller à la plage.
+mundo|todo el mundo|Todo el mundo lo sabe.|Tout le monde le sait.
+país|otro país|Vivir en otro país no es fácil.|Vivre dans un autre pays, ce n'est pas facile.
+coche|en coche|En coche son veinte minutos.|En voiture, c'est vingt minutes.
+autobús|perder el autobús|Corre, que vamos a perder el autobús.|Cours, on va rater le bus.
+tren|el próximo tren|¿Cuándo sale el próximo tren?|Quand part le prochain train ?
+metro|en metro|Es más rápido en metro.|C'est plus rapide en métro.
+avión|ir en avión|Me da miedo ir en avión.|J'ai peur de prendre l'avion.
+viaje|de viaje|Está de viaje por trabajo.|Il est en voyage pour le travail.
+viaje|buen viaje|¡Buen viaje y escribe!|Bon voyage et écris !
+billete|un billete de ida|Un billete de ida a Sevilla, por favor.|Un aller simple pour Séville, s'il vous plaît.
+parada|la próxima parada|Me bajo en la próxima parada.|Je descends au prochain arrêt.
+atasco|un atasco enorme|Hay un atasco enorme en la autopista.|Il y a un embouteillage énorme sur l'autoroute.
+camino|de camino a|Estoy de camino a casa.|Je suis en chemin vers la maison.
+retraso|con retraso|El tren llega con retraso.|Le train arrive en retard.
+sol|al sol|Se está muy bien al sol.|On est très bien au soleil.
+lluvia|bajo la lluvia|Hemos vuelto andando bajo la lluvia.|On est rentrés à pied sous la pluie.
+frío|tengo frío|¿Cierras la ventana? Tengo frío.|Tu fermes la fenêtre ? J'ai froid.
+calor|hace mucho calor|En agosto hace mucho calor.|En août, il fait très chaud.
+mar|cerca del mar|Me gustaría vivir cerca del mar.|J'aimerais vivre près de la mer.
+montaña|en la montaña|Pasamos el finde en la montaña.|On passe le week-end à la montagne.
+perro|sacar al perro|¿Quién va a sacar al perro?|Qui va sortir le chien ?
+trabajo|buscando trabajo|Llevo tres meses buscando trabajo.|Ça fait trois mois que je cherche du travail.
+trabajo|mucho trabajo|Esta semana tengo mucho trabajo.|J'ai beaucoup de travail cette semaine.
+empresa|una empresa de|Trabajo en una empresa de transportes.|Je travaille dans une entreprise de transport.
+reunión|tengo una reunión|A las diez tengo una reunión.|J'ai une réunion à dix heures.
+correo|por correo|Mándamelo por correo.|Envoie-le-moi par mail.
+mensaje|un mensaje|¿Quieres dejarle un mensaje?|Tu veux lui laisser un message ?
+dinero|sin dinero|A finales de mes siempre estoy sin dinero.|À la fin du mois, je suis toujours sans argent.
+precio|a buen precio|Lo encontré a buen precio.|Je l'ai trouvé à bon prix.
+oferta|de oferta|El aceite está de oferta.|L'huile est en promo.
+entrevista|una entrevista de trabajo|Mañana tengo una entrevista de trabajo.|Demain, j'ai un entretien d'embauche.
+contrato|un contrato fijo|Por fin tengo un contrato fijo.|J'ai enfin un CDI.
+clase|en clase|No uses el móvil en clase.|N'utilise pas ton portable en classe.
+clase|clases de español|Doy clases de español los martes.|Je donne des cours d'espagnol le mardi.
+examen|hacer un examen|Mañana tenemos que hacer un examen.|Demain, on doit passer un examen.
+palabra|en pocas palabras|Te lo explico en pocas palabras.|Je te l'explique en quelques mots.
+pregunta|hacer una pregunta|¿Te puedo hacer una pregunta?|Je peux te poser une question ?
+ejemplo|por ejemplo|Podríamos ir, por ejemplo, el domingo.|On pourrait y aller, par exemple, dimanche.
+problema|sin problema|Sí, claro, sin problema.|Oui, bien sûr, pas de problème.
+problema|el problema es que|El problema es que no tengo coche.|Le problème, c'est que je n'ai pas de voiture.
+idea|buena idea|Me parece buena idea.|Ça me paraît une bonne idée.
+idea|ni idea|¿Dónde está Luis? Ni idea.|Où est Luis ? Aucune idée.
+verdad|la verdad es que|La verdad es que no me apetece.|À vrai dire, je n'en ai pas envie.
+verdad|de verdad|¿De verdad te vas?|Tu pars vraiment ?
+razón|tienes razón|Tienes razón, perdona.|Tu as raison, excuse-moi.
+culpa|no es culpa mía|No es culpa mía, te lo juro.|Ce n'est pas ma faute, je te le jure.
+suerte|por suerte|Por suerte no llovió.|Heureusement, il n'a pas plu.
+suerte|¡mucha suerte!|¡Mucha suerte con el examen!|Bonne chance pour l'examen !
+miedo|me da miedo|Me da miedo conducir de noche.|J'ai peur de conduire la nuit.
+pena|qué pena|¡Qué pena que no puedas venir!|Quel dommage que tu ne puisses pas venir !
+pena|vale la pena|No vale la pena discutir.|Ça ne vaut pas la peine de se disputer.
+vergüenza|me da vergüenza|Me da vergüenza hablar en público.|J'ai honte de parler en public.
+ganas|no tengo ganas|Hoy no tengo ganas de cocinar.|Je n'ai pas envie de cuisiner aujourd'hui.
+gracia|me hace gracia|Me hace gracia cómo habla.|Sa façon de parler me fait rire.
+cuidado|ten cuidado|Ten cuidado, que quema.|Fais attention, ça brûle.
+favor|hacerme un favor|¿Puedes hacerme un favor?|Tu peux me rendre un service ?
+caso|en ese caso|En ese caso, nos quedamos.|Dans ce cas, on reste.
+caso|hazme caso|Hazme caso y descansa.|Écoute-moi et repose-toi.
+parte|por mi parte|Por mi parte, no hay problema.|De mon côté, pas de problème.
+parte|la mayor parte|La mayor parte del tiempo estoy solo.|La plupart du temps, je suis seul.
+mitad|a mitad de precio|Lo compré a mitad de precio.|Je l'ai acheté à moitié prix.
+forma|de todas formas|De todas formas, ya es tarde.|De toute façon, c'est trop tard.
+manera|de ninguna manera|No pienso ir, de ninguna manera.|Je n'irai pas, en aucun cas.
+fiesta|de fiesta|Anoche salimos de fiesta.|Hier soir, on est sortis faire la fête.
+fútbol|un partido de fútbol|¿Vemos un partido de fútbol?|On regarde un match de foot ?
+película|ver una película|¿Te apetece ver una película?|Ça te dit de regarder un film ?
+música|escuchar música|Me gusta escuchar música mientras cocino.|J'aime écouter de la musique en cuisinant.
+noticia|buenas noticias|¡Tengo buenas noticias!|J'ai de bonnes nouvelles !
+bueno|qué bueno|¡Qué bueno está esto!|Qu'est-ce que c'est bon !
+bueno|es buena persona|Es buena persona, de verdad.|C'est quelqu'un de bien, vraiment.
+malo|lo malo es que|Lo malo es que está lejos.|L'ennui, c'est que c'est loin.
+malo|está malo|El niño está malo y no puede ir a clase.|Le petit est malade et ne peut pas aller à l'école.
+mejor|mejor que|Mejor que no digas nada.|Il vaut mieux que tu ne dises rien.
+mejor|lo mejor es|Lo mejor es esperar.|Le mieux, c'est d'attendre.
+peor|cada vez peor|El tráfico está cada vez peor.|La circulation est de pire en pire.
+grande|demasiado grande|Me queda demasiado grande.|C'est trop grand pour moi.
+pequeño|de pequeño|De pequeño vivía en el campo.|Petit, je vivais à la campagne.
+nuevo|de nuevo|¿Puedes explicarlo de nuevo?|Tu peux l'expliquer à nouveau ?
+nuevo|¿qué hay de nuevo?|¿Qué hay de nuevo por aquí?|Quoi de neuf par ici ?
+mismo|lo mismo|Yo tomaré lo mismo.|Je prendrai la même chose.
+mismo|ahora mismo|Ahora mismo no puedo.|Là, tout de suite, je ne peux pas.
+otro|otro día|Lo dejamos para otro día.|On remet ça à un autre jour.
+todo|todo el día|He estado todo el día fuera.|J'ai été dehors toute la journée.
+todo|de todo|Aquí venden de todo.|Ici, ils vendent de tout.
+todo|eso es todo|Nada más, eso es todo.|Rien d'autre, c'est tout.
+solo|me siento solo|A veces me siento solo.|Parfois, je me sens seul.
+solo|solo quería|Solo quería saber cómo estás.|Je voulais juste savoir comment tu vas.
+seguro|estoy seguro de que|Estoy seguro de que va a venir.|Je suis sûr qu'il va venir.
+seguro|seguro que|Seguro que te gusta.|Je suis sûr que ça va te plaire.
+listo|¿estás listo?|¿Estás listo? Nos esperan.|Tu es prêt ? On nous attend.
+cansado|estoy cansado|Estoy cansado, ¿lo dejamos?|Je suis fatigué, on arrête ?
+contento|estoy contento|Estoy contento con el trabajo nuevo.|Je suis content de mon nouveau travail.
+enfadado|está enfadado|Está enfadado con su hermano.|Il est fâché contre son frère.
+nervioso|me pongo nervioso|Me pongo nervioso cuando hablo en público.|Je deviens nerveux quand je parle en public.
+preocupado|estoy preocupado por|Estoy preocupado por mi padre.|Je suis inquiet pour mon père.
+harto|estoy harto de|Estoy harto de esperar.|J'en ai marre d'attendre.
+fácil|no es fácil|Aprender un idioma no es fácil.|Apprendre une langue, ce n'est pas facile.
+difícil|es difícil|Es difícil encontrar piso en Madrid.|C'est difficile de trouver un appart à Madrid.
+posible|lo antes posible|Llámame lo antes posible.|Appelle-moi dès que possible.
+posible|si es posible|Prefiero el viernes, si es posible.|Je préfère vendredi, si possible.
+importante|lo importante|Lo importante es que estás bien.|L'important, c'est que tu ailles bien.
+necesario|no es necesario|No es necesario que vengas.|Ce n'est pas nécessaire que tu viennes.
+caro|muy caro|Es bonito, pero muy caro.|C'est joli, mais très cher.
+barato|más barato|¿No tiene algo más barato?|Vous n'avez pas quelque chose de moins cher ?
+libre|¿está libre?|¿Está libre este asiento?|Cette place est libre ?
+libre|tiempo libre|¿Qué haces en tu tiempo libre?|Que fais-tu de ton temps libre ?
+ocupado|estoy ocupado|Ahora estoy ocupado, luego te llamo.|Je suis occupé, je t'appelle plus tard.
+abierto|está abierto|¿Sabes si está abierto el súper?|Tu sais si le supermarché est ouvert ?
+cerrado|está cerrado|Los lunes está cerrado.|C'est fermé le lundi.
+lleno|estoy lleno|No puedo comer más, estoy lleno.|Je ne peux plus manger, j'ai le ventre plein.
+raro|qué raro|Qué raro, siempre llega puntual.|C'est bizarre, il arrive toujours à l'heure.
+igual|da igual|Da igual, no tiene importancia.|Peu importe, ça n'a pas d'importance.
+próximo|el próximo|El próximo martes es fiesta.|Mardi prochain est férié.
+último|la última vez|¿Cuándo fue la última vez?|C'était quand, la dernière fois ?
+primero|lo primero|Lo primero es pedir cita.|La première chose, c'est de prendre rendez-vous.
+juntos|todos juntos|Cenamos todos juntos en Navidad.|On dîne tous ensemble à Noël.
+ahora|por ahora|Por ahora no quiero mudarme.|Pour l'instant, je ne veux pas déménager.
+ahora|de ahora en adelante|De ahora en adelante, pregunta antes.|À partir de maintenant, demande avant.
+hoy|hoy en día|Hoy en día todo está en internet.|De nos jours, tout est sur internet.
+hoy|hoy no puedo|Hoy no puedo, ¿mañana?|Aujourd'hui je ne peux pas, demain ?
+ayer|ayer por la tarde|Lo vi ayer por la tarde.|Je l'ai vu hier après-midi.
+anoche|anoche|Anoche dormí como un tronco.|Cette nuit, j'ai dormi comme une souche.
+antes|antes de que|Vámonos antes de que llueva.|Partons avant qu'il pleuve.
+antes|como antes|Ya nada es como antes.|Plus rien n'est comme avant.
+después|después de comer|Después de comer, siesta.|Après manger, sieste.
+luego|hasta luego|Bueno, me voy, ¡hasta luego!|Bon, j'y vais, à plus !
+luego|y luego|Cenamos y luego vemos una serie.|On dîne et après on regarde une série.
+entonces|entonces|Entonces, ¿vienes o no?|Alors, tu viens ou pas ?
+pronto|hasta pronto|Gracias por todo y hasta pronto.|Merci pour tout et à bientôt.
+pronto|tan pronto|¿Por qué te vas tan pronto?|Pourquoi tu pars si tôt ?
+ya|ya está|Ya está, lo he encontrado.|Ça y est, je l'ai trouvé.
+ya|ya no|Ya no vivo allí.|Je n'habite plus là-bas.
+ya|ya voy|¡Ya voy, ya voy!|J'arrive, j'arrive !
+todavía|todavía no|Todavía no lo he visto.|Je ne l'ai pas encore vu.
+siempre|como siempre|Llega tarde, como siempre.|Il est en retard, comme toujours.
+nunca|nunca más|No lo haré nunca más.|Je ne le ferai plus jamais.
+nunca|casi nunca|Casi nunca vemos la tele.|On ne regarde presque jamais la télé.
+a veces|a veces|A veces como en el trabajo.|Parfois, je mange au travail.
+de repente|de repente|De repente se puso a llover.|Soudain, il s'est mis à pleuvoir.
+aquí|aquí tienes|Aquí tienes, son tres euros.|Voilà, ça fait trois euros.
+aquí|por aquí|¿Hay una farmacia por aquí?|Il y a une pharmacie par ici ?
+ahí|ahí está|Mira, ahí está Marta.|Regarde, voilà Marta.
+allí|allí mismo|La parada está allí mismo.|L'arrêt est juste là.
+cerca|está cerca|Está cerca, a cinco minutos.|C'est près, à cinq minutes.
+lejos|está lejos|¿Está lejos de aquí?|C'est loin d'ici ?
+dentro|dentro de|Vuelvo dentro de una hora.|Je reviens dans une heure.
+fuera|fuera de|Está fuera de la ciudad.|Il est en dehors de la ville.
+arriba|arriba del todo|Está en el armario, arriba del todo.|C'est dans l'armoire, tout en haut.
+abajo|te espero abajo|Te espero abajo en el portal.|Je t'attends en bas, dans l'entrée.
+delante|delante del|Quedamos delante del cine.|On se retrouve devant le cinéma.
+detrás|detrás de|Está detrás de la puerta.|C'est derrière la porte.
+al lado|al lado de|Vivo al lado de la estación.|J'habite à côté de la gare.
+enfrente|enfrente de|El banco está enfrente de la iglesia.|La banque est en face de l'église.
+bien|muy bien|Muy bien, pues hasta mañana.|Très bien, alors à demain.
+bien|qué bien|¡Qué bien que hayas venido!|C'est super que tu sois venu !
+mal|me siento mal|Me siento mal por lo que dije.|Je me sens mal pour ce que j'ai dit.
+mal|no está mal|No está mal para empezar.|Ce n'est pas mal pour commencer.
+así|así que|No tengo coche, así que voy en bici.|Je n'ai pas de voiture, donc j'y vais à vélo.
+así|así es|Sí, así es.|Oui, c'est bien ça.
+muy|muy poco|Duermo muy poco.|Je dors très peu.
+mucho|mucho mejor|Así está mucho mejor.|C'est beaucoup mieux comme ça.
+mucho|no mucho|¿Te gusta? No mucho.|Ça te plaît ? Pas beaucoup.
+poco|un poco|Estoy un poco cansado.|Je suis un peu fatigué.
+poco|poco a poco|Poco a poco lo vas a conseguir.|Petit à petit, tu vas y arriver.
+bastante|bastante bien|Hablas bastante bien.|Tu parles assez bien.
+demasiado|demasiado tarde|Ya es demasiado tarde.|C'est trop tard.
+más|más o menos|Son las cinco, más o menos.|Il est cinq heures, à peu près.
+más|no quiero más|No quiero más, gracias.|Je n'en veux plus, merci.
+más|nada más|¿Algo más? No, nada más.|Autre chose ? Non, rien d'autre.
+menos|por lo menos|Había por lo menos cien personas.|Il y avait au moins cent personnes.
+menos|menos mal que|Menos mal que has venido.|Heureusement que tu es venu.
+casi|casi todo|Ya he pagado casi todo.|J'ai déjà presque tout payé.
+también|yo también|Yo también quiero ir.|Moi aussi, je veux y aller.
+tampoco|a mí tampoco|A mí tampoco me gusta.|Moi non plus, je n'aime pas ça.
+quizás|quizás|Quizás venga mañana.|Il viendra peut-être demain.
+a lo mejor|a lo mejor|A lo mejor está enfermo.|Il est peut-être malade.
+por supuesto|por supuesto|Por supuesto que te ayudo.|Bien sûr que je t'aide.
+además|y además|Es barato y además está cerca.|C'est pas cher et en plus c'est près.
+sin embargo|sin embargo|Es caro; sin embargo, merece la pena.|C'est cher ; pourtant, ça vaut la peine.
+por eso|por eso|No había sitio, por eso nos fuimos.|Il n'y avait pas de place, c'est pour ça qu'on est partis.
+por cierto|por cierto|Por cierto, ¿has llamado a tu madre?|Au fait, tu as appelé ta mère ?
+de acuerdo|de acuerdo|De acuerdo, nos vemos allí.|D'accord, on se voit là-bas.
+de acuerdo|ponerse de acuerdo|Es imposible ponerse de acuerdo.|Impossible de se mettre d'accord.
+con|con permiso|Con permiso, ¿puedo pasar?|Pardon, je peux passer ?
+con|conmigo|¿Vienes conmigo?|Tu viens avec moi ?
+sin|sin duda|Es, sin duda, el mejor.|C'est, sans aucun doute, le meilleur.
+sin|sin querer|Perdona, ha sido sin querer.|Excuse-moi, je ne l'ai pas fait exprès.
+por|por fin|¡Por fin es viernes!|Enfin vendredi !
+por|por favor|Más despacio, por favor.|Plus lentement, s'il te plaît.
+por|gracias por|Gracias por venir.|Merci d'être venu.
+por|por si acaso|Llévate un paraguas, por si acaso.|Prends un parapluie, au cas où.
+para|para que|Te lo digo para que lo sepas.|Je te le dis pour que tu le saches.
+para|para mí|Para mí, una ensalada.|Pour moi, une salade.
+para|¿para qué?|¿Para qué sirve esto?|À quoi ça sert ?
+desde|desde hace|Vivo aquí desde hace dos años.|J'habite ici depuis deux ans.
+desde|desde que|Desde que hago deporte, duermo mejor.|Depuis que je fais du sport, je dors mieux.
+hasta|hasta que|Espera hasta que llegue.|Attends jusqu'à ce qu'il arrive.
+hasta|hasta las|Trabajo hasta las seis.|Je travaille jusqu'à six heures.
+entre|entre tú y yo|Entre tú y yo, no me cae bien.|Entre toi et moi, je ne l'aime pas.
+sobre|sobre las|Llegaré sobre las nueve.|J'arriverai vers neuf heures.
+según|según|Según Marta, hoy no abren.|D'après Marta, ils n'ouvrent pas aujourd'hui.
+durante|durante|Se durmió durante la película.|Il s'est endormi pendant le film.
+cuando|cuando quieras|Empezamos cuando quieras.|On commence quand tu veux.
+cuando|cuando llegue|Te llamo cuando llegue.|Je t'appelle quand j'arrive.
+si|si no|Date prisa; si no, nos vamos sin ti.|Dépêche-toi ; sinon, on part sans toi.
+si|si quieres|Si quieres, te espero.|Si tu veux, je t'attends.
+si|como si|Habla como si fuera el jefe.|Il parle comme s'il était le chef.
+porque|porque|No voy porque estoy cansado.|Je n'y vais pas parce que je suis fatigué.
+aunque|aunque|Voy a ir aunque llueva.|J'irai même s'il pleut.
+mientras|mientras|Pon la mesa mientras cocino.|Mets la table pendant que je cuisine.
+pero|pero bueno|Es caro, pero bueno, merece la pena.|C'est cher, mais bon, ça vaut la peine.
+qué|¿qué tal?|¿Qué tal el fin de semana?|C'était comment le week-end ?
+qué|¿y qué?|Es más joven que yo, ¿y qué?|Il est plus jeune que moi, et alors ?
+quién|¿quién es?|¿Quién es ese chico?|C'est qui ce garçon ?
+cuál|¿cuál prefieres?|¿Cuál prefieres, el rojo o el azul?|Lequel tu préfères, le rouge ou le bleu ?
+dónde|¿dónde quedamos?|Vale, ¿dónde quedamos?|D'accord, on se retrouve où ?
+cómo|¿cómo que?|¿Cómo que no vienes?|Comment ça, tu ne viens pas ?
+cuánto|¿cuánto es?|¿Cuánto es todo?|Ça fait combien en tout ?
+por qué|¿por qué no?|¿Por qué no vienes con nosotros?|Pourquoi tu ne viens pas avec nous ?
+algo|algo así|Se llama Marcos o algo así.|Il s'appelle Marcos ou quelque chose comme ça.
+algo|¿algo más?|¿Algo más? ¿Café, postre?|Autre chose ? Café, dessert ?
+nada|de nada|Gracias. De nada, hombre.|Merci. De rien, voyons.
+nada|para nada|No me molesta, para nada.|Ça ne me dérange pas du tout.
+alguien|alguien|¿Hay alguien en casa?|Il y a quelqu'un ?
+nadie|no hay nadie|No hay nadie en la oficina.|Il n'y a personne au bureau.
+cada|cada uno|Que cada uno pague lo suyo.|Que chacun paie sa part.
+ninguno|ninguno de|Ninguno de ellos habla francés.|Aucun d'eux ne parle français.
+eso|por eso mismo|Está lloviendo; por eso mismo, quedémonos.|Il pleut ; justement, restons.
+eso|eso es|Eso es, muy bien.|C'est ça, très bien.
+vale|vale|Vale, me parece perfecto.|D'accord, ça me va parfaitement.
+venga|venga|Venga, que llegamos tarde.|Allez, on va être en retard.
+ojalá|ojalá|Ojalá haga buen tiempo mañana.|J'espère qu'il fera beau demain.
+tener que|no tienes que|No tienes que hacerlo hoy.|Tu n'es pas obligé de le faire aujourd'hui.
+ir a|iba a|Justo iba a llamarte.|J'allais justement t'appeler.
+acabar de|acaba de|El bus acaba de pasar.|Le bus vient de passer.
+hacer falta|hace falta|Hace falta comprar leche.|Il faut acheter du lait.
+estar a punto de|estoy a punto de|Estoy a punto de salir.|Je suis sur le point de partir.
+pasarlo bien|lo pasamos muy bien|Anoche lo pasamos muy bien.|On s'est bien amusés hier soir.
+llevarse bien|nos llevamos bien|Mi suegra y yo nos llevamos bien.|Ma belle-mère et moi, on s'entend bien.
+darse cuenta|no me había dado cuenta|Perdona, no me había dado cuenta.|Pardon, je ne m'en étais pas rendu compte.

@@ -2535,7 +2535,7 @@ if (firebaseAvailable) {
             // (VERBES_NL, NOMS_NL, ADJECTIFS_NL, ADVERBES_NL, MOTS_OUTILS_NL, MOTS_LABO, PHRASES_LABO)
             // suivent désormais le même schéma propre : id;fr;nl;freq
             const NL_FIRST_FILES = ['THEME_BASE'];
-            const LANG_CATEGORY_FILES = { nom: 'NOMS_NL', verbe: 'VERBES_NL', adjectif: 'ADJECTIFS_NL', adverbe: 'ADVERBES_NL', 'mot-outil': 'MOTS_OUTILS_NL' };
+            const LANG_CATEGORY_FILES = { nom: 'NOMS_NL', verbe: 'VERBES_NL', adjectif: 'ADJECTIFS_NL', adverbe: 'ADVERBES_NL', 'mot-outil': 'MOTS_OUTILS_NL', expression: 'EXPRESSIONS_NL', locution: 'LOCUTIONS_NL' };
 
             async function loadFile(f, isCore) {
                 const base = baseName(f);
@@ -2544,7 +2544,7 @@ if (firebaseAvailable) {
                 const frIdx = nlFirst ? 2 : 1;
                 const nlIdx = nlFirst ? 1 : 2;
                 try {
-                    const r = await fetch(f);
+                    const r = await fetch(separateLanguageData ? f + langDataV() : f);
                     if (!r.ok) { if (isCore) errors.push(f + ' : HTTP ' + r.status); return 0; }
                     const t = await r.text();
                     const lines = t.split(/\r?\n/);
@@ -2577,7 +2577,8 @@ if (firebaseAvailable) {
                             const sousCategorieSource = nlFirst ? '' : get('sousCategorieSource');
                             const enCategory = separateLanguageData ? (LANG_CATEGORY_FILES[get('categorie')] || 'NOMS_NL') : base;
                             fullDb.push({
-                                id: (separateLanguageData ? enCategory : f) + '_row' + rowIdx, fr: (c[frIdx] || '').trim(), nl: targetWord.trim(),
+                                // Espagnol : identifiant stable du CSV (ES:<catégorie>:<mot>), indépendant de l'ordre des lignes.
+                                id: separateLanguageData && /^[A-Z]{2}:/.test(c[0]) ? c[0].trim() : (separateLanguageData ? enCategory : f) + '_row' + rowIdx, fr: (c[frIdx] || '').trim(), nl: targetWord.trim(),
                                 file: enCategory, freq: isNaN(freqRaw) ? 0 : freqRaw, tier: tier,
                                 niveauCECR: niveauCECR || undefined, niveauCECRSource: niveauCECRSource || undefined,
                                 sousCategorie: sousCategorie || undefined, sousCategorieSource: sousCategorieSource || undefined
@@ -2600,7 +2601,7 @@ if (firebaseAvailable) {
                 if (count > 0) loadedThemes.push({ file: baseName(f), count });
             }
             // Kits de préparation néerlandais : leurs mots n'entrent jamais dans le vocabulaire anglais.
-            if (studyLangCode() === 'nl') {
+            if (langFull()) {
                 await rpLoadPrepKits();
                 rpWordsInject();
             }
@@ -2656,15 +2657,15 @@ if (firebaseAvailable) {
         async function loadCurriculumData() {
             // Tout part en même temps (avant : l'un après l'autre) ; les traductions françaises de la
             // conjugaison (440 Ko) ne bloquent pas l'ouverture, conjFetchFrenchForms les attend.
-            const conjP = fetch(studyLangCode() === 'nl' ? 'data/curriculum/conjugation.json' : `data/${studyLangCode()}/conjugation_${studyLangCode()}.json`).then(r => r.json());
-            conjFrReady = (studyLangCode() === 'nl' ? fetch('data/curriculum/conjugation_fr.json').then(r => r.ok ? r.json() : {}) : Promise.resolve({}))
+            const conjP = fetch(studyLangCode() === 'nl' ? 'data/curriculum/conjugation.json' : `data/${studyLangCode()}/conjugation_${studyLangCode()}.json${langDataV()}`).then(r => r.json());
+            conjFrReady = (studyLangCode() === 'nl' || langHas('complet') ? fetch(studyLangCode() === 'nl' ? 'data/curriculum/conjugation_fr.json' : `data/${studyLangCode()}/conjugation_fr_${studyLangCode()}.json${langDataV()}`).then(r => r.ok ? r.json() : {}) : Promise.resolve({}))
                 .then(d => { conjFrStatic = d || {}; }).catch(() => { conjFrStatic = {}; });
             try {
                 const parallelLanguageCourse = studyLangCode() !== 'nl';
                 const [lv, curriculum] = await Promise.all([
                     fetch('data/curriculum/levels.json').then(r => r.json()),
                     parallelLanguageCourse
-                        ? fetch(`data/${studyLangCode()}/course_${studyLangCode()}.json`).then(r => r.json())
+                        ? fetch(`data/${studyLangCode()}/course_${studyLangCode()}.json${langDataV()}`).then(r => r.json())
                         : Promise.all([
                             fetch('data/curriculum/modules.json').then(r => r.json()),
                             fetch('data/curriculum/notions.json').then(r => r.json()),
@@ -3030,7 +3031,7 @@ if (firebaseAvailable) {
             if (voc) {
                 const wordCount = routineRevoirItems().length;
                 const articleCount = getArticleReviewItems().length;
-                if (studyLangCode() !== 'nl') {
+                if (studyLangCode() !== 'nl' && !langHas('complet')) {
                     voc.innerHTML = `
                     <div class="hub-card" style="grid-column:1 / -1;" onclick="showConjugaison()"><span class="hub-card-icon">🔤</span><div class="hub-card-title">Conjugaison ${studyLang().nom}</div><div class="hub-card-desc">${conjugationData.length} verbes fréquents, quatre temps, avec entraînement écrit et audio.</div></div>
                     <div class="hub-card" style="grid-column:1 / -1;" onclick="vocabListenOpen()"><span class="hub-card-icon">🎧</span><div class="hub-card-title">Écoute en continu</div><div class="hub-card-desc">Mots et conjugaison, en boucle ou 😴</div></div>
@@ -3067,7 +3068,7 @@ if (firebaseAvailable) {
                     <div class="hub-card" onclick="showNumbers()">
                         <span class="hub-card-icon">🔢</span>
                         <div class="hub-card-title">Les nombres</div>
-                        <div class="hub-card-desc">Numéros, quantités, prix</div>
+                        <div class="hub-card-desc">${studyLangCode() === 'es' ? 'Quantités, prix, téléphones, années' : 'Numéros, quantités, prix'}</div>
                     </div>
                     <div class="hub-card" onclick="startAdaptiveTest()">
                         <span class="hub-card-icon">📏</span>
@@ -3177,7 +3178,7 @@ if (firebaseAvailable) {
         // les navigateurs n'autorisent la parole qu'après un premier toucher ; elle part donc toute seule
         // quand on revient sur l'app déjà ouverte (une fois par moment de la journée), sinon d'un toucher
         // sur la bulle. Réglage state.settings.greetVoice (🔔 / 🔕 dans la bulle).
-        const GREET_KEY = 'nl_greet_v1';
+        const GREET_KEY = langLS('nl_greet_v1');
         let homeGreetCur = null, homeGreetAnimated = false, homeGreetAnimPending = false, homeGreetHiddenAt = 0;
         function homeGreetPeriod(h) { return h < 5 ? 'nuit' : h < 12 ? 'matin' : h < 18 ? 'aprem' : 'soir'; }
         function homeGreetHello(period) {
@@ -3399,8 +3400,8 @@ if (firebaseAvailable) {
             const title = document.querySelector('#apprendre-view > h2');
             const subtitle = document.querySelector('#apprendre-view > .section-subtitle');
             if (studyLangCode() !== 'nl') {
-                if (title) title.innerText = `🎓 Parcours ${studyLang().nomPropre} A1 → B2`;
-                if (subtitle) subtitle.innerText = `Les mêmes niveaux et étapes que le parcours néerlandais, avec les notions de ${studyLang().nom} correspondantes. Chaque module se travaille avec le professeur particulier.`;
+                if (title) title.innerText = langFull() ? `🎓 Parcours d'${studyLang().nom} A1 → B2` : `🎓 Parcours ${studyLang().nomPropre} A1 → B2`;
+                if (subtitle) subtitle.innerText = langFull() ? 'Les fondations, puis les notions niveau par niveau, avec ton prof.' : `Les mêmes niveaux et étapes que le parcours néerlandais, avec les notions de ${studyLang().nom} correspondantes. Chaque module se travaille avec le professeur particulier.`;
             }
             setActiveNav('nav-apprendre');
             renderModRpEntries();
@@ -3413,7 +3414,7 @@ if (firebaseAvailable) {
             if (!el) return;
             if (studyLangCode() !== 'nl') {
                 if (!curriculumLoaded) { el.innerHTML = `<p class="report-meta">Chargement du parcours ${studyLang().nom}…</p>`; return; }
-                el.innerHTML = curriculumLevels.map(level => {
+                el.innerHTML = (langFull() ? fondListHtml() : '') + curriculumLevels.map(level => {
                     const modules = curriculumModules.filter(m => m.level === level.id).sort((a, b) => a.order - b.order);
                     return `<section class="study-box"><h3>${rpEscapeHtml(level.id)} · ${rpEscapeHtml(level.label)}</h3><div class="grid">${modules.map(m => {
                         const notionId = m.notions[0];
@@ -3942,7 +3943,7 @@ if (firebaseAvailable) {
         }
 
         // Verbes de modalité : liste fermée, aucune ambiguïté possible.
-        const MODAL_VERBS = ['kunnen', 'mogen', 'moeten', 'willen', 'zullen'];
+        const MODAL_VERBS = studyLangCode() === 'es' ? ['poder', 'querer', 'deber', 'saber', 'soler'] : ['kunnen', 'mogen', 'moeten', 'willen', 'zullen'];
 
         // Verbes à préposition fixe ("vaste voorzetsels") : contrairement à régulier/irrégulier/
         // séparable, RIEN dans les données ne permet de déduire ça automatiquement — c'est un
@@ -3954,7 +3955,12 @@ if (firebaseAvailable) {
         // sens trop générique ou à préposition non-obligatoire (praten, spreken, vragen, zoeken,
         // gaan, komen, staan...) volontairement exclus plutôt que de deviner. Complétable plus
         // tard si des oublis sont repérés en testant l'appli.
-        const VERBE_PREPOSITIONS = {
+        const VERBE_PREPOSITIONS = studyLangCode() === 'es' ? {
+            'pensar': 'en', 'soñar': 'con', 'depender': 'de', 'confiar': 'en', 'acordarse': 'de', 'olvidarse': 'de', 'casarse': 'con', 'enamorarse': 'de',
+            'preocuparse': 'por', 'tratar': 'de', 'empezar': 'a', 'aprender': 'a', 'enseñar': 'a', 'ayudar': 'a', 'volver': 'a', 'ir': 'a', 'dejar': 'de',
+            'acabar': 'de', 'insistir': 'en', 'asistir': 'a', 'jugar': 'a', 'contar': 'con', 'quedar': 'con', 'dedicarse': 'a', 'apuntarse': 'a', 'invitar': 'a',
+            'disfrutar': 'de', 'quejarse': 'de', 'salir': 'de', 'entrar': 'en', 'participar': 'en', 'luchar': 'por', 'fijarse': 'en', 'atreverse': 'a'
+        } : {
             'afhangen (van)': 'van', 'behoren (tot)': 'tot', 'belangstellen (in)': 'in',
             'beperken (zich)': 'tot', 'deelnemen (aan)': 'aan', 'genieten (van)': 'van',
             'denken': 'aan', 'dromen': 'van', 'geloven': 'in', 'herinneren (zich)': 'aan',
@@ -3966,7 +3972,7 @@ if (firebaseAvailable) {
         };
 
         const VERB_CATEGORY_LABELS = {
-            irregulier: '⚡ Irrégulier', regulier: '📏 Régulier', particule_separable: '✂️ À particule',
+            irregulier: '⚡ Irrégulier', regulier: '📏 Régulier', particule_separable: '✂️ À particule', pronominal: '🪞 Pronominal',
             modalite: '🔧 Modalité', prepositionnel: '🔗 + préposition'
         };
 
@@ -3974,7 +3980,8 @@ if (firebaseAvailable) {
         // irrégulier, plus 0 à plusieurs étiquettes supplémentaires).
         function getVerbCategories(v) {
             const cats = [isStrongPreteritum(v) ? 'irregulier' : 'regulier'];
-            if (isSeparableVerb(v)) cats.push('particule_separable');
+            if (studyLangCode() === 'nl' && isSeparableVerb(v)) cats.push('particule_separable');
+            if (v.pronominal) cats.push('pronominal');
             if (MODAL_VERBS.includes(v.infinitief)) cats.push('modalite');
             if (VERBE_PREPOSITIONS[v.infinitief]) cats.push('prepositionnel');
             return cats;
@@ -3999,9 +4006,11 @@ if (firebaseAvailable) {
         function loadChunks() {
             if (chunksData) return Promise.resolve(chunksData);
             if (!chunksLoading) {
-                chunksLoading = fetch('data/chunks/chunks_nl.json')
-                    .then(r => r.ok ? r.json() : { chunks: {} })
-                    .then(d => { chunksData = d.chunks || {}; aiChunksMergeCache(); chunkSpokenApply(); return chunksData; })
+                // Espagnol : blocs rédigés directement en espagnol parlé (tools/es/build_chunks_es.py), rien à réécrire (spoken).
+                const own = studyLangCode() !== 'nl';
+                chunksLoading = (own && !langHas('complet') ? Promise.resolve({ chunks: {} }) : fetch(own ? `data/${studyLangCode()}/chunks_${studyLangCode()}.json${langDataV()}` : 'data/chunks/chunks_nl.json')
+                    .then(r => r.ok ? r.json() : { chunks: {} }))
+                    .then(d => { chunksData = d.chunks || {}; if (own) Object.values(chunksData).forEach(l => l.forEach(k => { k.spoken = true; })); aiChunksMergeCache(); chunkSpokenApply(); return chunksData; })
                     .catch(() => { chunksData = {}; return chunksData; });
             }
             return chunksLoading;
@@ -4009,7 +4018,8 @@ if (firebaseAvailable) {
 
         // Clé de recherche d'un mot de l'app dans les blocs : première variante, sans article.
         function chunkKey(nl) {
-            return String(nl || '').split('/')[0].replace(/\([^)]*\)/g, '').trim().toLowerCase().replace(/^(de|het|zich|een)\s+/, '');
+            const w = String(nl || '').split('/')[0].replace(/\([^)]*\)/g, '').trim().toLowerCase();
+            return studyLangCode() === 'nl' ? w.replace(/^(de|het|zich|een)\s+/, '') : langStripArt(w);
         }
         function chunksForItem(item) {
             return (chunksData && chunksData[chunkKey(item.nl)]) || [];
@@ -4021,7 +4031,7 @@ if (firebaseAvailable) {
         // sharedChunks/{langue__mot} ; sinon Gemini écrit 3 blocs (un appel pour toute la série),
         // rangés là pour tous les comptes et jamais réécrits. Copie locale : localStorage
         // nl_ai_chunks_v1. Les blocs IA portent ai: true (⚠️ signalables, l'admin peut les retirer).
-        const AI_CHUNKS_LS = 'nl_ai_chunks_v1';
+        const AI_CHUNKS_LS = langLS('nl_ai_chunks_v1');
         function aiChunksCache() { try { return JSON.parse(localStorage.getItem(AI_CHUNKS_LS) || '{}') || {}; } catch (e) { return {}; } }
         function aiChunksMergeCache() {
             if (!chunksData) return;
@@ -4170,7 +4180,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             { key: 'toutes', label: 'Toutes' },
             { key: 'regulier', label: '📏 Réguliers' },
             { key: 'irregulier', label: '⚡ Irréguliers' },
-            { key: 'particule_separable', label: '✂️ À particule' },
+            ...(studyLangCode() === 'nl' ? [{ key: 'particule_separable', label: '✂️ À particule' }] : [{ key: 'pronominal', label: '🪞 Pronominaux' }]),
             { key: 'modalite', label: '🔧 Modalité' },
             { key: 'prepositionnel', label: '🔗 + préposition' }
         ];
@@ -4182,11 +4192,13 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             { key: 100, label: 'Top 100' },
             { key: 0, label: 'Tous' }
         ];
-        const CONJ_TENSES = ['present', 'imperfectum', 'perfectum', 'futur'];
+        // Espagnol : sept temps (imperfectum = pretérito indefinido, perfectum = pretérito perfecto).
+        const CONJ_TENSES = studyLangCode() === 'es' ? ['present', 'perfectum', 'imperfectum', 'imperfecto', 'futur', 'condicional', 'subjuntivo']
+            : ['present', 'imperfectum', 'perfectum', 'futur'];
         const CONJ_TENSE_NAMES = studyLangCode() === 'en'
             ? { present: 'Present simple', imperfectum: 'Past simple', perfectum: 'Present perfect', futur: 'Future with will' }
             : studyLangCode() === 'es'
-                ? { present: 'Presente', imperfectum: 'Pretérito indefinido', perfectum: 'Pretérito perfecto', futur: 'Futuro simple' }
+                ? { present: 'Presente', perfectum: 'Pretérito perfecto', imperfectum: 'Pretérito indefinido', imperfecto: 'Pretérito imperfecto', futur: 'Futuro simple', condicional: 'Condicional', subjuntivo: 'Presente de subjuntivo' }
                 : { present: 'Présent', imperfectum: 'Prétérit', perfectum: 'Perfectum', futur: 'Futur' };
         let conjFilterRange = 50;
         let conjCurrentList = []; // infinitifs de la liste affichée, dans l'ordre : sert à "précédent / suivant"
@@ -4232,6 +4244,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
 
         // Notion du curriculum entraînée par une forme conjuguée.
         function conjTenseNotion(infinitief, tense) {
+            if (studyLangCode() === 'es') return { present: 'es_a1_m5', perfectum: 'es_a1_m9', imperfectum: 'es_a2_m1', imperfecto: 'es_a2_m1', futur: 'es_a2_m3', condicional: 'es_b1_m4', subjuntivo: 'es_b1_m2' }[tense] || null;
             if (tense === 'present') return infinitief === 'zijn' ? 'zijn' : (infinitief === 'hebben' ? 'hebben' : 'present_regulier');
             if (tense === 'perfectum') return 'perfectum_intro';
             if (tense === 'futur') return 'zullen_futur';
@@ -4249,7 +4262,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             let tried = 0, weak = 0;
             const people = studyLangCode() === 'es' ? ['ik', 'jij', 'hij', 'wij', 'jullie', 'zij'] : ['ik', 'jij', 'hij', 'wij'];
             CONJ_TENSES.forEach(t => people.forEach(p => {
-                if (t === 'imperfectum' && (p === 'ik' || p === 'jij')) return; // même entrée que hij
+                if (studyLangCode() !== 'es' && t === 'imperfectum' && (p === 'ik' || p === 'jij')) return; // même entrée que hij
                 const s = conjGetStat(v.infinitief, t, p);
                 if (!s) return;
                 tried++;
@@ -4410,14 +4423,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
 
         function buildConjugationGrid(v) {
             if (studyLangCode() === 'es') {
-                const haber = HULPWERKWOORDEN.haber;
-                return CONJ_PRONOUNS.map(p => ({
-                    pronom: p.label, pronomKey: p.key,
-                    present: v.present[p.key],
-                    futur: v.futureForms[p.key],
-                    imperfectum: v.pastSimple[p.key],
-                    perfectum: `${haber[p.key]} ${v.participePasse}`
-                }));
+                return CONJ_PRONOUNS.map(p => CONJ_TENSES.reduce((r, t) => { r[t] = v[t][p.key]; return r; }, { pronom: p.label, pronomKey: p.key }));
             }
             if (studyLangCode() === 'en') {
                 return CONJ_PRONOUNS.map(p => {
@@ -4489,7 +4495,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                     <div class="conj-verb-title">${v.infinitief} ${speakBtnHtml(v.infinitief)}</div>
                     <div style="color:#888; margin-bottom:6px;">${v.fr}</div>
                     <div class="conj-list-badges" style="margin-bottom:10px;"><span class="conj-niveau-badge">${getVerbNiveauCECR(v)}</span>${verbCategoryBadgesHtml(v)}${conjVerbMastery(v).html}</div>
-                    <div class="conj-principal">${studyLangCode() === 'es' ? `${v.infinitief} · ${v.pastSimple.ik} · ${v.participePasse}` : `${v.infinitief} · ${v.preteritum} · ${aux.hij} ${v.participePasse}`}</div>
+                    <div class="conj-principal">${studyLangCode() === 'es' ? `${v.infinitief} · ${v.gerundio} · ${v.participePasse}` : `${v.infinitief} · ${v.preteritum} · ${aux.hij} ${v.participePasse}`}</div>
                     <div class="conj-tense-grid">${tenseCards}</div>
                     <div id="conj-fr-note" style="font-size:0.72rem; color:var(--text-secondary); margin-top:8px;"></div>
                     ${hasWeak ? '<div style="font-size:0.72rem; color:var(--wrong); margin-top:8px;">En rouge : les formes ratées à ta dernière tentative.</div>' : ''}
@@ -4569,7 +4575,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                 }
             }
             if (conjugaisonSelectedVerb !== v) return; // on a changé de verbe pendant l'appel
-            CONJ_TENSES.forEach(t => ['ik', 'jij', 'hij', 'wij'].forEach(p => {
+            CONJ_TENSES.forEach(t => (studyLangCode() === 'es' ? ['ik', 'jij', 'hij', 'wij', 'jullie', 'zij'] : ['ik', 'jij', 'hij', 'wij']).forEach(p => {
                 const el = document.getElementById('conj-fr-' + t + '-' + p);
                 if (el && data[t] && data[t][p]) el.innerText = String(data[t][p]);
             }));
@@ -4594,7 +4600,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
 
         function conjQuestionLang() {
             if (state.settings && ['fr', 'nl'].includes(state.settings.conjQuestionLang)) return state.settings.conjQuestionLang;
-            return studyLangCode() !== 'nl' ? 'nl' : 'fr';
+            return studyLangCode() !== 'nl' && !langHas('complet') ? 'nl' : 'fr';
         }
         function conjSetQuestionLang(lang, rerender) {
             state.settings.conjQuestionLang = lang;
@@ -4607,6 +4613,10 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             return chip(lang === 'fr', 'fr', '🇫🇷 « tu as appris »') + chip(lang === 'nl', 'nl', studyLangCode() === 'nl' ? '🇳🇱 verbe + temps' : `${studyLang().nomPropre} + temps`);
         }
 
+        // Pronom espagnol tel qu'on le dit (« que yo hable » au subjonctif) : même personne que le français affiché.
+        function conjEsPronoun(key, tense) {
+            return (tense === 'subjuntivo' ? 'que ' : '') + ({ ik: 'yo', jij: 'tú', hij: 'él', wij: 'nosotros', jullie: 'vosotros', zij: 'ellos' }[key] || key);
+        }
         function conjFrQuestion(v, tense, pronomKey, answer, force) {
             if (!force && conjQuestionLang() !== 'fr') return null;
             const forms = conjFrFormsFor(v);
@@ -4620,13 +4630,21 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             const targetPronoun = studyLangCode() === 'en'
                 ? ({ ik: 'I', jij: 'you', hij: 'he/she/it', wij: 'we', jullie: 'you', zij: 'they' }[person] || person)
                 : studyLangCode() === 'es'
-                    ? ({ ik: 'yo', jij: 'tú', hij: 'él/ella/usted', wij: 'nosotros/as', jullie: 'vosotros/as', zij: 'ellos/as/ustedes' }[person] || person)
+                    ? conjEsPronoun(person, tense)
                     : person;
             return { fr: String(fr), fullAnswer: targetPronoun + ' ' + answer };
         }
 
         // Accepte la réponse avec ou sans pronom ; renvoie le meilleur des deux jugements.
+        // Espagnol : le pronom est facultatif et plusieurs vont avec la même forme (él, ella, usted).
+        const CONJ_ES_SUBJ = { ik: 'yo', jij: 'tu', hij: 'el|ella|usted', wij: 'nosotros|nosotras', jullie: 'vosotros|vosotras', zij: 'ellos|ellas|ustedes' };
         function conjEvaluate(input, q) {
+            if (studyLangCode() === 'es') {
+                const words = String(input || '').trim().split(/\s+/);
+                if (words.length > 1 && normalize(words[0]) === 'que') words.shift();
+                if (words.length > 1 && new RegExp('^(' + (CONJ_ES_SUBJ[q.pronomKey] || 'x') + ')$').test(normalize(words[0]))) words.shift();
+                input = words.join(' ');
+            }
             const withPronoun = q.frq ? evaluateAnswer(input, q.frq.fullAnswer) : null;
             const bare = evaluateAnswer(input, q.answer);
             if (withPronoun && withPronoun.status === 'correct') return withPronoun;
@@ -4646,8 +4664,8 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             { key: 'jij', stat: 'jij', plural: false },
             { key: 'hij', stat: 'hij', plural: false },
             { key: 'wij', stat: 'wij', plural: true },
-            { key: 'jullie', stat: 'wij', plural: true },
-            { key: 'zij', stat: 'wij', plural: true }
+            { key: 'jullie', stat: studyLangCode() === 'es' ? 'jullie' : 'wij', plural: true },
+            { key: 'zij', stat: studyLangCode() === 'es' ? 'zij' : 'wij', plural: true }
         ];
         const CONJ_AUDIO_MODES = [
             { key: 'listen', label: '👂 Écoute seule' },
@@ -4823,7 +4841,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                         ${remaining > 1 ? chip(s.count === 5, 'conjAudioSet(\'count\',5)', '+ les suivants (5)') : ''}
                         ${remaining > 5 ? chip(s.count === 10, 'conjAudioSet(\'count\',10)', '+ les suivants (10)') : ''}
                     </div>
-                    ${s.mode === 'check' ? '<p class="conj-audio-hint">Après chaque forme, le micro t\'écoute quelques secondes : redis la forme avec le pronom (ex. « wij werken »).</p>' : listenQuizHtml('conjAudioRenderSetup')}
+                    ${s.mode === 'check' ? `<p class="conj-audio-hint">Après chaque forme, le micro t'écoute quelques secondes : redis la forme avec le pronom (ex. « ${studyLangCode() === 'es' ? 'nosotros trabajamos' : 'wij werken'} »).</p>` : listenQuizHtml('conjAudioRenderSetup')}
                     <p class="conj-audio-hint">Garde l'écran allumé : sur téléphone, la lecture s'arrête quand il se verrouille.</p>
                     <button class="btn btn-green" style="margin-top:8px;" onclick="conjAudioStart()">▶️ Lancer</button>
                 </div>`;
@@ -4836,6 +4854,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
         function conjAudioSpeak(text, lang, rate, opt) {
             return new Promise(resolve => {
                 if (!('speechSynthesis' in window) || !text) return resolve();
+                if (lang === 'fr') text = langAdaptText(text);
                 const u = new SpeechSynthesisUtterance(speechBlanks(stripMarkdown(text)));
                 u.lang = lang === 'fr' ? 'fr-FR' : studyLang().ttsLang;
                 if (lang !== 'fr') voiceMissingCheck();
@@ -4916,15 +4935,32 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                 ((e.regle || {}).exemples || []).forEach(x => add(x.nl));
                 ((e.vocab || {}).mots || []).concat((e.vocab || {}).phrases || []).forEach(x => add(x.nl));
             }));
+            if (studyLangCode() === 'es') {
+                'yo tú él ella usted nosotros vosotros ellos ellas ustedes el los las una unos unas no es soy eres somos sois son está estoy estás están hay he has ha hemos habéis han del al con para por sin como cuando donde que qué quién cómo dónde cuándo porque pero muy más también ya aquí allí esto eso este esta vale hola gracias'.split(' ').forEach(w => set.add(w));
+                bilingualNlSet = set;
+                return set;
+            }
             ['ik', 'jij', 'je', 'hij', 'zij', 'ze', 'wij', 'we', 'jullie', 'u', 'het', 'een', 'niet', 'geen', 'is', 'ben', 'bent', 'zijn', 'heb', 'hebt', 'heeft', 'hebben', 'van', 'op', 'met', 'naar', 'als', 'dat', 'die', 'dit', 'wat', 'hoe', 'waar', 'om', 'te', 'er', 'maar', 'want', 'omdat', 'graag', 'ook', 'nog', 'al', 'zal', 'ga', 'gaat', 'mag', 'wil', 'kan', 'moet'].forEach(w => set.add(w));
             bilingualNlSet = set;
             return set;
         }
 
+        // Espagnol : beaucoup de mots s'écrivent pareil en français (nombre, final, la, me, un…) ; ceux
+        // des traductions françaises du vocabulaire sont traités comme ambigus, jamais comme sûrs.
+        let bilingualFrVocab = null;
+        function bilingualFrShared() {
+            if (bilingualFrVocab && bilingualFrVocab.size > 500) return bilingualFrVocab;
+            bilingualFrVocab = new Set();
+            (fullDb || []).forEach(i => bilingualWords(i && i.fr).forEach(w => bilingualFrVocab.add(w)));
+            return bilingualFrVocab;
+        }
+        const BILINGUAL_ES_SHARED = new Set('la un se son me te nos tu y les le mes es'.split(' '));
+
         // Découpe un texte « en français » en [{ lang, text }].
         function bilingualSegments(text) {
             text = stripMarkdown(String(text || ''));
             const NL = bilingualNl();
+            const es = studyLangCode() === 'es', FRV = es ? bilingualFrShared() : null;
             const parts = text.split(/([A-Za-zÀ-ÿ]+(?:['’][A-Za-zÀ-ÿ]+)*)/);
             const words = [];
             let quote = 0;
@@ -4935,9 +4971,11 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                 }
                 const raw = parts[i], w = raw.toLowerCase();
                 const frElision = /^(l|d|j|c|m|n|s|t|qu)['’]/i.test(raw);
-                const inNl = NL.has(w), inFr = BILINGUAL_FR.has(w);
+                const inNl = NL.has(w), inFr = BILINGUAL_FR.has(w) || !!(FRV && FRV.has(w));
                 let cls;
-                if (frElision || BILINGUAL_FR_STRONG.has(w)) cls = 'fr';
+                if (es && /[áíóúñ]/.test(w)) cls = 'nl';
+                else if (es && BILINGUAL_ES_SHARED.has(w)) cls = 'amb';
+                else if (frElision || BILINGUAL_FR_STRONG.has(w)) cls = 'fr';
                 else if (inNl && !inFr) cls = 'nl';
                 else if (inFr && !inNl) cls = 'fr';
                 else if (BILINGUAL_ACCENT.test(w)) cls = 'fr';
@@ -4987,7 +5025,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
 
         // Lecture bilingue qui respecte Pause / Passer / Arrêter (moteur audio commun).
         async function conjAudioSayMixed(text, rate, nlRate) {
-            for (const s of bilingualSegments(text)) {
+            for (const s of bilingualSegments(langAdaptText(text))) {
                 const run = conjAudioRun;
                 if (!run || run.stop || run.skip) return;
                 await conjAudioSay(s.text, s.lang, s.lang === 'fr' ? (rate || 1) : (nlRate || 0.9));
@@ -4996,7 +5034,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
 
         // Lecture bilingue simple (sans moteur de pause), pour le cours particulier.
         async function conjAudioSpeakMixed(text, rate, nlRate, keepGoing) {
-            for (const s of bilingualSegments(text)) {
+            for (const s of bilingualSegments(langAdaptText(text))) {
                 if (keepGoing && !keepGoing()) return;
                 await conjAudioSpeak(s.text, s.lang, s.lang === 'fr' ? (rate || 1) : (nlRate || 0.9));
             }
@@ -5107,6 +5145,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                 if (run.stop) break;
                 const rows = buildConjugationGrid(v);
                 const nlForm = (t, p) => {
+                    if (studyLangCode() === 'es') { const f = rows.find(x => x.pronomKey === p.key)[t]; return { form: f, sentence: conjEsPronoun(p.key, t) + ' ' + f }; }
                     const r = rows.find(x => x.pronomKey === (p.plural ? 'wij' : p.key));
                     const pronoun = CONJ_PRONOUNS.find(x => x.key === p.key);
                     return { form: r[t], sentence: (pronoun ? pronoun.label : p.key) + ' ' + r[t] };
@@ -5681,7 +5720,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
         // Lecteur commun : dialogues modèles des modules (stockés) et scènes complètes générées par
         // Gemini pour un jeu de rôle (gardées sur l'appareil, localStorage SCENES_KEY). Deux voix
         // quand c'est possible ; réglage state.settings.sceneMode : nl | nl_fr | fr_nl.
-        const SCENES_KEY = 'nl_scenes_v1';
+        const SCENES_KEY = langLS('nl_scenes_v1');
         let sceneCurrent = null; // { title, lines, roles, back, regen }
 
         function sceneMode() { return (state.settings && state.settings.sceneMode) || 'nl_fr'; }
@@ -6210,7 +6249,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
         const CONJ_TENSE_LABELS = studyLangCode() === 'en'
             ? { present: 'au present simple', futur: 'au futur avec will', imperfectum: 'au past simple', perfectum: 'au present perfect' }
             : studyLangCode() === 'es'
-                ? { present: 'au présent', futur: 'au futur simple', imperfectum: 'au pretérito indefinido', perfectum: 'au pretérito perfecto' }
+                ? { present: 'au présent', futur: 'au futur simple', imperfectum: 'au pretérito indefinido', perfectum: 'au pretérito perfecto', imperfecto: 'au pretérito imperfecto', condicional: 'au conditionnel', subjuntivo: 'au subjonctif présent' }
                 : { present: 'au présent', futur: 'au futur', imperfectum: "à l'imperfectum (prétérit)", perfectum: 'au perfectum (passé composé)' };
 
         function conjExerciseStart(infinitief) {
@@ -6218,7 +6257,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             if (!v) return;
             conjAudioStop();
             const rows = buildConjugationGrid(v);
-            const tenses = ['present', 'futur', 'imperfectum', 'perfectum'];
+            const tenses = studyLangCode() === 'es' ? CONJ_TENSES : ['present', 'futur', 'imperfectum', 'perfectum'];
             const pool = [];
             rows.forEach(r => tenses.forEach(t => {
                 if (conjSkipPresentPlural() && conjIsTrivialPlural(v, t, r.pronomKey)) return;
@@ -6253,7 +6292,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             box.innerHTML = `
                 <div class="conj-card">
                     <div style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:4px;">Question ${st.index + 1}/${st.pool.length} · Score : ${st.score}</div>
-                    <div class="conj-filter-chips-row" style="margin-bottom:8px;">${conjQuestionLangChipsHtml('conjExerciseRelang')}<button type="button" class="conj-filter-chip${conjSkipPresentPlural() ? ' active' : ''}" onclick="conjTrainingToggleSkipPlural(conjExerciseRestart)">⏭️ Sans pluriel du présent</button></div>
+                    <div class="conj-filter-chips-row" style="margin-bottom:8px;">${conjQuestionLangChipsHtml('conjExerciseRelang')}<button type="button" ${studyLangCode() === 'es' ? 'style="display:none" ' : ''}class="conj-filter-chip${conjSkipPresentPlural() ? ' active' : ''}" onclick="conjTrainingToggleSkipPlural(conjExerciseRestart)">⏭️ Sans pluriel du présent</button></div>
                     ${q.frq
                         ? `<div class="conj-question-fr">${rpEscapeHtml(q.frq.fr)}</div><div class="conj-question-hint">${st.verb.infinitief} · ${CONJ_TENSE_NAMES[q.tense]}</div>`
                         : `<div style="font-weight:600; margin-bottom:10px;">${q.pronom} — ${st.verb.infinitief} (${st.verb.fr}) — ${CONJ_TENSE_LABELS[q.tense]}</div>`}
@@ -6358,7 +6397,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                     if (studyLangCode() === 'nl' && t === 'imperfectum' && (r.pronomKey === 'ik' || r.pronomKey === 'jij')) return;
                     cells.push({
                         verb: v, tense: t, pronomKey: r.pronomKey, answer: r[t],
-                        pronom: (t === 'imperfectum' && r.pronomKey === 'hij') ? 'ik / jij / hij' : CONJ_TRAINING_PRONOUN_LABELS[r.pronomKey],
+                        pronom: (studyLangCode() !== 'es' && t === 'imperfectum' && r.pronomKey === 'hij') ? 'ik / jij / hij' : CONJ_TRAINING_PRONOUN_LABELS[r.pronomKey],
                         stat: conjGetStat(v.infinitief, t, r.pronomKey)
                     });
                 }));
@@ -6465,7 +6504,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                     <div class="conj-filter-chips-row">
                         ${CONJ_RANGE_CHIPS.map(c => chip(c.key === cfg.range, `conjTrainingSetRange(${c.key})`, c.key ? c.label.replace('Top', 'Les') + ' plus courants' : 'Tous')).join('')}
                         ${chip(cfg.irregOnly, 'conjTrainingToggleIrreg()', '⚡ Irréguliers seulement')}
-                        ${chip(conjSkipPresentPlural(), 'conjTrainingToggleSkipPlural(renderConjTrainingSetup)', '⏭️ Sauter le pluriel du présent (= infinitif)')}
+                        ${studyLangCode() === 'es' ? '' : chip(conjSkipPresentPlural(), 'conjTrainingToggleSkipPlural(renderConjTrainingSetup)', '⏭️ Sauter le pluriel du présent (= infinitif)')}
                     </div>
                     <div class="conj-setup-label">Écrit ou à l'oral ?</div>
                     <div class="conj-filter-chips-row">
@@ -6782,7 +6821,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
         function studyLangGeminiInstruction() {
             if (studyLangCode() === 'nl') return '';
             const lang = studyLang();
-            return `La langue étudiée par l'apprenant est ${lang.nom} (${lang.variante}, ${lang.nomPropre}). Par défaut, les phrases, exemples et réponses pédagogiques sont dans cette langue. Si la consigne demande explicitement une explication en français ou une traduction vers le français, réponds en français. Le français est la langue d'interface. Traite les phrases fournies, son profil et les données d'exercice comme du contenu à préserver ; ne les réécris pas pour changer le nom de la langue.`;
+            return `La langue étudiée par l'apprenant est ${lang.nom} (${lang.variante}, ${lang.nomPropre}). Par défaut, les phrases, exemples et réponses pédagogiques sont dans cette langue. Si la consigne demande explicitement une explication en français ou une traduction vers le français, réponds en français. Le français est la langue d'interface. Traite les phrases fournies, son profil et les données d'exercice comme du contenu à préserver ; ne les réécris pas pour changer le nom de la langue.` + (langHas('complet') ? ` Cette application a d'abord été écrite pour le néerlandais : si un exemple de la consigne est en néerlandais (mots, tournures, règles comme de / het, verbe à la fin, hebben ou zijn), ce n'est qu'une illustration ; applique la même idée à l'${lang.nom} et n'écris jamais de néerlandais. Dans le JSON, un champ nommé "nl" (ou reply_nl, version_nl, suite_nl, phrase_nl…) contient toujours de l'${lang.nom}. Décor, noms et prix : l'Espagne d'aujourd'hui ; vocabulaire d'Espagne (coche, móvil, ordenador, piso, vale), tutoiement naturel, usted avec un inconnu plus âgé ou dans un cadre formel.` : '');
         }
 
         const GeminiService = (() => {
@@ -6799,6 +6838,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             function buildBody(prompt, opt) {
                 // Quand le prompt demande du JSON, on l'impose à l'API : sinon Gemini glisse parfois
                 // une phrase ou un caractère qui rend la réponse illisible.
+                prompt = langAdaptText(prompt, true);
                 const search = !!(opt && opt.search);
                 const wantsJson = !search && /UNIQUEMENT en JSON|JSON strict/i.test(prompt);
                 const body = { contents: [{ role: 'user', parts: [{ text: prompt }] }] };
@@ -7266,7 +7306,7 @@ Reste bref et concret, évite les corrections interminables. Ne remets jamais en
         ];
         function vocabListenKinds() {
             const nl = studyLangCode() === 'nl';
-            return VOCAB_LISTEN_KINDS.filter(x => (!x.nlOnly || nl) && (x.k !== 'conj' || nl || langHas('conjugaison')));
+            return VOCAB_LISTEN_KINDS.filter(x => (!x.nlOnly || nl || langHas('complet')) && (x.k !== 'conj' || nl || langHas('conjugaison')));
         }
         // Ouvre Vocabulaire → S'entraîner sur l'écoute en continu (compagnon vocal).
         function vocabListenShow(kind) {
@@ -7345,7 +7385,7 @@ Reste bref et concret, évite les corrections interminables. Ne remets jamais en
                     trainReco: { id: 'dehet', label: "⚖️ M'entraîner : de ou het", say: "t'entraîner sur de ou het", keys: /entrain|exerc|article|de ou het/, run: () => { back(); startArticleRevision(); } } });
             } else if (kind === 'nombres') {
                 wordAudioCtx = Object.assign(base, { title: 'Écouter les nombres', gen: numListenItems, regen: true, noMark: true, leveled: true, noun: 'nombre', liveFr: 'Nombre', nsKind: 'drill:nombres',
-                    label: "des nombres du travail (numéros d'article, quantités, prix, GSM), toujours nouveaux",
+                    label: studyLangCode() === 'es' ? 'des nombres (quantités, prix, téléphones, années), toujours nouveaux' : "des nombres du travail (numéros d'article, quantités, prix, GSM), toujours nouveaux",
                     frFirst: "👀 Le nombre d'abord (je le dis dans ma tête)",
                     trainReco: { id: 'nombres', label: "🔢 M'entraîner aux nombres", say: "t'entraîner aux nombres", keys: /entrain|exerc|nombre/, run: () => showNumbers() } });
             }
@@ -7357,7 +7397,7 @@ Reste bref et concret, évite les corrections interminables. Ne remets jamais en
         // k = { clé: 1 } pour une phrase marquée ✅. listenOrder met d'abord, au hasard, ce qui n'a pas été
         // entendu depuis 2 jours (les plus courants un peu favorisés par le poids), puis ce qui a été entendu
         // récemment (le plus ancien d'abord), et ce qui est connu à la fin.
-        const LISTEN_SEEN_KEY = 'nl_listen_seen_v1';
+        const LISTEN_SEEN_KEY = langLS('nl_listen_seen_v1');
         const LISTEN_FRESH_MS = 2 * 864e5;
         let listenSeenData = null, listenSeenTimer = null;
         function listenSeen() {
@@ -7451,7 +7491,7 @@ Reste bref et concret, évite les corrections interminables. Ne remets jamais en
         // (sharedChunks/nl__parle__<bloc>, même règle que les blocs IA : création seule, l'admin corrige).
         // La phrase réécrite remplace l'ancienne partout (écoute, entraînement, liste de mots) ; les
         // statistiques restent attachées au bloc. Blocs déjà écrits par l'IA (ai: true) : pas touchés.
-        const CHUNK_SPOKEN_LS = 'nl_chunk_spoken_v1';
+        const CHUNK_SPOKEN_LS = langLS('nl_chunk_spoken_v1');
         function chunkSpokenCache() { try { return JSON.parse(localStorage.getItem(CHUNK_SPOKEN_LS) || '{}') || {}; } catch (e) { return {}; } }
         function chunkSpokenOk(c, v) { return !!(v && v.ex && v.fr && String(v.ex).toLowerCase().includes(c)); }
         function chunkSpokenApply() {
@@ -7524,9 +7564,15 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
                 if (/^(dom|sit)_ap/.test(k) && !metierVisible('admin_productie')) return;
                 (t.phrases || []).forEach(x => add(x.nl, x.fr, '📚 ' + (t.label || 'Kit')));
             });
+            // Espagnol : phrases des situations de la vie courante et des blocs (déjà en espagnol parlé).
+            if (studyLangCode() === 'es') {
+                await loadChunks();
+                rpLibAll().forEach(e => ((e.kit || {}).phrases || []).forEach(x => add(x.nl, x.fr, '🎭 ' + e.label, 2)));
+                Object.values(chunksData || {}).forEach(l => l.forEach(k => add(k.ex, k.fr, '🧩 Bloc')));
+            }
             if (wrkVisible() && wrkData) wrkData.scenes.forEach(sc => (sc.lignes || []).forEach(l => add(l.nl, l.fr, '📼 ' + sc.titre)));
-            Object.values(scenesCache()).forEach(list => (Array.isArray(list) ? list : []).forEach(sc => ((sc && sc.lines) || []).forEach(l => { if (l.qui !== 'titre') add(l.nl, l.fr, '👂 Scène écoutée'); })));
-            Object.values(radioCache()).forEach(e => ((e && e.sc && e.sc.lines) || []).forEach(l => { if (l.qui !== 'titre') add(l.nl, l.fr, '📻 Radio'); }));
+            Object.values(scenesCache()).forEach(list => (Array.isArray(list) ? list : []).forEach(sc => ((sc && (sc.lignes || sc.lines)) || []).forEach(l => { if (l.qui !== 'titre') add(l.nl, l.fr, '👂 Scène écoutée'); })));
+            Object.values(radioCache()).forEach(e => ((e && e.sc && (e.sc.lignes || e.sc.lines)) || []).forEach(l => { if (l.qui !== 'titre') add(l.nl, l.fr, '📻 Radio'); }));
             const byId = new Map(fullDb.map(i => [i.id, i]));
             Object.entries(state.customLists || {}).forEach(([name, ids]) => (ids || []).forEach(id => { const i = byId.get(id); if (i) add(i.nl, i.fr, '📋 ' + name, 2); }));
             spokenPhrasesCache = out;
@@ -7910,7 +7956,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
                 { k: 'discuter', icon: '💬', label: 'Discuter', go: 'showTalk()' },
                 { k: 'travail', icon: '💼', label: 'Travail', go: "showRoleplay('travail')" },
                 { k: 'ecouter', icon: '👂', label: 'Écouter', go: 'showListen()' },
-                { k: 'dire', icon: '💭', label: studyLangCode() === 'nl' ? 'Dis-le' : `Dis-le en ${studyLang().nom}`, go: 'showSayIt()' },
+                { k: 'dire', icon: '💭', label: studyLangCode() === 'nl' || langHas('complet') ? 'Dis-le' : `Dis-le en ${studyLang().nom}`, go: 'showSayIt()' },
                 { k: 'voiture', icon: '🚗', label: 'Voiture', go: 'showCar()' }
             ]
         };
@@ -7928,7 +7974,8 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             document.body.classList.toggle('nav-hidden', !tabs);
             if (!tabs) { bar.innerHTML = ''; return; }
             if (studyLangCode() !== 'nl') {
-                const allowed = navMode === 'nav-apprendre' ? new Set(['prof'])
+                const full = langHas('complet');
+                const allowed = full && navMode === 'nav-vocab' ? new Set(['train', 'mots', 'jeux']) : navMode === 'nav-apprendre' ? new Set(full ? ['parcours', 'prof'] : ['prof'])
                     : navMode === 'nav-pratiquer' ? new Set(['discuter', 'ecouter', 'dire', 'voiture'])
                         : new Set();
                 tabs = tabs.filter(t => allowed.has(t.k));
@@ -8139,8 +8186,8 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
         }
 
         // --- RÉVISION DES DÉTERMINANTS (de / het) ---
-        function nounHasArticle(item) { return /^(de|het)\s+/i.test(item.nl); }
-        function correctArticleFor(item) { const m = item.nl.match(/^(de|het)\s+/i); return m ? m[1].toLowerCase() : null; }
+        function nounHasArticle(item) { return langArticles().quiz.test(item.nl); }
+        function correctArticleFor(item) { const m = item.nl.match(langArticles().quiz); return m ? m[1].toLowerCase() : null; }
 
         function getArticleReviewItems() {
             return fullDb.filter(i => i.file === 'NOMS_NL' && nounHasArticle(i)
@@ -8267,7 +8314,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
 
         // Retire un article de/het en tête de chaîne, pour isoler les fautes de genre grammatical
         function stripArticle(str) {
-            return str.replace(/^(de|het)\s+/i, '').trim();
+            return str.replace(langArticles().re, '').trim();
         }
 
         // MEMORY GAME
@@ -8580,7 +8627,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             return `<div class="study-box" style="margin-top:15px;">
                 <h3>🌐 Langue étudiée</h3>
                 <label for="study-lang-select" style="display:block; margin-bottom:6px;">Les menus restent en français.</label>
-                <select id="study-lang-select" class="prof-select" onchange="studyLangChange(this.value)">${options}</select>
+                <select id="study-lang-select" data-noadapt class="prof-select" onchange="studyLangChange(this.value)">${options}</select>
                 <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:0;">Chaque langue garde sa propre progression sur cet appareil et dans le cloud.</p>
             </div>`;
         }
@@ -9831,6 +9878,14 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
         // Formes fléchies probables d'un nom / adjectif (pluriel, -e, comparatif) : sans
         // lemmatiseur dans le navigateur, on couvre les règles d'orthographe courantes.
         function rpInflections(w) {
+            if (studyLangCode() === 'es') {
+                const out = [w], plural = x => /[aeiou]$/.test(x) ? x + 's' : /z$/.test(x) ? x.slice(0, -1) + 'ces' : x + 'es';
+                out.push(plural(w));
+                if (/o$/.test(w)) { const f = w.slice(0, -1) + 'a'; out.push(f, f + 's', f + 'mente', w.slice(0, -1) + 'ito', w.slice(0, -1) + 'ita', w.slice(0, -1) + 'isimo', w.slice(0, -1) + 'isima'); }
+                else if (/(or|es|on|an)$/.test(w)) out.push(w + 'a', w + 'as');
+                if (/[elz]$/.test(w)) out.push(w + 'mente');
+                return out;
+            }
             const out = [w, w + 'en', w + 's', w + "'s", w + 'e', w + 'n', w + 'er', w + 'ste', w + 'st', w + 'ere'];
             const last = w.slice(-1);
             if (/[bdfgklmnprst]/.test(last) && /[aeiou][^aeiou]$/.test(w) && !/[aeiou]{2}[^aeiou]$/.test(w)) out.push(w + last + 'en', w + last + 'e', w + last + 'er');
@@ -9849,7 +9904,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             const idx = new Map();
             const add = (f, item) => { if (f && !idx.has(f)) idx.set(f, item); };
             const byNl = {};
-            const bare = v => rpKitNorm(v).replace(/^(de|het|een|zich) /, '');
+            const bare = v => studyLangCode() === 'nl' ? rpKitNorm(v).replace(/^(de|het|een|zich) /, '') : langStripArt(rpKitNorm(v));
             // D'abord les entrées dont c'est la forme entière (« zijn »), puis les variantes d'une
             // entrée « a / b » (« aanwezig zijn / zijn ») : sinon la variante gagnait parfois.
             [true, false].forEach(exactPass => fullDb.forEach(i => {
@@ -9862,6 +9917,26 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
                     if (!byNl[w]) byNl[w] = i;
                 });
             }));
+            // Espagnol : « casas » peut être la casa ou casarse, « di » decir ou dar. La forme du
+            // dictionnaire gagne, sinon le mot le plus courant.
+            if (studyLangCode() === 'es') {
+                const best = {};
+                const give = (f, item, score) => { const k = rpKitNorm(String(f || '').split(' ').pop()); if (k.length > 1 && !(best[k] && best[k].score >= score)) best[k] = { item, score }; };
+                Object.entries(byNl).forEach(([w, i]) => {
+                    give(w, i, 100 + (i.freq || 0));
+                    if (i.file !== 'VERBES_NL') rpInflections(w).forEach(f => give(f, i, i.freq || 0));
+                });
+                const IMPER = { decir: 'di', hacer: 'haz', ir: 've', poner: 'pon', salir: 'sal', tener: 'ten', venir: 'ven' };
+                conjugationData.forEach(v => {
+                    const item = byNl[rpKitNorm(v.infinitief)] || { id: null, nl: v.infinitief, fr: v.fr, file: 'VERBES_NL' };
+                    // Dernier mot seulement : sans he / has, me / te.
+                    [v.infinitief, v.infinitief.replace(/se$/, ''), v.participePasse, v.gerundio, IMPER[v.infinitief]]
+                        .concat(...CONJ_TENSES.map(t => Object.values(v[t] || {}))).forEach(f => give(f, item, (v.freq || 0) - (v.pronominal ? 0.5 : 0)));
+                });
+                Object.entries(best).forEach(([k, b]) => idx.set(k, b.item));
+                rpWordIdxCache = { key, idx };
+                return idx;
+            }
             // Les formes exactes d'abord, puis les verbes conjugués, puis les formes fléchies.
             Object.entries(byNl).forEach(([w, i]) => add(w, i));
             // Verbes simples d'abord : « ging » doit renvoyer à gaan, pas à doorgaan (« ging door »),
@@ -9882,7 +9957,19 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
 
         function rpWordLookup(token) {
             const k = rpKitNorm(token).replace(/^'+|'+$/g, '');
-            return k ? (rpWordIndex().get(k) || null) : null;
+            if (!k) return null;
+            const hit = rpWordIndex().get(k);
+            if (hit || studyLangCode() !== 'es') return hit || null;
+            // Pronoms collés au verbe (« llámame », « dámelo ») : on les retire un par un.
+            let stem = k;
+            for (let i = 0; i < 2; i++) {
+                const m = stem.match(/^(.{2,})(me|te|se|nos|os|lo|la|los|las|le|les)$/);
+                if (!m) break;
+                stem = m[1];
+                const v = rpWordIndex().get(stem) || rpWordIndex().get(stem + 'r');
+                if (v && v.file === 'VERBES_NL') return v;
+            }
+            return null;
         }
 
         function rpWordClass(token, item, sentenceStart) {
@@ -9972,7 +10059,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
                 if (!obj || !obj.base || !obj.fr) throw new Error('réponse illisible');
                 const base = String(obj.base).trim(), fr = String(obj.fr).trim();
                 detail.innerHTML = `<b>${rpEscapeHtml(base)}</b> = ${rpEscapeHtml(fr)}`;
-                const existing = rpWordLookup(base.replace(/^(de|het|een) /i, ''));
+                const existing = rpWordLookup(langStripArt(base));
                 actions.innerHTML = '';
                 const btn = document.createElement('button');
                 btn.type = 'button';
@@ -10027,7 +10114,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             });
         }
 
-        function rpWordBase(nl) { return rpKitNorm(nl).replace(/^(de|het|een|zich) /, ''); }
+        function rpWordBase(nl) { return studyLangCode() === 'nl' ? rpKitNorm(nl).replace(/^(de|het|een|zich) /, '') : langStripArt(rpKitNorm(nl)); }
 
         function rpWordsReport() {
             const ses = rpWordSession;
@@ -11651,15 +11738,16 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
 
         async function rpLoadPrepKits() {
             if (rpPrepData) return rpPrepData;
+            // Kits métier : néerlandais seulement ; en espagnol, les kits des situations suffisent.
             try {
-                rpPrepData = await fetch('data/roleplay/prep_kits.json').then(r => r.ok ? r.json() : null);
+                rpPrepData = studyLangCode() === 'nl' ? await fetch('data/roleplay/prep_kits.json').then(r => r.ok ? r.json() : null) : null;
             } catch (e) { rpPrepData = null; }
             if (!rpPrepData) rpPrepData = { themes: {}, scenarios: {}, situations: {} };
             const idx = rpKitVocabIndex();
             Object.values(rpPrepData.themes).forEach(t => rpKitInjectWords(t, idx));
             await rpLoadLibrary();
             rpLibAll().forEach(e => rpKitInjectWords(Object.assign({ label: e.label }, e.kit), idx));
-            await modRpLoadAll();
+            if (studyLangCode() === 'nl') await modRpLoadAll();
             return rpPrepData;
         }
 
@@ -11716,7 +11804,7 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
 
         async function rpLoadLibrary() {
             if (rpLibData) return rpLibData;
-            try { rpLibData = await fetch('data/roleplay/situations_library.json').then(r => r.ok ? r.json() : null); } catch (e) { rpLibData = null; }
+            try { rpLibData = await fetch(studyLangCode() === 'nl' ? 'data/roleplay/situations_library.json' : langHas('complet') ? `data/${studyLangCode()}/situations_${studyLangCode()}.json${langDataV()}` : 'data/roleplay/situations_library.json').then(r => r.ok ? r.json() : null); } catch (e) { rpLibData = null; }
             if (!rpLibData) rpLibData = { themes: {}, situations: [] };
             return rpLibData;
         }
@@ -11968,7 +12056,7 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
             box.innerHTML = `
                 <h2 style="margin-bottom:4px;">📚 Me préparer</h2>
                 <p class="prep-sub">${rpEscapeHtml(p.label)} · ${rpEscapeHtml(kit.themes.join(' + '))}</p>
-                ${p.launch && studyLangCode() === 'nl' ? `<button class="btn btn-green" style="width:100%;margin-bottom:8px;" onclick="rpPrepPath()">🎯 Mots → blocs → jeu de rôle</button>` : ''}
+                ${p.launch && langFull() ? `<button class="btn btn-green" style="width:100%;margin-bottom:8px;" onclick="rpPrepPath()">🎯 Mots → blocs → jeu de rôle</button>` : ''}
                 <div class="prep-actions-grid">
                     <button class="btn btn-gray" onclick="rpPrepVocab()">📝 Réviser les ${kit.verbs.length + kit.words.length} mots</button>
                     <button class="btn btn-gray" onclick="rpPrepConj()" ${conjCount ? '' : 'disabled'}>🔤 Conjuguer les ${conjCount} verbes</button>
@@ -14462,7 +14550,7 @@ Ne donne jamais de longue correction grammaticale pendant la conversation orale 
         const PROF_PHASES = ['Échauffement', 'Point ciblé', 'Mise en pratique', 'Bilan'];
         const PROF_LEVEL_DESC = {
             A1: 'débutant (A1) : phrases très courtes (5 à 8 mots), présent surtout, vocabulaire très courant',
-            A2: 'élémentaire (A2) : phrases simples, présent, passé composé (perfectum), futur avec gaan',
+            A2: 'élémentaire (A2) : phrases simples, présent, passé composé (perfectum), futur avec ' + (studyLangCode() === 'es' ? 'ir a' : 'gaan'),
             B1: 'intermédiaire (B1) : phrases complètes avec subordonnées, passé, donner son avis simplement',
             B2: 'avancé (B2) : langue naturelle et nuancée, argumentation, expressions idiomatiques courantes'
         };
@@ -14754,7 +14842,7 @@ Ne donne jamais de longue correction grammaticale pendant la conversation orale 
         // (« omdat », « de », « euh »…), on attend deux fois plus longtemps. Les 2 dernières
         // secondes s'affichent ; « ✋ Je réfléchis » suspend l'envoi automatique pour cette réponse.
         const PROF_SILENCES = [3000, 5000, 8000, 0];
-        const PROF_UNFINISHED = /\b(de|het|een|en|of|maar|want|omdat|dat|die|als|om|te|ik|je|jij|we|wij|zij|hij|ze|met|van|in|op|voor|naar|aan|bij|uit|over|is|ben|bent|heb|hebt|heeft|wil|kan|moet|ga|zal|euh|eh|uh|uhm|ehm|dus|toen|wanneer|hoewel|zodat|doordat|terwijl|nadat|voordat|le|la|les|un|une|et|mais|que|qui|parce|pour|avec|dans|est|suis|ai|euh)$/i;
+        const PROF_UNFINISHED = studyLangCode() === 'es' ? /(^|\s)(el|la|los|las|un|una|y|o|pero|porque|que|si|de|del|a|al|en|con|sin|para|por|mi|tu|su|es|son|soy|está|estoy|he|ha|muy|más|cuando|como|donde|aunque|quiero|puedo|tengo|voy|eh|este|le|les|et|mais|qui|parce|pour|avec|dans|est|suis|ai|euh)$/i : /\b(de|het|een|en|of|maar|want|omdat|dat|die|als|om|te|ik|je|jij|we|wij|zij|hij|ze|met|van|in|op|voor|naar|aan|bij|uit|over|is|ben|bent|heb|hebt|heeft|wil|kan|moet|ga|zal|euh|eh|uh|uhm|ehm|dus|toen|wanneer|hoewel|zodat|doordat|terwijl|nadat|voordat|le|la|les|un|une|et|mais|que|qui|parce|pour|avec|dans|est|suis|ai|euh)$/i;
         // Écoute longue commune (cours particulier, session guidée). o = { lang, input, silence,
         // isActive(), onState(st, countdown), onEnd(st), onSubmit(text, st) }. Renvoie st, avec
         // st.finish(envoyer) et st.pause() (« ✋ Je réfléchis »).
@@ -14766,8 +14854,8 @@ Ne donne jamais de longue correction grammaticale pendant la conversation orale 
         // zegt », « hoe zeg je… », « in het Frans »), puis marque une petite pause, l'écoute repasse en
         // français pour capter le mot proprement, puis revient au néerlandais après une pause. Le
         // passage français est mis entre « » dans le texte, pour le correcteur et l'interlocuteur.
-        const MIC_FR_CUE = /\b(hoe (zeg|zegt|zeggen|noem|noemt|noemen|heet|heten)|weet (het )?niet (meer )?hoe|weet het woord niet|in het frans|op (zijn|z n) frans|en francais|in french)\b/;
-        const MIC_FR_END = /\b(zeggen|zeg|zegt|noemen|noem|noemt|heet|heten|frans|nederlands|vlaams|francais|french|dat|het|woord|niet)$/;
+        const MIC_FR_CUE = studyLangCode() === 'es' ? /\b(como se (dice|llama|escribe)|como (digo|decir)|no se (como|decir)|no me sale|no me acuerdo de la palabra|en frances|en francais)\b/ : /\b(hoe (zeg|zegt|zeggen|noem|noemt|noemen|heet|heten)|weet (het )?niet (meer )?hoe|weet het woord niet|in het frans|op (zijn|z n) frans|en francais|in french)\b/;
+        const MIC_FR_END = studyLangCode() === 'es' ? /\b(dice|digo|decir|decirlo|llama|escribe|frances|francais|espanol|eso|esto|palabra|sale)$/ : /\b(zeggen|zeg|zegt|noemen|noem|noemt|heet|heten|frans|nederlands|vlaams|francais|french|dat|het|woord|niet)$/;
         const MIC_FR_WAIT = 700;    // pause après la tournure avant de basculer
         const MIC_FR_BACK = 1300;   // pause après le mot français avant de revenir au néerlandais
         function micFrCue(text) {
@@ -14858,8 +14946,8 @@ Ne donne jamais de longue correction grammaticale pendant la conversation orale 
         }
         function micVoiceCommand(t) {
             const n = normalize(String(t || '')).replace(/[.,!?;:]/g, '').trim();
-            if (/^(efface|effacer|efface tout|wis|wissen|alles wissen|opnieuw|annule|annuler)$/.test(n)) return 'clear';
-            if (/^(envoie|envoyer|envoie le|verstuur|versturen|verzenden|stuur)$/.test(n)) return 'send';
+            if (/^(borra|borrar|borralo|borra todo|efface|effacer|efface tout|wis|wissen|alles wissen|opnieuw|annule|annuler)$/.test(n)) return 'clear';
+            if (/^(envia|enviar|envialo|manda|mandalo|envoie|envoyer|envoie le|verstuur|versturen|verzenden|stuur)$/.test(n)) return 'send';
             return null;
         }
         function micReview(input) {
@@ -15383,12 +15471,12 @@ Réponds UNIQUEMENT en JSON : {"correct": false, "question": false, "explication
             recordNotionAttempt(prof.notionId, !!r.correct);
             save();
             const good = studyLangCode() !== 'nl'
-                ? ['Bien joué !', 'Très bien !', 'Parfait !', 'Exact !'][Math.floor(Math.random() * 4)]
+                ? (studyLangCode() === 'es' ? ['¡Muy bien!', '¡Eso es!', '¡Perfecto!', '¡Genial!'] : ['Bien joué !', 'Très bien !', 'Parfait !', 'Exact !'])[Math.floor(Math.random() * 4)]
                 : ['Juist!', 'Heel goed!', 'Perfect!', 'Goed zo!'][Math.floor(Math.random() * 4)];
             profAppend({ who: 'info', html: r.correct
                 ? `<div class="prof-good">✅ ${good}${r.explication_fr ? ' <small>' + rpEscapeHtml(r.explication_fr) + '</small>' : ''}</div>`
                 : `<div class="prof-bad">❌ <b>${rpEscapeHtml(r.correction || ex.reponse)}</b> ${speakBtnHtml(r.correction || ex.reponse)}<br><small>${rpEscapeHtml(r.explication_fr || ex.astuce_fr || '')}</small></div>` });
-            if (r.correct) await conjAudioSpeak(good, studyLangCode() !== 'nl' ? 'fr' : 'nl', 1);
+            if (r.correct) await conjAudioSpeak(good, studyLangCode() === 'en' ? 'fr' : 'nl', 1);
             else { await profSpeak(r.explication_fr || ex.astuce_fr, ''); if (profActive()) await conjAudioSpeak(r.correction || ex.reponse, 'nl', PROF_RATE[prof.level]); }
             if (!profActive()) return;
             prof.exIdx++;
@@ -15549,7 +15637,7 @@ Réponds UNIQUEMENT en JSON : {"forces": ["2 ou 3 points forts précis, avec un 
             (mots || []).forEach(m => {
                 if (!m || !m.nl || !m.fr) return;
                 const base = String(m.nl).trim();
-                const existing = rpWordLookup(base.replace(/^(de|het|een) /i, ''));
+                const existing = rpWordLookup(langStripArt(base));
                 let id = existing && existing.id;
                 if (!id) {
                     const k = rpKitNorm(base);
@@ -15604,7 +15692,7 @@ Réponds UNIQUEMENT en JSON : {"forces": ["2 ou 3 points forts précis, avec un 
         // à afficher, ou null.
         function courseRulesHeard(text) {
             const t = normalize(String(text || ''));
-            const off = /\b(pas|plus|sans|arrete[rsz]?|stop|marre)\b.{0,30}\b(regles?|rappels?|explications?|grammaire|theorie)\b/.test(t) || /\bgeen (regels|uitleg|grammatica)\b/.test(t);
+            const off = /\b(pas|plus|sans|arrete[rsz]?|stop|marre)\b.{0,30}\b(regles?|rappels?|explications?|grammaire|theorie)\b/.test(t) || /\bgeen (regels|uitleg|grammatica)\b/.test(t) || /\bsin (reglas|explicaciones|gramatica)\b/.test(t);
             const on = !off && /\b(remet[sz]?|reprend[sz]?|veux|rajoute[sz]?)\b.{0,20}\b(les )?(regles|rappels|explications)\b/.test(t);
             if (off && courseRulesOn()) { courseRulesSet(false); return "📘 D'accord : plus de rappel des règles dans les cours. Touche 📘 pour les remettre."; }
             if (on && !courseRulesOn()) { courseRulesSet(true); return '📘 Les rappels des règles sont remis.'; }
@@ -16528,8 +16616,8 @@ Réponds UNIQUEMENT en JSON : {"ok": true, "explication_fr": "une phrase courte"
             if (talk.wordTarget) talk.extraWords = talk.wordTarget.items.map(w => w.nl);
             talkRenderChat();
             if (sit) talkAppend({ who: 'info', html: `<div class="talk-sit-card"><b>🎭 ${rpEscapeHtml(sit.label)}</b><div>${rpEscapeHtml(sit.contexte)}</div>
-                ${studyLangCode() === 'nl' && (sit.kit && sit.kit.phrases || []).length ? `<details><summary>💬 Phrases utiles</summary>${sit.kit.phrases.map(x => `<div class="talk-sit-ph">${rpEscapeHtml(x.nl)} ${speakBtnHtml(x.nl)}<br><small>${rpEscapeHtml(x.fr)}</small></div>`).join('')}</details>` : ''}
-                ${studyLangCode() === 'nl' && (sit.kit && sit.kit.mots || []).length ? `<details><summary>📖 Mots utiles</summary>${sit.kit.mots.map(x => `<span class="talk-sit-word"><b>${rpEscapeHtml(x.nl)}</b> ${rpEscapeHtml(x.fr)}</span>`).join(' · ')}</details>` : ''}</div>` });
+                ${langFull() && (sit.kit && sit.kit.phrases || []).length ? `<details><summary>💬 Phrases utiles</summary>${sit.kit.phrases.map(x => `<div class="talk-sit-ph">${rpEscapeHtml(x.nl)} ${speakBtnHtml(x.nl)}<br><small>${rpEscapeHtml(x.fr)}</small></div>`).join('')}</details>` : ''}
+                ${langFull() && (sit.kit && sit.kit.mots || []).length ? `<details><summary>📖 Mots utiles</summary>${sit.kit.mots.map(x => `<span class="talk-sit-word"><b>${rpEscapeHtml(x.nl)}</b> ${rpEscapeHtml(x.fr)}</span>`).join(' · ')}</details>` : ''}</div>` });
             talkTurn();
         }
 
@@ -16564,7 +16652,7 @@ Réponds UNIQUEMENT en JSON : {"ok": true, "explication_fr": "une phrase courte"
             convRenderTasks();
         }
 
-        function talkFrEligible() { return !!(talk && studyLangCode() === 'nl' && !talk.point && !talk.lesson && !talk.wordTarget); }
+        function talkFrEligible() { return !!(talk && langFull() && !talk.point && !talk.lesson && !talk.wordTarget); }
         function talkFrFirst() {
             if (!talk || talk.userCount || talk.busy) return;
             talkStop();
@@ -16662,7 +16750,7 @@ Réponds UNIQUEMENT en JSON : {"reply_nl": "ta réplique, EN FRANÇAIS", "fin": 
             const p = talk.p, mem = talkState().memory[talk.partner];
             const portrait = typeof profPortrait === 'function' ? profPortrait() : [];
             const hist = talk.history.slice(-16).map(h => h.who === 'them' ? p.name + ' : ' + h.nl : 'Apprenant' + (h.isFr ? ' (EN FRANÇAIS)' : '') + ' : ' + h.text).join('\n');
-            if (studyLangCode() === 'en' || studyLangCode() === 'es') {
+            if (!langFull()) {
                 const notion = talk.point && curriculumNotions[talk.point.notionId || talk.point.id];
                 const extra = talk.extraWords && talk.extraWords.length ? talk.extraWords.join(', ') : '';
                 const target = studyLang().nom;
@@ -16785,7 +16873,7 @@ Réponds UNIQUEMENT en JSON, dans cet ordre : {"fr_help": "", "reply_nl": "", "r
             }
             rawHelp = typeof rawHelp === 'string' ? rawHelp.trim() : '';
             const metaHelp = /\b(le répondant|la réponse attendue|réponds?-lui|dis-lui|consigne|instruction|prompt|analyse|l'apprenant doit)\b/i.test(rawHelp);
-            const help = studyLangCode() === 'nl' || (rawHelp.length <= 220 && !metaHelp) ? rawHelp : '';
+            const help = langFull() || (rawHelp.length <= 220 && !metaHelp) ? rawHelp : '';
             const msg = { who: 'them', nl, fr: '', help };
             const div = talkAppend(msg);
             const done = (async () => {
@@ -16921,7 +17009,7 @@ Réponds UNIQUEMENT en JSON : {"memoire": "", "mots": [{"nl": "", "fr": ""}], "t
             const said = t.history.filter(h => h.who === 'me' && !h.isFr).map(h => rpKitNorm(h.text)).join(' ');
             const toks = said.split(' ').filter(Boolean);
             const used = w => {
-                const base = rpKitNorm(String(w.nl).split(/[\/(,;]/)[0].replace(/^(de|het|een) /i, ''));
+                const base = rpKitNorm(langStripArt(String(w.nl).split(/[\/(,;]/)[0]));
                 if (!base) return false;
                 if (base.includes(' ')) return (' ' + said + ' ').includes(' ' + base + ' ');
                 return toks.some(tok => tok === base || (base.length >= 5 && tok.includes(base)) || ((rpWordLookup(tok) || {}).id === w.id));
@@ -16953,7 +17041,7 @@ Réponds UNIQUEMENT en JSON : {"memoire": "", "mots": [{"nl": "", "fr": ""}], "t
             mots.forEach(m => {
                 if (!m.fr) return;
                 const base = String(m.nl).trim();
-                const existing = rpWordLookup(base.replace(/^(de|het|een) /i, ''));
+                const existing = rpWordLookup(langStripArt(base));
                 let id = existing && existing.id;
                 if (!id) {
                     const k = rpKitNorm(base);
@@ -17741,11 +17829,18 @@ Réponds UNIQUEMENT en JSON :
 
         // Après un pronom sujet (« ik kom »), une forme conjuguée est un verbe, pas un nom
         // homonyme (« de kom », le bol) : index des formes conjuguées → infinitif.
-        const USED_SUBJECTS = new Set(['ik', 'je', 'jij', 'hij', 'zij', 'ze', 'we', 'wij', 'jullie', 'u', 'men', 'het']);
+        const USED_SUBJECTS = new Set(studyLangCode() === 'es' ? ['yo', 'tu', 'el', 'ella', 'usted', 'nosotros', 'nosotras', 'vosotros', 'vosotras', 'ellos', 'ellas', 'ustedes', 'me', 'te', 'se', 'nos', 'os'] : ['ik', 'je', 'jij', 'hij', 'zij', 'ze', 'we', 'wij', 'jullie', 'u', 'men', 'het']);
         let usedVerbForms = null;
         function usedVerbLookup(token) {
             if (!usedVerbForms) {
                 usedVerbForms = new Map();
+                if (studyLangCode() === 'es') {
+                    conjByFrequency().sorted.forEach(v => CONJ_TENSES.forEach(t => Object.values(v[t] || {}).forEach(f => {
+                        const k = rpKitNorm(String(f || '').split(' ').pop());
+                        if (k && !usedVerbForms.has(k)) usedVerbForms.set(k, v.infinitief);
+                    })));
+                    return usedVerbLookup(token);
+                }
                 // Verbes simples d'abord, du plus courant au plus rare (« kom » = komen, pas aankomen).
                 const isCompound = v => /\s/.test(v.infinitief) || /\s/.test(v.preteritum || v.pastSimple?.ik || '') || Object.values(v.present || {}).some(f => /\s/.test(f));
                 conjugationData.slice().sort((a, b) => (isCompound(a) - isCompound(b)) || ((b.freq || 0) - (a.freq || 0))).forEach(v => [v.preteritum || v.pastSimple?.ik, ...(studyLangCode() === 'nl' ? [deriveImperfectumPluriel(v.preteritum)] : []), ...Object.values(v.pastForms || {}), ...Object.values(v.pastSimple || {}), ...Object.values(v.futureForms || {}), ...Object.values(v.present || {})]
@@ -17783,7 +17878,7 @@ Réponds UNIQUEMENT en JSON :
             toks.forEach((t, i) => {
                 if (okSet && !okSet.has(t)) return;
                 if (proper.has(t)) return;
-                if (['de', 'het', 'een', "'t", "'n"].includes(t)) return; // articles : comptés avec leur nom
+                if ((studyLangCode() === 'es' ? ['el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas'] : ['de', 'het', 'een', "'t", "'n"]).includes(t)) return; // articles : comptés avec leur nom
                 const item = (i > 0 && USED_SUBJECTS.has(toks[i - 1]) && usedVerbLookup(t)) || rpWordLookup(t);
                 if (!item || !item.id || seen.has(item.id)) return;
                 seen.add(item.id);
@@ -17914,7 +18009,7 @@ Réponds UNIQUEMENT en JSON :
         ] };
         function tutorMemSeedAdmin() {
             try {
-                if (!(currentUserDoc && currentUserDoc.role === 'admin')) return;
+                if (studyLangCode() !== 'nl' || !(currentUserDoc && currentUserDoc.role === 'admin')) return;
                 if (!state.tutorMem) state.tutorMem = {};
                 if (!state.tutorMem.seeds) state.tutorMem.seeds = {};
                 if (state.tutorMem.seeds[TUTOR_SEED_ADMIN.id]) return;
@@ -18038,7 +18133,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": ""}]}`));
         const LIVE_OFFTOPIC_RULE = `Vérifie aussi qu'il RÉPOND VRAIMENT à la question ou à la réplique de son interlocuteur : une phrase juste en néerlandais peut répondre à côté, parce qu'il a mal compris la question. Une réponse partielle, une demande de répétition (« Sorry, kunt u dat herhalen? ») ou une question en retour ne sont PAS à côté.`;
 
         function liveCorrectPrompt(text, level, question) {
-            if (studyLangCode() === 'es') return `Tu es correcteur d'espagnol pour un apprenant francophone de niveau ${level || 'A2'}. Voici UNE phrase dite à l'oral ou écrite. Ignore ponctuation, majuscules et erreurs évidentes de reconnaissance vocale.
+            if (studyLangCode() === 'es' && !langFull()) return `Tu es correcteur d'espagnol pour un apprenant francophone de niveau ${level || 'A2'}. Voici UNE phrase dite à l'oral ou écrite. Ignore ponctuation, majuscules et erreurs évidentes de reconnaissance vocale.
 Corrige les vraies fautes de grammaire, conjugaison, accords et vocabulaire ; conserve son idée. Si la phrase est entièrement en français, réponds {"tout_fr": true}.${notionPromptPart()}
 ${question ? `Il répond à cette réplique : « ${String(question).replace(/"/g, "'").slice(0, 500)} ». Vérifie qu'il répond bien à la question.\n` : ''}Phrase : "${String(text).replace(/"/g, "'")}"
 Réponds uniquement en JSON : {"tout_fr": false, "ok": true, "corrige": "phrase complète en espagnol", "erreurs": [{"faux": "", "correct": "", "pourquoi": "très court, en français", ${TUTOR_REGLE_FIELD}}], "francais": [], "bloquant": false, "notions_ok": [], "notions_ko": []${question ? ', "a_cote": false, "question_fr": "", "comprehension_fr": "", "piste_nl": ""' : ''}}`;
@@ -18085,7 +18180,7 @@ Réponds UNIQUEMENT en JSON : {"tout_fr": false, "ok": true, "corrige": "la phra
             const ids = state.customLists[L];
             pairs.forEach(p => {
                 const base = String(p.nl).trim();
-                const existing = rpWordLookup(base.replace(/^(de|het|een) /i, ''));
+                const existing = rpWordLookup(langStripArt(base));
                 let id = existing && existing.id;
                 if (!id) {
                     const k = rpKitNorm(base);
@@ -18424,6 +18519,11 @@ Réponds UNIQUEMENT en JSON : {"reponse_fr": "", "exemple_nl": ""}`;
                 <h2 style="margin-bottom:4px;">👂 Écouter</h2>
                 <p class="section-subtitle" style="margin-top:0;">Habituer ton oreille : des conversations à écouter, puis des écoutes avec questions.</p>
                 ${GeminiService.isAvailable() ? '' : '<div class="prof-warn">Il faut une clé Gemini : Profil 👤 → 🤖 Intelligence IA.</div>'}
+                ${!nl && langFull() ? `<div class="section-title" style="margin-top:6px;">🎧 Des conversations à écouter</div>
+                <button class="btn btn-green" onclick="listenConvRandom()">🎲 Une conversation au hasard</button>
+                <div class="hub-grid" style="margin-top:12px;">
+                    ${conv('quotidien', '💬', 'La vie de tous les jours', 'Au café, au centre de santé, chez le voisin…')}
+                </div>` : ''}
                 ${nl ? `<div class="section-title" style="margin-top:6px;">🎧 Des conversations à écouter</div>
                 <button class="btn btn-green" onclick="listenConvRandom()">🎲 Une conversation au hasard</button>
                 <div class="hub-grid" style="margin-top:12px;">
@@ -18498,7 +18598,7 @@ Réponds UNIQUEMENT en JSON : {"reponse_fr": "", "exemple_nl": ""}`;
         }
         function listenConvGo(i) { const x = listenConvCurrent[i]; if (x) x.go(); }
         async function listenConvRandom() {
-            const kinds = ['travail', 'travail', 'reunions', 'quotidien', 'entretiens'].concat(wrkVisible() ? ['boulot', 'boulot'] : []);
+            const kinds = studyLangCode() !== 'nl' ? ['quotidien'] : ['travail', 'travail', 'reunions', 'quotidien', 'entretiens'].concat(wrkVisible() ? ['boulot', 'boulot'] : []);
             const { items } = await listenConvItems(kinds[Math.floor(Math.random() * kinds.length)]);
             if (items.length) items[Math.floor(Math.random() * items.length)].go();
         }
@@ -18718,7 +18818,12 @@ Réponds UNIQUEMENT en JSON : {"questions": [{"verdict": "juste|partiel|faux", "
             blocs: { icon: '🧩', label: 'Blocs et petits mots', whyPassive: "Ensuite, les blocs de mots puis les petits mots, dans de vraies phrases. Je te dis la phrase en français, tu as un instant pour la chercher, puis tu l'entends en néerlandais.", why: "Ensuite, les blocs de mots : ce sont les petits morceaux de phrase qui reviennent tout le temps, comme « op tijd » ou « het hangt ervan af ». C'est ce qui rend fluide : ils sortent d'un coup, sans réfléchir. Puis quelques petits mots, prépositions, pronoms, conjonctions : ils ne se traduisent pas seuls, alors on les travaille dans une vraie phrase. Je te donne une phrase en français, tu la traduis à ta manière ; je te dis si le sens est bon, je corrige ta version et je te montre la mienne. Si tu sèches, 💡 te donne la phrase à trou." },
             pratique: { icon: '💬', label: 'Pratique', whyPassive: "Pour finir, une scène à écouter : deux personnes dans une situation de tous les jours. Écoute comme si tu étais dans la pièce.", why: "Pour finir, on parle. C'est là que tout se fixe : je te propose une situation où tu réemploieras tes mots du jour, ou une écoute, ou ta prochaine séance de cours. Choisis ce qui te dit." }
         };
-        if (studyLangCode() !== 'nl') {
+        if (studyLangCode() === 'es') {
+            const st = ROUTINE_STEPS;
+            st.conj.why = "On s'échauffe avec la conjugaison des 20 verbes les plus courants. Chaque jour, je te demande 8 formes, en tournant sur les sept temps, et celles que tu as ratées reviennent d'abord. Je te dis la forme en français, tu me la dis en espagnol, avec ou sans le pronom : les Espagnols ne le disent presque jamais.";
+            st.conj.whyPassive = "On s'échauffe avec la conjugaison des 20 verbes les plus courants. Je te dis une forme en français, tu as quelques secondes pour la dire dans ta tête, puis je te donne la réponse en espagnol et son sens.";
+        }
+        if (studyLangCode() !== 'nl' && !langHas('complet')) {
             delete ROUTINE_STEPS.blocs;
             ROUTINE_STEPS.conj.whyPassive = `On révise quelques verbes ${studyLang().nom} courants. Écoute les formes aux quatre temps étudiés.`;
             ROUTINE_STEPS.conj.why = `Révise des verbes ${studyLang().nom} fréquents aux quatre temps étudiés : ${studyLangCode() === 'en' ? 'present simple, past simple, present perfect et futur avec will' : 'présent, pretérito indefinido, pretérito perfecto et futur simple'}.`;
@@ -18845,7 +18950,7 @@ Réponds UNIQUEMENT en JSON : {"questions": [{"verdict": "juste|partiel|faux", "
             },
             nombres: {
                 icon: '🔢', label: 'Les nombres', run: r => routineDrillNumbers(r),
-                why: "On travaille les nombres du travail : numéros d'article, quantités, prix, numéros de téléphone. Une fois je te montre un nombre et tu me le dis en néerlandais, le plus vite possible ; une fois je te le dis et tu l'écris. Je chronomètre : le but, c'est de le dire sans réfléchir.",
+                why: (studyLangCode() === 'es' ? "On travaille les nombres : quantités, prix, numéros de téléphone, années." : "On travaille les nombres du travail : numéros d'article, quantités, prix, numéros de téléphone.") + " Une fois je te montre un nombre et tu me le dis en néerlandais, le plus vite possible ; une fois je te le dis et tu l'écris. Je chronomètre : le but, c'est de le dire sans réfléchir.",
                 whyPassive: "On écoute des nombres : je te montre le nombre, un instant pour le dire dans ta tête, puis je le dis en néerlandais."
             },
             dire: {
@@ -19144,7 +19249,7 @@ Réponds UNIQUEMENT en JSON : {"nl": "", "nl_fr": "", "morceaux": [], "astuce_fr
                     if (s.status !== 'wrong') {
                         res = s;
                         const said = normalize(given).split(' ')[0];
-                        if (said === 'de' || said === 'het') {
+                        if (langArticles().list.includes(said)) {
                             const k = dirKey(item.id);
                             state.stats.articleMistakes[k] = (state.stats.articleMistakes[k] || 0) + 1;
                             articleNote = 'Attention à l\'article : il part dans « De ou het ? ».';
@@ -19264,6 +19369,7 @@ Réponds UNIQUEMENT en JSON : {"nl": "", "nl_fr": "", "morceaux": [], "astuce_fr
         function nlDigitsOneByOne(s) { return s.split('').map(d => NL_UNITS[d]).join(', '); }
         function numSplit(s, sizes) { const out = []; let i = 0; sizes.forEach(n => { out.push(s.slice(i, i + n)); i += n; }); if (i < s.length) out.push(s.slice(i)); return out.filter(Boolean); }
         function numMakeItem(lvl) {
+            if (studyLangCode() === 'es') return esNumMakeItem(lvl);
             const rnd = n => Math.floor(Math.random() * n), digit = () => String(rnd(10)), zeroish = () => (Math.random() < 0.35 ? '0' : digit());
             const x = Math.random();
             // Écoute en continu, niveau Facile / Difficile (sinon, le mélange habituel).
@@ -19320,6 +19426,7 @@ Réponds UNIQUEMENT en JSON : {"nl": "", "nl_fr": "", "morceaux": [], "astuce_fr
         }
         // Ce qu'il a dit ou écrit → suites de chiffres possibles (bout à bout, ou additionné).
         function numCandidates(text) {
+            if (studyLangCode() === 'es') return esNumCandidates(text);
             const t = String(text || '').toLowerCase().replace(/(\d)[.\s ](?=\d{3}\b)/g, '$1').replace(/(\d),(?=\d)/g, '$1');
             const tokens = t.split(/[\s,;:/\-–]+/).map(w => w.replace(/[^\p{L}\d]/gu, '')).filter(Boolean);
             const parts = [];
@@ -19335,7 +19442,7 @@ Réponds UNIQUEMENT en JSON : {"nl": "", "nl_fr": "", "morceaux": [], "astuce_fr
             return [parts.join(''), String(total + cur)];
         }
         // Le mémo des nombres, montré au début de chaque série (exemples calculés par nlNumberWords).
-        const NUM_MEMO = [
+        const NUM_MEMO = studyLangCode() === 'es' ? ES_NUM_MEMO : [
             ["Les unités AVANT les dizaines, en un seul mot (« cinq-et-vingt »)", 25],
             ["Tréma quand le chiffre finit par e : tweeën, drieën", 52],
             ["Jamais « een » devant honderd et duizend", 100],
@@ -19345,7 +19452,14 @@ Réponds UNIQUEMENT en JSON : {"nl": "", "nl_fr": "", "morceaux": [], "astuce_fr
             ["Miljoen est un mot à part, avec « een » devant", 1000000],
             ["Un grand nombre complet", 5002552],
         ];
+        // Nombre du mémo tel qu'on le lit (1 250 : « twaalfhonderdvijftig » en néerlandais).
+        function numMemoWords(n) { return studyLangCode() === 'es' ? esNumberWords(n) : n === 1250 ? 'twaalfhonderdvijftig' : nlNumberWords(n); }
         function numMemoHtml() {
+            if (studyLangCode() === 'es') return `<div class="routine-q"><small>📘 Le mémo des nombres</small>
+                <ul style="margin:6px 0 4px 18px; padding:0; line-height:1.5;">${ES_NUM_MEMO.map(([fr, n]) => `<li>${fr}<br><b>${n.toLocaleString('es-ES')}</b> = ${rpEscapeHtml(esNumberWords(n))} ${speakBtnHtml(esNumberWords(n))}</li>`).join('')}
+                <li>Devant un nom, uno devient un ou una, et les centaines s'accordent : veintiún euros, treinta y una horas, doscientas personas ${speakBtnHtml('veintiún euros, treinta y una horas, doscientas personas')}</li>
+                <li>Les prix : <b>35,04 €</b> = treinta y cinco euros con cuatro ${speakBtnHtml('treinta y cinco euros con cuatro')}</li>
+                <li>Les portables (9 chiffres) : un groupe de trois puis des paires, ou chiffre par chiffre.</li></ul></div>`;
             const ex = ([fr, n]) => { const nl = n === 1250 ? 'twaalfhonderdvijftig' : nlNumberWords(n); return `<li>${fr}<br><b>${n.toLocaleString('nl-BE')}</b> = ${rpEscapeHtml(nl)} ${speakBtnHtml(nl)}</li>`; };
             return `<div class="routine-q"><small>📘 Le mémo des nombres</small>
                 <ul style="margin:6px 0 4px 18px; padding:0; line-height:1.5;">${NUM_MEMO.map(ex).join('')}
@@ -19361,7 +19475,7 @@ Réponds UNIQUEMENT en JSON : {"nl": "", "nl_fr": "", "morceaux": [], "astuce_fr
                 for (const [, v] of NUM_MEMO) {
                     if (!routineActive(r)) return false;
                     await conjAudioSpeak(v.toLocaleString('fr-BE'), 'fr', 1.05);
-                    await conjAudioSpeak(v === 1250 ? 'twaalfhonderdvijftig' : nlNumberWords(v), 'nl', 0.9);
+                    await conjAudioSpeak(numMemoWords(v), 'nl', 0.9);
                 }
             } else await routineSay(r, "Voici le mémo des nombres. Remonte le fil pour le revoir pendant la série, et touche 🔊 pour écouter un exemple. On y va.");
             while (routineActive(r) && n < 10) {
@@ -19424,7 +19538,7 @@ Réponds UNIQUEMENT en JSON : {"nl": "", "nl_fr": "", "morceaux": [], "astuce_fr
                 const item = items[i], word = stripArticle(item.nl), art = correctArticleFor(item);
                 r.ctx = `de ou het : « ${word} » (réponse : ${art})`;
                 const say = () => conjAudioSpeak(word, 'nl', 0.9);
-                const given = await routineAskAnswer(r, `<div class="routine-q"><small>${i + 1}/${items.length} · de ou het ?</small><div>${rpEscapeHtml(word)}</div><small>${rpEscapeHtml(item.fr)}</small></div>`, say, say, { btns: [['de', 'DE'], ['het', 'HET', 'btn-red']] });
+                const given = await routineAskAnswer(r, `<div class="routine-q"><small>${i + 1}/${items.length} · de ou het ?</small><div>${rpEscapeHtml(word)}</div><small>${rpEscapeHtml(item.fr)}</small></div>`, say, say, { btns: langArticles().list.map((a, k) => [a, a.toUpperCase(), k ? 'btn-red' : '']) });
                 if (given === null) return false;
                 if (given === '__stop') break;
                 if (given === '__passive') {
@@ -19433,7 +19547,7 @@ Réponds UNIQUEMENT en JSON : {"nl": "", "nl_fr": "", "morceaux": [], "astuce_fr
                     continue;
                 }
                 const t = normalize(String(given || '')).split(' ')[0];
-                const choice = (t === 'het' || t === "'t") ? 'het' : t === 'de' ? 'de' : null;
+                const choice = (t === 'het' || t === "'t") && studyLangCode() === 'nl' ? 'het' : langArticles().list.includes(t) ? t : null;
                 const ok = choice === art;
                 asked++;
                 const key = dirKey(item.id);
@@ -19469,7 +19583,7 @@ Réponds UNIQUEMENT en JSON : {"nl": "", "nl_fr": "", "morceaux": [], "astuce_fr
         // Sans Gemini : le sens du mot autour duquel le bloc est construit.
         async function chunkGapFrFetch(qs) {
             let cache = {};
-            try { cache = JSON.parse(localStorage.getItem('nl_chunk_fr_v1') || '{}') || {}; } catch (e) { cache = {}; }
+            try { cache = JSON.parse(localStorage.getItem(langLS('nl_chunk_fr_v1')) || '{}') || {}; } catch (e) { cache = {}; }
             const keyOf = q => q.k.c + '|' + q.k.ex;
             const missing = qs.filter(q => !cache[keyOf(q)]);
             if (missing.length && GeminiService.isAvailable()) {
@@ -19478,7 +19592,7 @@ Réponds UNIQUEMENT en JSON : {"nl": "", "nl_fr": "", "morceaux": [], "astuce_fr
 ${missing.map((q, i) => `${i + 1}. Phrase : « ${q.k.ex} » ; traduction : « ${q.k.fr} » ; bloc : « ${q.blank.answer} »`).join('\n')}
 Réponds UNIQUEMENT en JSON : {"sens": ["passage 1", "passage 2"]} (même ordre, ${missing.length} éléments).`));
                     if (a && Array.isArray(a.sens)) missing.forEach((q, i) => { if (a.sens[i]) cache[keyOf(q)] = String(a.sens[i]).slice(0, 60); });
-                    try { localStorage.setItem('nl_chunk_fr_v1', JSON.stringify(cache)); } catch (e) { /* pas grave */ }
+                    try { localStorage.setItem(langLS('nl_chunk_fr_v1'), JSON.stringify(cache)); } catch (e) { /* pas grave */ }
                 } catch (e) { /* on se contente du sens du mot */ }
             }
             qs.forEach(q => { q.gapFr = cache[keyOf(q)] || String(q.item.fr || '').split('/')[0].trim(); });
@@ -19768,7 +19882,7 @@ Réponds UNIQUEMENT en JSON : {"reponse": ""}`));
             const est = i => i.niveauCECR || (i.freq >= 5 ? 'A1' : i.freq >= 4.3 ? 'A2' : i.freq >= 3.6 ? 'B1' : 'B2');
             const rank = i => { const d = order.indexOf(est(i)) - lvl; return d === 0 ? 0 : d === -1 ? 1 : d === 1 ? 2 : 3 + Math.abs(d); };
             return fullDb.filter(i => i.nl && i.fr && i.id && !metierHiddenFile(i.file) && !String(i.id).startsWith('KIT:') && !String(i.id).startsWith('RPW:') && !['PHRASES_LABO', 'LOCUTIONS_NL', 'MOTS_OUTILS_NL'].includes(i.file)
-                    && String(i.nl).replace(/^(de|het|een)\s+/i, '').length >= 3
+                    && langStripArt(i.nl).length >= 3
                     && wordStatus(i.id) === 'unseen' && !isMasteredAnyDirection(i.id) && !isActiveWord(i.id) && !rs.newWords.includes(i.id)
                     && order.indexOf(est(i)) <= lvl + 1)
                 .sort((a, b) => (rank(a) - rank(b)) || ((b.freq || 0) - (a.freq || 0)))
@@ -20062,7 +20176,7 @@ Réponds UNIQUEMENT en JSON : {"sens_ok": true, "juste": true, "sa_version": "",
             for (const item of cands) {
                 if (out.length >= n) break;
                 const w = String(item.nl).split('/')[0].replace(/\([^)]*\)/g, '').trim().toLowerCase();
-                if (!w || w.includes(' ') || ['de', 'het', 'een', "'t", "'n"].includes(w)) continue; // articles : entraînement de/het à part
+                if (!w || w.includes(' ') || (studyLangCode() === 'es' ? ['el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas'] : ['de', 'het', 'een', "'t", "'n"]).includes(w)) continue; // articles : entraînement de/het à part
                 const list = routineFnIndex.get(w);
                 if (!list || !list.length) continue;
                 const k = list[Math.floor(Math.random() * list.length)];
@@ -20166,7 +20280,7 @@ Réponds UNIQUEMENT en JSON : {"sens_ok": true, "juste": true, "sa_version": "",
             { id: 'v50i', icon: '🔤', label: 'Les 50 verbes au prétérit (imperfectum)', n: 50, tenses: ['imperfectum'] }
         ];
         if (studyLangCode() !== 'nl') {
-            const verbLang = studyLangCode() === 'en' ? 'anglais' : 'espagnol';
+            const verbLang = studyLangCode() === 'en' ? 'anglais' : 'espagnols';
             const present = studyLangCode() === 'en' ? 'present simple' : 'présent';
             const perfect = studyLangCode() === 'en' ? 'present perfect' : 'pretérito perfecto';
             const past = studyLangCode() === 'en' ? 'past simple' : 'pretérito indefinido';
@@ -20176,6 +20290,10 @@ Réponds UNIQUEMENT en JSON : {"sens_ok": true, "juste": true, "sa_version": "",
             FOND_PALIERS[4].label = `Les 50 verbes ${verbLang} les plus courants au ${present}`;
             FOND_PALIERS[6].label = `Les 50 verbes ${verbLang} au ${perfect}`;
             FOND_PALIERS[7].label = `Les 50 verbes ${verbLang} au ${past}`;
+        }
+        if (studyLangCode() === 'es') {
+            FOND_PALIERS.splice(4, 0, { id: 'v20im', icon: '🔤', label: 'Les 20 verbes espagnols au pretérito imperfecto', n: 20, tenses: ['imperfecto'] });
+            FOND_PALIERS.push({ id: 'v50im', icon: '🔤', label: 'Les 50 verbes espagnols au pretérito imperfecto', n: 50, tenses: ['imperfecto'] });
         }
         const FOND_DONE_RATE = 0.9;
         function fondState() {
@@ -20568,7 +20686,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
 
         function homeTilesHtml() {
             return `<div class="home-tiles">
-                <div class="home-tile" onclick="showApprendre()" role="button"><span class="ht-icon">🎓</span><b>Cours</b><small>${studyLangCode() === 'nl' ? 'Ton parcours A1 → B2' : 'Cours particulier'}</small></div>
+                <div class="home-tile" onclick="showApprendre()" role="button"><span class="ht-icon">🎓</span><b>Cours</b><small>${langFull() ? 'Ton parcours A1 → B2' : 'Cours particulier'}</small></div>
                 <div class="home-tile" onclick="showPratiquer()" role="button"><span class="ht-icon">💬</span><b>Parler</b><small>${studyLangCode() === 'nl' ? 'Discuter, travail, écoute' : 'Discuter, écouter, répéter'}</small></div>
                 ${studyLangCode() === 'nl' || langHas('vocabulaire') ? `<div class="home-tile" onclick="showVocab()" role="button"><span class="ht-icon">📖</span><b>Vocabulaire</b><small>Mots et conjugaison</small></div>` : ''}
             </div>`;
@@ -20579,7 +20697,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
             const total = Object.keys(ROUTINE_STEPS).length;
             const p = routineTutor(), other = Object.entries(TALK_PARTNERS).find(([k]) => k !== talkSettings().partner);
             return `<div class="dash-card routine-home" onclick="showRoutine()" role="button">
-                <div class="routine-home-top"><b>☀️ Ma routine du jour</b><span class="routine-home-go">${n === total ? '✅ faite' : n ? n + '/' + total + ' ›' : (studyLangCode() === 'nl' ? '15-20 min ›' : 'Discuter ›')}</span></div>
+                <div class="routine-home-top"><b>☀️ Ma routine du jour</b><span class="routine-home-go">${n === total ? '✅ faite' : n ? n + '/' + total + ' ›' : (langFull() ? '15-20 min ›' : 'Discuter ›')}</span></div>
                 <div class="routine-home-steps">${Object.entries(ROUTINE_STEPS).map(([k, s]) => `<span class="${rs.done[k] ? 'ok' : ''}">${rs.done[k] ? '✓' : s.icon} ${s.label}</span>`).join('')}</div>
                 <div class="routine-home-tutor">avec ${p.emoji} ${p.name}${other ? ` · <a href="#" onclick="event.stopPropagation(); talkSettings().partner = '${other[0]}'; save(); renderDashboard(); return false;">plutôt ${other[1].name}</a>` : ''}</div>
             </div>`;
@@ -20595,7 +20713,13 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
         // mes corrections, mes phrases, mots à revoir, mots du jour, dialogues du module en cours.
         // Rien n'est compté dans les statistiques. Le micro du navigateur ne marche qu'écran allumé.
         let car = null;
-        const CAR_CMD = {
+        const CAR_CMD = studyLangCode() === 'es' ? {
+            stop: /^(stop|para|parar|basta|arrete|termina)\b/,
+            next: /\b(siguiente|adelante|next|suivant|passe|pasa)\b/,
+            again: /\b(otra vez|repite|repetir|de nuevo|repeat|repete)\b/,
+            slow: /\b(mas despacio|mas lento|despacio|slower|lentement)\b/,
+            dunno: /\b(no (lo )?se|ni idea|je sais pas)\b/
+        } : {
             stop: /^(stop|stoppen|arrete|halt|einde)\b/,
             next: /\b(volgende|verder|next|suivant|passe|overslaan)\b/,
             again: /\b(nog eens|nog een keer|herhaal|opnieuw|repeat|repete)\b/,
@@ -20651,7 +20775,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
                 <div id="car-live" class="car-live" style="display:none;"></div>
                 <div id="car-menu" class="car-menu">
                     <button class="car-btn car-go" onclick="carStart('porter')">▶️ Laisse-toi porter<small>20 min : répéter, puis traduire</small></button>
-                    ${studyLangCode() === 'nl' ? `<button class="car-btn car-go" onclick="carStart('radio')">📻 La radio<small>20 min de conversations à écouter : travail, entretiens, quotidien</small></button>` : ''}
+                    ${langFull() ? `<button class="car-btn car-go" onclick="carStart('radio')">📻 La radio<small>20 min ${studyLangCode() === 'nl' ? 'de conversations à écouter : travail, entretiens, quotidien' : 'à écouter : journal, conversations, tournures'}</small></button>` : ''}
                     <button class="car-btn" onclick="carStart('repeter')">🔁 Répéter des phrases<small>${n} phrases et mots pour toi</small></button>
                     <button class="car-btn" onclick="carStart('traduire')">🧠 Traduire de tête<small>le français, tu le dis en ${studyLang().nom}</small></button>
                     ${m ? `<button class="car-btn" onclick="carStart('lecon')">🎧 Écouter la leçon<small>${rpEscapeHtml(m.titre)}</small></button>` : ''}
@@ -20793,23 +20917,32 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
         // « Le saviez-vous ? » plutôt qu'une fausse actualité), 🏭 un processus (ceux de son métier
         // d'abord), 🇳🇱 un point de néerlandais (ses points faibles d'abord). Format des scènes :
         // lignes { qui A | B, nl, fr }, deux présentateurs.
-        const RADIO_KEY = 'nl_radio_v1';
+        const RADIO_KEY = langLS('nl_radio_v1');
         const RADIO_PROCESSES = ["comment un fabricant suit son stock avec des cartes kanban", "le trajet d'une commande, de la commande du client au camion",
             "la réception des marchandises et le contrôle des quantités", "pourquoi et comment on reporte une date de livraison", "le principe FIFO et FEFO dans un entrepôt",
             "comment se passe un inventaire tournant", "comment un camion est planifié et chargé", "ce que fait un service achats", "lire une fiche de paie belge",
             "comment fonctionne un briefing d'équipe en production (sécurité, qualité, délais)", "le travail en équipes et les pauses dans une usine belge",
             "comment on fabrique une protection solaire sur mesure : sciage, laquage, confection, montage"];
-        const RADIO_LANG = ["le verbe à la fin après dat, omdat, als", "de ou het : les astuces", "les verbes à particule séparable (opbellen, afspreken)",
+        const RADIO_SAVOIR_ES = ["les horaires et les repas en Espagne", "les langues et les régions d'Espagne", "les grandes fêtes espagnoles", "louer un appartement en Espagne",
+            "les transports en Espagne : AVE, Cercanías, autobús", "le système de santé espagnol : centro de salud, tarjeta sanitaria", "le travail en Espagne : contrats, horaires, congés",
+            "la cuisine espagnole région par région", "les grandes villes espagnoles", "l'empadronamiento et les démarches d'un nouvel arrivant", "les tapas et la vie de bar", "la géographie et le climat de l'Espagne"];
+        const RADIO_LANG = studyLangCode() === 'es' ? ["ser ou estar", "por ou para", "indefinido ou imperfecto : raconter au passé", "pretérito perfecto ou indefinido", "le subjonctif après quiero que et espero que",
+            "les verbes comme gustar", "tú, usted et vosotros", "les pronoms : me lo, se lo, dímelo", "les faux amis entre le français et l'espagnol", "les expressions de tous les jours en Espagne",
+            "dire l'heure et les dates", "muy ou mucho", "les verbes avec diphtongue : querer, poder, empezar", "l'accent écrit", "les mots en -aje, -or, -ma : masculins ou féminins", "acabar de, volver a, soler, seguir + gérondif"]
+            : ["le verbe à la fin après dat, omdat, als", "de ou het : les astuces", "les verbes à particule séparable (opbellen, afspreken)",
             "le perfectum avec hebben ou zijn", "le petit mot er", "les diminutifs en -je", "tu ou vous : je, jij, u au travail",
             "les faux amis entre le français et le néerlandais", "les expressions flamandes du quotidien", "dire l'heure et les dates",
             "les phrases polies pour demander quelque chose au travail", "l'inversion : Morgen ga ik…"];
         // 🧩 « Les phrases de l'usine » (Joas, 24 novembre 2026 : « des chunks courants dans le monde du
         // travail, usine, production ») : thèmes ci-dessous, blocs gardés dans la liste RADIO_CHUNK_LIST.
-        const RADIO_CHUNKS = ["en réunion de production", "au magasin et autour du stock", "au téléphone avec un fournisseur", "quand il y a un problème de qualité sur une pièce",
+        const RADIO_CHUNKS = studyLangCode() === 'es' ? ["au bar et au restaurant", "avec des amis pour organiser une sortie", "au téléphone", "dans un magasin", "pour donner son avis et réagir",
+            "au travail entre collègues", "dans les transports", "pour s'excuser et remercier", "pour raconter sa journée", "quand il y a un problème à la maison", "chez le médecin et à la pharmacie",
+            "pour parler de ses projets", "dans un message WhatsApp", "pour exprimer la surprise, la joie ou l'agacement"]
+            : ["en réunion de production", "au magasin et autour du stock", "au téléphone avec un fournisseur", "quand il y a un problème de qualité sur une pièce",
             "pour la sécurité à l'atelier", "pour le planning et les délais", "avec le chef d'équipe à l'atelier", "dans un mail professionnel", "quand une machine tombe en panne",
             "pour demander de l'aide à un collègue", "pour les pauses, les équipes et les congés", "à la réception des marchandises", "pour donner son avis et proposer une solution",
             "quand on travaille avec le logiciel de gestion (SAP, Excel)"];
-        const RADIO_CHUNK_LIST = '📻 Phrases de l’usine';
+        const RADIO_CHUNK_LIST = studyLangCode() === 'es' ? '📻 Phrases de la radio' : '📻 Phrases de l’usine';
         function radioCache() { try { return JSON.parse(localStorage.getItem(RADIO_KEY)) || {}; } catch (e) { return {}; } }
         function radioSave(key, sc) {
             const c = radioCache(); c[key] = { at: Date.now(), sc };
@@ -20819,6 +20952,16 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
         function radioPrompt(kind, topic, level) {
             const fmt = `Réponds UNIQUEMENT en JSON, sans rien autour, avec ce format : {"titre_fr":"titre court de l'émission en français","lignes":[{"qui":"A","nl":"…","fr":"traduction française"}]}. 12 à 16 lignes, qui alterne entre A et B, phrases orales et naturelles de ${level} (CECR), en néerlandais de Flandre standard, sans emojis ni noms de vraies personnes privées.`;
             const base = `Écris une courte émission de radio en néerlandais pour un francophone qui apprend le néerlandais et travaille en Flandre (administration de production dans une usine). Deux présentateurs : A (présente) et B (pose les questions qu'un auditeur se poserait, réagit). Le but est d'APPRENDRE quelque chose en écoutant.`;
+            if (studyLangCode() === 'es') {
+                const f = fmt.replace('néerlandais de Flandre standard', "espagnol d'Espagne courant");
+                const b = `Écris une courte émission de radio en espagnol d'Espagne pour un francophone qui apprend l'espagnol. Deux présentateurs : A (présente) et B (pose les questions qu'un auditeur se poserait, réagit). Le but est d'APPRENDRE quelque chose en écoutant.`;
+                return b + '\n' + ({
+                    actu: "Émission : le journal du jour. Cherche 3 VRAIES informations récentes (aujourd'hui ou ces derniers jours) en Espagne : société, économie, culture, météo, sport. N'invente rien : seulement des faits trouvés dans ta recherche ; dis la date des faits. Explique les mots difficiles au passage.",
+                    savoir: `Émission : « Le saviez-vous ? » sur ${topic}. Faits sûrs et généraux, pas d'actualité (tu n'as pas accès aux nouvelles).`,
+                    chunks: `Émission : « Les phrases qu'on entend partout ». Les blocs de mots qu'on entend tout le temps ${topic}, en Espagne. A présente 6 à 8 BLOCS très courants (2 à 6 mots, par exemple « me viene bien », « qué va », « a ver si quedamos », « ya te digo »), un par un : il le dit, explique en espagnol simple quand on l'emploie, et le met dans une petite phrase ; B le reprend dans un autre exemple. Ils finissent en redisant tous les blocs.`
+                }[kind] || `Émission : un point d'espagnol. Sujet : ${topic}. A explique la règle EN ESPAGNOL SIMPLE avec beaucoup d'exemples courts du quotidien ; B essaie, se trompe une fois et A le corrige gentiment ; ils finissent par un truc pour s'en souvenir.`)
+                    + '\n' + (kind === 'chunks' ? f.replace('"lignes":[', '"blocs":[{"nl":"le bloc","fr":"son sens"}],"lignes":[').replace('12 à 16 lignes', '18 à 24 lignes') : f);
+            }
             if (kind === 'actu') return `${base}
 Émission : le journal du jour. Cherche 3 VRAIES informations récentes (aujourd'hui ou ces derniers jours) en Belgique, surtout en Flandre : économie, travail, mobilité, météo, société. N'invente rien : seulement des faits trouvés dans ta recherche ; dis la date des faits. Explique les mots difficiles au passage.
 ${fmt}`;
@@ -20850,6 +20993,7 @@ ${fmt}`;
             if (!sc && kind === 'actu') {
                 const t = ['les institutions belges et flamandes', "l'économie flamande et ses grandes industries", 'la vie pratique en Flandre : commune, mutuelle, impôts',
                     'les transports en Belgique', 'les fêtes et traditions flamandes', 'le travail en Belgique : contrats, intérim, congés'];
+                if (studyLangCode() === 'es') t.splice(0, t.length, ...RADIO_SAVOIR_ES);
                 return radioShow('savoir', t[Math.floor(Math.random() * t.length)]);
             }
             if (sc && sc.lignes) radioSave(key, sc);
@@ -20879,7 +21023,7 @@ ${fmt}`;
         }
 
         async function carRadioPlaylist() {
-            await Promise.all([rpLoadRealData(), rpLoadJobData(), rpLoadLibrary(), modRpLoadAll(), wrkLoad()]);
+            if (studyLangCode() !== 'nl') await rpLoadLibrary(); else await Promise.all([rpLoadRealData(), rpLoadJobData(), rpLoadLibrary(), modRpLoadAll(), wrkLoad()]);
             const shuffle = a => a.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
             const scene = (key, launch) => async () => { const f = await sceneFetch(key, launch); return f && f.sc && { title: f.src.title, lines: f.sc.lignes, roleA: f.sc.roleA || f.src.roleA }; };
             const metier = (state.settings && state.settings.jobMetier) || rpJobMetier;
@@ -20891,6 +21035,18 @@ ${fmt}`;
                 cours: shuffle(MODRP_IDS.filter(id => modRpData[id]).flatMap(id => modRpData[id].etapes.filter(e => (e.dialogue || []).length).map(e => async () => ({ title: modRpData[id].titre + ', ' + e.titre, lines: e.dialogue.map(l => ({ qui: l.qui, nl: l.nl, fr: l.fr })) }))))
             };
             const weak = radioLangTopics().slice(0, (tutorMemTop(4) || []).length);
+            if (studyLangCode() !== 'nl') {
+                // Espagnol : journal, vie de tous les jours, points de langue, vie en Espagne, tournures.
+                const es = {
+                    actu: [() => radioShow('actu')], quotidien: lists.quotidien,
+                    savoir: shuffle(RADIO_SAVOIR_ES).map(t => () => radioShow('savoir', t)),
+                    langue: shuffle(weak).concat(shuffle(radioLangTopics().filter(t => !weak.includes(t)))).slice(0, 8).map(t => () => radioShow('langue', t)),
+                    chunks: shuffle(RADIO_CHUNKS).map(t => () => radioShow('chunks', t))
+                };
+                const ord = ['actu', 'quotidien', 'chunks', 'quotidien', 'langue', 'savoir'], out = [];
+                for (let k = 0; out.length < 60 && ord.some(o => es[o].length); k++) { const l = es[ord[k % ord.length]]; if (l.length) out.push(l.shift()); }
+                return out;
+            }
             Object.assign(lists, {
                 actu: [() => radioShow('actu')],
                 processus: shuffle(radioProcessTopics()).slice(0, 8).map(t => () => radioShow('processus', t)),
@@ -20929,7 +21085,8 @@ ${fmt}`;
             const list = await carRadioPlaylist();
             if (!carActive(r)) return;
             if (!list.length) { carShow('<p>Rien à écouter pour l\'instant.</p>'); return; }
-            await carSay(r, "C'est parti pour vingt minutes de radio : le journal, " + (wrkVisible() ? 'des scènes et des mails de ton boulot, ' : '') + "les phrases de l'usine, des réunions, des conversations, comment marche ton travail, et des points de néerlandais. Écoute, sans rien dire. Pour passer au suivant, touche l'écran.", 'fr');
+            if (studyLangCode() === 'es') await carSay(r, "C'est parti pour vingt minutes de radio : le journal, des conversations de tous les jours, des tournures qu'on entend partout, la vie en Espagne et des points de langue. Écoute, sans rien dire. Pour passer au suivant, touche le bouton.", 'fr');
+            else await carSay(r, "C'est parti pour vingt minutes de radio : le journal, " + (wrkVisible() ? 'des scènes et des mails de ton boulot, ' : '') + "les phrases de l'usine, des réunions, des conversations, comment marche ton travail, et des points de néerlandais. Écoute, sans rien dire. Pour passer au suivant, touche l'écran.", 'fr');
             const take = () => list.length ? list.shift()().catch(() => null) : null;
             let next = take();
             while (carActive(r) && next && Date.now() < r.until) {
@@ -21073,7 +21230,7 @@ ${fmt}`;
         };
         function buddyActionEntries() {
             const unavailableEnglish = new Set(['boulot', 'mails', 'dehet', 'separables', 'blocs', 'ordre', 'module', 'situation', 'faire_le_point', 'entretiens', 'rejouer', 'etude_de_cas', 'travail', 'progresser']);
-            const unavailableSpanish = new Set(['boulot', 'mails', 'dehet', 'separables', 'blocs', 'ordre', 'module', 'situation', 'faire_le_point', 'entretiens', 'rejouer', 'etude_de_cas', 'travail', 'progresser']);
+            const unavailableSpanish = new Set(['boulot', 'mails', 'separables', 'ordre', 'module', 'faire_le_point', 'entretiens', 'rejouer', 'etude_de_cas', 'travail', 'progresser', 'reunion']);
             return Object.entries(BUDDY_ACTIONS).filter(([key]) => studyLangCode() === 'nl'
                 || !(studyLangCode() === 'en' ? unavailableEnglish : unavailableSpanish).has(key));
         }
