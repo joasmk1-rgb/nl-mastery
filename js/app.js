@@ -3702,29 +3702,16 @@ if (firebaseAvailable) {
                 const others = cardShuffle(curriculumExercises.filter(x => x.type === ex.type && x.notionId === ex.notionId)).concat(cardShuffle(curriculumExercises.filter(x => x.type === ex.type)))
                     .map(x => x.answer).filter(a => typeof a === 'string' && Math.abs(a.length - String(ex.answer).length) <= 6);
                 const spec = cardChoices(ex.answer, others.concat(cardDecoys([String(ex.answer)], 3)));
-                zone.innerHTML = cardsHtml(spec, t => { exerciseSelectedAnswer = t; checkExerciseAnswer(); });
+                zone.innerHTML = cardsHtml(spec, t => { exerciseSelectedAnswer = t; checkExerciseAnswer(true); });
                 document.getElementById('exercise-check-btn').style.display = 'none';
             } else if (ex.type === 'qcm') {
-                // data-index + addEventListener plutôt qu'un onclick inline : évite de casser le
-                // HTML quand une option contient une apostrophe (ex: "l'infinitif").
-                zone.innerHTML = ex.options.map((opt, i) =>
-                    `<button class="ex-option-btn" data-opt-index="${i}"></button>`
-                ).join('');
-                zone.querySelectorAll('.ex-option-btn').forEach((btn, i) => {
-                    btn.textContent = ex.options[i];
-                    btn.addEventListener('click', () => selectExerciseOption(btn, ex.options[i]));
-                });
+                zone.innerHTML = cardsHtml({ kind: 'choix', list: ex.options.map(t => ({ t, ok: t === ex.answer })) }, t => { exerciseSelectedAnswer = t; checkExerciseAnswer(true); });
+                document.getElementById('exercise-check-btn').style.display = 'none';
             } else if (ex.type === 'remise_en_ordre') {
                 exerciseOrderSelection = [];
                 exerciseOrderBank = shuffleArray([...ex.words]);
                 renderOrderZone();
             }
-        }
-
-        function selectExerciseOption(btn, value) {
-            document.querySelectorAll('.ex-option-btn').forEach(b => b.classList.remove('selected'));
-            btn.classList.add('selected');
-            exerciseSelectedAnswer = value;
         }
 
         // ===== Exercices "remise en ordre" (ordre des mots) =====
@@ -3876,28 +3863,23 @@ if (firebaseAvailable) {
             showProf();
         }
 
-        function checkExerciseAnswer() {
+        function checkExerciseAnswer(viaCard) {
             const ex = exerciseQueue[exerciseIndex];
             let given;
             if (ex.type === 'remise_en_ordre') given = exerciseOrderSelection.join(' ');
             else given = exerciseSelectedAnswer;
-            if (!given) return;
+            if (!given && viaCard !== true) return; // carte : '' = pas su, ou deviné
 
             const expected = ex.type === 'remise_en_ordre' ? ex.answer.join(' ') : ex.answer;
-            const isCorrect = normalize(given) === normalize(expected);
+            const isCorrect = normalize(given || '') === normalize(expected), lucky = cardLucky();
             recordNotionAttempt(ex.notionId, isCorrect);
 
             const fb = document.getElementById('exercise-feedback');
-            fb.style.color = isCorrect ? 'var(--success)' : 'var(--wrong)';
+            fb.style.color = isCorrect ? 'var(--success)' : lucky ? 'var(--text)' : 'var(--wrong)';
             // ex.answer est toujours en néerlandais dans exercises.json (qcm/texte_a_trous/remise_en_ordre) — bouton écoute sans risque de dévoiler une traduction dans la mauvaise langue.
-            fb.innerHTML = (isCorrect ? `✅ Correct ! → ${expected}` : `❌ Réponse attendue : ${expected}`) + ' ' + speakBtnHtml(expected) + translateBtnHtml(expected);
+            fb.innerHTML = (isCorrect ? `✅ Correct ! → ${expected}` : (lucky ? CARD_LUCKY : '❌ Réponse attendue : ') + expected) + ' ' + speakBtnHtml(expected) + translateBtnHtml(expected);
 
-            if (ex.type === 'qcm') {
-                document.querySelectorAll('.ex-option-btn').forEach(b => {
-                    if (b.textContent === ex.answer) b.classList.add('correct');
-                    else if (b.classList.contains('selected')) b.classList.add('wrong');
-                });
-            } else if (ex.type === 'remise_en_ordre') {
+            if (ex.type === 'remise_en_ordre') {
                 document.querySelectorAll('#order-selection .ex-order-tile').forEach(b => {
                     b.classList.add(isCorrect ? 'correct' : 'wrong');
                     b.onclick = null;
@@ -6348,8 +6330,9 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                 fb.style.color = 'var(--success)';
                 fb.innerText = '🟡 Presque, on valide ! → ' + shown;
             } else {
-                fb.style.color = 'var(--wrong)';
-                fb.innerText = '❌ → ' + shown;
+                const lucky = cardLucky();
+                fb.style.color = lucky ? 'var(--text)' : 'var(--wrong)';
+                fb.innerText = (lucky ? CARD_LUCKY : '❌ → ') + shown;
             }
             fb.insertAdjacentHTML('beforeend', ' ' + reportBtnHtml({ kind: 'conjugaison', ref: st.verb.infinitief, nl: shown, fr: q.frq ? q.frq.fr : st.verb.fr, context: CONJ_TENSE_NAMES[q.tense] + ' · ' + q.pronom }));
             conjRecordResult(st.verb.infinitief, q.tense, q.pronomKey, result.status !== 'wrong');
@@ -6618,8 +6601,8 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             st.checking = true; // évite un double comptage si on appuie deux fois sur Entrée
             const q = st.questions[st.index];
             const result = conjEvaluate(given, q);
-            const isCorrect = result.status !== 'wrong';
-            answerFx(isCorrect);
+            const isCorrect = result.status !== 'wrong', lucky = cardLucky();
+            answerFx(isCorrect || lucky);
             const fb = document.getElementById('conj-tr-feedback');
             const shown = q.frq ? q.frq.fullAnswer : q.answer;
             if (isCorrect) {
@@ -6628,8 +6611,8 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                 fb.innerHTML = (result.status === 'close' ? '🟡 Presque, on valide ! → ' : '✅ ') + shown;
             } else {
                 st.missed.push(q);
-                fb.style.color = 'var(--wrong)';
-                fb.innerHTML = `❌ Réponse attendue : ${shown}`;
+                fb.style.color = lucky ? 'var(--text)' : 'var(--wrong)';
+                fb.innerHTML = (lucky ? CARD_LUCKY : '❌ Réponse attendue : ') + shown;
             }
             fb.innerHTML += ' ' + speakBtnHtml(shown) + ' ' + reportBtnHtml({ kind: 'conjugaison', ref: q.verb.infinitief, nl: shown, fr: q.frq ? q.frq.fr : q.verb.fr, context: CONJ_TENSE_NAMES[q.tense] + ' · ' + q.pronom });
             conjRecordResult(q.verb.infinitief, q.tense, q.pronomKey, isCorrect);
@@ -6788,8 +6771,9 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                 fb.innerHTML = `✅ ${expected}`;
             } else {
                 st.missed.push({ infinitief: v.infinitief, fr: v.fr, question: qt.prompt(v), expected });
-                fb.style.color = 'var(--wrong)';
-                fb.innerHTML = `❌ Réponse attendue : ${expected}`;
+                const lucky = cardLucky();
+                fb.style.color = lucky ? 'var(--text)' : 'var(--wrong)';
+                fb.innerHTML = (lucky ? CARD_LUCKY : '❌ Réponse attendue : ') + expected;
             }
             fb.innerHTML += ' ' + speakBtnHtml(expected);
             st.index++;
@@ -8490,27 +8474,52 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
         }
 
         // ----- Affichage -----
-        function cardsHtml(spec, onPick) {
+        // 🤷 (idée de Joas, 19 décembre 2026) : ne pas savoir n'empêche pas de choisir. Premier toucher :
+        // « choisis quand même », et même juste, la réponse compte comme PAS SUE (onPick reçoit '', comme
+        // un « je ne sais pas ») ; cardLucky() permet de dire « bien deviné » au lieu de ❌. Deuxième
+        // toucher : la réponse. Les mots à remettre dans l'ordre ne se devinent pas : réponse tout de suite.
+        // opt.idk === false : l'écran a déjà son bouton 🤷 (qui appelle cardGuess) ou sa propre aide.
+        let cardLuck = false;
+        function cardLucky() { const l = cardLuck; cardLuck = false; return l; }
+        const CARD_LUCKY = '🎲 Bien deviné ! Je te la redemanderai. → ';
+        function cardGuess(sel) {
+            const el = document.querySelector(sel + ' .cards:not(.done)'), s = el && CARD_SETS[el.id.slice(6)];
+            if (!s || s.done || s.kind !== 'choix' || s.guess || !s.list.some(c => c.ok)) return false;
+            s.guess = true;
+            el.classList.add('guess');
+            el.insertAdjacentHTML('afterbegin', '<div class="cards-hint">🎲 Choisis quand même : ça ne comptera pas comme su.</div>');
+            return true;
+        }
+        function cardIdk(id) {
+            if (cardGuess('#cards-' + id + '-box')) { document.querySelector('#cards-' + id + ' .cards-idk').innerText = '👀 Voir la réponse'; return; }
+            const s = CARD_SETS[id], el = document.getElementById('cards-' + id);
+            if (!s || s.done) return;
+            if (el && s.kind === 'choix') el.querySelectorAll('.ccard').forEach((b, k) => { if (s.list[k].ok) b.classList.add('good'); });
+            cardDone(id, '', false);
+        }
+        function cardsHtml(spec, onPick, opt) {
             if (!spec) return '';
             cardLast = null;
+            cardLuck = false;
             const id = 'k' + (++cardSeq), keys = Object.keys(CARD_SETS);
             if (keys.length > 10) delete CARD_SETS[keys[0]];
-            const set = CARD_SETS[id] = Object.assign({ onPick, done: false, built: [] }, spec);
+            const set = CARD_SETS[id] = Object.assign({ onPick, done: false, built: [], idk: !(opt && opt.idk === false) }, spec);
             if (set.kind === 'mots') {
                 set.tiles = cardShuffle(set.pieces.concat(set.extra || []));
                 if (set.tiles.length > 2 && cardKey(set.tiles.join(' ')) === cardKey(set.model)) set.tiles.reverse();
             }
-            return `<div class="cards" id="cards-${id}" data-noadapt>${cardsInner(id)}</div>`;
+            return `<div id="cards-${id}-box" class="cards-box"><div class="cards" id="cards-${id}" data-noadapt>${cardsInner(id)}</div></div>`;
         }
         function cardsInner(id) {
             const s = CARD_SETS[id];
+            const idk = s.idk ? `<button type="button" class="cards-idk" onclick="cardIdk('${id}')">🤷 Je ne sais pas</button>` : '';
             if (s.kind === 'choix') {
                 const long = s.list.some(c => c.t.length > 24);
-                return `<div class="cards-grid${long ? ' long' : ''}">${s.list.map((c, i) => `<button type="button" class="ccard" onclick="cardPick('${id}', ${i})">${rpEscapeHtml(c.t)}</button>`).join('')}</div>`;
+                return `<div class="cards-grid${long ? ' long' : ''}">${s.list.map((c, i) => `<button type="button" class="ccard" onclick="cardPick('${id}', ${i})">${rpEscapeHtml(c.t)}</button>`).join('')}</div>${idk}`;
             }
             return `<div class="cards-built">${s.built.length ? s.built.map((t, k) => `<button type="button" class="wcard" onclick="cardBack('${id}', ${k})">${rpEscapeHtml(s.tiles[t])}</button>`).join('') : '<span>Touche les mots dans l\'ordre</span>'}</div>
                 <div class="cards-bank">${s.tiles.map((t, i) => `<button type="button" class="wcard${s.built.includes(i) ? ' used' : ''}" ${s.built.includes(i) ? 'disabled' : ''} onclick="cardAdd('${id}', ${i})">${rpEscapeHtml(t)}</button>`).join('')}</div>
-                <button type="button" class="btn btn-green cards-ok" ${s.built.length ? '' : 'disabled'} onclick="cardOk('${id}')">Valider</button>`;
+                <button type="button" class="btn btn-green cards-ok" ${s.built.length ? '' : 'disabled'} onclick="cardOk('${id}')">Valider</button>${idk}`;
         }
         function cardsRefresh(id) {
             const el = document.getElementById('cards-' + id);
@@ -8523,7 +8532,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             s.done = true;
             cardLast = { text: String(text).trim(), ok };
             if (el) el.classList.add('done');
-            s.onPick(cardLast.text, ok);
+            s.onPick(cardLast.text, ok, s.guessed);
         }
         function cardOk(id) {
             const s = CARD_SETS[id];
@@ -8536,6 +8545,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             if (!s || s.done) return;
             const c = s.list[i], el = document.getElementById('cards-' + id);
             if (el && c.ok !== null) el.querySelectorAll('.ccard').forEach((b, k) => { if (s.list[k].ok) b.classList.add('good'); else if (k === i) b.classList.add('bad'); });
+            if (s.guess) { cardLuck = !!c.ok; s.guessed = c.t; cardDone(id, '', false); return; }
             cardDone(id, c.t, c.ok === null ? null : !!c.ok);
         }
 
@@ -8764,8 +8774,9 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             } else {
                 registerResult(taCurrent.id, false);
                 save();
-                fb.innerHTML = '❌ ' + correctAnswer + speakSuffix;
-                fb.style.color = 'var(--wrong)';
+                const lucky = cardLucky();
+                fb.innerHTML = (lucky ? '🎲 Bien deviné ! → ' : '❌ ') + correctAnswer + speakSuffix;
+                fb.style.color = lucky ? 'var(--text)' : 'var(--wrong)';
             }
             nextTAQ();
         }
@@ -9225,7 +9236,8 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             const item = testQueue[testIndex];
             const { question } = questionFor(item);
             document.getElementById('test-q-text').innerText = question;
-            document.getElementById('test-cards').innerHTML = cardsHtml(cardWordChoices(item, state.settings.direction === 'fr2nl'), t => testCheckAns(t));
+            document.getElementById('test-cards').innerHTML = cardsHtml(cardWordChoices(item, state.settings.direction === 'fr2nl'), t => testCheckAns(t), { idk: false });
+            document.getElementById('test-idk-btn').innerText = '🤷 Je ne sais pas';
             document.getElementById('test-feedback').innerText = '';
             testLocked = false;
             testRefreshStar();
@@ -9235,6 +9247,11 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
 
         let testLocked = false; // vrai entre une réponse et le mot suivant : évite un double comptage
 
+        function testIdk() {
+            if (testLocked) return;
+            if (cardGuess('#test-cards')) { document.getElementById('test-idk-btn').innerText = '👀 Voir la réponse'; return; }
+            testCheckAns('');
+        }
         function testCheckAns(raw) {
             if (testLocked) return;
             const item = testQueue[testIndex];
@@ -9260,8 +9277,9 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             const correctAnswer = item[answerField];
             const fb = document.getElementById('test-feedback');
             const speakSuffix = answerField === 'nl' ? ' ' + speakBtnHtml(correctAnswer) + translateBtnHtml(correctAnswer) : '';
-            fb.innerHTML = (isCorrect ? '✅ ' + correctAnswer : '❌ ' + correctAnswer) + speakSuffix;
-            fb.style.color = isCorrect ? 'var(--success)' : 'var(--wrong)';
+            const lucky = cardLucky();
+            fb.innerHTML = (isCorrect ? '✅ ' : lucky ? '🎲 Bien deviné ! → ' : '❌ ') + correctAnswer + speakSuffix;
+            fb.style.color = isCorrect ? 'var(--success)' : lucky ? 'var(--text)' : 'var(--wrong)';
             seeWord(item.id);
             registerResult(item.id, isCorrect);
             if (isCorrect) markMastered(item);
@@ -11745,7 +11763,7 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
                     <button class="btn btn-gray" id="rp-iv-mic-btn" style="margin-top:8px;" onclick="rpIvToggleMic()">🎤 Cliquer pour parler</button>
                     <div id="rp-iv-status" style="font-size:0.8rem; color:var(--text-secondary); min-height:1.2em; margin:6px 0;"></div>
                     ${kbOff() ? '' : '<button class="btn btn-green" id="rp-iv-check-btn" onclick="rpIvCheck()">Vérifier</button>'}
-                    ${cardsHtml(cardWords(turn.nl_original), t => rpIvCheck(t))}
+                    ${cardsHtml(cardWords(turn.nl_original), t => rpIvCheck(t), { idk: false })}
                     <button class="btn btn-gray" style="margin-top:8px;" onclick="rpIvReveal()">Voir la phrase de référence</button>
                     <div id="rp-iv-feedback"></div>
                 </div>`;
@@ -12903,7 +12921,7 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
             let body = '';
             if (q.type === 'qcm') {
                 body = `<div class="conj-question-fr" style="font-size:1.05rem;">${rpEscapeHtml(q.q)}</div>
-                    <div class="modrp-choices">${q.choices.map((c, i) => `<button class="rp-scenario-btn" onclick="modRpCheck(${i})">${rpEscapeHtml(c)}</button>`).join('')}</div>`;
+                    ${cardsHtml({ kind: 'choix', list: q.choices.map((c, i) => ({ t: c, ok: i === q.answer })) }, (t, ok) => modRpCheck(ok ? q.answer : -1))}`;
             } else if (q.type === 'ordre') {
                 body = `<div class="conj-question-hint">Remets dans l'ordre : ${rpEscapeHtml(q.fr || '')}</div>
                     ${cardsHtml({ kind: 'mots', pieces: q.mots, model: q.answer }, modRpCard)}`;
@@ -13039,14 +13057,15 @@ Réponds UNIQUEMENT en JSON : {"correct": true, "explication_fr": "une phrase co
                 }
             }
             ex.heard = null;
-            answerFx(!!ok);
+            const lucky = cardLucky();
+            answerFx(!!ok || lucky);
             if (ok) ex.score++;
             (ex.results || (ex.results = []))[ex.i] = ok;
             modRpEtapeNotions(modRpCurrent, ex.etapeId).forEach(n => { if (curriculumNotions[n]) recordNotionAttempt(n, ok); });
             if (ex.onCheck) ex.onCheck(ok, expected);
             const fb = document.getElementById('modrp-fb');
-            fb.style.color = ok ? 'var(--success)' : 'var(--wrong)';
-            fb.innerHTML = (ok ? '✅ ' : '❌ Réponse : ') + rpEscapeHtml(expected) + ' ' + speakBtnHtml(expected) + supportNote +
+            fb.style.color = ok ? 'var(--success)' : lucky ? 'var(--text)' : 'var(--wrong)';
+            fb.innerHTML = (ok ? '✅ ' : lucky ? CARD_LUCKY : '❌ Réponse : ') + rpEscapeHtml(expected) + ' ' + speakBtnHtml(expected) + supportNote +
                 (ok ? '' : ' ' + reportBtnHtml({ kind: 'module', ref: modRpCurrent + ':' + ex.etapeId, nl: expected, fr: q.fr || q.q || '', context: 'exercice ' + q.type }));
             setTimeout(() => { ex.checking = false; ex.i++; modRpRenderEx(); }, ok ? (supportNote ? 2600 : 1100) : 2600);
         }
@@ -14742,8 +14761,9 @@ Réponds UNIQUEMENT en JSON : {"compris": true, "manque_fr": "", "mot_cle": ""}`
                 if (wait) wait.remove();
             }
             if (!routineActive(r)) return null;
-            if (j.ok !== null) answerFx(!!j.ok);
-            routineBubble('info', `<div class="routine-fb ${j.ok === null ? '' : j.ok ? 'ok' : 'ko'}">${j.ok === null ? '📖 Voici le sens' : j.ok ? '✅ Bien compris' : given ? '❌ Pas tout à fait' : '🤷'}
+            const lucky = cardLucky();
+            if (j.ok !== null) answerFx(!!j.ok || lucky);
+            routineBubble('info', `<div class="routine-fb ${j.ok === null || lucky ? '' : j.ok ? 'ok' : 'ko'}">${j.ok === null ? '📖 Voici le sens' : j.ok ? '✅ Bien compris' : lucky ? '🎲 Bien deviné !' : given ? '❌ Pas tout à fait' : '🤷'}
                 ${j.manque ? `<div class="report-meta">${rpEscapeHtml(j.manque)}</div>` : ''}
                 ${j.mot ? `<div class="report-meta">🔑 ${rpEscapeHtml(j.mot)}</div>` : ''}
                 <div class="report-meta">💬 <span class="wrk-text">${rpEscapeHtml(q.tgt)}</span></div></div>`);
@@ -15261,7 +15281,7 @@ Ne donne jamais de longue correction grammaticale pendant la conversation orale 
             // Exercice du point ciblé : la réponse attendue en cartes, à côté du micro.
             const box = document.getElementById('prof-cards');
             const ex = prof.phase === 1 && prof.target && !prof.awaitNext ? prof.target.exercices[prof.exIdx] : null;
-            if (box) box.innerHTML = ex && ex.reponse ? cardsHtml(cardWords(ex.reponse), t => profSubmit(t, false)) : '';
+            if (box) box.innerHTML = ex && ex.reponse ? cardsHtml(cardWords(ex.reponse), t => profSubmit(t, false), { idk: false }) : '';
             if (micAuto() && prof.handsfree && window.SpeechRecognition) profMic('nl');
         }
 
@@ -16569,7 +16589,7 @@ Réponds UNIQUEMENT en JSON : {"forces": ["2 ou 3 points forts précis, avec un 
                     guide.conv = { busy: false, dialogue: true, history: [], userLines: [] };
                     if (row) row.style.display = '';
                     const sg = document.getElementById('guide-sugg');
-                    if (sg) { sg.style.display = ''; sg.innerHTML = cardsHtml(cardWords(l.nl), t => guideConvSubmit(t, false)); }
+                    if (sg) { sg.style.display = ''; sg.innerHTML = cardsHtml(cardWords(l.nl), t => guideConvSubmit(t, false), { idk: false }); }
                     if (micAuto() && window.SpeechRecognition && !guide.rec) guideMic('nl');
                     const ans = await guideWaitFor();
                     if (sg) sg.innerHTML = '';
@@ -19119,12 +19139,12 @@ Réponds UNIQUEMENT en JSON : {"titre_fr": "", "contexte_fr": "ce que l'apprenan
                         ? `<div class="listen-step">Pour finir</div><div class="listen-qnl">${studyLangCode() === 'nl' ? 'Vat in twee of drie zinnen samen wat je gehoord hebt.' : studyLangCode() === 'es' ? 'Resume en dos o tres frases lo que has oído.' : 'Summarize what you heard in two or three sentences.'}</div><div class="report-meta">Quel résumé est le bon ? Ou fais le tien au micro, en 2 ou 3 phrases.</div>`
                         : `<div class="listen-step">Question ${l.q + 1} / ${d.questions.length}</div><div class="listen-qnl">${rpEscapeHtml(q.nl)} ${speakBtnHtml(q.nl)}</div><details class="listen-qfr"><summary>🇫🇷</summary>${rpEscapeHtml(q.fr || '')}</details>`}
                 </div>
-                ${cardsHtml(inSummary ? (d.resume_modele ? cardChoices(d.resume_modele, d.resumes_faux) : null) : cardChoices(q.reponse || '', q.fausses), t => listenAnswer(t, true))}
+                ${cardsHtml(inSummary ? (d.resume_modele ? cardChoices(d.resume_modele, d.resumes_faux) : null) : cardChoices(q.reponse || '', q.fausses), t => listenAnswer(t, true), { idk: false })}
                 ${micRowHtml('listen-input', 'listenSendTyped', inSummary ? 'Ton résumé…' : 'Ta réponse…')}
                 <div class="talk-bar">
                     <span class="talk-side" style="visibility:hidden;"></span>
                     <button type="button" class="talk-mic" id="listen-mic" onclick="listenMic()">🎤</button>
-                    <button type="button" class="talk-side" onclick="listenAnswer('')" title="Je ne sais pas">🤷</button>
+                    <button type="button" class="talk-side" onclick="listenIdk()" title="Je ne sais pas">🤷</button>
                 </div>
                 <div id="listen-hint" class="talk-mic-hint">Touche la bonne carte, ou réponds au micro en ${studyLang().nom}.</div>`;
         }
@@ -19177,6 +19197,7 @@ Réponds UNIQUEMENT en JSON : {"titre_fr": "", "contexte_fr": "ce que l'apprenan
         }
 
         // card : réponse touchée sur une carte (l'app sait si elle est juste) ; la couleur reste un instant.
+        function listenIdk() { if (!(listen && listen.pausing) && !cardGuess('#listen-content')) listenAnswer(''); }
         function listenAnswer(text, card) {
             const l = listen;
             if (!l || !l.data || l.pausing) return;
@@ -19190,9 +19211,10 @@ Réponds UNIQUEMENT en JSON : {"titre_fr": "", "contexte_fr": "ce que l'apprenan
                 listenJudge();
             };
             if (!card) { go(); return; }
-            answerFx(!!cardResult(text));
+            const right = !!cardResult(text) || cardLucky();
+            answerFx(right);
             l.pausing = true;
-            setTimeout(go, cardResult(text) ? 700 : 1600);
+            setTimeout(go, right ? 700 : 1600);
         }
 
         function listenJudgePrompt(l) {
@@ -20170,9 +20192,14 @@ Réponds UNIQUEMENT en JSON : {"sens": ["passage 1", "passage 2"]} (même ordre,
         function routinePick(v) {
             const r = routine;
             if (!r || !r.waiter) return;
+            const el = document.getElementById('routine-actions');
+            if (v === '__idk' && cardGuess('#routine-actions')) { // 🤷 : choisis quand même
+                const b = el.querySelector('button[onclick*="__idk"]');
+                if (b) b.innerText = '👀 Voir la réponse';
+                return;
+            }
             const w = r.waiter;
             r.waiter = null;
-            const el = document.getElementById('routine-actions');
             if (el) el.innerHTML = '';
             w(v);
         }
@@ -20256,7 +20283,7 @@ Réponds UNIQUEMENT en JSON : {"reponse": ""}`));
             const write = r.drill === 'mails' && !(r.train && r.train.mode === 'nl2fr'); // on y entraîne l'écrit
             micRowWrite('routine-input', write);
             if (opt && opt.cards && r.waiter) {
-                document.getElementById('routine-actions').insertAdjacentHTML('afterbegin', cardsHtml(opt.cards, t => { micRowClear('routine-input'); routinePick({ text: t }); }));
+                document.getElementById('routine-actions').insertAdjacentHTML('afterbegin', cardsHtml(opt.cards, (t, ok, guessed) => { micRowClear('routine-input'); routinePick({ text: t, guessed }); }, { idk: false }));
                 const chat = document.getElementById('routine-chat');
                 if (chat) chat.scrollTop = chat.scrollHeight;
             }
@@ -20267,12 +20294,14 @@ Réponds UNIQUEMENT en JSON : {"reponse": ""}`));
             if (v === '__stop') return '__stop';
             if (v === '__passive') return '__passive';
             if (v === '__idk') { routineBubble('moi', '🤷'); return ''; }
+            if (v.guessed) { routineBubble('moi', '🎲 ' + rpEscapeHtml(v.guessed)); return ''; } // deviné : compte comme pas su
             routineBubble('moi', rpEscapeHtml(v.text));
             return v.text;
         }
         function routineFeedback(ok, answer, extra, silent) {
-            if (ok !== null) answerFx(!!ok);
-            routineBubble('info', `<div class="routine-fb ${ok === null ? '' : ok ? 'ok' : 'ko'}">${ok === null ? '🎧' : ok ? '✅' : '❌'} <b>${rpEscapeHtml(answer)}</b> ${speakBtnHtml(answer)}${extra ? `<div class="report-meta">${extra}</div>` : ''}</div>`);
+            const lucky = cardLucky();
+            if (ok !== null) answerFx(!!ok || lucky);
+            routineBubble('info', `<div class="routine-fb ${ok === null || lucky ? '' : ok ? 'ok' : 'ko'}">${ok === null ? '🎧' : ok ? '✅' : lucky ? '🎲 Bien deviné !' : '❌'} <b>${rpEscapeHtml(answer)}</b> ${speakBtnHtml(answer)}${extra ? `<div class="report-meta">${extra}</div>` : ''}</div>`);
             if (!ok && !silent) conjAudioSpeak(answer, 'nl', 0.9);
         }
 

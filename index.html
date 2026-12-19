@@ -16,7 +16,7 @@
     <!-- Version du code : À CHANGER À CHAQUE COMMIT qui touche js/ ou css/ (date-heure). Une
          nouvelle version = nouvelle adresse = les téléphones prennent le nouveau code ; sinon tout
          vient du cache (sw.js), sans rien retélécharger. -->
-    <script>window.NLM_V = '202612200100'; document.write('<link rel="stylesheet" href="css/styles.css?v=' + NLM_V + '">');</script>
+    <script>window.NLM_V = '202612200200'; document.write('<link rel="stylesheet" href="css/styles.css?v=' + NLM_V + '">');</script>
     <noscript><link rel="stylesheet" href="css/styles.css"></noscript>
 
     <!-- Firebase (comptes + synchro cloud) -->
@@ -227,7 +227,7 @@
             <h1 id="test-q-text">Mots</h1>
             <div id="test-cards"></div>
             <div id="test-feedback" style="min-height: 20px; font-weight: bold; margin-top: 10px;"></div>
-            <button class="btn btn-gray" id="test-idk-btn" style="margin-top:8px;" onclick="testCheckAns('')">🤷 Je ne sais pas</button>
+            <button class="btn btn-gray" id="test-idk-btn" style="margin-top:8px;" onclick="testIdk()">🤷 Je ne sais pas</button>
             <button class="btn btn-gray" id="test-known-btn" style="margin-top:8px;" onclick="testDeclareKnown()">✔️ Je le connais</button>
         </div>
         <div id="test-result" style="margin-top:20px; width:100%; max-width:450px;"></div>
