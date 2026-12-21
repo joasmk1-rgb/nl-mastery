@@ -1848,6 +1848,134 @@
    "_source": "notes_joas_anonymisees"
   },
   {
+   "id": "wrk_bonnetjes_ax",
+   "titre": "Imprimé n'est pas traité, et les nouveaux ordinateurs",
+   "contexte": "Fin de matinée au bureau. Bert te demande où en sont les bons de travail de la peinture ; tu n'arrives pas à décaler une date dans AX, Ruben de l'informatique explique le changement des ordinateurs, département par département, avant l'arrivée d'une nouvelle collègue le 4 janvier.",
+   "roles": {
+    "A": "Bert · planning",
+    "B": "Toi",
+    "C": "Ruben · informatique"
+   },
+   "lignes": [
+    {
+     "qui": "A",
+     "nl": "Hé, heb jij die werkbonnen van de lakkerij al gezien?",
+     "fr": "Hé, tu as déjà vu les bons de travail de la peinture ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Ja, ik heb ze vanmorgen afgedrukt. Ze liggen op mijn bureau.",
+     "fr": "Oui, je les ai imprimés ce matin. Ils sont sur mon bureau."
+    },
+    {
+     "qui": "A",
+     "nl": "Afgedrukt, oké. Maar zijn ze ook verwerkt?",
+     "fr": "Imprimés, d'accord. Mais est-ce qu'ils sont aussi traités ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Nee, nog niet. Ik moet eerst de datums nakijken.",
+     "fr": "Non, pas encore. Je dois d'abord vérifier les dates."
+    },
+    {
+     "qui": "A",
+     "nl": "Dat is het punt, hè. Het is niet omdat jij dat bonnetje geeft aan mij dat ik dat bonnetje ook doe.",
+     "fr": "C'est ça le problème, hein. Ce n'est pas parce que tu me donnes ce bon que je le traite aussi."
+    },
+    {
+     "qui": "A",
+     "nl": "Vorige week lagen er nog drie in een bakje. Niemand wist ervan.",
+     "fr": "La semaine passée, il y en avait encore trois dans un bac. Personne n'était au courant."
+    },
+    {
+     "qui": "B",
+     "nl": "Dat klopt. En twee orders moeten naar een andere datum, hè.",
+     "fr": "C'est vrai. Et deux commandes doivent passer à une autre date."
+    },
+    {
+     "qui": "A",
+     "nl": "Dan moet je ze in AX verzetten. Lukt dat?",
+     "fr": "Alors tu dois les décaler dans AX. Ça va aller ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Ik heb het geprobeerd, maar het scherm blokkeert. Ik kan het veld niet aanpassen.",
+     "fr": "J'ai essayé, mais l'écran bloque. Je ne peux pas modifier le champ."
+    },
+    {
+     "qui": "A",
+     "nl": "Vraag het aan Ruben. Hij is vandaag hier voor de computers.",
+     "fr": "Demande à Ruben. Il est là aujourd'hui pour les ordinateurs."
+    },
+    {
+     "qui": "C",
+     "nl": "Goeiemiddag. Ik hoor mijn naam?",
+     "fr": "Bonjour. J'entends mon nom ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Ja. In AX kan ik de datum van een productieorder niet meer verzetten.",
+     "fr": "Oui. Dans AX, je n'arrive plus à décaler la date d'un ordre de production."
+    },
+    {
+     "qui": "C",
+     "nl": "Dat komt door de wissel. Alle thin clients moeten vervangen worden in productie, en je profiel staat nog op de oude.",
+     "fr": "C'est à cause du changement. Tous les thin clients doivent être remplacés en production, et ton profil est encore sur l'ancien."
+    },
+    {
+     "qui": "A",
+     "nl": "Wanneer komt ons bureau aan de beurt?",
+     "fr": "Quand est-ce que c'est le tour de notre bureau ?"
+    },
+    {
+     "qui": "C",
+     "nl": "We doen het afdeling per afdeling. Je moet eerst één afdeling afwerken voor je aan de volgende begint.",
+     "fr": "On fait département par département. Il faut finir un département avant de commencer le suivant."
+    },
+    {
+     "qui": "C",
+     "nl": "De lakkerij is deze week, jullie volgende week. Alles moet klaar zijn voor 4 januari.",
+     "fr": "La peinture, c'est cette semaine, vous la semaine prochaine. Tout doit être prêt pour le 4 janvier."
+    },
+    {
+     "qui": "B",
+     "nl": "Maandag 4 januari? Dan begint er toch een nieuwe collega?",
+     "fr": "Lundi 4 janvier ? C'est pas là qu'une nouvelle collègue commence ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Juist, Hanne. Daarom moeten we al die mappen nog leegmaken. Ze krijgt die kast.",
+     "fr": "Exact, Hanne. C'est pour ça qu'on doit encore vider toutes ces fardes. Elle aura cette armoire."
+    },
+    {
+     "qui": "C",
+     "nl": "Ik zet haar pc op vrijdag klaar. Dat moet wel tegen vrijdag worden gedaan, anders lukt het niet.",
+     "fr": "Je prépare son PC vendredi. Ça doit vraiment être fait pour vendredi, sinon ça ne marchera pas."
+    },
+    {
+     "qui": "A",
+     "nl": "Goed. En voor jouw datums: schrijf ze op een lijstje, dan verzet ik ze vanaf mijn pc.",
+     "fr": "Bien. Et pour tes dates : note-les sur une liste, je les décale depuis mon PC."
+    },
+    {
+     "qui": "B",
+     "nl": "Super, dank je. Ik breng het lijstje straks.",
+     "fr": "Super, merci. Je t'apporte la liste tout à l'heure."
+    },
+    {
+     "qui": "A",
+     "nl": "En nog iets: een bonnetje afdrukken is niet genoeg. Zet een vinkje als het echt verwerkt is.",
+     "fr": "Et encore une chose : imprimer un bon ne suffit pas. Mets une coche quand il est vraiment traité."
+    },
+    {
+     "qui": "B",
+     "nl": "Allee, begrepen. Afgedrukt is niet verwerkt.",
+     "fr": "Allez, compris. Imprimé, ce n'est pas traité."
+    }
+   ],
+   "_source": "notes_joas_anonymisees"
+  },
+  {
    "id": "wrk_dag_afsluiten",
    "titre": "Fin de journée avec Kevin",
    "contexte": "17 h : Kevin fait le point avec toi sur la liste, les réponses manquantes et ce que tu fais demain en premier.",
