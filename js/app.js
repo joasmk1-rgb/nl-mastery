@@ -11074,13 +11074,28 @@ Réponds UNIQUEMENT en JSON, dans cet ordre : {"nl": "", "fr": "", "choix": [{"n
                 return Object.assign(v, { de: opt.de || '', par: opt.par || '' });
             });
         }
+        // Conversations écrites à l'avance (tools/dialogues → data/roleplay/dialogues.json) : tant qu'il
+        // reste sur leurs cartes, aucun appel, au micro comme en cartes. Hors de ces cartes : comme d'habitude.
+        let rpEcrits = null;
+        function rpEcritsLoad() {
+            if (studyLangCode() !== 'nl') return Promise.resolve({});
+            if (!rpEcrits) rpEcrits = fetch('data/roleplay/dialogues.json').then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))).catch(() => { rpEcrits = null; return {}; });
+            return rpEcrits;
+        }
+        async function rpTreeEcrit(t, choix, n) {
+            if (choix && !choix.vers) return null;
+            const d = (await rpEcritsLoad())[t.id.replace(/^job_/, '')];
+            const e = d && !t.prive ? d.noeuds[choix ? choix.vers : d.debut] : null;
+            if (!e || (!choix && rpTreeNet(e.nl) !== rpTreeNet(t.debut))) return null;
+            return { nl: e.nl, fr: e.fr, choix: e.choix.map(c => Object.assign({}, c)), fin: !!e.fin, n };
+        }
         // Avance d'une réponse (choix = une carte), ou ouvre la situation (choix = null).
         async function rpTreeStep(t, choix, opt) {
             opt = opt || {};
             const cle = choix ? rpTreeHash(t.cur.cle + '|' + cardKey(choix.nl)) : t.racine;
             const path = choix ? t.path.concat({ moi: true, t: choix.nl }) : [];
             const o = Object.assign({}, opt, choix ? { de: t.cur.cle, par: choix.nl } : {});
-            let node = await rpTreeNode(t, cle, path, o);
+            let node = await rpTreeEcrit(t, choix, path.filter(p => p.moi).length) || await rpTreeNode(t, cle, path, o);
             if (!node && !opt.garde) node = await rpTreeNode(t, cle, path, o); // une simple recherche était en cours
             if (!node) return null;
             if (!choix && t.cur) return t.cur.node; // déjà ouverte entre-temps
@@ -15442,7 +15457,7 @@ Juge d'abord le FOND (décisions, qui fait quoi, pour quand, clair et profession
         // « Les modes où j'entends des conversations réelles de travail (briefings, ordres donnés aux
         // équipes, missions) ne sont pas assez fournis » ; « des gros morceaux qui passent en néerlandais
         // puis en français et vice versa » ; « des messages courants par mail ». Contenu figé, lu SANS
-        // Gemini : data/roleplay/work_audio.json = 17 longues scènes reconstruites à partir de ses notes et
+        // Gemini : data/roleplay/work_audio.json = 20 longues scènes reconstruites à partir de ses notes et
         // enregistrements de poste (noms de personnes, de sites et d'entreprise changés) et 41 mails de
         // travail courts du même contexte (demander, je vérifie, débloquer, reports, reçus avec une réponse
         // modèle). On écoute (lecteur des scènes, réplique par réplique ou par gros morceaux), on traduit

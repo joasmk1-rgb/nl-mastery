@@ -1521,6 +1521,333 @@
    ]
   },
   {
+   "id": "wrk_briefing_december_1",
+   "titre": "Briefing : l'ordinateur est encore en panne",
+   "contexte": "Lundi, 9 h. Jens fait le point : les commandes de la semaine passée, ce qu'il reste à laquer, un ordinateur en panne et une porte à garder fermée quand il pleut.",
+   "roles": {
+    "A": "Jens · productieleider",
+    "B": "Toi",
+    "C": "Ine · lakkerij",
+    "D": "Lien · voormontage"
+   },
+   "lignes": [
+    {
+     "qui": "A",
+     "nl": "Goeiemorgen iedereen. We beginnen. Vorige week hebben we bijna negenhonderd orders gepakt, dat is een goede week.",
+     "fr": "Bonjour tout le monde. On commence. La semaine passée, on a préparé presque neuf cents commandes, c'est une bonne semaine."
+    },
+    {
+     "qui": "A",
+     "nl": "Maar we zijn er nog niet. Ine, hoe staat het met de lak?",
+     "fr": "Mais on n'y est pas encore. Ine, où en est la laque ?"
+    },
+    {
+     "qui": "C",
+     "nl": "Ik zag vanmorgen dat er nog dertig profielen gelakt moeten worden. De helft is klaar tegen morgenmiddag.",
+     "fr": "J'ai vu ce matin qu'il reste trente profilés à laquer. La moitié sera prête pour demain midi."
+    },
+    {
+     "qui": "A",
+     "nl": "En de andere helft?",
+     "fr": "Et l'autre moitié ?"
+    },
+    {
+     "qui": "C",
+     "nl": "Die moeten we opnieuw lakken. De kleur was niet goed.",
+     "fr": "Ceux-là, on doit les relaquer. La couleur n'était pas bonne."
+    },
+    {
+     "qui": "A",
+     "nl": "Oké. Vrijdag ligt vast, hè. Vrijdag vertrekt de vrachtwagen, met of zonder die profielen.",
+     "fr": "D'accord. Vendredi, c'est fixé, hein. Vendredi le camion part, avec ou sans ces profilés."
+    },
+    {
+     "qui": "C",
+     "nl": "Dat weet ik. Ik ga morgen kijken, en dan geef ik een definitieve datum door.",
+     "fr": "Je sais. Je vais regarder demain, et là je donne une date définitive."
+    },
+    {
+     "qui": "A",
+     "nl": "Goed. Lien, wat heb jij?",
+     "fr": "Bien. Lien, qu'est-ce que tu as ?"
+    },
+    {
+     "qui": "D",
+     "nl": "De computer aan mijn werkpost is nog altijd kapot. Ik kan geen werkbonnen afdrukken.",
+     "fr": "L'ordinateur de mon poste est toujours en panne. Je ne peux pas imprimer de bons de travail."
+    },
+    {
+     "qui": "A",
+     "nl": "Nog altijd? Ik heb dat vorige week direct gezegd aan IT.",
+     "fr": "Toujours ? Je l'ai dit tout de suite à l'informatique la semaine passée."
+    },
+    {
+     "qui": "D",
+     "nl": "Ze denken dat de netwerkkaart kapot is. Er komt een nieuwe computer, maar niemand weet wanneer.",
+     "fr": "Ils pensent que la carte réseau est cassée. Un nouvel ordinateur arrive, mais personne ne sait quand."
+    },
+    {
+     "qui": "B",
+     "nl": "Ik kan de werkbonnen voorlopig bij mij afdrukken en ze elke morgen naar jou brengen.",
+     "fr": "En attendant, je peux imprimer les bons de travail chez moi et te les apporter chaque matin."
+    },
+    {
+     "qui": "D",
+     "nl": "Dat zou me echt helpen. Kan dat voor acht uur?",
+     "fr": "Ça m'aiderait vraiment. C'est possible avant huit heures ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Ja, dat lukt. Ik vraag straks ook aan IT wanneer die nieuwe computer komt.",
+     "fr": "Oui, ça ira. Tout à l'heure, je demande aussi à l'informatique quand ce nouvel ordinateur arrive."
+    },
+    {
+     "qui": "A",
+     "nl": "Prima. Nog iets anders: het lokaal achteraan blijft dicht, zeker als het regent. Gisteren stond er water op de vloer.",
+     "fr": "Parfait. Autre chose : le local du fond reste fermé, surtout quand il pleut. Hier, il y avait de l'eau par terre."
+    },
+    {
+     "qui": "D",
+     "nl": "Maar we moeten daar door met de lange profielen.",
+     "fr": "Mais on doit passer par là avec les longs profilés."
+    },
+    {
+     "qui": "A",
+     "nl": "Dan doe je de deur open, je gaat erdoor en je doet ze weer dicht. En zet er niets voor, want dat is ook de nooduitgang.",
+     "fr": "Alors tu ouvres la porte, tu passes et tu la refermes. Et ne mets rien devant, parce que c'est aussi la sortie de secours."
+    },
+    {
+     "qui": "B",
+     "nl": "Goed om te weten. Ik zet dat ook in het verslag.",
+     "fr": "Bon à savoir. Je le mets aussi dans le compte rendu."
+    },
+    {
+     "qui": "A",
+     "nl": "Ja, doe maar. Zijn er nog vragen? Nee? Dat was het voor nu. Goeie week, iedereen.",
+     "fr": "Oui, vas-y. Il y a encore des questions ? Non ? C'est tout pour l'instant. Bonne semaine à tous."
+    }
+   ],
+   "_source": "notes_joas_anonymisees"
+  },
+  {
+   "id": "wrk_briefing_december_2",
+   "titre": "Briefing : on a pris du retard",
+   "contexte": "Mercredi, 9 h. Les commandes s'accumulent, il manque un chariot élévateur et un câble réseau, et quatre pièces posent problème au contrôle.",
+   "roles": {
+    "A": "Geert · plant manager",
+    "B": "Toi",
+    "C": "Jens · productieleider",
+    "D": "Bart · cariste"
+   },
+   "lignes": [
+    {
+     "qui": "A",
+     "nl": "Goeiemorgen. Ik ga direct naar het probleem: we hebben achterstand. De orders zijn verwerkt, maar ze blijven liggen.",
+     "fr": "Bonjour. Je vais droit au problème : on a du retard. Les commandes sont traitées, mais elles restent en attente."
+    },
+    {
+     "qui": "C",
+     "nl": "Klopt. Er komt meer binnen dan we kunnen maken. We lopen nu een dag of drie achter.",
+     "fr": "C'est exact. Il en rentre plus que ce qu'on peut fabriquer. On a environ trois jours de retard maintenant."
+    },
+    {
+     "qui": "A",
+     "nl": "Wat hebben jullie nodig om dat in te halen?",
+     "fr": "De quoi vous avez besoin pour rattraper ça ?"
+    },
+    {
+     "qui": "D",
+     "nl": "Een extra heftruck. Nu wachten we op elkaar, en intussen staan de bakken in de gang.",
+     "fr": "Un chariot élévateur en plus. Là on s'attend les uns les autres, et pendant ce temps les bacs sont dans le couloir."
+    },
+    {
+     "qui": "A",
+     "nl": "Is die al besteld?",
+     "fr": "Il est déjà commandé ?"
+    },
+    {
+     "qui": "D",
+     "nl": "Neen, nog niet. Ik wacht op de goedkeuring van de aankoop.",
+     "fr": "Non, pas encore. J'attends l'accord des achats."
+    },
+    {
+     "qui": "B",
+     "nl": "Ik kan vandaag aan Sandra vragen hoe ver het staat. Dan weet je het voor vanavond.",
+     "fr": "Je peux demander aujourd'hui à Sandra où ça en est. Comme ça tu le sauras avant ce soir."
+    },
+    {
+     "qui": "D",
+     "nl": "Graag. Misschien kunnen we er ook eerst één huren.",
+     "fr": "Volontiers. On pourrait peut-être aussi en louer un d'abord."
+    },
+    {
+     "qui": "A",
+     "nl": "Goed idee. Vraag meteen de prijs per week. Volgende punt: de wifi in het magazijn.",
+     "fr": "Bonne idée. Demande tout de suite le prix par semaine. Point suivant : le wifi dans l'entrepôt."
+    },
+    {
+     "qui": "C",
+     "nl": "Dat is dringend. De scanners vallen de hele tijd uit. We hebben ook een nieuwe netwerkkabel nodig.",
+     "fr": "C'est urgent. Les scanners coupent tout le temps. On a aussi besoin d'un nouveau câble réseau."
+    },
+    {
+     "qui": "A",
+     "nl": "Is die kabel besteld?",
+     "fr": "Ce câble est commandé ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Ik heb het nagekeken: hij is nog niet besteld. Ik geef het vandaag door.",
+     "fr": "J'ai vérifié : il n'est pas encore commandé. Je transmets aujourd'hui."
+    },
+    {
+     "qui": "A",
+     "nl": "Doe dat. En de kwaliteit, Jens?",
+     "fr": "Fais ça. Et la qualité, Jens ?"
+    },
+    {
+     "qui": "C",
+     "nl": "We hebben vier gevallen. Eén met een foutmelding, en drie stuks die niet voldoen aan de criteria.",
+     "fr": "On a quatre cas. Un avec un message d'erreur, et trois pièces qui ne respectent pas les critères."
+    },
+    {
+     "qui": "A",
+     "nl": "Wat is er mis met die drie?",
+     "fr": "Qu'est-ce qui ne va pas avec ces trois-là ?"
+    },
+    {
+     "qui": "C",
+     "nl": "Ze zijn te kort. Vanaf drie meter moeten we elk stuk nameten, en dat is niet gebeurd.",
+     "fr": "Elles sont trop courtes. À partir de trois mètres, on doit remesurer chaque pièce, et ça n'a pas été fait."
+    },
+    {
+     "qui": "A",
+     "nl": "Dan doen we dat vanaf vandaag wel. Hang het op aan de zaag, zodat iedereen het ziet.",
+     "fr": "Alors à partir d'aujourd'hui, on le fait. Affiche-le à la scie, pour que tout le monde le voie."
+    },
+    {
+     "qui": "B",
+     "nl": "Mag ik even samenvatten? Ik volg de heftruck en de kabel op, en Jens hangt de nieuwe regel op.",
+     "fr": "Je peux résumer ? Je suis le chariot et le câble, et Jens affiche la nouvelle règle."
+    },
+    {
+     "qui": "A",
+     "nl": "Precies. Vrijdag kijken we of de achterstand kleiner is. Aan het werk!",
+     "fr": "Exactement. Vendredi, on regarde si le retard a diminué. Au travail !"
+    }
+   ],
+   "_source": "notes_joas_anonymisees"
+  },
+  {
+   "id": "wrk_briefing_december_3",
+   "titre": "Briefing : la nouvelle feuille et qui fait quoi",
+   "contexte": "Mercredi, 9 h. Production du jour, panneaux trop longs pour l'escalier, chariots à réparer, et une nouvelle feuille qui remplace la liste de prélèvement. À la fin, chacun repart avec sa tâche.",
+   "roles": {
+    "A": "Jens · productieleider",
+    "B": "Toi",
+    "C": "Lien · voormontage",
+    "D": "Sven · emballage"
+   },
+   "lignes": [
+    {
+     "qui": "A",
+     "nl": "Goeiemorgen. Vandaag maken we iets meer dan tweehonderd orders. De helft daarvan zijn screens.",
+     "fr": "Bonjour. Aujourd'hui on fait un peu plus de deux cents commandes. La moitié, ce sont des screens."
+    },
+    {
+     "qui": "A",
+     "nl": "Die screens moeten vrijdag om zeven uur 's morgens klaarstaan. Sven, lukt dat met de verpakking?",
+     "fr": "Ces screens doivent être prêts vendredi à sept heures du matin. Sven, ça ira pour l'emballage ?"
+    },
+    {
+     "qui": "D",
+     "nl": "Alleen als ik er iemand bij krijg. In mijn eentje haal ik dat niet.",
+     "fr": "Seulement si on me donne quelqu'un en plus. Seul, je n'y arrive pas."
+    },
+    {
+     "qui": "A",
+     "nl": "Oké, donderdag krijg je iemand van de montage. En zet een heftruck klaar voor vrijdag.",
+     "fr": "D'accord, jeudi tu auras quelqu'un du montage. Et prépare un chariot élévateur pour vendredi."
+    },
+    {
+     "qui": "C",
+     "nl": "Ik heb nog een probleem met de schuifpanelen. De langste geraken niet door de trap.",
+     "fr": "J'ai encore un problème avec les panneaux coulissants. Les plus longs ne passent pas dans l'escalier."
+    },
+    {
+     "qui": "A",
+     "nl": "Hoe lang zijn ze?",
+     "fr": "Ils font quelle longueur ?"
+    },
+    {
+     "qui": "C",
+     "nl": "Meer dan vier meter. We hebben er al één beschadigd, en de herstelling is niet mooi.",
+     "fr": "Plus de quatre mètres. On en a déjà abîmé un, et la réparation n'est pas belle."
+    },
+    {
+     "qui": "A",
+     "nl": "Stop daar dan mee. Neem de lange panelen langs buiten, met twee personen.",
+     "fr": "Alors arrêtez ça. Prenez les longs panneaux par l'extérieur, à deux."
+    },
+    {
+     "qui": "B",
+     "nl": "Ik heb een vraag over de papieren. Werken we nog met de pickinglijst, of met het nieuwe blad?",
+     "fr": "J'ai une question sur les papiers. On travaille encore avec la liste de prélèvement, ou avec la nouvelle feuille ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Met het nieuwe blad. De werkinstructie staat daar nu op, niet meer op de pickinglijst.",
+     "fr": "Avec la nouvelle feuille. L'instruction de travail est maintenant dessus, plus sur la liste de prélèvement."
+    },
+    {
+     "qui": "B",
+     "nl": "En waarom is dat veranderd? Ik wil het goed kunnen uitleggen aan de anderen.",
+     "fr": "Et pourquoi ça a changé ? Je veux pouvoir bien l'expliquer aux autres."
+    },
+    {
+     "qui": "A",
+     "nl": "Goede vraag. Vroeger stond de uitleg op twee plaatsen, en dan was er altijd één verkeerd. Nu is er maar één blad.",
+     "fr": "Bonne question. Avant, l'explication était à deux endroits, et il y en avait toujours une de fausse. Maintenant, il n'y a qu'une feuille."
+    },
+    {
+     "qui": "B",
+     "nl": "Duidelijk. En als er een mail binnenkomt met een wijziging, wie past het blad dan aan?",
+     "fr": "C'est clair. Et si un mail arrive avec une modification, qui met la feuille à jour ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Dat doe jij, en je verwittigt de ploegbaas. Anders weet niemand het.",
+     "fr": "C'est toi, et tu préviens le chef d'équipe. Sinon personne n'est au courant."
+    },
+    {
+     "qui": "D",
+     "nl": "Nog iets: twee karren zijn kapot. De wielen lopen vast.",
+     "fr": "Encore une chose : deux chariots sont cassés. Les roues se bloquent."
+    },
+    {
+     "qui": "A",
+     "nl": "Zet ze apart en hang er een briefje aan. Ze worden maandag hersteld.",
+     "fr": "Mets-les à part et accroche un papier dessus. Ils seront réparés lundi."
+    },
+    {
+     "qui": "A",
+     "nl": "Goed, wie doet wat? Lien neemt de panelen langs buiten, Sven zet de karren apart.",
+     "fr": "Bon, qui fait quoi ? Lien prend les panneaux par l'extérieur, Sven met les chariots à part."
+    },
+    {
+     "qui": "B",
+     "nl": "En ik pas het blad aan en ik stuur de lijst van vandaag rond.",
+     "fr": "Et moi, je mets la feuille à jour et j'envoie la liste d'aujourd'hui à tout le monde."
+    },
+    {
+     "qui": "A",
+     "nl": "Perfect. Morgen overlopen we de lijst samen. Bedankt, iedereen.",
+     "fr": "Parfait. Demain on parcourt la liste ensemble. Merci à tous."
+    }
+   ],
+   "_source": "notes_joas_anonymisees"
+  },
+  {
    "id": "wrk_dag_afsluiten",
    "titre": "Fin de journée avec Kevin",
    "contexte": "17 h : Kevin fait le point avec toi sur la liste, les réponses manquantes et ce que tu fais demain en premier.",

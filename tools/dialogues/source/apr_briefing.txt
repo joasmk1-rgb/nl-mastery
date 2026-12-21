@@ -1,0 +1,258 @@
+# Le briefing du lundi, 9 h. Jens = productieleider. Rédigé par Claude (_source redige_claude).
+# Faits : articles de jeudi = 5023 (lakkerij), 5047 (zagerij), 0214 (aankoop) ; nouveaux = 5061 (coated),
+# 5072 (machined), 0238 (aankoop). On est lundi : « morgen » = mardi, prochain briefing = jeudi.
+# @id [fin] / réplique | français / - carte | français > suite / = id : mêmes cartes que cette réplique
+situation: apr_briefing
+
+@n1
+Goeiemorgen allemaal. Veiligheid eerst: veertien dagen zonder ongeval, twee afwezigen. Dan de geblokkeerde artikelen: jij volgt die op. Wat is er nieuw sinds donderdag? | Bonjour à tous. La sécurité d'abord : quatorze jours sans accident, deux absents. Ensuite les articles bloqués : c'est toi qui les suis. Quoi de neuf depuis jeudi ?
+- Twee van de drie artikelen zijn vrij. Op het derde wacht ik nog. | Deux articles sur trois sont débloqués. J'attends encore le troisième. > n2a
+- Er is nog niets vrij, maar ik heb wel voor elk artikel een datum. | Rien n'est encore débloqué, mais j'ai une date pour chaque article. > n2b
+- Ik weet nog niet alles, omdat niet iedereen geantwoord heeft. | Je ne sais pas encore tout, parce que tout le monde n'a pas répondu. > n2c
+
+@n2a
+Twee van de drie, goed zo. Welk artikel zit er nog vast? | Deux sur trois, c'est bien. Quel article est encore bloqué ?
+- 5023. De lakkerij zegt dat de kleur niet goed is. | Le 5023. La peinture dit que la couleur n'est pas bonne. > n3a
+- 5047. De zagerij kan het pas woensdag zagen. | Le 5047. La scierie ne peut le scier que mercredi. > n3b
+- 0214, een aankoopartikel. De levering is te laat. | Le 0214, un article d'achat. La livraison est en retard. > n3c
+
+@n2b
+Een datum, daar kan ik mee werken. Welk artikel komt eerst vrij? | Une date, ça me va pour travailler. Quel article se débloque en premier ?
+- 5047. Dirk zegt dat het morgen gezaagd wordt. | Le 5047. Dirk dit qu'il sera scié demain. > n3d
+- 5023. Dat is woensdag klaar in de lakkerij. | Le 5023. Il est prêt mercredi à la peinture. > n3e
+- Alle drie donderdag. Vroeger kan niemand het beloven. | Les trois jeudi. Personne ne peut promettre plus tôt. > n3f
+
+@n2c
+Dat kan gebeuren, maar het mag niet blijven liggen. Van wie heb je nog niets gehoord? | Ça peut arriver, mais il ne faut pas que ça traîne. De qui tu n'as pas encore de nouvelles ?
+- Van Filip. Ik heb hem vrijdag gemaild, met Ine in cc. | De Filip. Je lui ai écrit vendredi, avec Ine en copie. > n3g
+- Van Sandra. Ik denk dat ze vrijdag niet op kantoor was. | De Sandra. Je crois qu'elle n'était pas au bureau vendredi. > n3h
+- Van Dirk. Ik ga straks zelf langs in de zagerij. | De Dirk. Je passe moi-même à la scierie tout à l'heure. > n3i
+
+@n3a
+Alweer de kleur. Weet je al wanneer het klaar is? | Encore la couleur. Tu sais déjà quand ce sera prêt ?
+- Filip denkt dat het woensdag klaar is. | Filip pense que ce sera prêt mercredi. > h_woe
+- Nee, nog niet. Ik bel hem na de briefing. | Non, pas encore. Je l'appelle après le briefing. > h_doe
+- Pas donderdag. Is dat een probleem voor de montage? | Seulement jeudi. C'est un problème pour le montage ? > h_krap
+
+@n3b
+Woensdag? De montage wacht op dat stuk. Kan het niet vroeger? | Mercredi ? Le montage attend cette pièce. Ce n'est pas possible plus tôt ?
+- Ik weet het niet, maar ik vraag het straks aan Dirk. | Je ne sais pas, mais je demande à Dirk tout à l'heure. > h_doe
+- Nee, want de zaag staat vol tot dinsdagavond. | Non, parce que la scie est pleine jusqu'à mardi soir. > h_schuif
+- Misschien wel, als een andere order mag wachten. | Peut-être, si une autre commande peut attendre. > h_wissel
+
+@n3c
+Hoeveel te laat? Zonder die platen kan de montage niet verder. | De combien en retard ? Sans ces plaques, le montage ne peut pas continuer.
+- Twee dagen. Sandra zegt dat het woensdag geleverd wordt. | Deux jours. Sandra dit que c'est livré mercredi. > h_woe
+- Dat weten we nog niet. Ik vraag of een deellevering mogelijk is. | On ne le sait pas encore. Je demande si une livraison partielle est possible. > h_deel
+- Twee weken. Ik denk dat we moeten uitstellen. | Deux semaines. Je pense qu'on doit reporter. > h_uitstel
+
+@n3d
+Morgen al? Dan kan de montage verder. En de twee andere? | Dès demain ? Alors le montage peut continuer. Et les deux autres ?
+- 5023 is woensdag klaar, en 0214 komt donderdag binnen. | Le 5023 est prêt mercredi, et le 0214 arrive jeudi. > h_alles
+- Allebei donderdag. Moet ik vragen of het vroeger kan? | Les deux jeudi. Je dois demander si c'est possible plus tôt ? > h_volstaat
+- Donderdag, maar Sandra is niet zeker van 0214. | Jeudi, mais Sandra n'est pas sûre pour le 0214. > h_oog
+
+@n3e
+Woensdag, dat is net op tijd. Is dat zeker? | Mercredi, c'est juste à temps. C'est sûr ?
+- Ja, Filip heeft het vanmorgen bevestigd. | Oui, Filip l'a confirmé ce matin. > h_reken
+- Niet helemaal. Ik vraag het morgen nog eens aan Filip. | Pas tout à fait. Je redemande à Filip demain. > h_doe
+- De datum wel, maar ik weet niet of de kleur goed zal zijn. | La date oui, mais je ne sais pas si la couleur sera bonne. > h_oog
+
+@n3f
+Dan vertrekken er orders te laat. Wat stel je voor? | Alors des commandes vont partir en retard. Qu'est-ce que tu proposes ?
+- Ik kan nakijken of er in Oudeberg nog stock ligt. | Je peux vérifier s'il reste du stock à Oudeberg. > h_oudeberg
+- Misschien kunnen we de dringendste orders eerst doen. | On peut peut-être faire d'abord les commandes les plus urgentes. > h_lijst
+- Ik denk dat we moeten uitstellen. Of zie jij iets anders? | Je pense qu'on doit reporter. Ou tu vois autre chose ? > h_uitstel
+
+@n3g
+Filip leest zijn mails niet altijd. Hoe los je dat op? | Filip ne lit pas toujours ses mails. Comment tu règles ça ?
+- Ik bel hem straks, dan heb ik meteen een antwoord. | Je l'appelle tout à l'heure, comme ça j'ai une réponse tout de suite. > h_bellen
+- Ik bel Ine, want zij is zijn verantwoordelijke. | J'appelle Ine, parce que c'est sa responsable. > h_ine
+- Kan jij het hem vragen? Jij ziet hem vaker dan ik. | Tu peux lui demander ? Tu le vois plus souvent que moi. > h_taak
+
+@n3h
+Klopt, ze was er vrijdag niet. Vandaag is ze er wel. Wat ga je haar vragen? | Exact, elle n'était pas là vendredi. Aujourd'hui elle est là. Qu'est-ce que tu vas lui demander ?
+- Ik ga vragen wanneer 0214 geleverd wordt. | Je vais demander quand le 0214 est livré. > h_echt
+- Ik ga vragen of ze een deel vroeger kunnen leveren. | Je vais demander s'ils peuvent en livrer une partie plus tôt. > h_deel
+- Ik ga vragen of een andere leverancier het wel heeft. | Je vais demander si un autre fournisseur l'a. > h_beslist
+
+@n3i
+Dat is het beste: in de zagerij hoort niemand de telefoon. Wat moet je van hem weten? | C'est le mieux : à la scierie, personne n'entend le téléphone. Qu'est-ce que tu dois savoir de lui ?
+- Ik wil weten wanneer hij 5047 kan zagen. | Je veux savoir quand il peut scier le 5047. > h_echt
+- Ik wil weten of het al gezaagd is. Misschien ligt het al klaar. | Je veux savoir si c'est déjà scié. C'est peut-être déjà prêt. > h_nieuws
+- Ik wil weten waarom het zo lang duurt. | Je veux savoir pourquoi ça prend autant de temps. > h_liever
+
+@h_woe
+Woensdag, dat halen we nog. Dan de nieuwe artikelen: 5061, 5072 en 0238. Heb je ze genoteerd? | Mercredi, ça passe encore. Ensuite les nouveaux articles : 5061, 5072 et 0238. Tu les as notés ?
+- Ja, ik heb ze. Naar wie moet ik daarmee? | Oui, je les ai. Je dois m'adresser à qui ? > k_wie
+- Het laatste nummer heb ik niet goed verstaan. | Je n'ai pas bien compris le dernier numéro. > k_nummer
+- Ja. Welk van de drie is het dringendst? | Oui. Lequel des trois est le plus urgent ? > k_dringend
+
+@h_doe
+Doe dat, en laat het mij meteen weten. Er komen er ook drie bij: 5061, 5072 en 0238. Heb je ze? | Fais ça, et dis-le-moi tout de suite. Il y en a aussi trois nouveaux : 5061, 5072 et 0238. Tu les as ?
+= h_woe
+
+@h_krap
+Het wordt krap, maar het lukt nog. Dan de nieuwe artikelen: 5061, 5072 en 0238. Heb je ze genoteerd? | Ce sera juste, mais ça passe encore. Ensuite les nouveaux articles : 5061, 5072 et 0238. Tu les as notés ?
+= h_woe
+
+@h_schuif
+Goed, dan schuif ik de montage op naar donderdag. Er komen ook drie nieuwe bij: 5061, 5072 en 0238. Heb je ze? | Bon, alors je décale le montage à jeudi. Il y en a aussi trois nouveaux : 5061, 5072 et 0238. Tu les as ?
+= h_woe
+
+@h_wissel
+Dat bekijk ik straks met Dirk. Dan de nieuwe artikelen: 5061, 5072 en 0238. Heb je ze genoteerd? | Je regarde ça tout à l'heure avec Dirk. Ensuite les nouveaux articles : 5061, 5072 et 0238. Tu les as notés ?
+= h_woe
+
+@h_deel
+Goed idee, een deel is beter dan niets. Er komen ook drie nieuwe bij: 5061, 5072 en 0238. Heb je ze? | Bonne idée, une partie c'est mieux que rien. Il y en a aussi trois nouveaux : 5061, 5072 et 0238. Tu les as ?
+= h_woe
+
+@h_uitstel
+Ik zie ook geen andere oplossing. Ik bespreek het straks met Geert. Dan de nieuwe: 5061, 5072 en 0238. Heb je ze? | Je ne vois pas d'autre solution non plus. J'en parle tout à l'heure avec Geert. Ensuite les nouveaux : 5061, 5072 et 0238. Tu les as ?
+= h_woe
+
+@h_alles
+Dan hebben we deze week alles. Mooi. Er komen wel drie nieuwe bij: 5061, 5072 en 0238. Heb je ze? | Alors on a tout cette semaine. Parfait. Mais il y en a trois nouveaux : 5061, 5072 et 0238. Tu les as ?
+= h_woe
+
+@h_volstaat
+Nee, donderdag is goed genoeg. Dan de nieuwe artikelen: 5061, 5072 en 0238. Heb je ze genoteerd? | Non, jeudi ça suffit. Ensuite les nouveaux articles : 5061, 5072 et 0238. Tu les as notés ?
+= h_woe
+
+@h_oog
+Hou dat goed in het oog. Als het misloopt, moeten we uitstellen. Dan de nieuwe: 5061, 5072 en 0238. Heb je ze? | Garde bien ça à l'œil. Si ça tourne mal, on doit reporter. Ensuite les nouveaux : 5061, 5072 et 0238. Tu les as ?
+= h_woe
+
+@h_reken
+Prima, dan reken ik daarop. Er komen ook drie nieuwe bij: 5061, 5072 en 0238. Heb je ze? | Parfait, alors je compte là-dessus. Il y en a aussi trois nouveaux : 5061, 5072 et 0238. Tu les as ?
+= h_woe
+
+@h_oudeberg
+Ja, kijk dat eerst na. Als er genoeg ligt, is het opgelost. Dan de nieuwe: 5061, 5072 en 0238. Heb je ze? | Oui, vérifie ça d'abord. S'il y en a assez, c'est réglé. Ensuite les nouveaux : 5061, 5072 et 0238. Tu les as ?
+= h_woe
+
+@h_lijst
+Goed, ik bekijk straks welke orders eerst moeten. Dan de nieuwe artikelen: 5061, 5072 en 0238. Heb je ze genoteerd? | Bien, je regarde tout à l'heure quelles commandes passent d'abord. Ensuite les nouveaux articles : 5061, 5072 et 0238. Tu les as notés ?
+= h_woe
+
+@h_bellen
+Ja, bellen gaat sneller. Er komen ook drie nieuwe bij: 5061, 5072 en 0238. Heb je ze? | Oui, appeler, ça va plus vite. Il y en a aussi trois nouveaux : 5061, 5072 et 0238. Tu les as ?
+= h_woe
+
+@h_ine
+Goed, Ine weet altijd hoe ver het staat. Dan de nieuwe artikelen: 5061, 5072 en 0238. Heb je ze genoteerd? | Bien, Ine sait toujours où ça en est. Ensuite les nouveaux articles : 5061, 5072 et 0238. Tu les as notés ?
+= h_woe
+
+@h_taak
+Nee, dat is jouw taak. Maar zeg hem gerust dat ik erop wacht. Dan de nieuwe: 5061, 5072 en 0238. Heb je ze? | Non, c'est ta mission. Mais dis-lui sans problème que j'attends. Ensuite les nouveaux : 5061, 5072 et 0238. Tu les as ?
+= h_woe
+
+@h_echt
+Juist. En vraag een echte datum, niet ‘volgende week’. Er komen ook drie nieuwe bij: 5061, 5072 en 0238. Heb je ze? | Exact. Et demande une vraie date, pas « la semaine prochaine ». Il y en a aussi trois nouveaux : 5061, 5072 et 0238. Tu les as ?
+= h_woe
+
+@h_beslist
+Dat mag je vragen, maar zij beslist. Dan de nieuwe artikelen: 5061, 5072 en 0238. Heb je ze genoteerd? | Tu peux le demander, mais c'est elle qui décide. Ensuite les nouveaux articles : 5061, 5072 et 0238. Tu les as notés ?
+= h_woe
+
+@h_nieuws
+Dat zou goed nieuws zijn. Er komen wel drie nieuwe bij: 5061, 5072 en 0238. Heb je ze? | Ce serait une bonne nouvelle. Mais il y en a trois nouveaux : 5061, 5072 et 0238. Tu les as ?
+= h_woe
+
+@h_liever
+Vraag liever wanneer het klaar is, daar hebben we meer aan. Dan de nieuwe: 5061, 5072 en 0238. Heb je ze? | Demande plutôt quand ce sera prêt, ça nous sert plus. Ensuite les nouveaux : 5061, 5072 et 0238. Tu les as ?
+= h_woe
+
+@k_wie
+Dat zie je aan de naam. 5061 eindigt op ‘coated’. Naar wie ga je dan? | Ça se voit au nom. Le 5061 se termine par « coated ». Tu vas voir qui, alors ?
+- Naar Filip, want dat is lakken. En Ine zet ik in cc. | Filip, parce que c'est de la peinture. Et je mets Ine en copie. > l_juist
+- Naar Dirk, denk ik. Dat is toch zagen? | Dirk, je crois. C'est du sciage, non ? > l_fout
+- Dat ben ik vergeten. Hoe zie ik dat ook alweer? | J'ai oublié. Comment je vois ça, déjà ? > l_uitleg
+
+@k_nummer
+0238: nul, twee, drie, acht. Nu 5061: die naam eindigt op ‘coated’. Naar wie ga je daarmee? | 0238 : zéro, deux, trois, huit. Maintenant le 5061 : son nom se termine par « coated ». Tu vas voir qui avec ça ?
+= k_wie
+
+@k_dringend
+5061. Zonder dat stuk staat de montage donderdag stil. Wat doe je eerst? | Le 5061. Sans cette pièce, le montage est à l'arrêt jeudi. Tu fais quoi en premier ?
+- Ik bel Filip meteen na de briefing. Dat is toch voor de lakkerij? | J'appelle Filip juste après le briefing. C'est bien pour la peinture ? > l_filip
+- Ik kijk eerst of er in Oudeberg nog genoeg liggen. | Je regarde d'abord s'il en reste assez à Oudeberg. > l_stock
+- Ik wil eerst weten of de klant al verwittigd is. | Je veux d'abord savoir si le client est déjà prévenu. > l_klant
+
+@l_juist
+Juist. 5072 eindigt op ‘machined’, dat is voor Dirk. En 0238? | Exact. Le 5072 se termine par « machined », c'est pour Dirk. Et le 0238 ?
+- Dat begint met nul, dus dat is aankoop. Ik mail Sandra. | Il commence par zéro, donc c'est de l'achat. J'écris à Sandra. > m_sandra
+- Dat is aankoop. Ik zoek eerst op wie de aankoper is. | C'est de l'achat. Je cherche d'abord qui est l'acheteur. > m_goed
+- Dat weet ik niet zeker. Waar kan ik dat opzoeken? | Je ne sais pas trop. Où est-ce que je peux chercher ça ? > m_ax
+
+@l_fout
+Nee, ‘coated’ is lakken: dat is Filip, met Ine in cc. Dirk is voor 5072, want dat eindigt op ‘machined’. En 0238? | Non, « coated » c'est la peinture : c'est Filip, avec Ine en copie. Dirk, c'est pour le 5072, parce que ça se termine par « machined ». Et le 0238 ?
+= l_juist
+
+@l_uitleg
+Kijk naar het laatste woord. ‘Coated’ is lakken, dus Filip. ‘Machined’ is zagen, dus Dirk: dat is 5072. En 0238? | Regarde le dernier mot. « Coated », c'est la peinture, donc Filip. « Machined », c'est le sciage, donc Dirk : c'est le 5072. Et le 0238 ?
+= l_juist
+
+@l_filip
+Ja, want de naam eindigt op ‘coated’. 5072 eindigt op ‘machined’, dat is voor Dirk. En 0238? | Oui, parce que le nom se termine par « coated ». Le 5072 se termine par « machined », c'est pour Dirk. Et le 0238 ?
+= l_juist
+
+@l_stock
+Slim. Liggen er niet genoeg, dan bel je Filip. 5072 is voor Dirk. En 0238? | Malin. S'il n'y en a pas assez, tu appelles Filip. Le 5072 est pour Dirk. Et le 0238 ?
+= l_juist
+
+@l_klant
+Nee, nog niet. Vraag eerst een datum aan Filip, dan beslissen we. 5072 is voor Dirk. En 0238? | Non, pas encore. Demande d'abord une date à Filip, ensuite on décide. Le 5072 est pour Dirk. Et le 0238 ?
+= l_juist
+
+@m_sandra
+Aankoop klopt, maar het is niet altijd Sandra. Kijk eerst naar de inkoopgroep. Wanneer hoor ik iets van jou? | L'achat, c'est juste, mais ce n'est pas toujours Sandra. Regarde d'abord le groupe d'achat. Quand est-ce que j'ai de tes nouvelles ?
+- Vanmiddag. Ik vraag het iedereen na de briefing. | Cet après-midi. Je demande à tout le monde après le briefing. > o_middag
+- Morgenvroeg. Dan stuur ik je de lijst met de datums. | Demain matin. Je t'envoie alors la liste avec les dates. > o_morgen
+- Donderdag, op de volgende briefing. Is dat op tijd? | Jeudi, au prochain briefing. C'est à temps ? > o_laat
+
+@m_goed
+Heel goed, want het is niet altijd dezelfde. Wanneer hoor ik iets van jou? | Très bien, parce que ce n'est pas toujours la même personne. Quand est-ce que j'ai de tes nouvelles ?
+= m_sandra
+
+@m_ax
+In AX, bij Vrijgegeven producten. Daar zie je de inkoopgroep, en dus ook de aankoper. Wanneer hoor ik iets van jou? | Dans AX, dans « Vrijgegeven producten ». Tu y vois le groupe d'achat, et donc aussi l'acheteur. Quand est-ce que j'ai de tes nouvelles ?
+= m_sandra
+
+@o_middag
+Vanmiddag al? Des te beter. En wat doe je als iemand niet antwoordt? | Dès cet après-midi ? Tant mieux. Et tu fais quoi si quelqu'un ne répond pas ?
+- Dan bel ik nog eens, of ik ga zelf langs. | Alors je rappelle, ou je passe moi-même. > p_zelf
+- Dan laat ik het jou weten, zodat je kan uitstellen. | Alors je te le dis, pour que tu puisses reporter. > p_jou
+- Dan stuur ik een herinnering. Of heb je liever dat ik bel? | Alors j'envoie un rappel. Ou tu préfères que j'appelle ? > p_bel
+
+@o_morgen
+Morgenvroeg is goed. En wat doe je als iemand niet antwoordt? | Demain matin, c'est bien. Et tu fais quoi si quelqu'un ne répond pas ?
+= o_middag
+
+@o_laat
+Nee, voor 5061 is dat te laat. Ik wil morgen al iets weten. En wat doe je als iemand niet antwoordt? | Non, pour le 5061 c'est trop tard. Je veux déjà savoir quelque chose demain. Et tu fais quoi si quelqu'un ne répond pas ?
+= o_middag
+
+@p_zelf
+Goed zo. Zeg het nog eens kort voor iedereen: wat ga je nu doen? | Très bien. Redis-le vite pour tout le monde : qu'est-ce que tu vas faire maintenant ?
+- Ik vraag voor elk artikel een datum, en dan stuur ik de lijst rond. | Je demande une date pour chaque article, puis j'envoie la liste à tout le monde. > q_lijst
+- 5061 is voor Filip, 5072 voor Dirk, en voor 0238 zoek ik de aankoper op. | Le 5061 est pour Filip, le 5072 pour Dirk, et pour le 0238 je cherche l'acheteur. > q_juist
+- Nog één vraag: waar moet ik de antwoorden noteren? | Encore une question : où est-ce que je dois noter les réponses ? > q_waar
+
+@p_jou
+Juist, dan kunnen we de klant op tijd verwittigen. Zeg het nog eens kort voor iedereen: wat ga je nu doen? | Exact, comme ça on peut prévenir le client à temps. Redis-le vite pour tout le monde : qu'est-ce que tu vas faire maintenant ?
+= p_zelf
+
+@p_bel
+Als het dringend is, bel je beter. Zeg het nog eens kort voor iedereen: wat ga je nu doen? | Quand c'est urgent, mieux vaut appeler. Redis-le vite pour tout le monde : qu'est-ce que tu vas faire maintenant ?
+= p_zelf
+
+@q_lijst fin
+Perfect, dan weet iedereen waar we staan. Dat was het voor vandaag. Veilig werken, allemaal! | Parfait, comme ça tout le monde sait où on en est. C'est tout pour aujourd'hui. Travaillez en sécurité, tout le monde !
+
+@q_juist fin
+Helemaal juist. Dat was het voor vandaag. Veilig werken, allemaal! | Tout à fait juste. C'est tout pour aujourd'hui. Travaillez en sécurité, tout le monde !
+
+@q_waar fin
+In de lijst, met de datum erbij. Dan hebben we donderdag voor elk artikel een antwoord. Dat was het, veilig werken allemaal! | Dans la liste, avec la date. Comme ça, jeudi, on a une réponse pour chaque article. C'est tout, travaillez en sécurité !

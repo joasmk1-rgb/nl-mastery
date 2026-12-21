@@ -1,0 +1,1147 @@
+{
+ "apr_briefing": {
+  "debut": "n1",
+  "noeuds": {
+   "n1": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Twee van de drie artikelen zijn vrij. Op het derde wacht ik nog.",
+      "fr": "Deux articles sur trois sont débloqués. J'attends encore le troisième.",
+      "vers": "n2a"
+     },
+     {
+      "nl": "Er is nog niets vrij, maar ik heb wel voor elk artikel een datum.",
+      "fr": "Rien n'est encore débloqué, mais j'ai une date pour chaque article.",
+      "vers": "n2b"
+     },
+     {
+      "nl": "Ik weet nog niet alles, omdat niet iedereen geantwoord heeft.",
+      "fr": "Je ne sais pas encore tout, parce que tout le monde n'a pas répondu.",
+      "vers": "n2c"
+     }
+    ],
+    "nl": "Goeiemorgen allemaal. Veiligheid eerst: veertien dagen zonder ongeval, twee afwezigen. Dan de geblokkeerde artikelen: jij volgt die op. Wat is er nieuw sinds donderdag?",
+    "fr": "Bonjour à tous. La sécurité d'abord : quatorze jours sans accident, deux absents. Ensuite les articles bloqués : c'est toi qui les suis. Quoi de neuf depuis jeudi ?"
+   },
+   "n2a": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "5023. De lakkerij zegt dat de kleur niet goed is.",
+      "fr": "Le 5023. La peinture dit que la couleur n'est pas bonne.",
+      "vers": "n3a"
+     },
+     {
+      "nl": "5047. De zagerij kan het pas woensdag zagen.",
+      "fr": "Le 5047. La scierie ne peut le scier que mercredi.",
+      "vers": "n3b"
+     },
+     {
+      "nl": "0214, een aankoopartikel. De levering is te laat.",
+      "fr": "Le 0214, un article d'achat. La livraison est en retard.",
+      "vers": "n3c"
+     }
+    ],
+    "nl": "Twee van de drie, goed zo. Welk artikel zit er nog vast?",
+    "fr": "Deux sur trois, c'est bien. Quel article est encore bloqué ?"
+   },
+   "n2b": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "5047. Dirk zegt dat het morgen gezaagd wordt.",
+      "fr": "Le 5047. Dirk dit qu'il sera scié demain.",
+      "vers": "n3d"
+     },
+     {
+      "nl": "5023. Dat is woensdag klaar in de lakkerij.",
+      "fr": "Le 5023. Il est prêt mercredi à la peinture.",
+      "vers": "n3e"
+     },
+     {
+      "nl": "Alle drie donderdag. Vroeger kan niemand het beloven.",
+      "fr": "Les trois jeudi. Personne ne peut promettre plus tôt.",
+      "vers": "n3f"
+     }
+    ],
+    "nl": "Een datum, daar kan ik mee werken. Welk artikel komt eerst vrij?",
+    "fr": "Une date, ça me va pour travailler. Quel article se débloque en premier ?"
+   },
+   "n2c": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Van Filip. Ik heb hem vrijdag gemaild, met Ine in cc.",
+      "fr": "De Filip. Je lui ai écrit vendredi, avec Ine en copie.",
+      "vers": "n3g"
+     },
+     {
+      "nl": "Van Sandra. Ik denk dat ze vrijdag niet op kantoor was.",
+      "fr": "De Sandra. Je crois qu'elle n'était pas au bureau vendredi.",
+      "vers": "n3h"
+     },
+     {
+      "nl": "Van Dirk. Ik ga straks zelf langs in de zagerij.",
+      "fr": "De Dirk. Je passe moi-même à la scierie tout à l'heure.",
+      "vers": "n3i"
+     }
+    ],
+    "nl": "Dat kan gebeuren, maar het mag niet blijven liggen. Van wie heb je nog niets gehoord?",
+    "fr": "Ça peut arriver, mais il ne faut pas que ça traîne. De qui tu n'as pas encore de nouvelles ?"
+   },
+   "n3a": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Filip denkt dat het woensdag klaar is.",
+      "fr": "Filip pense que ce sera prêt mercredi.",
+      "vers": "h_woe"
+     },
+     {
+      "nl": "Nee, nog niet. Ik bel hem na de briefing.",
+      "fr": "Non, pas encore. Je l'appelle après le briefing.",
+      "vers": "h_doe"
+     },
+     {
+      "nl": "Pas donderdag. Is dat een probleem voor de montage?",
+      "fr": "Seulement jeudi. C'est un problème pour le montage ?",
+      "vers": "h_krap"
+     }
+    ],
+    "nl": "Alweer de kleur. Weet je al wanneer het klaar is?",
+    "fr": "Encore la couleur. Tu sais déjà quand ce sera prêt ?"
+   },
+   "n3b": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik weet het niet, maar ik vraag het straks aan Dirk.",
+      "fr": "Je ne sais pas, mais je demande à Dirk tout à l'heure.",
+      "vers": "h_doe"
+     },
+     {
+      "nl": "Nee, want de zaag staat vol tot dinsdagavond.",
+      "fr": "Non, parce que la scie est pleine jusqu'à mardi soir.",
+      "vers": "h_schuif"
+     },
+     {
+      "nl": "Misschien wel, als een andere order mag wachten.",
+      "fr": "Peut-être, si une autre commande peut attendre.",
+      "vers": "h_wissel"
+     }
+    ],
+    "nl": "Woensdag? De montage wacht op dat stuk. Kan het niet vroeger?",
+    "fr": "Mercredi ? Le montage attend cette pièce. Ce n'est pas possible plus tôt ?"
+   },
+   "n3c": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Twee dagen. Sandra zegt dat het woensdag geleverd wordt.",
+      "fr": "Deux jours. Sandra dit que c'est livré mercredi.",
+      "vers": "h_woe"
+     },
+     {
+      "nl": "Dat weten we nog niet. Ik vraag of een deellevering mogelijk is.",
+      "fr": "On ne le sait pas encore. Je demande si une livraison partielle est possible.",
+      "vers": "h_deel"
+     },
+     {
+      "nl": "Twee weken. Ik denk dat we moeten uitstellen.",
+      "fr": "Deux semaines. Je pense qu'on doit reporter.",
+      "vers": "h_uitstel"
+     }
+    ],
+    "nl": "Hoeveel te laat? Zonder die platen kan de montage niet verder.",
+    "fr": "De combien en retard ? Sans ces plaques, le montage ne peut pas continuer."
+   },
+   "n3d": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "5023 is woensdag klaar, en 0214 komt donderdag binnen.",
+      "fr": "Le 5023 est prêt mercredi, et le 0214 arrive jeudi.",
+      "vers": "h_alles"
+     },
+     {
+      "nl": "Allebei donderdag. Moet ik vragen of het vroeger kan?",
+      "fr": "Les deux jeudi. Je dois demander si c'est possible plus tôt ?",
+      "vers": "h_volstaat"
+     },
+     {
+      "nl": "Donderdag, maar Sandra is niet zeker van 0214.",
+      "fr": "Jeudi, mais Sandra n'est pas sûre pour le 0214.",
+      "vers": "h_oog"
+     }
+    ],
+    "nl": "Morgen al? Dan kan de montage verder. En de twee andere?",
+    "fr": "Dès demain ? Alors le montage peut continuer. Et les deux autres ?"
+   },
+   "n3e": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, Filip heeft het vanmorgen bevestigd.",
+      "fr": "Oui, Filip l'a confirmé ce matin.",
+      "vers": "h_reken"
+     },
+     {
+      "nl": "Niet helemaal. Ik vraag het morgen nog eens aan Filip.",
+      "fr": "Pas tout à fait. Je redemande à Filip demain.",
+      "vers": "h_doe"
+     },
+     {
+      "nl": "De datum wel, maar ik weet niet of de kleur goed zal zijn.",
+      "fr": "La date oui, mais je ne sais pas si la couleur sera bonne.",
+      "vers": "h_oog"
+     }
+    ],
+    "nl": "Woensdag, dat is net op tijd. Is dat zeker?",
+    "fr": "Mercredi, c'est juste à temps. C'est sûr ?"
+   },
+   "n3f": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik kan nakijken of er in Oudeberg nog stock ligt.",
+      "fr": "Je peux vérifier s'il reste du stock à Oudeberg.",
+      "vers": "h_oudeberg"
+     },
+     {
+      "nl": "Misschien kunnen we de dringendste orders eerst doen.",
+      "fr": "On peut peut-être faire d'abord les commandes les plus urgentes.",
+      "vers": "h_lijst"
+     },
+     {
+      "nl": "Ik denk dat we moeten uitstellen. Of zie jij iets anders?",
+      "fr": "Je pense qu'on doit reporter. Ou tu vois autre chose ?",
+      "vers": "h_uitstel"
+     }
+    ],
+    "nl": "Dan vertrekken er orders te laat. Wat stel je voor?",
+    "fr": "Alors des commandes vont partir en retard. Qu'est-ce que tu proposes ?"
+   },
+   "n3g": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik bel hem straks, dan heb ik meteen een antwoord.",
+      "fr": "Je l'appelle tout à l'heure, comme ça j'ai une réponse tout de suite.",
+      "vers": "h_bellen"
+     },
+     {
+      "nl": "Ik bel Ine, want zij is zijn verantwoordelijke.",
+      "fr": "J'appelle Ine, parce que c'est sa responsable.",
+      "vers": "h_ine"
+     },
+     {
+      "nl": "Kan jij het hem vragen? Jij ziet hem vaker dan ik.",
+      "fr": "Tu peux lui demander ? Tu le vois plus souvent que moi.",
+      "vers": "h_taak"
+     }
+    ],
+    "nl": "Filip leest zijn mails niet altijd. Hoe los je dat op?",
+    "fr": "Filip ne lit pas toujours ses mails. Comment tu règles ça ?"
+   },
+   "n3h": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik ga vragen wanneer 0214 geleverd wordt.",
+      "fr": "Je vais demander quand le 0214 est livré.",
+      "vers": "h_echt"
+     },
+     {
+      "nl": "Ik ga vragen of ze een deel vroeger kunnen leveren.",
+      "fr": "Je vais demander s'ils peuvent en livrer une partie plus tôt.",
+      "vers": "h_deel"
+     },
+     {
+      "nl": "Ik ga vragen of een andere leverancier het wel heeft.",
+      "fr": "Je vais demander si un autre fournisseur l'a.",
+      "vers": "h_beslist"
+     }
+    ],
+    "nl": "Klopt, ze was er vrijdag niet. Vandaag is ze er wel. Wat ga je haar vragen?",
+    "fr": "Exact, elle n'était pas là vendredi. Aujourd'hui elle est là. Qu'est-ce que tu vas lui demander ?"
+   },
+   "n3i": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik wil weten wanneer hij 5047 kan zagen.",
+      "fr": "Je veux savoir quand il peut scier le 5047.",
+      "vers": "h_echt"
+     },
+     {
+      "nl": "Ik wil weten of het al gezaagd is. Misschien ligt het al klaar.",
+      "fr": "Je veux savoir si c'est déjà scié. C'est peut-être déjà prêt.",
+      "vers": "h_nieuws"
+     },
+     {
+      "nl": "Ik wil weten waarom het zo lang duurt.",
+      "fr": "Je veux savoir pourquoi ça prend autant de temps.",
+      "vers": "h_liever"
+     }
+    ],
+    "nl": "Dat is het beste: in de zagerij hoort niemand de telefoon. Wat moet je van hem weten?",
+    "fr": "C'est le mieux : à la scierie, personne n'entend le téléphone. Qu'est-ce que tu dois savoir de lui ?"
+   },
+   "h_woe": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, ik heb ze. Naar wie moet ik daarmee?",
+      "fr": "Oui, je les ai. Je dois m'adresser à qui ?",
+      "vers": "k_wie"
+     },
+     {
+      "nl": "Het laatste nummer heb ik niet goed verstaan.",
+      "fr": "Je n'ai pas bien compris le dernier numéro.",
+      "vers": "k_nummer"
+     },
+     {
+      "nl": "Ja. Welk van de drie is het dringendst?",
+      "fr": "Oui. Lequel des trois est le plus urgent ?",
+      "vers": "k_dringend"
+     }
+    ],
+    "nl": "Woensdag, dat halen we nog. Dan de nieuwe artikelen: 5061, 5072 en 0238. Heb je ze genoteerd?",
+    "fr": "Mercredi, ça passe encore. Ensuite les nouveaux articles : 5061, 5072 et 0238. Tu les as notés ?"
+   },
+   "h_doe": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, ik heb ze. Naar wie moet ik daarmee?",
+      "fr": "Oui, je les ai. Je dois m'adresser à qui ?",
+      "vers": "k_wie"
+     },
+     {
+      "nl": "Het laatste nummer heb ik niet goed verstaan.",
+      "fr": "Je n'ai pas bien compris le dernier numéro.",
+      "vers": "k_nummer"
+     },
+     {
+      "nl": "Ja. Welk van de drie is het dringendst?",
+      "fr": "Oui. Lequel des trois est le plus urgent ?",
+      "vers": "k_dringend"
+     }
+    ],
+    "nl": "Doe dat, en laat het mij meteen weten. Er komen er ook drie bij: 5061, 5072 en 0238. Heb je ze?",
+    "fr": "Fais ça, et dis-le-moi tout de suite. Il y en a aussi trois nouveaux : 5061, 5072 et 0238. Tu les as ?"
+   },
+   "h_krap": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, ik heb ze. Naar wie moet ik daarmee?",
+      "fr": "Oui, je les ai. Je dois m'adresser à qui ?",
+      "vers": "k_wie"
+     },
+     {
+      "nl": "Het laatste nummer heb ik niet goed verstaan.",
+      "fr": "Je n'ai pas bien compris le dernier numéro.",
+      "vers": "k_nummer"
+     },
+     {
+      "nl": "Ja. Welk van de drie is het dringendst?",
+      "fr": "Oui. Lequel des trois est le plus urgent ?",
+      "vers": "k_dringend"
+     }
+    ],
+    "nl": "Het wordt krap, maar het lukt nog. Dan de nieuwe artikelen: 5061, 5072 en 0238. Heb je ze genoteerd?",
+    "fr": "Ce sera juste, mais ça passe encore. Ensuite les nouveaux articles : 5061, 5072 et 0238. Tu les as notés ?"
+   },
+   "h_schuif": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, ik heb ze. Naar wie moet ik daarmee?",
+      "fr": "Oui, je les ai. Je dois m'adresser à qui ?",
+      "vers": "k_wie"
+     },
+     {
+      "nl": "Het laatste nummer heb ik niet goed verstaan.",
+      "fr": "Je n'ai pas bien compris le dernier numéro.",
+      "vers": "k_nummer"
+     },
+     {
+      "nl": "Ja. Welk van de drie is het dringendst?",
+      "fr": "Oui. Lequel des trois est le plus urgent ?",
+      "vers": "k_dringend"
+     }
+    ],
+    "nl": "Goed, dan schuif ik de montage op naar donderdag. Er komen ook drie nieuwe bij: 5061, 5072 en 0238. Heb je ze?",
+    "fr": "Bon, alors je décale le montage à jeudi. Il y en a aussi trois nouveaux : 5061, 5072 et 0238. Tu les as ?"
+   },
+   "h_wissel": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, ik heb ze. Naar wie moet ik daarmee?",
+      "fr": "Oui, je les ai. Je dois m'adresser à qui ?",
+      "vers": "k_wie"
+     },
+     {
+      "nl": "Het laatste nummer heb ik niet goed verstaan.",
+      "fr": "Je n'ai pas bien compris le dernier numéro.",
+      "vers": "k_nummer"
+     },
+     {
+      "nl": "Ja. Welk van de drie is het dringendst?",
+      "fr": "Oui. Lequel des trois est le plus urgent ?",
+      "vers": "k_dringend"
+     }
+    ],
+    "nl": "Dat bekijk ik straks met Dirk. Dan de nieuwe artikelen: 5061, 5072 en 0238. Heb je ze genoteerd?",
+    "fr": "Je regarde ça tout à l'heure avec Dirk. Ensuite les nouveaux articles : 5061, 5072 et 0238. Tu les as notés ?"
+   },
+   "h_deel": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, ik heb ze. Naar wie moet ik daarmee?",
+      "fr": "Oui, je les ai. Je dois m'adresser à qui ?",
+      "vers": "k_wie"
+     },
+     {
+      "nl": "Het laatste nummer heb ik niet goed verstaan.",
+      "fr": "Je n'ai pas bien compris le dernier numéro.",
+      "vers": "k_nummer"
+     },
+     {
+      "nl": "Ja. Welk van de drie is het dringendst?",
+      "fr": "Oui. Lequel des trois est le plus urgent ?",
+      "vers": "k_dringend"
+     }
+    ],
+    "nl": "Goed idee, een deel is beter dan niets. Er komen ook drie nieuwe bij: 5061, 5072 en 0238. Heb je ze?",
+    "fr": "Bonne idée, une partie c'est mieux que rien. Il y en a aussi trois nouveaux : 5061, 5072 et 0238. Tu les as ?"
+   },
+   "h_uitstel": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, ik heb ze. Naar wie moet ik daarmee?",
+      "fr": "Oui, je les ai. Je dois m'adresser à qui ?",
+      "vers": "k_wie"
+     },
+     {
+      "nl": "Het laatste nummer heb ik niet goed verstaan.",
+      "fr": "Je n'ai pas bien compris le dernier numéro.",
+      "vers": "k_nummer"
+     },
+     {
+      "nl": "Ja. Welk van de drie is het dringendst?",
+      "fr": "Oui. Lequel des trois est le plus urgent ?",
+      "vers": "k_dringend"
+     }
+    ],
+    "nl": "Ik zie ook geen andere oplossing. Ik bespreek het straks met Geert. Dan de nieuwe: 5061, 5072 en 0238. Heb je ze?",
+    "fr": "Je ne vois pas d'autre solution non plus. J'en parle tout à l'heure avec Geert. Ensuite les nouveaux : 5061, 5072 et 0238. Tu les as ?"
+   },
+   "h_alles": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, ik heb ze. Naar wie moet ik daarmee?",
+      "fr": "Oui, je les ai. Je dois m'adresser à qui ?",
+      "vers": "k_wie"
+     },
+     {
+      "nl": "Het laatste nummer heb ik niet goed verstaan.",
+      "fr": "Je n'ai pas bien compris le dernier numéro.",
+      "vers": "k_nummer"
+     },
+     {
+      "nl": "Ja. Welk van de drie is het dringendst?",
+      "fr": "Oui. Lequel des trois est le plus urgent ?",
+      "vers": "k_dringend"
+     }
+    ],
+    "nl": "Dan hebben we deze week alles. Mooi. Er komen wel drie nieuwe bij: 5061, 5072 en 0238. Heb je ze?",
+    "fr": "Alors on a tout cette semaine. Parfait. Mais il y en a trois nouveaux : 5061, 5072 et 0238. Tu les as ?"
+   },
+   "h_volstaat": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, ik heb ze. Naar wie moet ik daarmee?",
+      "fr": "Oui, je les ai. Je dois m'adresser à qui ?",
+      "vers": "k_wie"
+     },
+     {
+      "nl": "Het laatste nummer heb ik niet goed verstaan.",
+      "fr": "Je n'ai pas bien compris le dernier numéro.",
+      "vers": "k_nummer"
+     },
+     {
+      "nl": "Ja. Welk van de drie is het dringendst?",
+      "fr": "Oui. Lequel des trois est le plus urgent ?",
+      "vers": "k_dringend"
+     }
+    ],
+    "nl": "Nee, donderdag is goed genoeg. Dan de nieuwe artikelen: 5061, 5072 en 0238. Heb je ze genoteerd?",
+    "fr": "Non, jeudi ça suffit. Ensuite les nouveaux articles : 5061, 5072 et 0238. Tu les as notés ?"
+   },
+   "h_oog": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, ik heb ze. Naar wie moet ik daarmee?",
+      "fr": "Oui, je les ai. Je dois m'adresser à qui ?",
+      "vers": "k_wie"
+     },
+     {
+      "nl": "Het laatste nummer heb ik niet goed verstaan.",
+      "fr": "Je n'ai pas bien compris le dernier numéro.",
+      "vers": "k_nummer"
+     },
+     {
+      "nl": "Ja. Welk van de drie is het dringendst?",
+      "fr": "Oui. Lequel des trois est le plus urgent ?",
+      "vers": "k_dringend"
+     }
+    ],
+    "nl": "Hou dat goed in het oog. Als het misloopt, moeten we uitstellen. Dan de nieuwe: 5061, 5072 en 0238. Heb je ze?",
+    "fr": "Garde bien ça à l'œil. Si ça tourne mal, on doit reporter. Ensuite les nouveaux : 5061, 5072 et 0238. Tu les as ?"
+   },
+   "h_reken": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, ik heb ze. Naar wie moet ik daarmee?",
+      "fr": "Oui, je les ai. Je dois m'adresser à qui ?",
+      "vers": "k_wie"
+     },
+     {
+      "nl": "Het laatste nummer heb ik niet goed verstaan.",
+      "fr": "Je n'ai pas bien compris le dernier numéro.",
+      "vers": "k_nummer"
+     },
+     {
+      "nl": "Ja. Welk van de drie is het dringendst?",
+      "fr": "Oui. Lequel des trois est le plus urgent ?",
+      "vers": "k_dringend"
+     }
+    ],
+    "nl": "Prima, dan reken ik daarop. Er komen ook drie nieuwe bij: 5061, 5072 en 0238. Heb je ze?",
+    "fr": "Parfait, alors je compte là-dessus. Il y en a aussi trois nouveaux : 5061, 5072 et 0238. Tu les as ?"
+   },
+   "h_oudeberg": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, ik heb ze. Naar wie moet ik daarmee?",
+      "fr": "Oui, je les ai. Je dois m'adresser à qui ?",
+      "vers": "k_wie"
+     },
+     {
+      "nl": "Het laatste nummer heb ik niet goed verstaan.",
+      "fr": "Je n'ai pas bien compris le dernier numéro.",
+      "vers": "k_nummer"
+     },
+     {
+      "nl": "Ja. Welk van de drie is het dringendst?",
+      "fr": "Oui. Lequel des trois est le plus urgent ?",
+      "vers": "k_dringend"
+     }
+    ],
+    "nl": "Ja, kijk dat eerst na. Als er genoeg ligt, is het opgelost. Dan de nieuwe: 5061, 5072 en 0238. Heb je ze?",
+    "fr": "Oui, vérifie ça d'abord. S'il y en a assez, c'est réglé. Ensuite les nouveaux : 5061, 5072 et 0238. Tu les as ?"
+   },
+   "h_lijst": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, ik heb ze. Naar wie moet ik daarmee?",
+      "fr": "Oui, je les ai. Je dois m'adresser à qui ?",
+      "vers": "k_wie"
+     },
+     {
+      "nl": "Het laatste nummer heb ik niet goed verstaan.",
+      "fr": "Je n'ai pas bien compris le dernier numéro.",
+      "vers": "k_nummer"
+     },
+     {
+      "nl": "Ja. Welk van de drie is het dringendst?",
+      "fr": "Oui. Lequel des trois est le plus urgent ?",
+      "vers": "k_dringend"
+     }
+    ],
+    "nl": "Goed, ik bekijk straks welke orders eerst moeten. Dan de nieuwe artikelen: 5061, 5072 en 0238. Heb je ze genoteerd?",
+    "fr": "Bien, je regarde tout à l'heure quelles commandes passent d'abord. Ensuite les nouveaux articles : 5061, 5072 et 0238. Tu les as notés ?"
+   },
+   "h_bellen": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, ik heb ze. Naar wie moet ik daarmee?",
+      "fr": "Oui, je les ai. Je dois m'adresser à qui ?",
+      "vers": "k_wie"
+     },
+     {
+      "nl": "Het laatste nummer heb ik niet goed verstaan.",
+      "fr": "Je n'ai pas bien compris le dernier numéro.",
+      "vers": "k_nummer"
+     },
+     {
+      "nl": "Ja. Welk van de drie is het dringendst?",
+      "fr": "Oui. Lequel des trois est le plus urgent ?",
+      "vers": "k_dringend"
+     }
+    ],
+    "nl": "Ja, bellen gaat sneller. Er komen ook drie nieuwe bij: 5061, 5072 en 0238. Heb je ze?",
+    "fr": "Oui, appeler, ça va plus vite. Il y en a aussi trois nouveaux : 5061, 5072 et 0238. Tu les as ?"
+   },
+   "h_ine": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, ik heb ze. Naar wie moet ik daarmee?",
+      "fr": "Oui, je les ai. Je dois m'adresser à qui ?",
+      "vers": "k_wie"
+     },
+     {
+      "nl": "Het laatste nummer heb ik niet goed verstaan.",
+      "fr": "Je n'ai pas bien compris le dernier numéro.",
+      "vers": "k_nummer"
+     },
+     {
+      "nl": "Ja. Welk van de drie is het dringendst?",
+      "fr": "Oui. Lequel des trois est le plus urgent ?",
+      "vers": "k_dringend"
+     }
+    ],
+    "nl": "Goed, Ine weet altijd hoe ver het staat. Dan de nieuwe artikelen: 5061, 5072 en 0238. Heb je ze genoteerd?",
+    "fr": "Bien, Ine sait toujours où ça en est. Ensuite les nouveaux articles : 5061, 5072 et 0238. Tu les as notés ?"
+   },
+   "h_taak": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, ik heb ze. Naar wie moet ik daarmee?",
+      "fr": "Oui, je les ai. Je dois m'adresser à qui ?",
+      "vers": "k_wie"
+     },
+     {
+      "nl": "Het laatste nummer heb ik niet goed verstaan.",
+      "fr": "Je n'ai pas bien compris le dernier numéro.",
+      "vers": "k_nummer"
+     },
+     {
+      "nl": "Ja. Welk van de drie is het dringendst?",
+      "fr": "Oui. Lequel des trois est le plus urgent ?",
+      "vers": "k_dringend"
+     }
+    ],
+    "nl": "Nee, dat is jouw taak. Maar zeg hem gerust dat ik erop wacht. Dan de nieuwe: 5061, 5072 en 0238. Heb je ze?",
+    "fr": "Non, c'est ta mission. Mais dis-lui sans problème que j'attends. Ensuite les nouveaux : 5061, 5072 et 0238. Tu les as ?"
+   },
+   "h_echt": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, ik heb ze. Naar wie moet ik daarmee?",
+      "fr": "Oui, je les ai. Je dois m'adresser à qui ?",
+      "vers": "k_wie"
+     },
+     {
+      "nl": "Het laatste nummer heb ik niet goed verstaan.",
+      "fr": "Je n'ai pas bien compris le dernier numéro.",
+      "vers": "k_nummer"
+     },
+     {
+      "nl": "Ja. Welk van de drie is het dringendst?",
+      "fr": "Oui. Lequel des trois est le plus urgent ?",
+      "vers": "k_dringend"
+     }
+    ],
+    "nl": "Juist. En vraag een echte datum, niet ‘volgende week’. Er komen ook drie nieuwe bij: 5061, 5072 en 0238. Heb je ze?",
+    "fr": "Exact. Et demande une vraie date, pas « la semaine prochaine ». Il y en a aussi trois nouveaux : 5061, 5072 et 0238. Tu les as ?"
+   },
+   "h_beslist": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, ik heb ze. Naar wie moet ik daarmee?",
+      "fr": "Oui, je les ai. Je dois m'adresser à qui ?",
+      "vers": "k_wie"
+     },
+     {
+      "nl": "Het laatste nummer heb ik niet goed verstaan.",
+      "fr": "Je n'ai pas bien compris le dernier numéro.",
+      "vers": "k_nummer"
+     },
+     {
+      "nl": "Ja. Welk van de drie is het dringendst?",
+      "fr": "Oui. Lequel des trois est le plus urgent ?",
+      "vers": "k_dringend"
+     }
+    ],
+    "nl": "Dat mag je vragen, maar zij beslist. Dan de nieuwe artikelen: 5061, 5072 en 0238. Heb je ze genoteerd?",
+    "fr": "Tu peux le demander, mais c'est elle qui décide. Ensuite les nouveaux articles : 5061, 5072 et 0238. Tu les as notés ?"
+   },
+   "h_nieuws": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, ik heb ze. Naar wie moet ik daarmee?",
+      "fr": "Oui, je les ai. Je dois m'adresser à qui ?",
+      "vers": "k_wie"
+     },
+     {
+      "nl": "Het laatste nummer heb ik niet goed verstaan.",
+      "fr": "Je n'ai pas bien compris le dernier numéro.",
+      "vers": "k_nummer"
+     },
+     {
+      "nl": "Ja. Welk van de drie is het dringendst?",
+      "fr": "Oui. Lequel des trois est le plus urgent ?",
+      "vers": "k_dringend"
+     }
+    ],
+    "nl": "Dat zou goed nieuws zijn. Er komen wel drie nieuwe bij: 5061, 5072 en 0238. Heb je ze?",
+    "fr": "Ce serait une bonne nouvelle. Mais il y en a trois nouveaux : 5061, 5072 et 0238. Tu les as ?"
+   },
+   "h_liever": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, ik heb ze. Naar wie moet ik daarmee?",
+      "fr": "Oui, je les ai. Je dois m'adresser à qui ?",
+      "vers": "k_wie"
+     },
+     {
+      "nl": "Het laatste nummer heb ik niet goed verstaan.",
+      "fr": "Je n'ai pas bien compris le dernier numéro.",
+      "vers": "k_nummer"
+     },
+     {
+      "nl": "Ja. Welk van de drie is het dringendst?",
+      "fr": "Oui. Lequel des trois est le plus urgent ?",
+      "vers": "k_dringend"
+     }
+    ],
+    "nl": "Vraag liever wanneer het klaar is, daar hebben we meer aan. Dan de nieuwe: 5061, 5072 en 0238. Heb je ze?",
+    "fr": "Demande plutôt quand ce sera prêt, ça nous sert plus. Ensuite les nouveaux : 5061, 5072 et 0238. Tu les as ?"
+   },
+   "k_wie": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Naar Filip, want dat is lakken. En Ine zet ik in cc.",
+      "fr": "Filip, parce que c'est de la peinture. Et je mets Ine en copie.",
+      "vers": "l_juist"
+     },
+     {
+      "nl": "Naar Dirk, denk ik. Dat is toch zagen?",
+      "fr": "Dirk, je crois. C'est du sciage, non ?",
+      "vers": "l_fout"
+     },
+     {
+      "nl": "Dat ben ik vergeten. Hoe zie ik dat ook alweer?",
+      "fr": "J'ai oublié. Comment je vois ça, déjà ?",
+      "vers": "l_uitleg"
+     }
+    ],
+    "nl": "Dat zie je aan de naam. 5061 eindigt op ‘coated’. Naar wie ga je dan?",
+    "fr": "Ça se voit au nom. Le 5061 se termine par « coated ». Tu vas voir qui, alors ?"
+   },
+   "k_nummer": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Naar Filip, want dat is lakken. En Ine zet ik in cc.",
+      "fr": "Filip, parce que c'est de la peinture. Et je mets Ine en copie.",
+      "vers": "l_juist"
+     },
+     {
+      "nl": "Naar Dirk, denk ik. Dat is toch zagen?",
+      "fr": "Dirk, je crois. C'est du sciage, non ?",
+      "vers": "l_fout"
+     },
+     {
+      "nl": "Dat ben ik vergeten. Hoe zie ik dat ook alweer?",
+      "fr": "J'ai oublié. Comment je vois ça, déjà ?",
+      "vers": "l_uitleg"
+     }
+    ],
+    "nl": "0238: nul, twee, drie, acht. Nu 5061: die naam eindigt op ‘coated’. Naar wie ga je daarmee?",
+    "fr": "0238 : zéro, deux, trois, huit. Maintenant le 5061 : son nom se termine par « coated ». Tu vas voir qui avec ça ?"
+   },
+   "k_dringend": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik bel Filip meteen na de briefing. Dat is toch voor de lakkerij?",
+      "fr": "J'appelle Filip juste après le briefing. C'est bien pour la peinture ?",
+      "vers": "l_filip"
+     },
+     {
+      "nl": "Ik kijk eerst of er in Oudeberg nog genoeg liggen.",
+      "fr": "Je regarde d'abord s'il en reste assez à Oudeberg.",
+      "vers": "l_stock"
+     },
+     {
+      "nl": "Ik wil eerst weten of de klant al verwittigd is.",
+      "fr": "Je veux d'abord savoir si le client est déjà prévenu.",
+      "vers": "l_klant"
+     }
+    ],
+    "nl": "5061. Zonder dat stuk staat de montage donderdag stil. Wat doe je eerst?",
+    "fr": "Le 5061. Sans cette pièce, le montage est à l'arrêt jeudi. Tu fais quoi en premier ?"
+   },
+   "l_juist": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dat begint met nul, dus dat is aankoop. Ik mail Sandra.",
+      "fr": "Il commence par zéro, donc c'est de l'achat. J'écris à Sandra.",
+      "vers": "m_sandra"
+     },
+     {
+      "nl": "Dat is aankoop. Ik zoek eerst op wie de aankoper is.",
+      "fr": "C'est de l'achat. Je cherche d'abord qui est l'acheteur.",
+      "vers": "m_goed"
+     },
+     {
+      "nl": "Dat weet ik niet zeker. Waar kan ik dat opzoeken?",
+      "fr": "Je ne sais pas trop. Où est-ce que je peux chercher ça ?",
+      "vers": "m_ax"
+     }
+    ],
+    "nl": "Juist. 5072 eindigt op ‘machined’, dat is voor Dirk. En 0238?",
+    "fr": "Exact. Le 5072 se termine par « machined », c'est pour Dirk. Et le 0238 ?"
+   },
+   "l_fout": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dat begint met nul, dus dat is aankoop. Ik mail Sandra.",
+      "fr": "Il commence par zéro, donc c'est de l'achat. J'écris à Sandra.",
+      "vers": "m_sandra"
+     },
+     {
+      "nl": "Dat is aankoop. Ik zoek eerst op wie de aankoper is.",
+      "fr": "C'est de l'achat. Je cherche d'abord qui est l'acheteur.",
+      "vers": "m_goed"
+     },
+     {
+      "nl": "Dat weet ik niet zeker. Waar kan ik dat opzoeken?",
+      "fr": "Je ne sais pas trop. Où est-ce que je peux chercher ça ?",
+      "vers": "m_ax"
+     }
+    ],
+    "nl": "Nee, ‘coated’ is lakken: dat is Filip, met Ine in cc. Dirk is voor 5072, want dat eindigt op ‘machined’. En 0238?",
+    "fr": "Non, « coated » c'est la peinture : c'est Filip, avec Ine en copie. Dirk, c'est pour le 5072, parce que ça se termine par « machined ». Et le 0238 ?"
+   },
+   "l_uitleg": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dat begint met nul, dus dat is aankoop. Ik mail Sandra.",
+      "fr": "Il commence par zéro, donc c'est de l'achat. J'écris à Sandra.",
+      "vers": "m_sandra"
+     },
+     {
+      "nl": "Dat is aankoop. Ik zoek eerst op wie de aankoper is.",
+      "fr": "C'est de l'achat. Je cherche d'abord qui est l'acheteur.",
+      "vers": "m_goed"
+     },
+     {
+      "nl": "Dat weet ik niet zeker. Waar kan ik dat opzoeken?",
+      "fr": "Je ne sais pas trop. Où est-ce que je peux chercher ça ?",
+      "vers": "m_ax"
+     }
+    ],
+    "nl": "Kijk naar het laatste woord. ‘Coated’ is lakken, dus Filip. ‘Machined’ is zagen, dus Dirk: dat is 5072. En 0238?",
+    "fr": "Regarde le dernier mot. « Coated », c'est la peinture, donc Filip. « Machined », c'est le sciage, donc Dirk : c'est le 5072. Et le 0238 ?"
+   },
+   "l_filip": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dat begint met nul, dus dat is aankoop. Ik mail Sandra.",
+      "fr": "Il commence par zéro, donc c'est de l'achat. J'écris à Sandra.",
+      "vers": "m_sandra"
+     },
+     {
+      "nl": "Dat is aankoop. Ik zoek eerst op wie de aankoper is.",
+      "fr": "C'est de l'achat. Je cherche d'abord qui est l'acheteur.",
+      "vers": "m_goed"
+     },
+     {
+      "nl": "Dat weet ik niet zeker. Waar kan ik dat opzoeken?",
+      "fr": "Je ne sais pas trop. Où est-ce que je peux chercher ça ?",
+      "vers": "m_ax"
+     }
+    ],
+    "nl": "Ja, want de naam eindigt op ‘coated’. 5072 eindigt op ‘machined’, dat is voor Dirk. En 0238?",
+    "fr": "Oui, parce que le nom se termine par « coated ». Le 5072 se termine par « machined », c'est pour Dirk. Et le 0238 ?"
+   },
+   "l_stock": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dat begint met nul, dus dat is aankoop. Ik mail Sandra.",
+      "fr": "Il commence par zéro, donc c'est de l'achat. J'écris à Sandra.",
+      "vers": "m_sandra"
+     },
+     {
+      "nl": "Dat is aankoop. Ik zoek eerst op wie de aankoper is.",
+      "fr": "C'est de l'achat. Je cherche d'abord qui est l'acheteur.",
+      "vers": "m_goed"
+     },
+     {
+      "nl": "Dat weet ik niet zeker. Waar kan ik dat opzoeken?",
+      "fr": "Je ne sais pas trop. Où est-ce que je peux chercher ça ?",
+      "vers": "m_ax"
+     }
+    ],
+    "nl": "Slim. Liggen er niet genoeg, dan bel je Filip. 5072 is voor Dirk. En 0238?",
+    "fr": "Malin. S'il n'y en a pas assez, tu appelles Filip. Le 5072 est pour Dirk. Et le 0238 ?"
+   },
+   "l_klant": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dat begint met nul, dus dat is aankoop. Ik mail Sandra.",
+      "fr": "Il commence par zéro, donc c'est de l'achat. J'écris à Sandra.",
+      "vers": "m_sandra"
+     },
+     {
+      "nl": "Dat is aankoop. Ik zoek eerst op wie de aankoper is.",
+      "fr": "C'est de l'achat. Je cherche d'abord qui est l'acheteur.",
+      "vers": "m_goed"
+     },
+     {
+      "nl": "Dat weet ik niet zeker. Waar kan ik dat opzoeken?",
+      "fr": "Je ne sais pas trop. Où est-ce que je peux chercher ça ?",
+      "vers": "m_ax"
+     }
+    ],
+    "nl": "Nee, nog niet. Vraag eerst een datum aan Filip, dan beslissen we. 5072 is voor Dirk. En 0238?",
+    "fr": "Non, pas encore. Demande d'abord une date à Filip, ensuite on décide. Le 5072 est pour Dirk. Et le 0238 ?"
+   },
+   "m_sandra": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Vanmiddag. Ik vraag het iedereen na de briefing.",
+      "fr": "Cet après-midi. Je demande à tout le monde après le briefing.",
+      "vers": "o_middag"
+     },
+     {
+      "nl": "Morgenvroeg. Dan stuur ik je de lijst met de datums.",
+      "fr": "Demain matin. Je t'envoie alors la liste avec les dates.",
+      "vers": "o_morgen"
+     },
+     {
+      "nl": "Donderdag, op de volgende briefing. Is dat op tijd?",
+      "fr": "Jeudi, au prochain briefing. C'est à temps ?",
+      "vers": "o_laat"
+     }
+    ],
+    "nl": "Aankoop klopt, maar het is niet altijd Sandra. Kijk eerst naar de inkoopgroep. Wanneer hoor ik iets van jou?",
+    "fr": "L'achat, c'est juste, mais ce n'est pas toujours Sandra. Regarde d'abord le groupe d'achat. Quand est-ce que j'ai de tes nouvelles ?"
+   },
+   "m_goed": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Vanmiddag. Ik vraag het iedereen na de briefing.",
+      "fr": "Cet après-midi. Je demande à tout le monde après le briefing.",
+      "vers": "o_middag"
+     },
+     {
+      "nl": "Morgenvroeg. Dan stuur ik je de lijst met de datums.",
+      "fr": "Demain matin. Je t'envoie alors la liste avec les dates.",
+      "vers": "o_morgen"
+     },
+     {
+      "nl": "Donderdag, op de volgende briefing. Is dat op tijd?",
+      "fr": "Jeudi, au prochain briefing. C'est à temps ?",
+      "vers": "o_laat"
+     }
+    ],
+    "nl": "Heel goed, want het is niet altijd dezelfde. Wanneer hoor ik iets van jou?",
+    "fr": "Très bien, parce que ce n'est pas toujours la même personne. Quand est-ce que j'ai de tes nouvelles ?"
+   },
+   "m_ax": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Vanmiddag. Ik vraag het iedereen na de briefing.",
+      "fr": "Cet après-midi. Je demande à tout le monde après le briefing.",
+      "vers": "o_middag"
+     },
+     {
+      "nl": "Morgenvroeg. Dan stuur ik je de lijst met de datums.",
+      "fr": "Demain matin. Je t'envoie alors la liste avec les dates.",
+      "vers": "o_morgen"
+     },
+     {
+      "nl": "Donderdag, op de volgende briefing. Is dat op tijd?",
+      "fr": "Jeudi, au prochain briefing. C'est à temps ?",
+      "vers": "o_laat"
+     }
+    ],
+    "nl": "In AX, bij Vrijgegeven producten. Daar zie je de inkoopgroep, en dus ook de aankoper. Wanneer hoor ik iets van jou?",
+    "fr": "Dans AX, dans « Vrijgegeven producten ». Tu y vois le groupe d'achat, et donc aussi l'acheteur. Quand est-ce que j'ai de tes nouvelles ?"
+   },
+   "o_middag": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dan bel ik nog eens, of ik ga zelf langs.",
+      "fr": "Alors je rappelle, ou je passe moi-même.",
+      "vers": "p_zelf"
+     },
+     {
+      "nl": "Dan laat ik het jou weten, zodat je kan uitstellen.",
+      "fr": "Alors je te le dis, pour que tu puisses reporter.",
+      "vers": "p_jou"
+     },
+     {
+      "nl": "Dan stuur ik een herinnering. Of heb je liever dat ik bel?",
+      "fr": "Alors j'envoie un rappel. Ou tu préfères que j'appelle ?",
+      "vers": "p_bel"
+     }
+    ],
+    "nl": "Vanmiddag al? Des te beter. En wat doe je als iemand niet antwoordt?",
+    "fr": "Dès cet après-midi ? Tant mieux. Et tu fais quoi si quelqu'un ne répond pas ?"
+   },
+   "o_morgen": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dan bel ik nog eens, of ik ga zelf langs.",
+      "fr": "Alors je rappelle, ou je passe moi-même.",
+      "vers": "p_zelf"
+     },
+     {
+      "nl": "Dan laat ik het jou weten, zodat je kan uitstellen.",
+      "fr": "Alors je te le dis, pour que tu puisses reporter.",
+      "vers": "p_jou"
+     },
+     {
+      "nl": "Dan stuur ik een herinnering. Of heb je liever dat ik bel?",
+      "fr": "Alors j'envoie un rappel. Ou tu préfères que j'appelle ?",
+      "vers": "p_bel"
+     }
+    ],
+    "nl": "Morgenvroeg is goed. En wat doe je als iemand niet antwoordt?",
+    "fr": "Demain matin, c'est bien. Et tu fais quoi si quelqu'un ne répond pas ?"
+   },
+   "o_laat": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dan bel ik nog eens, of ik ga zelf langs.",
+      "fr": "Alors je rappelle, ou je passe moi-même.",
+      "vers": "p_zelf"
+     },
+     {
+      "nl": "Dan laat ik het jou weten, zodat je kan uitstellen.",
+      "fr": "Alors je te le dis, pour que tu puisses reporter.",
+      "vers": "p_jou"
+     },
+     {
+      "nl": "Dan stuur ik een herinnering. Of heb je liever dat ik bel?",
+      "fr": "Alors j'envoie un rappel. Ou tu préfères que j'appelle ?",
+      "vers": "p_bel"
+     }
+    ],
+    "nl": "Nee, voor 5061 is dat te laat. Ik wil morgen al iets weten. En wat doe je als iemand niet antwoordt?",
+    "fr": "Non, pour le 5061 c'est trop tard. Je veux déjà savoir quelque chose demain. Et tu fais quoi si quelqu'un ne répond pas ?"
+   },
+   "p_zelf": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik vraag voor elk artikel een datum, en dan stuur ik de lijst rond.",
+      "fr": "Je demande une date pour chaque article, puis j'envoie la liste à tout le monde.",
+      "vers": "q_lijst"
+     },
+     {
+      "nl": "5061 is voor Filip, 5072 voor Dirk, en voor 0238 zoek ik de aankoper op.",
+      "fr": "Le 5061 est pour Filip, le 5072 pour Dirk, et pour le 0238 je cherche l'acheteur.",
+      "vers": "q_juist"
+     },
+     {
+      "nl": "Nog één vraag: waar moet ik de antwoorden noteren?",
+      "fr": "Encore une question : où est-ce que je dois noter les réponses ?",
+      "vers": "q_waar"
+     }
+    ],
+    "nl": "Goed zo. Zeg het nog eens kort voor iedereen: wat ga je nu doen?",
+    "fr": "Très bien. Redis-le vite pour tout le monde : qu'est-ce que tu vas faire maintenant ?"
+   },
+   "p_jou": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik vraag voor elk artikel een datum, en dan stuur ik de lijst rond.",
+      "fr": "Je demande une date pour chaque article, puis j'envoie la liste à tout le monde.",
+      "vers": "q_lijst"
+     },
+     {
+      "nl": "5061 is voor Filip, 5072 voor Dirk, en voor 0238 zoek ik de aankoper op.",
+      "fr": "Le 5061 est pour Filip, le 5072 pour Dirk, et pour le 0238 je cherche l'acheteur.",
+      "vers": "q_juist"
+     },
+     {
+      "nl": "Nog één vraag: waar moet ik de antwoorden noteren?",
+      "fr": "Encore une question : où est-ce que je dois noter les réponses ?",
+      "vers": "q_waar"
+     }
+    ],
+    "nl": "Juist, dan kunnen we de klant op tijd verwittigen. Zeg het nog eens kort voor iedereen: wat ga je nu doen?",
+    "fr": "Exact, comme ça on peut prévenir le client à temps. Redis-le vite pour tout le monde : qu'est-ce que tu vas faire maintenant ?"
+   },
+   "p_bel": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik vraag voor elk artikel een datum, en dan stuur ik de lijst rond.",
+      "fr": "Je demande une date pour chaque article, puis j'envoie la liste à tout le monde.",
+      "vers": "q_lijst"
+     },
+     {
+      "nl": "5061 is voor Filip, 5072 voor Dirk, en voor 0238 zoek ik de aankoper op.",
+      "fr": "Le 5061 est pour Filip, le 5072 pour Dirk, et pour le 0238 je cherche l'acheteur.",
+      "vers": "q_juist"
+     },
+     {
+      "nl": "Nog één vraag: waar moet ik de antwoorden noteren?",
+      "fr": "Encore une question : où est-ce que je dois noter les réponses ?",
+      "vers": "q_waar"
+     }
+    ],
+    "nl": "Als het dringend is, bel je beter. Zeg het nog eens kort voor iedereen: wat ga je nu doen?",
+    "fr": "Quand c'est urgent, mieux vaut appeler. Redis-le vite pour tout le monde : qu'est-ce que tu vas faire maintenant ?"
+   },
+   "q_lijst": {
+    "fin": true,
+    "choix": [],
+    "nl": "Perfect, dan weet iedereen waar we staan. Dat was het voor vandaag. Veilig werken, allemaal!",
+    "fr": "Parfait, comme ça tout le monde sait où on en est. C'est tout pour aujourd'hui. Travaillez en sécurité, tout le monde !"
+   },
+   "q_juist": {
+    "fin": true,
+    "choix": [],
+    "nl": "Helemaal juist. Dat was het voor vandaag. Veilig werken, allemaal!",
+    "fr": "Tout à fait juste. C'est tout pour aujourd'hui. Travaillez en sécurité, tout le monde !"
+   },
+   "q_waar": {
+    "fin": true,
+    "choix": [],
+    "nl": "In de lijst, met de datum erbij. Dan hebben we donderdag voor elk artikel een antwoord. Dat was het, veilig werken allemaal!",
+    "fr": "Dans la liste, avec la date. Comme ça, jeudi, on a une réponse pour chaque article. C'est tout, travaillez en sécurité !"
+   }
+  }
+ }
+}
