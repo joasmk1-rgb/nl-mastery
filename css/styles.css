@@ -1338,3 +1338,12 @@
         @keyframes usBob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
         @keyframes usPulse { 50% { transform: scale(1.03); } }
         @media (prefers-reduced-motion: reduce) { .rush-again, .rush-monster, #timeattack-view.hit { animation: none !important; } }
+
+/* Cours à écouter */
+.acours-card { cursor: pointer; margin-bottom: 10px; }
+.acours-select { width: 100%; padding: 8px; border-radius: 8px; font-size: 1rem; margin-bottom: 6px; }
+.acours-now { margin-top: 12px; min-height: 70px; padding: 10px 12px; border-radius: 10px; background: rgba(127,127,127,0.08); }
+.acours-now:empty { display: none; }
+.acours-sec { font-size: 0.8rem; opacity: 0.65; margin-bottom: 4px; }
+.acours-nl { font-size: 1.15rem; font-weight: 600; }
+.acours-fr { opacity: 0.8; margin-top: 2px; }

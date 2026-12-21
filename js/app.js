@@ -3458,7 +3458,7 @@ if (firebaseAvailable) {
             const openLevel = levels.find(l => mods.filter(m => m.niveau === l).some(m => !isPassed(m))) || levels[levels.length - 1];
             const hint = state.coursBasesHint ? `<div class="cours-hint">💪 Tu as des bases : pour chaque module que tu connais déjà, touche <b>🏆 Examen</b>. Réussi, le module et ses notions sont validés et tu passes au suivant. <button type="button" class="rp-coach-btn" onclick="state.coursBasesHint=false; save(); renderModRpEntries();">OK</button></div>` : '';
             if (!convData) convLoad().then(() => { if (document.getElementById('apprendre-view').classList.contains('active')) renderModRpEntries(); });
-            el.innerHTML = fondListHtml() + talkPointCardHtml() + levels.map(level => {
+            el.innerHTML = fondListHtml() + `<div class="hub-card acours-card" onclick="acoursOpen()"><div class="hub-card-title">🎧 Cours à écouter</div><div class="hub-card-desc">Le prof te donne le cours, tu écoutes. Aussi pour t'endormir.</div></div>` + talkPointCardHtml() + levels.map(level => {
                 const list = mods.filter(m => m.niveau === level);
                 const nPassed = list.filter(isPassed).length;
                 return `<details class="modrp-level" ${level === openLevel ? 'open' : ''}>
@@ -8110,7 +8110,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             'conjugaison-view': 'train', 'conj-training-view': 'train', 'vocabcat-view': 'mots', 'wordlist-view': 'mots',
             'memory-view': 'jeux', 'anagram-view': 'jeux', 'timeattack-view': 'jeux', 'swipe-view': 'jeux', 'swipe-select-view': 'jeux',
             'apprendre-view': 'parcours', 'modguide-view': 'parcours', 'modrp-view': 'parcours', 'lesson-view': 'parcours', 'prof-view': 'prof', 'comprendre-view': 'grammaire', 'ordre-view': 'ordre',
-            'talk-view': 'discuter', 'roleplay-view': 'travail', 'replay-view': 'travail', 'prep-view': 'travail', 'tutor-view': 'travail', 'listen-view': 'ecouter', 'scene-view': 'ecouter', 'car-view': 'voiture'
+            'talk-view': 'discuter', 'roleplay-view': 'travail', 'replay-view': 'travail', 'prep-view': 'travail', 'tutor-view': 'travail', 'listen-view': 'ecouter', 'scene-view': 'ecouter', 'car-view': 'voiture', 'acours-view': 'parcours'
         };
         let navMode = 'nav-home';
         function navBarRender(sub) {
@@ -22234,6 +22234,269 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
             const head = out.slice(0, 30).sort(() => Math.random() - 0.5), tail = out.slice(30).sort(() => Math.random() - 0.5);
             return head.concat(tail);
         }
+        // ===== Cours à écouter =====
+        // Demande du 22 décembre 2026 : « un mode immersif à la manière d'un vrai cours de langue à écouter » : le prof
+        // parle tantôt en français, tantôt en néerlandais, explique les règles, fait écouter en boucle et passe à la
+        // suite tout seul ; « juste écouter, pas forcément interagir » (aussi pour s'endormir). Sans Gemini : le cours
+        // est fabriqué à partir des modules en situation (intro, mots, dialogue, règle, exercices). Une question =
+        // un blanc puis la réponse. Position dans state.audioCours { id, e } ; durée et 😴 communs (audioTimer).
+        const ACOURS_PHRASES = {
+            bonjour: ["Bonjour ! C'est ton prof. Installe-toi, je m'occupe de tout : tu n'as qu'à écouter.", "Salut ! On reprend le cours. Tu n'as rien à faire, écoute simplement.", "Re-bonjour. On continue tranquillement, je te guide."],
+            bonsoir: ["Bonsoir. Installe-toi confortablement. On va écouter tranquillement, sans effort. Si tu t'endors, ce n'est pas grave.", "Bonsoir. Allonge-toi, ferme les yeux si tu veux. Je te raconte la suite du cours, doucement."],
+            etape: ["On attaque l'étape {n} : {t}.", "Étape {n} : {t}. On y va.", "Allez, étape {n} : {t}.", "Passons à l'étape {n} : {t}."],
+            mots: ["D'abord, les mots dont tu vas avoir besoin. Écoute, et répète dans ta tête si tu veux.", "Voici les mots de cette étape.", "Commençons par quelques mots.", "Quelques mots pour commencer."],
+            dialogue: ["Maintenant, écoute la conversation en entier. Ne cherche pas à tout comprendre.", "Écoute ce dialogue une première fois, juste pour l'ambiance.", "Voici la conversation. Laisse-toi porter.", "Écoute d'abord toute la scène."],
+            phrase: ["On la reprend phrase par phrase.", "Reprenons doucement, phrase par phrase.", "Maintenant, phrase par phrase.", "On détaille, une phrase après l'autre."],
+            relance: ["Écoute bien celle-là.", "Et la suivante.", "Celle-ci est utile.", "Encore une."],
+            regle: ["Petit point de grammaire.", "Une règle à connaître ici.", "Un mot sur la grammaire.", "Regardons comment ça marche."],
+            exemples: ["Quelques exemples.", "Écoute des exemples.", "Des exemples, pour que ça rentre."],
+            quiz: ["À toi. Je te pose quelques questions : cherche la réponse dans ta tête, je te la donne juste après.", "Petit entraînement. Essaie de trouver avant moi.", "Quelques questions. Pas de pression, la réponse arrive.", "On vérifie. Je demande, tu réfléchis, je réponds."],
+            reponse: ["Réponse :", "On dit :", "Alors :", "Voilà :"],
+            reecoute: ["Et maintenant, réécoute la conversation. Tu vas voir, tu comprends beaucoup mieux.", "Une dernière fois, le dialogue en entier.", "On réécoute tout. Écoute comme tu comprends, maintenant.", "Allez, la scène encore une fois."],
+            suite: ["Bien. On passe à la suite.", "Parfait. On continue.", "Très bien, étape suivante.", "C'est bon pour cette étape."],
+            rappel: ["Petit rappel avant de continuer.", "Tu te souviens ?", "Avant d'avancer, un petit rappel.", "Voyons ce qui est resté."]
+        };
+        const acoursUsed = {};
+        function acoursPick(k, vars) {
+            const l = ACOURS_PHRASES[k];
+            let i = Math.floor(Math.random() * l.length);
+            if (l.length > 1 && i === acoursUsed[k]) i = (i + 1) % l.length;
+            acoursUsed[k] = i;
+            return l[i].replace(/\{(\w+)\}/g, (m, v) => vars && vars[v] != null ? vars[v] : '');
+        }
+        // Une règle écrite pour être lue : on la rend dicible.
+        function acoursClean(t) {
+            return String(t || '').replace(/\s*=\s*/g, ' : ').replace(/\s*→\s*/g, ', donne ').replace(/\s+\/\s+/g, ' ou ').replace(/\s\+\s/g, ' plus ').replace(/[*_#]/g, '').replace(/\s+/g, ' ').trim();
+        }
+        function acoursModules() { return MODRP_IDS.filter(id => modRpData[id] && (modRpData[id].etapes || []).length); }
+        function acoursState() {
+            const ids = acoursModules();
+            const s = state.audioCours || {};
+            const id = ids.includes(s.id) ? s.id : carCurrentModule();
+            const m = modRpData[id];
+            return { id, e: m && Number.isInteger(s.e) && s.e >= 0 && s.e < m.etapes.length ? s.e : 0 };
+        }
+        // Le script d'une étape : une liste de { k: fr | mix | nl | gap, text, qui, rate, show: { nl, fr, h } }.
+        function acoursEtapeScript(m, ei, prev) {
+            const e = m.etapes[ei], S = [];
+            const fr = (text, show) => S.push({ k: 'fr', text, show: show || { fr: text } });
+            const mix = (text, show) => S.push({ k: 'mix', text: acoursClean(text), show: show || { fr: acoursClean(text) } });
+            const nl = (text, f, o) => S.push(Object.assign({ k: 'nl', text, show: { nl: text, fr: f || '' } }, o || {}));
+            const gap = ms => S.push({ k: 'gap', ms });
+            const sec = h => S.push({ k: 'sec', h });
+            const roles = e.roles || {};
+            sec(`Étape ${ei + 1} · ${e.titre}`);
+            fr(acoursPick('etape', { n: ei + 1, t: e.titre }));
+            if (e.intro) { mix(e.intro); gap(500); }
+            // Rappel espacé : deux mots de l'étape d'avant.
+            const prevMots = prev && prev.vocab && Array.isArray(prev.vocab.mots) ? prev.vocab.mots.filter(w => w.nl && w.fr) : [];
+            if (prevMots.length >= 2) {
+                sec('Rappel');
+                fr(acoursPick('rappel'));
+                prevMots.sort(() => Math.random() - 0.5).slice(0, 2).forEach(w => {
+                    mix(`Comment on dit « ${w.fr} » ?`); gap(3000); nl(w.nl, w.fr); gap(700);
+                });
+            }
+            const mots = (e.vocab && Array.isArray(e.vocab.mots) ? e.vocab.mots : []).filter(w => w.nl && w.fr).slice(0, 12);
+            if (mots.length) {
+                sec('Les mots');
+                fr(acoursPick('mots'));
+                mots.forEach(w => { nl(w.nl, w.fr, { rate: 0.8 }); gap(900); nl(w.nl, w.fr); gap(300); fr(w.fr, { nl: w.nl, fr: w.fr }); gap(900); });
+            }
+            const dia = (e.dialogue || []).filter(l => l.nl);
+            const qui = l => sceneVoiceOpt(l.qui === 'B' ? 'B' : 'A');
+            const who = l => l.qui === 'B' ? (roles.B || 'Toi') : (roles.A || '');
+            if (dia.length) {
+                sec('La conversation');
+                if (roles.A) fr(`Dans cette scène : ${roles.A}, et toi.`);
+                fr(acoursPick('dialogue')); gap(600);
+                dia.forEach(l => { nl(l.nl, l.fr, { qui: qui(l), who: who(l) }); gap(500); });
+                gap(800);
+                fr(acoursPick('phrase'));
+                dia.forEach((l, i) => {
+                    if (i && i % 3 === 0) fr(acoursPick('relance'));
+                    nl(l.nl, l.fr, { qui: qui(l), who: who(l) }); gap(400);
+                    if (l.fr) { fr(l.fr, { nl: l.nl, fr: l.fr }); gap(400); }
+                    nl(l.nl, l.fr, { qui: qui(l), who: who(l), rate: 0.75 }); gap(1300);
+                });
+            }
+            const r = e.regle;
+            if (r && (r.explication || r.titre)) {
+                sec('La règle');
+                fr(acoursPick('regle'));
+                if (r.titre) { mix(r.titre); gap(400); }
+                if (r.explication) acoursClean(r.explication).split(/(?<=[.!?:])\s+(?=[A-ZÀ-Ü«])/).forEach(p => { mix(p); gap(250); });
+                const ex = (Array.isArray(r.exemples) ? r.exemples : []).filter(x => x.nl);
+                if (ex.length) { gap(400); fr(acoursPick('exemples')); ex.forEach(x => { nl(x.nl, x.fr); gap(300); if (x.fr) fr(x.fr, { nl: x.nl, fr: x.fr }); gap(800); }); }
+            }
+            const qs = (e.exercices || []).slice(0, 8);
+            if (qs.length) {
+                sec('Questions');
+                fr(acoursPick('quiz'));
+                const rep = () => fr(acoursPick('reponse'));
+                const first = a => String(a || '').split('/')[0].trim();
+                const cite = f => String(f).trim().replace(/[.\s]+$/, '');
+                qs.forEach(x => {
+                    if (x.type === 'qcm' && Array.isArray(x.choices) && x.choices[x.answer]) {
+                        mix(x.q); gap(3200); rep(); mix(x.choices[x.answer]);
+                    } else if (x.type === 'trou' && x.phrase && x.answer) {
+                        if (x.fr) mix(`Complète. En français : « ${cite(x.fr)} ».`); else fr('Complète la phrase.');
+                        nl(x.phrase.replace(/_{2,}/g, ' … '), x.fr); gap(3200); rep(); nl(x.phrase.replace(/_{2,}/g, first(x.answer)), x.fr);
+                    } else if ((x.type === 'traduire' || x.type === 'ordre' || x.type === 'dire') && x.fr && (x.answer || x.nl)) {
+                        mix(`Comment tu dirais : « ${cite(x.fr)} »${/\?$/.test(cite(x.fr)) ? '' : ' ?'}`); gap(3500); rep(); nl(first(x.answer || x.nl), x.fr); gap(600); nl(first(x.answer || x.nl), x.fr, { rate: 0.8 });
+                    } else if (x.type === 'ecoute' && x.nl) {
+                        fr('Écoute, et essaie de comprendre.'); nl(x.nl, x.fr); gap(1200); nl(x.nl, x.fr); gap(2500);
+                        if (x.fr) { fr('Ça veut dire :'); fr(x.fr, { nl: x.nl, fr: x.fr }); }
+                    } else if (x.type === 'repondre' && x.question) {
+                        fr('Une question pour toi.'); nl(x.question, x.question_fr); gap(400);
+                        if (x.question_fr) fr(x.question_fr, { nl: x.question, fr: x.question_fr });
+                        gap(3500);
+                        if (x.exemple) { fr('Tu pourrais répondre :'); nl(x.exemple, ''); }
+                    } else return;
+                    gap(1300);
+                });
+            }
+            if (dia.length) {
+                sec('On réécoute');
+                fr(acoursPick('reecoute')); gap(600);
+                dia.forEach(l => { nl(l.nl, l.fr, { qui: qui(l), who: who(l) }); gap(500); });
+            }
+            gap(600);
+            fr(acoursPick('suite'));
+            gap(1500);
+            return S;
+        }
+        let acoursRunning = null;
+        async function acoursOpen() {
+            conjAudioStop();
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            let v = document.getElementById('acours-view');
+            if (!v) {
+                v = document.createElement('div');
+                v.id = 'acours-view';
+                v.className = 'view';
+                const ref = document.getElementById('listen-view');
+                ref.parentNode.insertBefore(v, ref);
+            }
+            v.classList.add('active');
+            setActiveNav('nav-apprendre', 'parcours');
+            v.innerHTML = '<p class="report-meta">Chargement des cours…</p>';
+            await modRpLoadAll();
+            acoursRender();
+            window.scrollTo(0, 0);
+        }
+        function acoursRender() {
+            const v = document.getElementById('acours-view');
+            if (!v) return;
+            const ids = acoursModules(), pos = acoursState(), m = modRpData[pos.id];
+            if (!m) { v.innerHTML = '<p class="report-meta">Pas de cours disponible pour l\'instant.</p>'; return; }
+            const playing = !!(acoursRunning && conjAudioRun === acoursRunning);
+            v.innerHTML = `
+                <h2 style="margin-bottom:4px;">🎧 Cours à écouter</h2>
+                <p class="section-subtitle" style="margin-top:0;">Ton prof te donne le cours : tu écoutes, c'est tout. Quand il pose une question, il laisse un petit blanc, puis il donne la réponse. Il enchaîne tout seul les étapes et les modules.</p>
+                <div class="conj-card conj-audio">
+                    <div class="conj-audio-label">Module</div>
+                    <select class="acours-select" onchange="acoursSet(this.value, 0)" ${playing ? 'disabled' : ''}>${ids.map(id => `<option value="${id}"${id === pos.id ? ' selected' : ''}>${rpEscapeHtml(modRpData[id].niveau + ' · ' + modRpData[id].titre)}</option>`).join('')}</select>
+                    <div class="conj-audio-label">À partir de</div>
+                    <div class="conj-audio-chips">${m.etapes.map((e, i) => `<button type="button" class="conj-filter-chip${i === pos.e ? ' active' : ''}" onclick="acoursSet('${pos.id}', ${i})" ${playing ? 'disabled' : ''}>${i + 1}. ${rpEscapeHtml(e.titre)}</button>`).join('')}</div>
+                    ${playing ? '' : audioTimerHtml('acoursRender', { zero: "Jusqu'à la fin du module" })}
+                    <div class="conj-audio-controls" style="margin-top:10px;">
+                        ${speedBtnHtml()}
+                        <button type="button" class="btn btn-green" onclick="acoursPlay()">▶️ ${playing ? 'Reprendre au début de l\'étape' : 'Écouter'}</button>
+                        <button type="button" class="btn btn-gray" data-audio-pause onclick="conjAudioTogglePause()">⏸ Pause</button>
+                        <button type="button" class="btn btn-gray" onclick="conjAudioSkip()" title="Partie suivante">⏭</button>
+                        <button type="button" class="btn btn-gray" onclick="acoursStop()">⏹</button>
+                    </div>
+                    <div id="audio-timer" class="conj-audio-hint"></div>
+                    <div id="acours-now" class="acours-now"></div>
+                </div>
+                <div id="acours-next"></div>
+                <p class="conj-audio-hint">Garde l'écran allumé (luminosité au minimum) : sur téléphone, la voix s'arrête quand il se verrouille.</p>
+                <button type="button" class="btn btn-gray" onclick="acoursStop(); showApprendre()">← Cours</button>`;
+        }
+        function acoursSet(id, e) { state.audioCours = { id, e }; save(); acoursRender(); }
+        function acoursStop() { conjAudioStop(); acoursRunning = null; acoursRender(); }
+        function acoursShow(it, sec) {
+            const el = document.getElementById('acours-now');
+            if (!el) return;
+            const s = it.show || {};
+            el.innerHTML = `<div class="acours-sec">${rpEscapeHtml(sec || '')}</div>
+                ${it.who ? `<div class="scene-who">${rpEscapeHtml(it.who)}</div>` : ''}
+                ${s.nl ? `<div class="acours-nl">${rpEscapeHtml(s.nl)}</div>` : ''}
+                ${s.fr ? `<div class="acours-fr">${rpEscapeHtml(s.fr)}</div>` : ''}`;
+        }
+        async function acoursPlay() {
+            conjAudioStop();
+            await modRpLoadAll();
+            const run = { stop: false, paused: false, skip: false, wakeLock: null, viewId: 'acours-view' };
+            conjAudioRun = acoursRunning = run;
+            audioTimerStart(run);
+            acoursRender();
+            try { if (navigator.wakeLock) run.wakeLock = await navigator.wakeLock.request('screen'); } catch (e) { /* pas grave */ }
+            const ids = acoursModules();
+            let { id, e } = acoursState();
+            const oneModule = !run.deadline;
+            let first = true, heard = 0;
+            const say = async it => {
+                if (it.k === 'gap') return conjAudioWait(run.sleep ? it.ms * 1.4 : it.ms);
+                if (it.k === 'nl') { await conjAudioSay(it.text, 'nl', it.rate || 0.9, it.qui); if (!run.stop && !run.skip && !run.sleep) { heard++; xpGain(2); } return; }
+                if (it.k === 'fr') return conjAudioSay(it.text, 'fr', 1);
+                for (const s of bilingualSegments(langSayText(it.text))) {
+                    if (run.stop || run.skip) return;
+                    await conjAudioSay(s.text, s.lang, s.lang === 'fr' ? 1 : 0.85);
+                }
+            };
+            while (!run.stop && id) {
+                const m = modRpData[id];
+                if (first) {
+                    const hello = { k: 'fr', text: acoursPick(run.sleep ? 'bonsoir' : 'bonjour') + (e ? ` On reprend le module ${m.titre}, à l'étape ${e + 1}.` : ` Aujourd'hui : ${m.titre}.`) };
+                    acoursShow({ show: { fr: hello.text } }, m.titre);
+                    await say(hello);
+                    if (!e && m.objectif && !run.stop) await say({ k: 'mix', text: acoursClean(m.objectif) });
+                    first = false;
+                }
+                state.audioCours = { id, e }; save();
+                const script = acoursEtapeScript(m, e, e ? m.etapes[e - 1] : null);
+                let sec = '';
+                for (let i = 0; i < script.length && !run.stop; i++) {
+                    const it = script[i];
+                    if (it.k === 'sec') { sec = `${m.titre} · ${it.h}`; continue; }
+                    if (run.skip) { // ⏭ : partie suivante
+                        run.skip = false;
+                        while (i < script.length && script[i].k !== 'sec') i++;
+                        i--; continue;
+                    }
+                    if (it.k !== 'gap') acoursShow(it, sec);
+                    await say(it);
+                }
+                if (run.stop) break;
+                if (e + 1 < m.etapes.length) { e++; continue; }
+                // Fin du module : le suivant, sauf écoute « jusqu'à la fin du module ».
+                const next = ids[ids.indexOf(id) + 1];
+                await say({ k: 'fr', text: `Bravo, tu as fini le module ${m.titre}.` + (next ? ` Prochain module : ${modRpData[next].titre}.` : ' C\'était le dernier module.') });
+                state.audioCours = { id: next || id, e: 0 }; save();
+                if (oneModule || !next) break;
+                id = next; e = 0;
+                await conjAudioWait(1500);
+            }
+            const timeUp = !!run.timeUp;
+            if (conjAudioRun === run || timeUp) {
+                conjAudioRelease(run);
+                if (conjAudioRun === run) conjAudioRun = null;
+            }
+            if (acoursRunning !== run) return;
+            acoursRunning = null;
+            if (!document.getElementById('acours-view') || !document.getElementById('acours-view').classList.contains('active')) return;
+            const stoppedByHand = run.stop && !timeUp;
+            acoursRender();
+            if (stoppedByHand) return;
+            const nx = document.getElementById('acours-next');
+            if (nx) nx.innerHTML = `<div class="conj-card conj-audio"><div class="conj-audio-title">${run.sleep ? '😴 Bonne nuit !' : '🎧 Fin de l\'écoute'}${heard ? ` · ${heard} phrases entendues` : ''}</div>
+                ${nextStepHtml({ kind: 'acours', silent: !!run.sleep,
+                    again: { label: '▶️ Continuer le cours', say: 'on continue le cours', run: () => acoursPlay() },
+                    back: { label: '← Cours', run: () => showApprendre() } })}</div>`;
+        }
+
         async function showCar() {
             carStop();
             document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -22257,6 +22520,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
                 <div id="car-menu" class="car-menu">
                     <button class="car-btn car-go" onclick="carStart('porter')">▶️ Laisse-toi porter<small>20 min : répéter, puis traduire</small></button>
                     ${langFull() ? `<button class="car-btn car-go" onclick="carStart('radio')">📻 La radio<small>20 min ${studyLangCode() === 'nl' ? 'de conversations à écouter : travail, entretiens, quotidien' : 'à écouter : journal, conversations, tournures'}</small></button>` : ''}
+                    <button class="car-btn car-go" onclick="acoursOpen()">🎧 Cours à écouter<small>le prof donne le cours, tu écoutes</small></button>
                     <button class="car-btn" onclick="carStart('repeter')">🔁 Répéter des phrases<small>${n} phrases et mots pour toi</small></button>
                     <button class="car-btn" onclick="carStart('traduire')">🧠 Traduire de tête<small>le français, tu le dis en ${studyLang().nom}</small></button>
                     ${m ? `<button class="car-btn" onclick="carStart('lecon')">🎧 Écouter la leçon<small>${rpEscapeHtml(m.titre)}</small></button>` : ''}
