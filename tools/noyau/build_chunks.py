@@ -77,6 +77,14 @@ for t in sorted(targets):
         result[t] = kept
         stats[len(kept)] += 1
 
+# Exemples du travail rediges a la main (mots absents du corpus) : tools/noyau/chunks_travail.txt
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'chunks_travail.txt'), encoding='utf-8') as f:
+    for line in f:
+        if not line.strip() or line.startswith('#'):
+            continue
+        mot, _, bloc, ex, trad = [x.strip() for x in line.split('|')]
+        result.setdefault(re.sub(r'^(de|het) ', '', mot), [{'c': bloc, 'n': 1, 'ex': ex, 'fr': trad, 'spoken': True}])
+
 os.makedirs(os.path.join(project, 'data', 'chunks'), exist_ok=True)
 dest = os.path.join(project, 'data', 'chunks', 'chunks_nl.json')
 payload = {'_doc': "Blocs de mots frequents (chunks) par mot du vocabulaire, extraits des phrases Tatoeba "

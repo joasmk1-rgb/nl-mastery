@@ -92,6 +92,20 @@ function gateOpen() {
     document.body.classList.remove('auth-pending', 'gated');
 }
 
+// Firebase peut ne jamais répondre (stockage du navigateur bloqué, réseau filtré) : l'app restait alors
+// sur « Chargement… » pour toujours (20 décembre 2026, Edge sur PC). Au bout de 8 s : appareil
+// déjà rattaché à un compte → l'app s'ouvre avec la progression de l'appareil, synchronisée dès que
+// Firebase répond (onAuthStateChanged) ; sinon → l'écran de connexion.
+const AUTH_WAIT_MS = 8000;
+if (firebaseAvailable) setTimeout(() => {
+    if (!document.body.classList.contains('auth-pending')) return;
+    console.warn('Firebase ne répond pas : ouverture sans attendre.');
+    if (!syncMetaGet().uid) { gateShow(); return; }
+    cloudSetStatus('offline');
+    gateOpen();
+    toast("Ton compte ne répond pas pour l'instant. Tu peux continuer : ta progression est gardée sur cet appareil.");
+}, AUTH_WAIT_MS);
+
 function accEmailFromPseudo(pseudo) {
     return pseudo.trim().toLowerCase().replace(/[^a-z0-9_.-]/g, '') + '@nl-mastery.local';
 }

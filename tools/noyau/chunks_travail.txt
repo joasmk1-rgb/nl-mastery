@@ -1,0 +1,39 @@
+# Mots du travail entendus (briefings, appels), avec un exemple rédigé par Claude, sans vrai nom.
+# mot | français | bloc | exemple (contient le bloc) | traduction. Ajouter en fin de fichier seulement.
+de werkbon | le bon de travail | de werkbon afdrukken | Kan je de werkbon afdrukken voor de voormontage? | Tu peux imprimer le bon de travail pour le pré-montage ?
+lakken | laquer, peindre | opnieuw lakken | We moeten die profielen opnieuw lakken. | On doit relaquer ces profilés.
+vastlopen | se bloquer, se coincer | loopt vast | De machine loopt vast als het profiel te lang is. | La machine se bloque si le profilé est trop long.
+de herstelling | la réparation | de herstelling is klaar | De herstelling is klaar tegen vrijdag. | La réparation est prête pour vendredi.
+de standaarddeur | la porte standard | een standaarddeur | Voor deze kast volstaat een standaarddeur. | Pour cette armoire, une porte standard suffit.
+het schuifpaneel | le panneau coulissant | het schuifpaneel past niet | Het schuifpaneel past niet, het is te lang. | Le panneau coulissant ne va pas, il est trop long.
+de demontage | le démontage | montage en demontage | Montage en demontage kosten ons te veel tijd. | Le montage et le démontage nous prennent trop de temps.
+de achterstand | le retard (accumulé) | achterstand in te halen | We werken zaterdag om de achterstand in te halen. | On travaille samedi pour rattraper le retard.
+de spoed | l'urgence | er is spoed bij | Er is spoed bij, de klant wacht al een week. | C'est urgent, le client attend déjà depuis une semaine.
+bijbestellen | recommander, commander en plus | moeten bijbestellen | Er zijn er nog tien, dus we moeten bijbestellen. | Il en reste dix, donc on doit en recommander.
+de pickinglijst | la liste de prélèvement | op de pickinglijst | Dat artikel staat niet op de pickinglijst. | Cet article n'est pas sur la liste de prélèvement.
+de uurlijst | la feuille d'heures | mijn uurlijst | Ik moet mijn uurlijst nog invullen. | Je dois encore remplir ma feuille d'heures.
+het criterium | le critère | aan de criteria | Drie stuks voldoen niet aan de criteria. | Trois pièces ne respectent pas les critères.
+de nooduitgang | la sortie de secours | de nooduitgang vrij | Hou de nooduitgang vrij, zet daar geen karren. | Laisse la sortie de secours libre, ne mets pas de chariots là.
+de netwerkkabel | le câble réseau | een nieuwe netwerkkabel | We hebben een nieuwe netwerkkabel nodig. | On a besoin d'un nouveau câble réseau.
+de netwerkkaart | la carte réseau | de netwerkkaart kapot | Ik denk dat de netwerkkaart kapot is. | Je pense que la carte réseau est cassée.
+de ondersteuning | le soutien, l'appui | ondersteuning nodig | Als je ondersteuning nodig hebt, bel je mij. | Si tu as besoin d'aide, tu m'appelles.
+de inwerkperiode | la période d'intégration | tijdens de inwerkperiode | Tijdens de inwerkperiode werk je samen met een collega. | Pendant la période d'intégration, tu travailles avec un collègue.
+het dienstverband | le contrat de travail, l'emploi | een vast dienstverband | Na zes maanden krijg je een vast dienstverband. | Après six mois, tu reçois un contrat fixe.
+de vacatureomschrijving | la description du poste | in de vacatureomschrijving | Dat stond niet in de vacatureomschrijving. | Ce n'était pas dans la description du poste.
+stressbestendig | résistant au stress | stressbestendig zijn | Je moet stressbestendig zijn, want het is soms druk. | Il faut résister au stress, parce que c'est parfois chargé.
+voltijds | à temps plein | voltijds werken | Ik wil graag voltijds werken. | J'aimerais travailler à temps plein.
+de laadhal | le hall de chargement | in de laadhal | De chauffeur wacht al in de laadhal. | Le chauffeur attend déjà dans le hall de chargement.
+de weegbrug | le pont-bascule | over de weegbrug | Elke vrachtwagen moet eerst over de weegbrug. | Chaque camion doit d'abord passer sur le pont-bascule.
+de vracht | le chargement, le fret | een vracht inboeken | Kan je voor morgen nog een vracht inboeken? | Tu peux encore réserver un chargement pour demain ?
+tijdig | à temps | tijdig verwittigen | We moeten de klant tijdig verwittigen. | On doit prévenir le client à temps.
+aansturen | diriger, piloter (une équipe) | een ploeg aansturen | Hij moet een ploeg aansturen van tien mensen. | Il doit diriger une équipe de dix personnes.
+klaarzetten | préparer, mettre prêt | zet de pallets klaar | Zet de pallets klaar voor de chauffeur. | Prépare les palettes pour le chauffeur.
+bijhouden | tenir à jour | de stock bijhouden | Jij moet de stock bijhouden in Excel. | Tu dois tenir le stock à jour dans Excel.
+toelichten | expliquer, préciser | even toelichten | Kan je dat even toelichten? | Tu peux expliquer ça un peu ?
+terechtkomen | atterrir, se retrouver | waar alles terechtkomt | Ik wil weten waar alles terechtkomt. | Je veux savoir où tout se retrouve.
+schakelen | passer de l'un à l'autre, changer | snel kunnen schakelen | In deze job moet je snel kunnen schakelen. | Dans ce travail, il faut pouvoir s'adapter vite.
+geruststellen | rassurer | je geruststellen | Ik kan je geruststellen: het komt in orde. | Je peux te rassurer : ça va s'arranger.
+de babbel | la petite discussion | een babbel | Kom straks eens langs voor een babbel. | Passe tout à l'heure pour discuter un peu.
+evident | évident, qui va de soi | niet evident | Het is niet evident om iemand te vinden. | Ce n'est pas évident de trouver quelqu'un.
+idealiter | idéalement | idealiter | Idealiter is alles klaar tegen vrijdag. | Idéalement, tout est prêt pour vendredi.
+vlot | facilement, avec aisance | vlot communiceren | Je moet vlot communiceren met het magazijn. | Il faut communiquer facilement avec l'entrepôt.
