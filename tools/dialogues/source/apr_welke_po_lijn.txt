@@ -1,0 +1,74 @@
+# Quelle ligne de PO reporter ? (Jens). Rédigé par Claude à partir de ses notes de travail.
+# On reporte la ligne du département à l'origine du retard ; un report en amont (lakkerij) se répercute sur la montage.
+situation: apr_welke_po_lijn
+
+@n1
+Zeg het maar, waar zit je mee? | Vas-y, qu'est-ce qui te bloque ?
+- Ik moet een order uitstellen, maar ik zie vier lijnen. Welke moet ik nemen? | Je dois reporter une commande, mais je vois quatre lignes. Laquelle je dois prendre ? > a_ok
+- Ik weet niet welke lijn ik moet uitstellen. Ik weet niet hoe ik dat moet zeggen. | Je ne sais pas quelle ligne reporter. Je ne sais pas comment le dire. > a_hulp
+- Heb je efkes tijd? Het gaat over een uitstel in AX. | Tu as un moment ? C'est à propos d'un report dans AX. > a_tijd
+
+@a_ok
+Laat eens zien. Zagerij, lakkerij, voormontage, montage. Waarom moet het uitgesteld worden? | Montre voir. Zagerij, lakkerij, voormontage, montage. Pourquoi ça doit être reporté ?
+- De lakkerij heeft de verkeerde kleur. Het moet opnieuw. | La lakkerij a la mauvaise couleur. Il faut refaire. > b_ok
+- Ik weet het niet. Geert heeft het gevraagd. | Je ne sais pas. C'est Geert qui l'a demandé. > b_weet
+- Een tekort bij de aankoop, denk ik. | Un manque à l'achat, je crois. > b_denk
+
+@a_hulp
+Geen probleem, toon het me. Zagerij, lakkerij, voormontage, montage: vier lijnen. Waarom moet het uitgesteld worden? | Pas de problème, montre-moi. Zagerij, lakkerij, voormontage, montage : quatre lignes. Pourquoi ça doit être reporté ?
+= a_ok
+
+@a_tijd
+Voor een uitstel altijd. Laat eens zien. Zagerij, lakkerij, voormontage, montage. Waarom moet het uitgesteld worden? | Pour un report, toujours. Montre voir. Zagerij, lakkerij, voormontage, montage. Pourquoi ça doit être reporté ?
+= a_ok
+
+@b_ok
+Dan is de lakkerij de oorzaak. Welke lijn stel je dan uit? | Alors c'est la lakkerij qui est la cause. Quelle ligne tu reportes, alors ?
+- De lijn van de lakkerij. | La ligne de la lakkerij. > c_ok
+- De montage, want daar komt het order binnen. | Le montage, parce que c'est là que la commande arrive. > c_mont
+- Alle vier, om zeker te zijn? | Les quatre, pour être sûr ? > c_alle
+
+@b_weet
+Dan vraag je het eerst aan Geert, hè. Stel dat het de lakkerij is, met een verkeerde kleur. Welke lijn stel je dan uit? | Alors tu lui demandes d'abord, hein. Imaginons que c'est la lakkerij, avec une mauvaise couleur. Quelle ligne tu reportes, alors ?
+= b_ok
+
+@b_denk
+Denk is niet genoeg. Hier is het de lakkerij: verkeerde kleur, het moet opnieuw. Welke lijn stel je dan uit? | Croire, ça ne suffit pas. Ici, c'est la lakkerij : mauvaise couleur, il faut refaire. Quelle ligne tu reportes, alors ?
+= b_ok
+
+@c_ok
+Juist. En wat gebeurt er dan met de montage? | Exact. Et qu'est-ce qui se passe alors pour le montage ?
+- Die schuift mee op, want ze komt na de lakkerij. | Il est décalé aussi, parce qu'il vient après la lakkerij. > d_ok
+- Niets, de montage blijft op dezelfde datum. | Rien, le montage reste à la même date. > d_fout
+- Moet ik de montage dan ook zelf aanpassen? | Je dois alors aussi modifier le montage moi-même ? > d_vraag
+
+@c_mont
+Nee, het is niet omdat het order daar binnenkomt dat het de oorzaak is. De lakkerij is de oorzaak, dus die lijn. En wat gebeurt er dan met de montage? | Non, ce n'est pas parce que la commande arrive là que c'est la cause. La lakkerij est la cause, donc cette ligne-là. Et qu'est-ce qui se passe alors pour le montage ?
+= c_ok
+
+@c_alle
+Nee, dan zit je planning helemaal scheef. Alleen de lijn van de oorzaak: de lakkerij. En wat gebeurt er dan met de montage? | Non, alors ton planning est complètement de travers. Seulement la ligne de la cause : la lakkerij. Et qu'est-ce qui se passe alors pour le montage ?
+= c_ok
+
+@d_ok
+Precies. Laatste ding: kijk naar de status. Wat betekent Vrijgegeven? | Exactement. Dernière chose : regarde le statut. Ça veut dire quoi, « Vrijgegeven » ?
+- Dat het order vrijgegeven is voor de productie. Ze mogen beginnen. | Que la commande est lancée pour la production. Ils peuvent commencer. > e_ok
+- Dat het al klaar is. | Que c'est déjà fini. > e_fout
+- En wat is het verschil met Gepland en Geraamd? | Et quelle est la différence avec « Gepland » et « Geraamd » ? > e_vraag
+
+@d_fout
+Nee, die schuift mee op, want ze komt na de lakkerij. Je moet dat niet zelf aanpassen. Laatste ding: kijk naar de status. Wat betekent Vrijgegeven? | Non, il est décalé aussi, parce qu'il vient après la lakkerij. Tu ne dois pas le modifier toi-même. Dernière chose : regarde le statut. Ça veut dire quoi, « Vrijgegeven » ?
+= d_ok
+
+@d_vraag
+Nee, die schuift vanzelf mee op, want ze komt na de lakkerij. Laatste ding: kijk naar de status. Wat betekent Vrijgegeven? | Non, il se décale tout seul, parce qu'il vient après la lakkerij. Dernière chose : regarde le statut. Ça veut dire quoi, « Vrijgegeven » ?
+= d_ok
+
+@e_ok fin
+Juist. Geraamd is nog maar een schatting, Gepland staat in de planning, Vrijgegeven mag beginnen. Allee, je kan verder. | Exact. « Geraamd », c'est encore une estimation, « Gepland » est au planning, « Vrijgegeven » peut commencer. Allez, tu peux continuer.
+
+@e_fout fin
+Nee, klaar is het nog niet. Vrijgegeven wil zeggen: ze mogen beginnen. Geraamd is een schatting, Gepland staat in de planning. Allee, je kan verder. | Non, ce n'est pas encore fini. « Vrijgegeven » veut dire : ils peuvent commencer. « Geraamd », c'est une estimation, « Gepland » est au planning. Allez, tu peux continuer.
+
+@e_vraag fin
+Geraamd is nog maar een schatting. Gepland staat in de planning. Vrijgegeven: ze mogen beginnen. Dat is de volgorde. Allee, je kan verder. | « Geraamd », c'est encore une estimation. « Gepland » est au planning. « Vrijgegeven » : ils peuvent commencer. C'est l'ordre. Allez, tu peux continuer.

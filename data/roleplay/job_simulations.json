@@ -2175,7 +2175,7 @@
       "type": "probleme_document",
       "niveau": "B1",
       "contexte": "Une troisième carte identique. Lien, de la voormontage du site d'Oudeberg, vient te voir : elle a déposé une carte pour une pièce, mais dans l'Excel il y a déjà deux cartes en circulation pour la même configuratie et le même département. Règle : maximum 2 cartes identiques (même configuratie ET même afdeling) en rotation ; une troisième n'est pas normale (carte périmée ou doublon) et va dans le casier de Geert, le plant manager. Attention : deux cartes qui se ressemblent peuvent être pour deux départements différents. Lien insiste parce qu'elle manque de pièces : explique calmement, vérifie avec elle le département, propose une solution (regarder le stock disponible, prévenir Geert).",
-      "amorce": "Hé, ik heb vanmorgen een kaart in de bak gelegd voor de armsteunen, maar ik zie nog niks. Ik heb die stukken echt nodig vandaag!",
+      "amorce": "Hé, ik heb vanmorgen een kaart in de bak gelegd voor de armsteunen, maar ik zie nog niks. Ik heb die stukken echt nodig vandaag! Kan je efkes kijken?",
       "vocabulaire_cible": [
         "de dubbele kaart",
         "in omloop",
@@ -2194,7 +2194,7 @@
       "type": "administratif",
       "niveau": "B1",
       "contexte": "Demander des pièces au Kardex. Pour résoudre une carte de la lakkerij, il te manque 20 pièces ; il y en a au Kardex, chez Lotte. Ordre réel : d'abord LV-0 (reçu au MIG, pas encore rangé), LV-I (magasin) et le MIG, qu'on peut vider entièrement ; le Kardex et le plateau de voormontage ne se vident presque jamais : c'est la responsable qui décide ce qu'elle peut céder. Tu appelles Lotte : explique la carte (artikelnummer, quantité, département demandeur), demande combien elle peut donner sans se mettre en difficulté, et note où la lakkerij pourra récupérer les pièces (tu l'écriras au dos de la carte).",
-      "amorce": "Kardex, met Lotte.",
+      "amorce": "Kardex, met Lotte. Wat is er?",
       "vocabulaire_cible": [
         "de Kardex",
         "de locatie",
@@ -2341,7 +2341,7 @@
       "type": "administratif",
       "niveau": "B1",
       "contexte": "Demander à la lakkerij quand un article sera débloqué. Après le briefing, tu appelles Filip, à la lakkerij. Trois articles du tableau sont bloqués chez eux : des profils en couleur spéciale et une série refusée pour mauvaise qualité de laquage. Tu dois savoir quand chacun pourra être débloqué, pour le dire aux chefs d'équipe. Donne les numéros d'article clairement, note les dates, reformule, et demande qui prévenir si ça change. Filip est pressé et parle vite, avec des mots de l'atelier.",
-      "amorce": "Lakkerij, Filip. Zeg het eens, maar snel, want de lijn staat stil.",
+      "amorce": "Lakkerij, Filip. Zeg het eens, maar snel, want de lijn staat stil. Wat is er?",
       "vocabulaire_cible": [
         "de speciale kleur",
         "afgekeurd",
@@ -2398,7 +2398,7 @@
       "type": "probleme_document",
       "niveau": "B1",
       "contexte": "Moins reçu que commandé : prévenir l'achat. Au MIG, une livraison de Delmaro arrive avec 3 900 pièces au lieu des 4 000 commandées. Wim a validé la quantité réelle. Tu appelles Els, à l'achat, pour qu'elle relance le fournisseur et commande le manque à temps : donne le numéro de commande, l'article, les quantités, et demande ce qu'elle fait pour le reste (une deellevering ?). Elle te demande aussi si le code-barres de l'étiquette a bien été corrigé.",
-      "amorce": "Met Els van aankoop. Ja, zeg het maar.",
+      "amorce": "Met Els van aankoop. Ja, zeg het maar, wat is er?",
       "vocabulaire_cible": [
         "de bestelde hoeveelheid",
         "de geleverde hoeveelheid",

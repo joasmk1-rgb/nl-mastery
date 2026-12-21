@@ -1,0 +1,84 @@
+# Moins reçu que commandé : prévenir l'achat (Els). Rédigé par Claude à partir de ses notes de travail.
+# Delmaro livre 3 900 au lieu de 4 000 ; Wim a validé la quantité réelle ; Els demande si le code-barres a été corrigé.
+situation: apr_minder_ontvangen
+
+@n1
+Met Els van aankoop. Ja, zeg het maar, wat is er? | Els, de l'achat. Oui, vas-y, qu'est-ce qu'il y a ?
+- Hallo Els. Een levering van Delmaro is niet volledig. We hebben er honderd te weinig. | Bonjour Els. Une livraison de Delmaro n'est pas complète. On en a cent de moins. > a_ok
+- Hallo, ik bel van het MIG. Er is een probleem met een levering. | Bonjour, j'appelle du MIG. Il y a un problème avec une livraison. > a_vaag
+- Hallo Els, ik heb een vraag over een bestelling van Delmaro. | Bonjour Els, j'ai une question sur une commande chez Delmaro. > a_vraag
+
+@a_ok
+Honderd te weinig? Geef me het bestelnummer, dan zoek ik het op. Welk artikel is het? | Cent de moins ? Donne-moi le numéro de commande, je cherche. C'est quel article ?
+- Het artikel is 0238. Besteld: vierduizend, geleverd: drieduizend negenhonderd. | L'article est le 0238. Commandé : quatre mille, livré : trois mille neuf cents. > b_ok
+- 0238. Het bestelnummer staat op de pakbon, wacht. | Le 0238. Le numéro de commande est sur le bon de livraison, attends. > b_pakbon
+- Ik weet het nummer niet vanbuiten. Kan ik het je mailen? | Je ne connais pas le numéro par cœur. Je peux te l'envoyer par mail ? > b_mail
+
+@a_vaag
+Welk probleem? Welke leverancier, welk artikel? | Quel problème ? Quel fournisseur, quel article ?
+- Delmaro, artikel 0238. We hebben honderd stuks te weinig gekregen. | Delmaro, article 0238. On a reçu cent pièces de moins. > b_ok
+- Een tekort. Het is van Delmaro. | Un manque. C'est de chez Delmaro. > b_delmaro
+- Ik weet het niet goed uit te leggen. Er zijn er te weinig. | Je ne sais pas bien l'expliquer. Il y en a trop peu. > b_uitleg
+
+@a_vraag
+Zeg het maar. Over welke bestelling, welk artikel? | Vas-y. Quelle commande, quel article ?
+= a_vaag
+
+@b_ok
+Ah ja, ik zie het. Vierduizend besteld. Heeft Wim de echte hoeveelheid gevalideerd? | Ah oui, je vois. Quatre mille commandés. Est-ce que Wim a validé la quantité réelle ?
+- Ja, drieduizend negenhonderd, zoals geleverd. | Oui, trois mille neuf cents, comme livré. > c_ok
+- Nee, hij heeft vierduizend gevalideerd. | Non, il a validé quatre mille. > c_fout
+- Dat denk ik wel. Ik vraag het hem. | Je pense que oui. Je lui demande. > c_vraag
+
+@b_pakbon
+Oké, ik heb het: artikel 0238, vierduizend besteld. Hoeveel zijn er binnengekomen? En heeft Wim dat gevalideerd? | D'accord, je l'ai : article 0238, quatre mille commandés. Il en est arrivé combien ? Et Wim l'a validé ?
+= b_ok
+
+@b_mail
+Niet nodig, ik zoek op artikel. 0238? Ja, ik zie het, vierduizend besteld. Heeft Wim de echte hoeveelheid gevalideerd? | Pas besoin, je cherche par article. Le 0238 ? Oui, je vois, quatre mille commandés. Est-ce que Wim a validé la quantité réelle ?
+= b_ok
+
+@b_delmaro
+Rustig, stap per stap. Welk artikel? Ah, 0238, vierduizend besteld. Hoeveel zijn er binnengekomen, en heeft Wim dat gevalideerd? | Doucement, étape par étape. Quel article ? Ah, le 0238, quatre mille commandés. Il en est arrivé combien, et Wim l'a validé ?
+= b_ok
+
+@b_uitleg
+Geen probleem, ik help je. Van welke leverancier, welk artikel? Ah, Delmaro, 0238, vierduizend besteld. Hoeveel zijn er binnengekomen, en heeft Wim dat gevalideerd? | Pas de problème, je t'aide. De quel fournisseur, quel article ? Ah, Delmaro, le 0238, quatre mille commandés. Il en est arrivé combien, et Wim l'a validé ?
+= b_ok
+
+@c_ok
+Goed. En de barcode op het etiket, is die aangepast? | Bien. Et le code-barres sur l'étiquette, il a été corrigé ?
+- Ja, doorgestreept, met de juiste hoeveelheid erop. | Oui, barré, avec la bonne quantité dessus. > d_ok
+- Nee, nog niet. Ik zeg het tegen Wim. | Non, pas encore. Je le dis à Wim. > d_nee
+- Waarom is dat belangrijk? | Pourquoi c'est important ? > d_waarom
+
+@c_fout
+Dan moet dat eerst gecorrigeerd worden, hè: we valideren wat er echt is, drieduizend negenhonderd. En de barcode op het etiket, is die aangepast? | Alors ça doit d'abord être corrigé, hein : on valide ce qu'il y a vraiment, trois mille neuf cents. Et le code-barres sur l'étiquette, il a été corrigé ?
+= c_ok
+
+@c_vraag
+Vraag het zeker, het moet drieduizend negenhonderd zijn. En de barcode op het etiket, is die aangepast? | Demande-lui, c'est sûr, ça doit être trois mille neuf cents. Et le code-barres sur l'étiquette, il a été corrigé ?
+= c_ok
+
+@d_ok
+Perfect. Wat wil je dat ik doe voor de honderd die ontbreken? | Parfait. Qu'est-ce que tu veux que je fasse pour les cent qui manquent ?
+- Kan je Delmaro vragen om ze na te leveren? | Tu peux demander à Delmaro de les livrer après coup ? > e_ok
+- Kan je het tekort bestellen, zodat we op tijd zijn? | Tu peux commander le manque, pour qu'on soit à temps ? > e_bestel
+- Ik weet het niet. Wat doe je meestal? | Je ne sais pas. Tu fais quoi d'habitude ? > e_meestal
+
+@d_nee
+Doe dat snel, anders scant de magazijnier vierduizend. Wat wil je dat ik doe voor de honderd die ontbreken? | Fais-le vite, sinon le magasinier scanne quatre mille. Qu'est-ce que tu veux que je fasse pour les cent qui manquent ?
+= d_ok
+
+@d_waarom
+Anders scant de magazijnier vierduizend, en dan klopt de stock niet meer. Wat wil je dat ik doe voor de honderd die ontbreken? | Sinon le magasinier scanne quatre mille, et alors le stock n'est plus juste. Qu'est-ce que tu veux que je fasse pour les cent qui manquent ?
+= d_ok
+
+@e_ok fin
+Ik vraag een nalevering aan Delmaro en ik laat je de datum weten. Merci om het zo snel te melden! | Je demande à Delmaro une livraison complémentaire et je te dis la date. Merci de l'avoir signalé si vite !
+
+@e_bestel fin
+De bestelling staat nog open voor honderd, dus ik vraag Delmaro om ze na te leveren. Ik laat je de datum weten. Merci! | La commande reste ouverte pour cent, donc je demande à Delmaro de les livrer après. Je te dis la date. Merci !
+
+@e_meestal fin
+Meestal vraag ik een nalevering, de bestelling blijft open voor de rest. Dat doe ik nu. Ik laat je de datum weten. | D'habitude je demande une livraison complémentaire, la commande reste ouverte pour le reste. C'est ce que je fais maintenant. Je te dis la date.

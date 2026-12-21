@@ -1,0 +1,89 @@
+# Les cartes kanban du jour avec Kevin. Rédigé par Claude à partir de ses notes de travail (règles réelles, noms changés).
+# Règles : 0, 1 ou 2 au début = aankoop ; sinon le DERNIER mot du nom : coated = lakkerij, machined = zagerij.
+# Carte reçue = date du jour dans « datum van ontvangst » ; « datum naar MIG » vide = carte encore chez nous.
+situation: apr_kanban_kaarten
+
+@n1
+Goeiemorgen! Daar liggen de kaarten van vandaag. Neem de eerste maar: artikelnummer 0214, bevestigingsplaat. Op welk werkblad zet je die? | Bonjour ! Voilà les cartes du jour. Prends la première : article 0214, plaque de fixation. Sur quelle feuille tu la mets ?
+- Op AANKOOP, want het nummer begint met een nul. | Sur AANKOOP, parce que le numéro commence par un zéro. > a_ok
+- Op LAK, denk ik. Het is een plaat. | Sur LAK, je crois. C'est une plaque. > a_fout
+- Moet ik eerst naar de naam kijken, of naar het nummer? | Je dois d'abord regarder le nom, ou le numéro ? > a_vraag
+
+@a_ok
+Juist, hè. Nul, één of twee vooraan: dat is altijd aankoop. Volgende: 5061, profiel zeshonderd coated. En die? | Exact. Zéro, un ou deux devant : c'est toujours l'achat. Suivante : 5061, profil six cents coated. Et celle-là ?
+- Op LAK, want het laatste woord is coated. | Sur LAK, parce que le dernier mot est coated. > b_ok
+- Op ZAAG, want het is een profiel. | Sur ZAAG, parce que c'est un profil. > b_fout
+- Coated, dat is gelakt, toch? Dus lakkerij? | Coated, ça veut dire laqué, non ? Donc la lakkerij ? > b_vraag
+
+@a_fout
+Nee, allee, kijk naar het nummer: het begint met een nul. Nul, één of twee vooraan is altijd aankoop. Volgende: 5061, profiel zeshonderd coated. En die? | Non, allez, regarde le numéro : il commence par un zéro. Zéro, un ou deux devant, c'est toujours l'achat. Suivante : 5061, profil six cents coated. Et celle-là ?
+= a_ok
+
+@a_vraag
+Eerst het nummer. Nul, één of twee vooraan: aankoop. Anders kijk je naar het laatste woord van de naam. Dus 0214 gaat naar AANKOOP. Volgende: 5061, profiel zeshonderd coated. En die? | D'abord le numéro. Zéro, un ou deux devant : achat. Sinon tu regardes le dernier mot du nom. Donc le 0214 va sur AANKOOP. Suivante : 5061, profil six cents coated. Et celle-là ?
+= a_ok
+
+@b_ok
+Goed zo. Coated is lakkerij, machined is zagerij. Je hebt de lijn gevonden. Wat vul je nu in? | Très bien. Coated, c'est la lakkerij, machined, la zagerij. Tu as trouvé la ligne. Qu'est-ce que tu remplis maintenant ?
+- De datum van vandaag, in de kolom datum van ontvangst. | La date d'aujourd'hui, dans la colonne date de réception. > c_ok
+- De datum van vandaag bij datum naar MIG. | La date d'aujourd'hui dans « datum naar MIG ». > c_fout
+- Moet ik eerst checken of de configuratie klopt? | Je dois d'abord vérifier que la configuration est bonne ? > c_vraag
+
+@b_fout
+Nee, het is niet omdat het een profiel is dat het naar de zaag gaat, hè. Het laatste woord beslist: coated is lakkerij. Machined, dat is zagerij. Je hebt de lijn gevonden. Wat vul je nu in? | Non, ce n'est pas parce que c'est un profil que ça va à la scie, hein. C'est le dernier mot qui décide : coated, c'est la lakkerij. Machined, c'est la zagerij. Tu as trouvé la ligne. Qu'est-ce que tu remplis maintenant ?
+= b_ok
+
+@b_vraag
+Ja, dat klopt. Coated is gelakt, dus LAK. En machined gaat naar de zagerij. Je hebt de lijn gevonden. Wat vul je nu in? | Oui, c'est ça. Coated, c'est laqué, donc LAK. Et machined va à la zagerij. Tu as trouvé la ligne. Qu'est-ce que tu remplis maintenant ?
+= b_ok
+
+@c_ok
+Perfect. Volgende kaart: 5023. Op de kaart staat honderd stuks, maar in de lijst staat vijftig. Wat doe je? | Parfait. Carte suivante : 5023. Sur la carte, il y a cent pièces, mais dans la liste il y en a cinquante. Tu fais quoi ?
+- Ik pas de lijn aan: honderd, zoals op de kaart. | Je corrige la ligne : cent, comme sur la carte. > d_ok
+- Ik laat vijftig staan, dat is de oude hoeveelheid. | Je laisse cinquante, c'est l'ancienne quantité. > d_fout
+- Wie heeft dat veranderd? Moet ik dat ergens melden? | Qui a changé ça ? Je dois le signaler quelque part ? > d_vraag
+
+@c_fout
+Nee, datum naar MIG laat je leeg. Die vul je pas in als de kaart terug naar het MIG gaat. Datum van ontvangst, dat is vandaag. Volgende kaart: 5023. Op de kaart staat honderd stuks, maar in de lijst staat vijftig. Wat doe je? | Non, « datum naar MIG », tu le laisses vide. Tu ne le remplis que quand la carte repart au MIG. La date de réception, c'est aujourd'hui. Carte suivante : 5023. Sur la carte, il y a cent pièces, mais dans la liste il y en a cinquante. Tu fais quoi ?
+= c_ok
+
+@c_vraag
+Goed dat je het vraagt. Artikelnummer eerst, dan de configuratie, en dan de datum van vandaag bij datum van ontvangst. Volgende kaart: 5023. Op de kaart staat honderd stuks, maar in de lijst staat vijftig. Wat doe je? | Bien que tu demandes. D'abord le numéro d'article, puis la configuration, et ensuite la date du jour à « datum van ontvangst ». Carte suivante : 5023. Sur la carte, il y a cent pièces, mais dans la liste il y en a cinquante. Tu fais quoi ?
+= c_ok
+
+@d_ok
+Ja. De kaart heeft gelijk, niet de lijst. Nu deze: 5072, buis machined. Die staat niet in het werkblad. Wat doe je? | Oui. C'est la carte qui a raison, pas la liste. Maintenant celle-ci : 5072, tube machined. Elle n'est pas dans la feuille. Tu fais quoi ?
+- Ik kopieer de laatste lijn en ik verander nummer, configuratie, datum en hoeveelheid. | Je copie la dernière ligne et je change numéro, configuration, date et quantité. > e_ok
+- Ik leg die kaart apart, want ze staat niet in de lijst. | Je mets cette carte de côté, parce qu'elle n'est pas dans la liste. > e_fout
+- Op welk werkblad? ZAAG, want machined? | Sur quelle feuille ? ZAAG, parce que machined ? > e_vraag
+
+@d_fout
+Nee, dan klopt je lijst niet meer, hè. De kaart heeft gelijk: je zet honderd. Nu deze: 5072, buis machined. Die staat niet in het werkblad. Wat doe je? | Non, sinon ta liste n'est plus juste, hein. La carte a raison : tu mets cent. Maintenant celle-ci : 5072, tube machined. Elle n'est pas dans la feuille. Tu fais quoi ?
+= d_ok
+
+@d_vraag
+Nee, gewoon aanpassen, zonder te melden. De kaart heeft gelijk: honderd. Nu deze: 5072, buis machined. Die staat niet in het werkblad. Wat doe je? | Non, tu corriges, simplement, sans le signaler. La carte a raison : cent. Maintenant celle-ci : 5072, tube machined. Elle n'est pas dans la feuille. Tu fais quoi ?
+= d_ok
+
+@e_ok
+Zo doe ik het ook. Laatste vraag: bij een paar lijnen is datum naar MIG leeg. Wat wil dat zeggen? | C'est comme ça que je fais aussi. Dernière question : sur quelques lignes, « datum naar MIG » est vide. Qu'est-ce que ça veut dire ?
+- Dat de kaart nog bij ons ligt. | Que la carte est encore chez nous. > f_ok
+- Dat de stukken al aan het MIG zijn. | Que les pièces sont déjà au MIG. > f_fout
+- Dat weet ik niet. Ik weet niet hoe ik dat moet zeggen. | Je ne sais pas. Je ne sais pas comment le dire. > f_vraag
+
+@e_fout
+Nee, apart leggen niet, dan vergeten we ze. Je kopieert de laatste lijn en je verandert nummer, configuratie, datum en hoeveelheid. Laatste vraag: bij een paar lijnen is datum naar MIG leeg. Wat wil dat zeggen? | Non, pas de côté, sinon on les oublie. Tu copies la dernière ligne et tu changes numéro, configuration, date et quantité. Dernière question : sur quelques lignes, « datum naar MIG » est vide. Qu'est-ce que ça veut dire ?
+= e_ok
+
+@e_vraag
+Ja, ZAAG. En dan kopieer je de laatste lijn en je verandert nummer, configuratie, datum en hoeveelheid. Laatste vraag: bij een paar lijnen is datum naar MIG leeg. Wat wil dat zeggen? | Oui, ZAAG. Et ensuite tu copies la dernière ligne et tu changes numéro, configuration, date et quantité. Dernière question : sur quelques lignes, « datum naar MIG » est vide. Qu'est-ce que ça veut dire ?
+= e_ok
+
+@f_ok fin
+Juist. Die moeten we nog oplossen. Allee, je kan het. Morgen doe je de ronde alleen, ik kijk alleen nog mee. | Exact. Celles-là, on doit encore les résoudre. Allez, tu sais faire. Demain tu fais la tournée seul, je regarde juste.
+
+@f_fout fin
+Nee, omgekeerd: leeg wil zeggen dat de kaart nog bij ons ligt. Die moeten we nog oplossen. Maar voor de rest zat je goed. Morgen doe je de ronde alleen. | Non, c'est l'inverse : vide veut dire que la carte est encore chez nous. Celles-là, on doit encore les résoudre. Mais pour le reste, c'était bon. Demain tu fais la tournée seul.
+
+@f_vraag fin
+Geen probleem. Leeg wil zeggen: de kaart ligt nog bij ons, die moeten we nog oplossen. Onthoud dat, hè. Morgen doe je de ronde alleen, ik kijk mee. | Pas de problème. Vide, ça veut dire : la carte est encore chez nous, on doit encore la résoudre. Retiens ça, hein. Demain tu fais la tournée seul, je regarde.

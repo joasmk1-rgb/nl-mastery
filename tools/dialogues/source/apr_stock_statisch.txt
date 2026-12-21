@@ -1,0 +1,89 @@
+# Le piège du stock qui ne bouge pas (Kevin relit ton travail). Rédigé par Claude à partir de ses notes de travail.
+# Article 5108 : 50 pour la montage, 100 pour la voormontage, 120 sur LV-0. Le chiffre de LV-0 ne baisse pas tout seul.
+# Voormontage prioritaire ; d'abord ce qu'on couvre entièrement ; partiel = date + « 15 op 30 » + une ligne pour le reste.
+situation: apr_stock_statisch
+
+@n1
+Ik zie dat je de twee kaarten van artikel 5108 allebei opgelost hebt. Er lagen er honderdtwintig op LV-0. Hoe heb je dat verdeeld? | Je vois que tu as résolu les deux cartes de l'article 5108. Il y en avait cent vingt sur LV-0. Comment tu as réparti ?
+- Vijftig voor de montage en honderd voor de voormontage. | Cinquante pour le montage et cent pour la voormontage. > a_fout
+- Eerst honderd voor de voormontage, en twintig voor de montage. | D'abord cent pour la voormontage, et vingt pour le montage. > a_ok
+- Ik weet het niet meer precies. Is er iets mis? | Je ne sais plus exactement. Il y a un problème ? > a_vraag
+
+@a_fout
+Vijftig plus honderd, dat is honderdvijftig. Er lagen er maar honderdtwintig. Zie je het probleem? | Cinquante plus cent, ça fait cent cinquante. Il n'y en avait que cent vingt. Tu vois le problème ?
+- Oei, ik heb dezelfde stock twee keer gegeven. | Oups, j'ai donné deux fois le même stock. > b_ok
+- Maar LV-0 toonde nog honderdtwintig na de eerste kaart. | Mais LV-0 affichait encore cent vingt après la première carte. > b_cijfer
+- Nee, sorry, ik zie het niet. | Non, désolé, je ne vois pas. > b_uitleg
+
+@a_ok
+Dat is juist, de voormontage heeft voorrang. En de twintig van de montage, hoe heb je die genoteerd? | C'est juste, la voormontage a la priorité. Et les vingt pour le montage, tu les as notés comment ?
+- Als gedeeltelijk opgelost: de datum, en in de opmerkingen twintig op vijftig. | En résolu partiellement : la date, et en commentaire vingt sur cinquante. > c_ok
+- Ik heb gewoon de datum gezet. | J'ai juste mis la date. > c_datum
+- Daar heb ik niets voor genoteerd. Moet dat? | Je n'ai rien noté pour ça. Il faut ? > c_niets
+
+@a_vraag
+Misschien. Er lagen er honderdtwintig, en de kaarten vroegen vijftig en honderd. Samen is dat honderdvijftig. Zie je het probleem? | Peut-être. Il y en avait cent vingt, et les cartes demandaient cinquante et cent. Ensemble, ça fait cent cinquante. Tu vois le problème ?
+= a_fout
+
+@b_ok
+Ja. Het cijfer van LV-0 daalt niet vanzelf als je een kaart oplost. Je moet zelf aftrekken, hè. Wie had dan voorrang? | Oui. Le chiffre de LV-0 ne baisse pas tout seul quand tu résous une carte. Tu dois toi-même soustraire, hein. Qui avait la priorité, alors ?
+- De voormontage. Die krijgt de honderd. | La voormontage. Elle reçoit les cent. > d_ok
+- De montage, want die kaart lag er eerst. | Le montage, parce que cette carte était là en premier. > d_fout
+- Wie het eerst gevraagd heeft? | Celui qui a demandé en premier ? > d_fout2
+
+@b_cijfer
+Precies, dat is de val. Het cijfer daalt niet vanzelf als je een kaart oplost. Je moet zelf aftrekken. Wie had dan voorrang? | Exactement, c'est le piège. Le chiffre ne baisse pas tout seul quand tu résous une carte. Tu dois soustraire toi-même. Qui avait la priorité, alors ?
+= b_ok
+
+@b_uitleg
+Kijk: het cijfer van LV-0 daalt niet vanzelf. Na je eerste kaart stond er nog honderdtwintig, maar in werkelijkheid waren er al vijftig weg. Wie had dan voorrang? | Regarde : le chiffre de LV-0 ne baisse pas tout seul. Après ta première carte, il affichait encore cent vingt, mais en réalité cinquante étaient déjà partis. Qui avait la priorité, alors ?
+= b_ok
+
+@c_ok
+Perfect. En de dertig die nog ontbreken? | Parfait. Et les trente qui manquent encore ?
+- Een extra lijn met dertig, en datum naar MIG leeg. | Une ligne en plus avec trente, et « datum naar MIG » vide. > e_ok
+- Die vraag ik aan de Kardex. | Ceux-là, je les demande au Kardex. > e_kardex
+- Die laat ik op de kaart staan tot er stock is. | Je les laisse sur la carte jusqu'à ce qu'il y ait du stock. > e_kaart
+
+@c_datum
+Alleen de datum? Dan denkt iedereen dat alles opgelost is. Je zet ook in de opmerkingen: twintig op vijftig. En de dertig die nog ontbreken? | Juste la date ? Alors tout le monde croit que tout est résolu. Tu mets aussi en commentaire : vingt sur cinquante. Et les trente qui manquent encore ?
+= c_ok
+
+@c_niets
+Ja, dat moet. De datum, en in de opmerkingen twintig op vijftig. Anders denkt iedereen dat het klaar is. En de dertig die nog ontbreken? | Oui, il faut. La date, et en commentaire vingt sur cinquante. Sinon tout le monde croit que c'est fini. Et les trente qui manquent encore ?
+= c_ok
+
+@d_ok
+Juist. Honderd voor de voormontage, en de twintig die overblijven voor de montage. Hoe noteer je dat? | Exact. Cent pour la voormontage, et les vingt qui restent pour le montage. Tu notes ça comment ?
+= a_ok
+
+@d_fout
+Nee, het is niet omdat ze er eerst lag. De voormontage heeft altijd voorrang. Dus honderd daar, twintig voor de montage. Hoe noteer je dat? | Non, ce n'est pas parce qu'elle était là en premier. La voormontage a toujours la priorité. Donc cent là-bas, vingt pour le montage. Tu notes ça comment ?
+= a_ok
+
+@d_fout2
+Nee, dat speelt geen rol. De voormontage heeft altijd voorrang. Dus honderd daar, twintig voor de montage. Hoe noteer je dat? | Non, ça ne joue pas. La voormontage a toujours la priorité. Donc cent là-bas, vingt pour le montage. Tu notes ça comment ?
+= a_ok
+
+@e_ok
+Heel goed. En de kaart van de montage, stuur je die terug naar het MIG of hou je ze hier? | Très bien. Et la carte du montage, tu la renvoies au MIG ou tu la gardes ici ?
+- Ik stuur ze terug, dan komt ze sneller terug in het circuit. | Je la renvoie, comme ça elle revient plus vite dans le circuit. > f_ok
+- Ik hou ze hier tot alles er is. | Je la garde ici jusqu'à ce que tout soit là. > f_hou
+- Wat doe jij meestal? | Tu fais quoi d'habitude ? > f_vraag
+
+@e_kardex
+Dat kan, maar eerst noteer je het. Een extra lijn met dertig, en datum naar MIG leeg. En de kaart van de montage, stuur je die terug naar het MIG of hou je ze hier? | C'est possible, mais d'abord tu le notes. Une ligne en plus avec trente, et « datum naar MIG » vide. Et la carte du montage, tu la renvoies au MIG ou tu la gardes ici ?
+= e_ok
+
+@e_kaart
+Dan zie je ze niet meer in de lijst. Je maakt een extra lijn met dertig, datum naar MIG leeg. En de kaart van de montage, stuur je die terug naar het MIG of hou je ze hier? | Alors tu ne la vois plus dans la liste. Tu fais une ligne en plus avec trente, « datum naar MIG » vide. Et la carte du montage, tu la renvoies au MIG ou tu la gardes ici ?
+= e_ok
+
+@f_ok fin
+Juist, zo doen we het in de praktijk. Allee, goed gewerkt. Onthoud vooral: het cijfer van LV-0 daalt niet vanzelf. | Exact, c'est comme ça qu'on fait en pratique. Allez, bon travail. Retiens surtout : le chiffre de LV-0 ne baisse pas tout seul.
+
+@f_hou fin
+In theorie kan dat, maar in de praktijk sturen we ze toch terug, dan komt ze sneller terug in het circuit. Voor de rest: goed gewerkt. | En théorie, c'est possible, mais en pratique on la renvoie quand même, comme ça elle revient plus vite dans le circuit. Pour le reste : bon travail.
+
+@f_vraag fin
+Ik stuur ze terug, ook als ze maar gedeeltelijk opgelost is. Dan komt ze sneller terug in het circuit. Allee, goed gewerkt vandaag. | Je la renvoie, même si elle n'est résolue qu'en partie. Comme ça elle revient plus vite dans le circuit. Allez, bon travail aujourd'hui.

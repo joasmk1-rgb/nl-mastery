@@ -1,0 +1,74 @@
+# Trois urgences en même temps pour le cariste (Bart). Rédigé par Claude à partir de ses notes de travail.
+# Demander pour quelles commandes, quelles dates de départ, ce qui arrête une ligne ; la voormontage a la priorité.
+situation: apr_heftruck_dringend
+
+@n1
+Ik word gek. Drie mensen zeggen dat hun stukken dringend zijn. Ik kan maar één ding tegelijk doen. Wat eerst? | Je deviens fou. Trois personnes disent que leurs pièces sont urgentes. Je ne peux faire qu'une chose à la fois. Quoi d'abord ?
+- Rustig. Wie heeft wat gevraagd? | Doucement. Qui a demandé quoi ? > a_ok
+- De voormontage eerst, die heeft voorrang. | La voormontage d'abord, elle a la priorité. > a_voor
+- Dat weet ik ook niet. Wie roept het hardst? | Je ne sais pas non plus. Qui crie le plus fort ? > a_grap
+
+@a_ok
+De voormontage wil profielen, de lakkerij wil een pallet terug, en de montage wil platen. Allemaal voor nu. Wat moet je weten? | La voormontage veut des profilés, la lakkerij veut une palette en retour, et le montage veut des plaques. Tous pour maintenant. Qu'est-ce que tu dois savoir ?
+- Welke lijn stilstaat als ze niets krijgt. | Quelle ligne s'arrête si elle ne reçoit rien. > b_ok
+- Voor welke orders, en wanneer die vertrekken. | Pour quelles commandes, et quand elles partent. > b_orders
+- Wie het eerst gevraagd heeft. | Qui a demandé en premier. > b_eerst
+
+@a_voor
+Ja, dat weet ik, maar de montage zegt dat haar lijn stilstaat. Wie wil wat: profielen voor de voormontage, een pallet voor de lakkerij, platen voor de montage. Wat moet je nog weten? | Oui, je sais, mais le montage dit que sa ligne est à l'arrêt. Qui veut quoi : des profilés pour la voormontage, une palette pour la lakkerij, des plaques pour le montage. Qu'est-ce que tu dois encore savoir ?
+= a_ok
+
+@a_grap
+Haha, de montage, altijd. Maar serieus: profielen voor de voormontage, een pallet voor de lakkerij, platen voor de montage. Wat moet je weten? | Haha, le montage, toujours. Mais sérieusement : des profilés pour la voormontage, une palette pour la lakkerij, des plaques pour le montage. Qu'est-ce que tu dois savoir ?
+= a_ok
+
+@b_ok
+De montage zegt dat ze stilstaan, maar ze hebben nog voor een uur. De voormontage heeft nog voor tien minuten. Wat doe ik eerst? | Le montage dit qu'ils sont à l'arrêt, mais ils en ont encore pour une heure. La voormontage en a encore pour dix minutes. Je fais quoi d'abord ?
+- Eerst de profielen voor de voormontage. | D'abord les profilés pour la voormontage. > c_ok
+- Eerst de platen voor de montage, die roepen het luidst. | D'abord les plaques pour le montage, ils crient le plus fort. > c_fout
+- En de pallet van de lakkerij, is die dringend? | Et la palette de la lakkerij, elle est urgente ? > c_lak
+
+@b_orders
+De orders van de voormontage vertrekken morgen, die van de montage donderdag. De voormontage heeft nog voor tien minuten. Wat doe ik eerst? | Les commandes de la voormontage partent demain, celles du montage jeudi. La voormontage en a encore pour dix minutes. Je fais quoi d'abord ?
+= b_ok
+
+@b_eerst
+Dat helpt niet, hè. Het is niet omdat je het eerst vraagt dat het dringend is. Maar de voormontage heeft nog voor tien minuten, de montage voor een uur. Wat doe ik eerst? | Ça n'aide pas, hein. Ce n'est pas parce que tu demandes en premier que c'est urgent. Mais la voormontage en a encore pour dix minutes, le montage pour une heure. Je fais quoi d'abord ?
+= b_ok
+
+@c_ok
+Oké, dat is logisch. En daarna? | D'accord, c'est logique. Et après ?
+- De platen voor de montage. De pallet van de lakkerij op het einde. | Les plaques pour le montage. La palette de la lakkerij à la fin. > d_ok
+- De pallet van de lakkerij, die ligt op de weg. | La palette de la lakkerij, elle est sur le chemin. > d_weg
+- Wat vind jij? Jij kent de weg beter. | Qu'est-ce que tu en penses ? Tu connais mieux le chemin. > d_jij
+
+@c_fout
+Luid roepen is niet dringend, hè. De voormontage heeft nog voor tien minuten, en ze heeft voorrang. Dus eerst de profielen. En daarna? | Crier fort, ce n'est pas urgent, hein. La voormontage en a encore pour dix minutes, et elle a la priorité. Donc d'abord les profilés. Et après ?
+= c_ok
+
+@c_lak
+Nee, het is een lege pallet, die kan wachten. Dus eerst de profielen voor de voormontage? En daarna? | Non, c'est une palette vide, elle peut attendre. Donc d'abord les profilés pour la voormontage ? Et après ?
+= c_ok
+
+@d_ok
+Goed. Maar de montage gaat boos zijn. Wat zeg ik tegen hen? | Bien. Mais le montage va être fâché. Qu'est-ce que je leur dis ?
+- Dat ze nog voor een uur hebben, en dat je binnen twintig minuten komt. | Qu'ils en ont encore pour une heure, et que tu viens dans vingt minutes. > e_ok
+- Dat ik het zo beslist heb. Bel me als er een probleem is. | Que c'est moi qui l'ai décidé. Qu'ils m'appellent s'il y a un problème. > e_ik
+- Niets, het is zo. | Rien, c'est comme ça. > e_niets
+
+@d_weg
+Als ze op de weg ligt, oké, maar dan snel, want de montage wacht. Maar de montage gaat boos zijn. Wat zeg ik tegen hen? | Si elle est sur le chemin, d'accord, mais vite alors, parce que le montage attend. Mais le montage va être fâché. Qu'est-ce que je leur dis ?
+= d_ok
+
+@d_jij
+Ik doe eerst de platen, de pallet op het einde. Maar de montage gaat boos zijn. Wat zeg ik tegen hen? | Je fais d'abord les plaques, la palette à la fin. Mais le montage va être fâché. Qu'est-ce que je leur dis ?
+= d_ok
+
+@e_ok fin
+Goed, dat kan ik zeggen. Profielen, platen, pallet. Allee, ik ben weg. Merci, hè! | Bien, ça je peux le dire. Profilés, plaques, palette. Allez, je file. Merci, hein !
+
+@e_ik fin
+Oké, dan sturen ze ze naar jou. Profielen, platen, pallet. Allee, ik ben weg. Merci! | D'accord, alors je te les envoie. Profilés, plaques, palette. Allez, je file. Merci !
+
+@e_niets fin
+Haha, dat ga ik zo niet zeggen. Ik zeg dat ze nog voor een uur hebben. Profielen, platen, pallet. Allee, ik ben weg! | Haha, je ne vais pas dire ça comme ça. Je dis qu'ils en ont encore pour une heure. Profilés, plaques, palette. Allez, je file !

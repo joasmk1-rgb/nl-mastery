@@ -1,0 +1,103 @@
+# Scanner les cartes résolues dans AX (Kevin). Rédigé par Claude à partir de ses notes de travail.
+# Chemin : ZON → Productgegevensbeheer → Lijst aanvraag montageplateau → Scan barcode, carte par carte.
+# Pièges : brancher le scanner avant, touche majuscules désactivée.
+situation: apr_kaarten_scannen
+
+@n1
+Oké, alle kaarten zijn opgelost. Nu moeten ze nog in AX. Waar ga je naartoe? | Bon, toutes les cartes sont résolues. Maintenant il faut encore les mettre dans AX. Tu vas où ?
+- Naar ZON, dan Productgegevensbeheer. | Dans ZON, puis Productgegevensbeheer. > a_ok
+- Naar Alle productieorders, denk ik. | Dans « Alle productieorders », je crois. > a_fout
+- Ik weet het niet meer. Kan je het nog eens tonen? | Je ne sais plus. Tu peux me remontrer ? > a_toon
+
+@a_ok
+Goed. En dan? | Bien. Et ensuite ?
+- Lijst aanvraag montageplateau. | « Lijst aanvraag montageplateau ». > b_ok
+- Vrijgegeven producten. | « Vrijgegeven producten ». > b_fout
+- Is het de lijst met montageplateau in de naam? | C'est la liste avec « montageplateau » dans le nom ? > b_vraag
+
+@a_fout
+Nee, dat is voor het uitstel. Voor de kaarten ga je naar ZON, dan Productgegevensbeheer. En dan? | Non, ça c'est pour les reports. Pour les cartes, tu vas dans ZON, puis Productgegevensbeheer. Et ensuite ?
+= a_ok
+
+@a_toon
+Geen probleem. ZON, dan Productgegevensbeheer. Kijk, hier. En dan? | Pas de problème. ZON, puis Productgegevensbeheer. Regarde, ici. Et ensuite ?
+= a_ok
+
+@b_ok
+Juist. Daar zie je de knop Scan barcode. Wat moet je doen voor je begint te scannen? | Exact. Là, tu vois le bouton « Scan barcode ». Qu'est-ce que tu dois faire avant de commencer à scanner ?
+- De scanner aansluiten. | Brancher le scanner. > c_ok
+- Niets, ik klik gewoon op de knop. | Rien, je clique simplement sur le bouton. > c_fout
+- Kijken of de hoofdlettertoets uit staat? | Vérifier que la touche majuscules est désactivée ? > c_caps
+
+@b_fout
+Nee, dat is om de aankoper te vinden. Voor de kaarten is het Lijst aanvraag montageplateau. Daar zie je de knop Scan barcode. Wat moet je doen voor je begint te scannen? | Non, ça c'est pour trouver l'acheteur. Pour les cartes, c'est « Lijst aanvraag montageplateau ». Là, tu vois le bouton « Scan barcode ». Qu'est-ce que tu dois faire avant de commencer à scanner ?
+= b_ok
+
+@b_vraag
+Ja, Lijst aanvraag montageplateau. Daar zie je de knop Scan barcode. Wat moet je doen voor je begint te scannen? | Oui, « Lijst aanvraag montageplateau ». Là, tu vois le bouton « Scan barcode ». Qu'est-ce que tu dois faire avant de commencer à scanner ?
+= b_ok
+
+@c_ok
+Ja, de scanner aansluiten. En nog iets, anders gaat het niet. Weet je wat? | Oui, brancher le scanner. Et encore une chose, sinon ça ne passe pas. Tu sais quoi ?
+- De hoofdlettertoets moet uit staan. | La touche majuscules doit être désactivée. > d_ok
+- De kaarten moeten in de juiste volgorde liggen. | Les cartes doivent être dans le bon ordre. > d_fout
+- Nee, wat dan? | Non, quoi donc ? > d_vraag
+
+@c_fout
+Dan gebeurt er niets, hè. Eerst de scanner aansluiten. En nog iets, anders gaat het niet. Weet je wat? | Alors il ne se passe rien, hein. D'abord brancher le scanner. Et encore une chose, sinon ça ne passe pas. Tu sais quoi ?
+= c_ok
+
+@c_caps
+Ja! Dat vergeet iedereen. Als de hoofdlettertoets aan staat, gaat de scan niet door. En wat nog, voor je begint? | Oui ! Tout le monde oublie ça. Si la touche majuscules est activée, le scan ne passe pas. Et quoi d'autre, avant de commencer ?
+- De scanner aansluiten. | Brancher le scanner. > d_aansl
+- Op Scan barcode klikken. | Cliquer sur « Scan barcode ». > d_klik
+- Is dat alles? | C'est tout ? > d_alles
+
+@d_ok
+Precies. Dat vergeet iedereen. Allee, begin maar. Zeg luidop wat je doet. Wat doe je eerst? | Exactement. Tout le monde oublie ça. Allez, commence. Dis à voix haute ce que tu fais. Tu fais quoi d'abord ?
+- Ik klik op Scan barcode en ik scan de eerste kaart. | Je clique sur « Scan barcode » et je scanne la première carte. > e_ok
+- Ik scan alle kaarten tegelijk. | Je scanne toutes les cartes en même temps. > e_fout
+- Ik kijk eerst wat op de achterkant staat. | Je regarde d'abord ce qui est écrit au dos. > e_achter
+
+@d_fout
+Nee, de volgorde maakt niet uit. Het is de hoofdlettertoets: die moet uit staan, anders gaat de scan niet door. Allee, begin maar. Zeg luidop wat je doet. Wat doe je eerst? | Non, l'ordre n'a pas d'importance. C'est la touche majuscules : elle doit être désactivée, sinon le scan ne passe pas. Allez, commence. Dis à voix haute ce que tu fais. Tu fais quoi d'abord ?
+= d_ok
+
+@d_vraag
+De hoofdlettertoets. Die moet uit staan, anders gaat de scan niet door. Allee, begin maar. Zeg luidop wat je doet. Wat doe je eerst? | La touche majuscules. Elle doit être désactivée, sinon le scan ne passe pas. Allez, commence. Dis à voix haute ce que tu fais. Tu fais quoi d'abord ?
+= d_ok
+
+@d_aansl
+Juist, de scanner aansluiten. Allee, begin maar. Zeg luidop wat je doet. Wat doe je eerst? | Exact, brancher le scanner. Allez, commence. Dis à voix haute ce que tu fais. Tu fais quoi d'abord ?
+= d_ok
+
+@d_klik
+Dat komt pas daarna. Eerst de scanner aansluiten. Allee, begin maar. Zeg luidop wat je doet. Wat doe je eerst? | Ça, c'est après. D'abord brancher le scanner. Allez, commence. Dis à voix haute ce que tu fais. Tu fais quoi d'abord ?
+= d_ok
+
+@d_alles
+Nee, ook de scanner aansluiten, hè. Allee, begin maar. Zeg luidop wat je doet. Wat doe je eerst? | Non, il faut aussi brancher le scanner, hein. Allez, commence. Dis à voix haute ce que tu fais. Tu fais quoi d'abord ?
+= d_ok
+
+@e_ok
+Goed. Kijk, hij is erdoor. En de volgende? | Bien. Regarde, c'est passé. Et la suivante ?
+- Ik scan de volgende kaart, één na één. | Je scanne la carte suivante, une par une. > f_ok
+- Ik moet eerst opslaan, toch? | Je dois d'abord enregistrer, non ? > f_opslaan
+- Deze gaat niet door. Wat doe ik verkeerd? | Celle-ci ne passe pas. Qu'est-ce que je fais de travers ? > f_fout
+
+@e_fout
+Nee, één na één, anders weet je niet welke erdoor is. Klik op Scan barcode en scan de eerste. Kijk, hij is erdoor. En de volgende? | Non, une par une, sinon tu ne sais pas laquelle est passée. Clique sur « Scan barcode » et scanne la première. Regarde, c'est passé. Et la suivante ?
+= e_ok
+
+@e_achter
+Goed idee om te checken of je het opgeschreven hebt. Ja, alles staat erop. Dan Scan barcode en de eerste kaart. Kijk, hij is erdoor. En de volgende? | Bonne idée de vérifier que tu l'as écrit. Oui, tout y est. Alors « Scan barcode » et la première carte. Regarde, c'est passé. Et la suivante ?
+= e_ok
+
+@f_ok fin
+Ja, zo. Een na een, tot de stapel leeg is. Daarmee is de ronde afgesloten. Goed gedaan! | Oui, comme ça. Une par une, jusqu'à ce que la pile soit vide. Avec ça, la tournée est bouclée. Bien joué !
+
+@f_opslaan fin
+Nee, dat hoeft niet, het gaat vanzelf. Gewoon de volgende scannen, tot de stapel leeg is. Dan is de ronde afgesloten. | Non, pas besoin, ça se fait tout seul. Tu scannes simplement la suivante, jusqu'à ce que la pile soit vide. Alors la tournée est bouclée.
+
+@f_fout fin
+Kijk naar je toetsenbord: de hoofdlettertoets staat weer aan. Zet hem uit en scan opnieuw. Zie je, nu gaat het. Tot de stapel leeg is! | Regarde ton clavier : la touche majuscules est de nouveau activée. Désactive-la et rescanne. Tu vois, maintenant ça passe. Jusqu'à ce que la pile soit vide !

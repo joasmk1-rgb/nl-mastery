@@ -1,0 +1,74 @@
+# Demander à la lakkerij quand les articles seront débloqués (Filip, pressé). Rédigé par Claude à partir de ses notes de travail.
+# Trois articles bloqués : profils en couleur spéciale, une série refusée pour mauvaise qualité de laquage.
+situation: apr_deblokkeren_lakkerij
+
+@n1
+Lakkerij, Filip. Zeg het eens, maar snel, want de lijn staat stil. Wat is er? | Lakkerij, Filip. Vas-y, mais vite, parce que la ligne est à l'arrêt. Qu'est-ce qu'il y a ?
+- Het gaat over drie geblokkeerde artikelen van het bord. Ik heb een datum nodig. | C'est à propos de trois articles bloqués du tableau. J'ai besoin d'une date. > a_ok
+- Wanneer is alles klaar? | Quand est-ce que tout est prêt ? > a_vaag
+- Sorry, ik zal kort zijn. Het is voor de briefing. | Désolé, je serai bref. C'est pour le briefing. > a_kort
+
+@a_ok
+Drie? Allee, welke nummers? | Trois ? Allez, quels numéros ?
+- 5023, 5061 en 5088. | 5023, 5061 et 5088. > b_ok
+- De profielen in de speciale kleur, en de afgekeurde reeks. | Les profils en couleur spéciale, et la série refusée. > b_nummer
+- Wacht, ik heb ze hier. Eerst 5023. | Attends, je les ai ici. D'abord le 5023. > b_een
+
+@a_vaag
+Alles? Ik heb honderd dingen op de lijn, hè. Over welke artikelen gaat het? Welke nummers? | Tout ? J'ai cent choses sur la ligne, hein. Il s'agit de quels articles ? Quels numéros ?
+= a_ok
+
+@a_kort
+Graag. Welke artikelen? Welke nummers? | Volontiers. Quels articles ? Quels numéros ?
+= a_ok
+
+@b_ok
+5023 en 5061 zijn de speciale kleur. Die moeten we apart spuiten. Dat wordt woensdag. Heb je dat? | 5023 et 5061, c'est la couleur spéciale. On doit les peindre à part. Ce sera mercredi. Tu as noté ?
+- Ja: 5023 en 5061, woensdag. En 5088? | Oui : 5023 et 5061, mercredi. Et le 5088 ? > c_ok
+- Woensdag voor de twee? Is dat zeker? | Mercredi pour les deux ? C'est sûr ? > c_zeker
+- Sorry, kan je wat trager spreken? | Désolé, tu peux parler un peu plus lentement ? > c_trager
+
+@b_nummer
+Ik werk met nummers, hè, niet met beschrijvingen. Welke nummers? Ah, 5023, 5061 en 5088, zie ik op het bord. 5023 en 5061 zijn de speciale kleur. Dat wordt woensdag. Heb je dat? | Moi je travaille avec des numéros, hein, pas avec des descriptions. Quels numéros ? Ah, 5023, 5061 et 5088, je vois sur le tableau. 5023 et 5061, c'est la couleur spéciale. Ce sera mercredi. Tu as noté ?
+= b_ok
+
+@b_een
+5023, dat is de speciale kleur, samen met 5061. Die moeten we apart spuiten. Dat wordt woensdag. Heb je dat? | Le 5023, c'est la couleur spéciale, avec le 5061. On doit les peindre à part. Ce sera mercredi. Tu as noté ?
+= b_ok
+
+@c_ok
+5088 is afgekeurd, de lakkwaliteit was niet goed. Dat moet opnieuw. Vrijdag, als alles goed gaat. Nog iets? | Le 5088 a été refusé, la qualité du laquage n'était pas bonne. Il faut refaire. Vendredi, si tout va bien. Autre chose ?
+- Dus: 5023 en 5061 woensdag, 5088 vrijdag. Klopt dat? | Donc : 5023 et 5061 mercredi, 5088 vendredi. C'est juste ? > d_ok
+- Vrijdag is laat. Kan het niet sneller? | Vendredi, c'est tard. Ce n'est pas possible plus vite ? > d_sneller
+- Waarom is het afgekeurd? | Pourquoi il a été refusé ? > d_waarom
+
+@c_zeker
+Zeker is niets hier, hè. Maar woensdag is de planning. En 5088 is afgekeurd, de lakkwaliteit was niet goed. Dat moet opnieuw: vrijdag, als alles goed gaat. Nog iets? | Rien n'est sûr ici, hein. Mais mercredi, c'est le planning. Et le 5088 a été refusé, la qualité du laquage n'était pas bonne. Il faut refaire : vendredi, si tout va bien. Autre chose ?
+= c_ok
+
+@c_trager
+Oké, oké. 5023 en 5061: woensdag. 5088: afgekeurd, slechte lakkwaliteit. Opnieuw spuiten: vrijdag. Nog iets? | D'accord, d'accord. 5023 et 5061 : mercredi. 5088 : refusé, mauvaise qualité de laquage. On repeint : vendredi. Autre chose ?
+= c_ok
+
+@d_ok
+Klopt. Is dat alles? | C'est juste. C'est tout ?
+- Nog één ding: wie moet ik verwittigen als het verandert? | Encore une chose : qui je dois prévenir si ça change ? > e_ok
+- Ja, dat is alles. Bedankt, Filip. | Oui, c'est tout. Merci, Filip. > e_dank
+- Mag ik je donderdag nog eens bellen? | Je peux te rappeler jeudi ? > e_bel
+
+@d_sneller
+Rapper? Nee, het moet eerst gestript worden en opnieuw gespoten. Vrijdag is al snel. Dus: 5023 en 5061 woensdag, 5088 vrijdag. Is dat alles? | Plus vite ? Non, il faut d'abord le décaper et le repeindre. Vendredi, c'est déjà rapide. Donc : 5023 et 5061 mercredi, 5088 vendredi. C'est tout ?
+= d_ok
+
+@d_waarom
+Te dun gespoten, het werd afgekeurd bij de controle. Het moet opnieuw. Dus: 5023 en 5061 woensdag, 5088 vrijdag. Is dat alles? | Peint trop fin, ça a été refusé au contrôle. Il faut refaire. Donc : 5023 et 5061 mercredi, 5088 vendredi. C'est tout ?
+= d_ok
+
+@e_ok fin
+Als het verandert, verwittig ik Ine, en zij laat het jou weten. Allee, ik moet terug naar de lijn. Salut! | Si ça change, je préviens Ine, et elle te le fait savoir. Allez, je dois retourner à la ligne. Salut !
+
+@e_dank fin
+Graag gedaan. Als er iets verandert, laat Ine het je weten. Salut! | Avec plaisir. Si quelque chose change, Ine te le fera savoir. Salut !
+
+@e_bel fin
+Bel liever Ine, ik sta op de lijn. Zij weet alles ook. Allee, salut! | Appelle plutôt Ine, je suis sur la ligne. Elle sait tout aussi. Allez, salut !

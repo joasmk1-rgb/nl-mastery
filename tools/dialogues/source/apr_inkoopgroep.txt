@@ -1,0 +1,75 @@
+# Trouver l'acheteur et lui demander une date (Sandra). Rédigé par Claude à partir de ses notes de travail.
+# L'inkoopgroep (Vrijgegeven producten) donne l'acheteur. Questions : quel article, quels départements, depuis quand,
+# date de livraison, livraison partielle possible. Elle pose des questions sur les quantités.
+situation: apr_inkoopgroep
+
+@n1
+Aankoop, met Sandra. Wat kan ik voor je doen? | Achat, Sandra à l'appareil. Qu'est-ce que je peux faire pour toi ?
+- Hallo Sandra. Ik bel voor een artikel in stockbreuk: 0214, de bevestigingsplaat. | Bonjour Sandra. J'appelle pour un article en rupture : le 0214, la plaque de fixation. > a_ok
+- Hallo, ik heb gezien dat jij de aankoper bent voor 0214. | Bonjour, j'ai vu que tu es l'acheteuse pour le 0214. > a_aankoper
+- Hallo, ik weet niet of ik bij jou juist ben. Het is voor een aankoopartikel. | Bonjour, je ne sais pas si je suis à la bonne personne. C'est pour un article d'achat. > a_juist
+
+@a_ok
+0214, ja, daar hebben we problemen mee. Voor welke afdelingen? | Le 0214, oui, on a des problèmes avec. Pour quels départements ?
+- Voor de voormontage en de montage. | Pour la voormontage et le montage. > b_ok
+- Voor de montage. Die lijn staat bijna stil. | Pour le montage. Cette ligne est presque à l'arrêt. > b_mont
+- Dat weet ik niet precies. Ik kijk het na. | Je ne sais pas exactement. Je vérifie. > b_weet
+
+@a_aankoper
+Ja, dat klopt, het staat in mijn inkoopgroep. 0214, daar hebben we problemen mee. Voor welke afdelingen? | Oui, c'est juste, c'est dans mon groupe d'achat. Le 0214, on a des problèmes avec. Pour quels départements ?
+= a_ok
+
+@a_juist
+Welk artikel? Ah, 0214. Ja, dat staat in mijn inkoopgroep, je bent juist. Daar hebben we problemen mee. Voor welke afdelingen? | Quel article ? Ah, le 0214. Oui, c'est dans mon groupe d'achat, tu es à la bonne personne. On a des problèmes avec. Pour quels départements ?
+= a_ok
+
+@b_ok
+Oké. Hoeveel hebben jullie nodig, en sinds wanneer staat het op nul? | D'accord. Vous en avez besoin de combien, et depuis quand c'est à zéro ?
+- Tweehonderd stuks. Het staat sinds maandag op nul. | Deux cents pièces. C'est à zéro depuis lundi. > c_ok
+- Tweehonderd. Sinds wanneer weet ik niet precies. | Deux cents. Depuis quand, je ne sais pas exactement. > c_weet
+- Zo veel mogelijk, het is dringend. | Le plus possible, c'est urgent. > c_vaag
+
+@b_mont
+Alleen de montage? Ik dacht dat de voormontage het ook gebruikt. Hoe dan ook: hoeveel hebben jullie nodig, en sinds wanneer staat het op nul? | Seulement le montage ? Je croyais que la voormontage l'utilisait aussi. En tout cas : vous en avez besoin de combien, et depuis quand c'est à zéro ?
+= b_ok
+
+@b_weet
+Doe dat, want dat moet ik weten voor de leverancier. Ik denk voormontage en montage. Hoeveel hebben jullie nodig, en sinds wanneer staat het op nul? | Fais-le, parce que je dois le savoir pour le fournisseur. Je pense voormontage et montage. Vous en avez besoin de combien, et depuis quand c'est à zéro ?
+= b_ok
+
+@c_ok
+Tweehonderd, sinds maandag, genoteerd. Heb je nog een vraag? | Deux cents, depuis lundi, noté. Tu as encore une question ?
+- Wanneer wordt de levering verwacht? | Quand est-ce que la livraison est attendue ? > d_ok
+- Kan de leverancier al een deel leveren? | Le fournisseur peut déjà livrer une partie ? > d_deel
+- Nee, ik wou het alleen melden. | Non, je voulais juste le signaler. > d_melden
+
+@c_weet
+Kijk het na in AX, de datum staat bij de laatste beweging. Tweehonderd, genoteerd. Heb je nog een vraag? | Vérifie dans AX, la date est au dernier mouvement. Deux cents, noté. Tu as encore une question ?
+= c_ok
+
+@c_vaag
+Zo veel mogelijk kan ik niet bestellen, hè. Ik heb een getal nodig. Ah, op het bord staat tweehonderd? Oké, genoteerd. Heb je nog een vraag? | Le plus possible, je ne peux pas commander ça, hein. J'ai besoin d'un chiffre. Ah, sur le tableau il y a deux cents ? D'accord, noté. Tu as encore une question ?
+= c_ok
+
+@d_ok
+De volgende levering is volgende donderdag. Dat is laat voor jullie, hè? | La prochaine livraison, c'est jeudi prochain. C'est tard pour vous, hein ?
+- Ja. Is een deellevering mogelijk, voor deze week? | Oui. Une livraison partielle est possible, pour cette semaine ? > e_ok
+- Ja, te laat. Dan moeten we de orders uitstellen. | Oui, trop tard. Alors on doit reporter les commandes. > e_uitstel
+- Ik weet het niet. Ik vraag het aan Jens. | Je ne sais pas. Je demande à Jens. > e_jens
+
+@d_deel
+Goede vraag. Ik bel ze vandaag. De volledige levering is pas volgende donderdag. Dat is laat voor jullie, hè? | Bonne question. Je les appelle aujourd'hui. La livraison complète, c'est seulement jeudi prochain. C'est tard pour vous, hein ?
+= d_ok
+
+@d_melden
+Goed dat je het meldt. De volgende levering is volgende donderdag. Dat is laat voor jullie, hè? | Bien que tu le signales. La prochaine livraison, c'est jeudi prochain. C'est tard pour vous, hein ?
+= d_ok
+
+@e_ok fin
+Ik vraag aan de leverancier of ze vrijdag al vijftig stuks kunnen sturen. Ik laat het je vandaag nog weten. Tot later! | Je demande au fournisseur s'ils peuvent envoyer cinquante pièces dès vendredi. Je te le dis aujourd'hui encore. À plus tard !
+
+@e_uitstel fin
+Dat beslist Jens, niet wij. Maar ik vraag de leverancier of er een deellevering kan komen, en ik laat het je weten. Tot later! | Ça, c'est Jens qui décide, pas nous. Mais je demande au fournisseur s'il peut y avoir une livraison partielle, et je te le fais savoir. À plus tard !
+
+@e_jens fin
+Doe dat. Ik vraag ondertussen aan de leverancier of een deellevering kan. Ik bel je terug. Salut! | Fais ça. Moi, en attendant, je demande au fournisseur si une livraison partielle est possible. Je te rappelle. Salut !

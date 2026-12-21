@@ -1,0 +1,104 @@
+# Reporter des commandes après le mail du plant manager (Geert). Rédigé par Claude à partir de ses notes de travail.
+# Procédure : Alle productieorders → filtrer Configuratie (*VO…*) → ligne du département en cause → Uitstel verzenddatum
+# → date la plus proche (souvent un jeudi) → LD_Categorie, LD_Reden (visible par le client), LD_Uitstel volledig ou deellevering
+# → Bevestig gewijzigde verzenddatum (mail au client) → Activiteiten : afgesloten.
+situation: apr_uitstel_mail
+
+@n1
+Je hebt mijn mail gezien? Die vijf configuraties moeten twee weken uitgesteld worden. Lukt dat vandaag nog? | Tu as vu mon mail ? Ces cinq configurations doivent être reportées de deux semaines. Ça ira aujourd'hui ?
+- Ja, ik heb hem gezien. Ik begin er meteen aan. | Oui, je l'ai vu. Je m'y mets tout de suite. > a_ok
+- Ja. Twee weken, door een tekort bij de leverancier, toch? | Oui. Deux semaines, à cause d'un manque chez le fournisseur, c'est ça ? > a_herh
+- Ik heb hem gezien, maar ik heb nog een paar vragen. | Je l'ai vu, mais j'ai encore quelques questions. > a_vraag
+
+@a_ok
+Top. Hoe ga je te werk? | Top. Tu t'y prends comment ?
+- In Alle productieorders filter ik de configuratie met het ordernummer. | Dans « Alle productieorders », je filtre la configuration avec le numéro de commande. > b_ok
+- Ik stuur een mail naar de klant. | J'envoie un mail au client. > b_fout
+- Ik zoek eerst welke afdeling het probleem veroorzaakt. | Je cherche d'abord quel département cause le problème. > b_afd
+
+@a_herh
+Juist, stockbreuk door de leverancier. De armblok staat op nul door een ontbrekend onderdeel. Hoe ga je te werk? | Exact, rupture de stock à cause du fournisseur. Le bloc de bras est à zéro à cause d'une pièce manquante. Tu t'y prends comment ?
+= a_ok
+
+@a_vraag
+Zeg het maar. Maar vertel me eerst: hoe ga je te werk? | Vas-y. Mais dis-moi d'abord : tu t'y prends comment ?
+= a_ok
+
+@b_ok
+Ja. Dan zie je meerdere lijnen. Welke lijn stel je uit? | Oui. Alors tu vois plusieurs lignes. Quelle ligne tu reportes ?
+- De lijn van de afdeling die de vertraging veroorzaakt. | La ligne du département qui cause le retard. > c_ok
+- Alle lijnen, voor de zekerheid. | Toutes les lignes, par sécurité. > c_fout
+- De montage, want die is het laatst. | Le montage, parce que c'est le dernier. > c_mont
+
+@b_fout
+Nee, die mail gaat vanzelf, op het einde. Eerst ga je naar Alle productieorders en filter je de configuratie met het ordernummer. Dan zie je meerdere lijnen. Welke lijn stel je uit? | Non, ce mail part tout seul, à la fin. D'abord tu vas dans « Alle productieorders » et tu filtres la configuration avec le numéro de commande. Alors tu vois plusieurs lignes. Quelle ligne tu reportes ?
+= b_ok
+
+@b_afd
+Goed, dat moet je weten. Je filtert in Alle productieorders de configuratie, en dan zie je meerdere lijnen. Welke lijn stel je uit? | Bien, ça tu dois le savoir. Tu filtres la configuration dans « Alle productieorders », et alors tu vois plusieurs lignes. Quelle ligne tu reportes ?
+= b_ok
+
+@c_ok
+Precies. Naar welke datum? | Exactement. À quelle date ?
+- De dichtstbijzijnde datum na twee weken. Meestal een donderdag. | La date la plus proche après deux semaines. Souvent un jeudi. > d_ok
+- Twee weken na vandaag, precies. | Deux semaines après aujourd'hui, pile. > d_precies
+- Welke datum stelt het systeem voor? | Quelle date le système propose ? > d_vraag
+
+@c_fout
+Nee, dat is te veel, hè. Je stelt alleen de lijn uit van de afdeling die de vertraging veroorzaakt. Naar welke datum? | Non, c'est trop, hein. Tu reportes seulement la ligne du département qui cause le retard. À quelle date ?
+= c_ok
+
+@c_mont
+Niet altijd. Je stelt de lijn uit van de afdeling die de vertraging veroorzaakt. Kijk welke afdeling op dat onderdeel wacht. Naar welke datum? | Pas toujours. Tu reportes la ligne du département qui cause le retard. Regarde quel département attend cette pièce. À quelle date ?
+= c_ok
+
+@d_ok
+Ja. Dan vul je de case in. Wat zet je bij de reden? | Oui. Ensuite tu remplis le case. Tu mets quoi dans la raison ?
+- Het artikelnummer en de omschrijving, want de klant ziet dat. | Le numéro d'article et la description, parce que le client le voit. > e_ok
+- Leverancier te laat. | Fournisseur en retard. > e_kort
+- Moet ik daar de naam van de leverancier zetten? | Je dois y mettre le nom du fournisseur ? > e_naam
+
+@d_precies
+Bijna. Je neemt de dichtstbijzijnde leverdag, meestal een donderdag. Dan vul je de case in. Wat zet je bij de reden? | Presque. Tu prends le jour de livraison le plus proche, souvent un jeudi. Ensuite tu remplis le case. Tu mets quoi dans la raison ?
+= d_ok
+
+@d_vraag
+Je kiest zelf: de dichtstbijzijnde datum, meestal een donderdag. Dan vul je de case in. Wat zet je bij de reden? | Tu choisis toi-même : la date la plus proche, souvent un jeudi. Ensuite tu remplis le case. Tu mets quoi dans la raison ?
+= d_ok
+
+@e_ok
+Juist, de klant ziet die reden. En dan nog twee vragen in de case. Weet je welke? | Exact, le client voit cette raison. Et ensuite encore deux questions dans le case. Tu sais lesquelles ?
+- Dringend of niet dringend, en volledig of deelleveringen. | Urgent ou pas urgent, et complet ou livraisons partielles. > f_ok
+- Ik denk de datum en de reden nog eens. | Je pense la date et la raison encore une fois. > f_fout
+- Is het dringend? En mag het in deelleveringen? Dat wou ik jou vragen. | C'est urgent ? Et ça peut être en livraisons partielles ? Je voulais te le demander. > f_vraag
+
+@e_kort
+Te kort. De klant ziet de reden, dus je zet het artikelnummer en de omschrijving. En dan nog twee vragen in de case. Weet je welke? | Trop court. Le client voit la raison, donc tu mets le numéro d'article et la description. Et ensuite encore deux questions dans le case. Tu sais lesquelles ?
+= e_ok
+
+@e_naam
+Nee, nooit de leverancier, de klant ziet dat. Het artikelnummer en de omschrijving. En dan nog twee vragen in de case. Weet je welke? | Non, jamais le fournisseur, le client le voit. Le numéro d'article et la description. Et ensuite encore deux questions dans le case. Tu sais lesquelles ?
+= e_ok
+
+@f_ok
+Goed. Voor deze: niet dringend, en volledig. En als alles ingevuld is? | Bien. Pour celles-ci : pas urgent, et complet. Et quand tout est rempli ?
+- Bevestig gewijzigde verzenddatum, dan gaat er een mail naar de klant. | « Bevestig gewijzigde verzenddatum », alors un mail part au client. > g_ok
+- Dan sla ik op en ben ik klaar. | Alors j'enregistre et j'ai fini. > g_half
+- Moet ik de activiteit nog afsluiten? | Je dois encore clôturer l'activité ? > g_act
+
+@f_fout
+Nee: dringend of niet dringend, en volledig of deelleveringen. Voor deze: niet dringend, en volledig. En als alles ingevuld is? | Non : urgent ou pas urgent, et complet ou livraisons partielles. Pour celles-ci : pas urgent, et complet. Et quand tout est rempli ?
+= f_ok
+
+@f_vraag
+Goed dat je het vraagt: niet dringend, en volledig, geen deelleveringen. En als alles ingevuld is? | Bien que tu demandes : pas urgent, et complet, pas de livraisons partielles. Et quand tout est rempli ?
+= f_ok
+
+@g_ok fin
+Ja, en daarna zet je de activiteit op afgesloten. Dan is het in orde. Laat me weten als je klaar bent met de vijf. | Oui, et ensuite tu mets l'activité sur clôturée. Alors c'est en ordre. Dis-moi quand tu as fini les cinq.
+
+@g_half fin
+Bijna. Eerst Bevestig gewijzigde verzenddatum, dan krijgt de klant een mail, en dan de activiteit op afgesloten. Laat me weten als je klaar bent. | Presque. D'abord « Bevestig gewijzigde verzenddatum », alors le client reçoit un mail, puis l'activité sur clôturée. Dis-moi quand tu as fini.
+
+@g_act fin
+Ja, op het einde: afgesloten. Maar eerst Bevestig gewijzigde verzenddatum, dan krijgt de klant een mail. Allee, succes met de vijf! | Oui, à la fin : clôturée. Mais d'abord « Bevestig gewijzigde verzenddatum », alors le client reçoit un mail. Allez, bon courage pour les cinq !

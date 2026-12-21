@@ -1,0 +1,75 @@
+# Demander des pièces au Kardex (Lotte), au téléphone. Rédigé par Claude à partir de ses notes de travail.
+# Ordre réel : LV-0, LV-I et le MIG d'abord (on peut les vider) ; le Kardex et le plateau de voormontage presque jamais :
+# c'est la responsable qui décide ce qu'elle peut céder. On écrit au dos de la carte où récupérer les pièces.
+situation: apr_kardex_vragen
+
+@n1
+Kardex, met Lotte. Wat is er? | Kardex, Lotte à l'appareil. Qu'est-ce qu'il y a ?
+- Hallo Lotte. Ik heb een kaart van de lakkerij en ik kom twintig stuks tekort. | Bonjour Lotte. J'ai une carte de la lakkerij et il me manque vingt pièces. > a_ok
+- Hallo, mag ik twintig stuks uit de Kardex nemen? | Bonjour, je peux prendre vingt pièces dans le Kardex ? > a_direct
+- Hallo Lotte, heb je efkes tijd voor een vraag over de stock? | Bonjour Lotte, tu as un moment pour une question sur le stock ? > a_tijd
+
+@a_ok
+Twintig stuks, oké. Welk artikel is het? | Vingt pièces, d'accord. C'est quel article ?
+- Artikel 5061, profiel zeshonderd coated. | L'article 5061, profil six cents coated. > b_ok
+- Wacht, ik kijk op de kaart. 5061. | Attends, je regarde sur la carte. 5061. > b_ok2
+- Het is voor de lakkerij, een profiel. | C'est pour la lakkerij, un profil. > b_vaag
+
+@a_direct
+Ho, niet zo rap, hè. Uit de Kardex geef ik niet zomaar iets. Over welk artikel gaat het, en voor wie? | Ho, pas si vite, hein. Du Kardex, je ne donne pas comme ça. Il s'agit de quel article, et pour qui ?
+= a_ok
+
+@a_tijd
+Kort dan, want ik heb een order klaar te zetten. Over welk artikel gaat het? | Vite alors, parce que j'ai une commande à préparer. Il s'agit de quel article ?
+= a_ok
+
+@b_ok
+5061, ja, daar heb ik er nog wat van. Heb je al op LV-0 en in het MIG gekeken? | 5061, oui, j'en ai encore un peu. Tu as déjà regardé sur LV-0 et au MIG ?
+- Ja, LV-0 en het MIG zijn leeg. Daarom bel ik jou. | Oui, LV-0 et le MIG sont vides. C'est pour ça que je t'appelle. > c_ok
+- Nee, nog niet. Moet ik dat eerst doen? | Non, pas encore. Je dois d'abord faire ça ? > c_nee
+- In het MIG lagen er tien, die heb ik al genomen. | Au MIG, il y en avait dix, je les ai déjà pris. > c_tien
+
+@b_ok2
+Oké, 5061. Daar heb ik er nog wat van. Heb je al op LV-0 en in het MIG gekeken? | D'accord, 5061. J'en ai encore un peu. Tu as déjà regardé sur LV-0 et au MIG ?
+= b_ok
+
+@b_vaag
+Een profiel voor de lakkerij, daar heb ik er honderd van. Geef me het artikelnummer, hè. Ah, 5061. Heb je al op LV-0 en in het MIG gekeken? | Un profil pour la lakkerij, j'en ai cent sortes. Donne-moi le numéro d'article, hein. Ah, le 5061. Tu as déjà regardé sur LV-0 et au MIG ?
+= b_ok
+
+@c_ok
+Goed, dan begrijp ik het. Ik heb er dertig, maar die heb ik zelf ook nodig. Hoeveel heb je echt nodig? | Bon, alors je comprends. J'en ai trente, mais j'en ai besoin moi aussi. Tu en as vraiment besoin de combien ?
+- Twintig, maar als je er maar tien kan missen, is dat ook goed. | Vingt, mais si tu peux n'en céder que dix, c'est bien aussi. > d_ok
+- Twintig. Zonder die stukken staat de lakkerij stil. | Vingt. Sans ces pièces, la lakkerij est à l'arrêt. > d_stil
+- Hoeveel kan je missen zonder zelf in de problemen te komen? | Tu peux en céder combien sans te mettre en difficulté ? > d_vraag
+
+@c_nee
+Ja, altijd eerst LV-0, LV-I en het MIG, die mag je leegmaken. De Kardex is pas daarna. Maar goed, ik heb er dertig, en die heb ik zelf ook nodig. Hoeveel heb je echt nodig? | Oui, toujours d'abord LV-0, LV-I et le MIG, ceux-là tu peux les vider. Le Kardex, c'est seulement après. Mais bon, j'en ai trente, et j'en ai besoin moi aussi. Tu en as vraiment besoin de combien ?
+= c_ok
+
+@c_tien
+Goed zo, dan mis je er nog tien, geen twintig. Ik heb er dertig, maar die heb ik zelf ook nodig. Hoeveel heb je echt nodig? | Très bien, alors il t'en manque encore dix, pas vingt. J'en ai trente, mais j'en ai besoin moi aussi. Tu en as vraiment besoin de combien ?
+= c_ok
+
+@d_ok
+Tien kan ik missen, dat is geen probleem. Waar moet de lakkerij ze halen? | Dix, je peux les céder, pas de problème. Où est-ce que la lakkerij doit les chercher ?
+- Kan je ze klaarleggen aan de Kardex? Dan schrijf ik dat op de kaart. | Tu peux les préparer au Kardex ? Alors je l'écris sur la carte. > e_ok
+- Ik kom ze zelf halen en ik breng ze naar de lakkerij. | Je viens les chercher moi-même et je les apporte à la lakkerij. > e_zelf
+- Waar je wil. Zeg maar waar. | Où tu veux. Dis-moi où. > e_waar
+
+@d_stil
+Dat zegt iedereen, hè. Twintig kan niet, tien kan ik missen. Waar moet de lakkerij ze halen? | Tout le monde dit ça, hein. Vingt, ce n'est pas possible, dix je peux les céder. Où est-ce que la lakkerij doit les chercher ?
+= d_ok
+
+@d_vraag
+Fijn dat je dat vraagt. Tien kan ik missen. Waar moet de lakkerij ze halen? | Sympa de demander. Dix, je peux les céder. Où est-ce que la lakkerij doit les chercher ?
+= d_ok
+
+@e_ok fin
+Ik leg ze in het vak naast de Kardex, met 5061 erop. Schrijf dat op de achterkant van de kaart. Allee, salut! | Je les mets dans le casier à côté du Kardex, avec 5061 dessus. Écris-le au dos de la carte. Allez, salut !
+
+@e_zelf fin
+Dat mag, maar schrijf toch op de achterkant van de kaart waar ze vandaan komen. Tot straks! | D'accord, mais écris quand même au dos de la carte d'où elles viennent. À tout à l'heure !
+
+@e_waar fin
+Naast de Kardex, in het vak met 5061 erop. Vergeet niet om het op de achterkant van de kaart te zetten, hè. Salut! | À côté du Kardex, dans le casier avec 5061 dessus. N'oublie pas de le mettre au dos de la carte, hein. Salut !

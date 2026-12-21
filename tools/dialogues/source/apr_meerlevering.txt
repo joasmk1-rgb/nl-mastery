@@ -1,0 +1,74 @@
+# Une sur-livraison bloquée (Stijn, MIG). Rédigé par Claude à partir de ses notes de travail.
+# Delmaro livre 520 pour une commande de 500 ; AX refuse l'excédent. Prévenir l'achat (accepter ou renvoyer), mettre à part.
+situation: apr_meerlevering
+
+@n1
+Hé, die levering van Delmaro: vijfhonderdtwintig stuks in plaats van vijfhonderd. AX wil het niet inboeken. Wat doen we daarmee? | Hé, cette livraison de Delmaro : cinq cent vingt pièces au lieu de cinq cents. AX ne veut pas l'enregistrer. On en fait quoi ?
+- Dat is een meerlevering. AX boekt niet meer in dan besteld. | C'est une surlivraison. AX n'enregistre pas plus que commandé. > a_ok
+- Kan je dan gewoon vijfhonderd inboeken? | Tu peux alors simplement enregistrer cinq cents ? > a_vijfh
+- Welk artikel is het? | C'est quel article ? > a_art
+
+@a_ok
+Ja, dat dacht ik ook. Mag ik dan vijfhonderd inboeken? | Oui, c'est ce que je pensais. Je peux alors enregistrer cinq cents ?
+- Ja, vijfhonderd inboeken, en de twintig apart zetten. | Oui, enregistrer cinq cents, et mettre les vingt de côté. > b_ok
+- Nee, wacht, eerst vraag ik het aan de aankoop. | Non, attends, d'abord je demande à l'achat. > b_wacht
+- Ik weet het niet. Wat doe je normaal? | Je ne sais pas. Tu fais quoi normalement ? > b_normaal
+
+@a_vijfh
+Vijfhonderd inboeken kan wel. Maar de twintig extra? | Enregistrer cinq cents, c'est possible. Mais les vingt en plus ?
+- Die zetten we apart tot de aankoop beslist. | On les met de côté jusqu'à ce que l'achat décide. > c_ok
+- Die stuur je terug naar Delmaro. | Tu les renvoies chez Delmaro. > c_terug
+- Die leggen we gewoon bij de rest. | On les met simplement avec le reste. > c_fout
+
+@a_art
+0238, de bevestigingsplaat. Vijfhonderd besteld, vijfhonderdtwintig geleverd. Mag ik dan vijfhonderd inboeken? | Le 0238, la plaque de fixation. Cinq cents commandées, cinq cent vingt livrées. Je peux alors enregistrer cinq cents ?
+= a_ok
+
+@b_ok
+Oké. En wie beslist wat er met die twintig gebeurt? | D'accord. Et qui décide de ce qui arrive aux vingt ?
+- De aankoop. Ik bel Els: ze aanvaardt de meerlevering, of we sturen ze terug. | L'achat. J'appelle Els : elle accepte la surlivraison, ou on les renvoie. > d_ok
+- Wij, hier aan het MIG. | Nous, ici au MIG. > d_fout
+- Geert, denk ik? | Geert, je crois ? > d_geert
+
+@b_wacht
+Goed, maar de vrachtwagen moet niet wachten, hè. Vijfhonderd mag ik al inboeken. En wie beslist wat er met die twintig gebeurt? | D'accord, mais le camion ne doit pas attendre, hein. Cinq cents, je peux déjà les enregistrer. Et qui décide de ce qui arrive aux vingt ?
+= b_ok
+
+@b_normaal
+Normaal boek ik vijfhonderd in en zet ik de rest apart. En wie beslist wat er met die twintig gebeurt? | Normalement j'enregistre cinq cents et je mets le reste de côté. Et qui décide de ce qui arrive aux vingt ?
+= b_ok
+
+@c_ok
+Goed. En wie beslist wat er met die twintig gebeurt? | Bien. Et qui décide de ce qui arrive aux vingt ?
+= b_ok
+
+@c_terug
+Misschien, maar dat beslissen wij niet, hè. Eerst apart zetten. Wie beslist wat er met die twintig gebeurt? | Peut-être, mais ce n'est pas nous qui décidons, hein. D'abord, de côté. Qui décide de ce qui arrive aux vingt ?
+= b_ok
+
+@c_fout
+Nee, dan klopt de stock niet meer, want ze staan nergens in AX. Apart zetten. En wie beslist wat er met die twintig gebeurt? | Non, alors le stock n'est plus juste, parce qu'elles ne sont nulle part dans AX. De côté. Et qui décide de ce qui arrive aux vingt ?
+= b_ok
+
+@d_ok
+Juist. En ondertussen, waar zet ik ze? | Exact. Et en attendant, je les mets où ?
+- Apart, met een briefje: meerlevering Delmaro, niet gebruiken. | De côté, avec un mot : surlivraison Delmaro, ne pas utiliser. > e_ok
+- In het rek, bij de andere 0238. | Dans le rayonnage, avec les autres 0238. > e_rek
+- Waar je plaats hebt. | Là où tu as de la place. > e_plaats
+
+@d_fout
+Nee, wij boeken alleen in. Dat beslist de aankoop: Els aanvaardt de meerlevering, of we sturen ze terug. En ondertussen, waar zet ik ze? | Non, nous on enregistre seulement. C'est l'achat qui décide : Els accepte la surlivraison, ou on les renvoie. Et en attendant, je les mets où ?
+= d_ok
+
+@d_geert
+Nee, daar moet je Geert niet mee lastigvallen. Dat is voor de aankoop, voor Els. En ondertussen, waar zet ik ze? | Non, il ne faut pas déranger Geert avec ça. C'est pour l'achat, pour Els. Et en attendant, je les mets où ?
+= d_ok
+
+@e_ok fin
+Goed, ik zet ze daar in de hoek met een briefje. Jij belt Els, dan hoor ik het straks wel. Allee, merci! | Bien, je les mets là dans le coin avec un mot. Toi, tu appelles Els, comme ça j'aurai la réponse tout à l'heure. Allez, merci !
+
+@e_rek fin
+Nee, dan neemt iemand ze mee, en ze staan niet in AX. Ik zet ze apart met een briefje. Jij belt Els, hè. | Non, alors quelqu'un les prend, et elles ne sont pas dans AX. Je les mets de côté avec un mot. Toi, tu appelles Els, hein.
+
+@e_plaats fin
+Oké, maar wel apart, met een briefje erop, anders neemt iemand ze mee. Jij belt Els. Allee, tot straks. | D'accord, mais bien à part, avec un mot dessus, sinon quelqu'un les prend. Toi, tu appelles Els. Allez, à tout à l'heure.

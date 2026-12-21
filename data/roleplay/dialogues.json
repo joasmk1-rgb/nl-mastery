@@ -1143,5 +1143,4909 @@
     "fr": "Dans la liste, avec la date. Comme ça, jeudi, on a une réponse pour chaque article. C'est tout, travaillez en sécurité !"
    }
   }
+ },
+ "apr_deblokkeren_lakkerij": {
+  "debut": "n1",
+  "noeuds": {
+   "n1": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Het gaat over drie geblokkeerde artikelen van het bord. Ik heb een datum nodig.",
+      "fr": "C'est à propos de trois articles bloqués du tableau. J'ai besoin d'une date.",
+      "vers": "a_ok"
+     },
+     {
+      "nl": "Wanneer is alles klaar?",
+      "fr": "Quand est-ce que tout est prêt ?",
+      "vers": "a_vaag"
+     },
+     {
+      "nl": "Sorry, ik zal kort zijn. Het is voor de briefing.",
+      "fr": "Désolé, je serai bref. C'est pour le briefing.",
+      "vers": "a_kort"
+     }
+    ],
+    "nl": "Lakkerij, Filip. Zeg het eens, maar snel, want de lijn staat stil. Wat is er?",
+    "fr": "Lakkerij, Filip. Vas-y, mais vite, parce que la ligne est à l'arrêt. Qu'est-ce qu'il y a ?"
+   },
+   "a_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "5023, 5061 en 5088.",
+      "fr": "5023, 5061 et 5088.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "De profielen in de speciale kleur, en de afgekeurde reeks.",
+      "fr": "Les profils en couleur spéciale, et la série refusée.",
+      "vers": "b_nummer"
+     },
+     {
+      "nl": "Wacht, ik heb ze hier. Eerst 5023.",
+      "fr": "Attends, je les ai ici. D'abord le 5023.",
+      "vers": "b_een"
+     }
+    ],
+    "nl": "Drie? Allee, welke nummers?",
+    "fr": "Trois ? Allez, quels numéros ?"
+   },
+   "a_vaag": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "5023, 5061 en 5088.",
+      "fr": "5023, 5061 et 5088.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "De profielen in de speciale kleur, en de afgekeurde reeks.",
+      "fr": "Les profils en couleur spéciale, et la série refusée.",
+      "vers": "b_nummer"
+     },
+     {
+      "nl": "Wacht, ik heb ze hier. Eerst 5023.",
+      "fr": "Attends, je les ai ici. D'abord le 5023.",
+      "vers": "b_een"
+     }
+    ],
+    "nl": "Alles? Ik heb honderd dingen op de lijn, hè. Over welke artikelen gaat het? Welke nummers?",
+    "fr": "Tout ? J'ai cent choses sur la ligne, hein. Il s'agit de quels articles ? Quels numéros ?"
+   },
+   "a_kort": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "5023, 5061 en 5088.",
+      "fr": "5023, 5061 et 5088.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "De profielen in de speciale kleur, en de afgekeurde reeks.",
+      "fr": "Les profils en couleur spéciale, et la série refusée.",
+      "vers": "b_nummer"
+     },
+     {
+      "nl": "Wacht, ik heb ze hier. Eerst 5023.",
+      "fr": "Attends, je les ai ici. D'abord le 5023.",
+      "vers": "b_een"
+     }
+    ],
+    "nl": "Graag. Welke artikelen? Welke nummers?",
+    "fr": "Volontiers. Quels articles ? Quels numéros ?"
+   },
+   "b_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja: 5023 en 5061, woensdag. En 5088?",
+      "fr": "Oui : 5023 et 5061, mercredi. Et le 5088 ?",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Woensdag voor de twee? Is dat zeker?",
+      "fr": "Mercredi pour les deux ? C'est sûr ?",
+      "vers": "c_zeker"
+     },
+     {
+      "nl": "Sorry, kan je wat trager spreken?",
+      "fr": "Désolé, tu peux parler un peu plus lentement ?",
+      "vers": "c_trager"
+     }
+    ],
+    "nl": "5023 en 5061 zijn de speciale kleur. Die moeten we apart spuiten. Dat wordt woensdag. Heb je dat?",
+    "fr": "5023 et 5061, c'est la couleur spéciale. On doit les peindre à part. Ce sera mercredi. Tu as noté ?"
+   },
+   "b_nummer": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja: 5023 en 5061, woensdag. En 5088?",
+      "fr": "Oui : 5023 et 5061, mercredi. Et le 5088 ?",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Woensdag voor de twee? Is dat zeker?",
+      "fr": "Mercredi pour les deux ? C'est sûr ?",
+      "vers": "c_zeker"
+     },
+     {
+      "nl": "Sorry, kan je wat trager spreken?",
+      "fr": "Désolé, tu peux parler un peu plus lentement ?",
+      "vers": "c_trager"
+     }
+    ],
+    "nl": "Ik werk met nummers, hè, niet met beschrijvingen. Welke nummers? Ah, 5023, 5061 en 5088, zie ik op het bord. 5023 en 5061 zijn de speciale kleur. Dat wordt woensdag. Heb je dat?",
+    "fr": "Moi je travaille avec des numéros, hein, pas avec des descriptions. Quels numéros ? Ah, 5023, 5061 et 5088, je vois sur le tableau. 5023 et 5061, c'est la couleur spéciale. Ce sera mercredi. Tu as noté ?"
+   },
+   "b_een": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja: 5023 en 5061, woensdag. En 5088?",
+      "fr": "Oui : 5023 et 5061, mercredi. Et le 5088 ?",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Woensdag voor de twee? Is dat zeker?",
+      "fr": "Mercredi pour les deux ? C'est sûr ?",
+      "vers": "c_zeker"
+     },
+     {
+      "nl": "Sorry, kan je wat trager spreken?",
+      "fr": "Désolé, tu peux parler un peu plus lentement ?",
+      "vers": "c_trager"
+     }
+    ],
+    "nl": "5023, dat is de speciale kleur, samen met 5061. Die moeten we apart spuiten. Dat wordt woensdag. Heb je dat?",
+    "fr": "Le 5023, c'est la couleur spéciale, avec le 5061. On doit les peindre à part. Ce sera mercredi. Tu as noté ?"
+   },
+   "c_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dus: 5023 en 5061 woensdag, 5088 vrijdag. Klopt dat?",
+      "fr": "Donc : 5023 et 5061 mercredi, 5088 vendredi. C'est juste ?",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Vrijdag is laat. Kan het niet sneller?",
+      "fr": "Vendredi, c'est tard. Ce n'est pas possible plus vite ?",
+      "vers": "d_sneller"
+     },
+     {
+      "nl": "Waarom is het afgekeurd?",
+      "fr": "Pourquoi il a été refusé ?",
+      "vers": "d_waarom"
+     }
+    ],
+    "nl": "5088 is afgekeurd, de lakkwaliteit was niet goed. Dat moet opnieuw. Vrijdag, als alles goed gaat. Nog iets?",
+    "fr": "Le 5088 a été refusé, la qualité du laquage n'était pas bonne. Il faut refaire. Vendredi, si tout va bien. Autre chose ?"
+   },
+   "c_zeker": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dus: 5023 en 5061 woensdag, 5088 vrijdag. Klopt dat?",
+      "fr": "Donc : 5023 et 5061 mercredi, 5088 vendredi. C'est juste ?",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Vrijdag is laat. Kan het niet sneller?",
+      "fr": "Vendredi, c'est tard. Ce n'est pas possible plus vite ?",
+      "vers": "d_sneller"
+     },
+     {
+      "nl": "Waarom is het afgekeurd?",
+      "fr": "Pourquoi il a été refusé ?",
+      "vers": "d_waarom"
+     }
+    ],
+    "nl": "Zeker is niets hier, hè. Maar woensdag is de planning. En 5088 is afgekeurd, de lakkwaliteit was niet goed. Dat moet opnieuw: vrijdag, als alles goed gaat. Nog iets?",
+    "fr": "Rien n'est sûr ici, hein. Mais mercredi, c'est le planning. Et le 5088 a été refusé, la qualité du laquage n'était pas bonne. Il faut refaire : vendredi, si tout va bien. Autre chose ?"
+   },
+   "c_trager": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dus: 5023 en 5061 woensdag, 5088 vrijdag. Klopt dat?",
+      "fr": "Donc : 5023 et 5061 mercredi, 5088 vendredi. C'est juste ?",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Vrijdag is laat. Kan het niet sneller?",
+      "fr": "Vendredi, c'est tard. Ce n'est pas possible plus vite ?",
+      "vers": "d_sneller"
+     },
+     {
+      "nl": "Waarom is het afgekeurd?",
+      "fr": "Pourquoi il a été refusé ?",
+      "vers": "d_waarom"
+     }
+    ],
+    "nl": "Oké, oké. 5023 en 5061: woensdag. 5088: afgekeurd, slechte lakkwaliteit. Opnieuw spuiten: vrijdag. Nog iets?",
+    "fr": "D'accord, d'accord. 5023 et 5061 : mercredi. 5088 : refusé, mauvaise qualité de laquage. On repeint : vendredi. Autre chose ?"
+   },
+   "d_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Nog één ding: wie moet ik verwittigen als het verandert?",
+      "fr": "Encore une chose : qui je dois prévenir si ça change ?",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Ja, dat is alles. Bedankt, Filip.",
+      "fr": "Oui, c'est tout. Merci, Filip.",
+      "vers": "e_dank"
+     },
+     {
+      "nl": "Mag ik je donderdag nog eens bellen?",
+      "fr": "Je peux te rappeler jeudi ?",
+      "vers": "e_bel"
+     }
+    ],
+    "nl": "Klopt. Is dat alles?",
+    "fr": "C'est juste. C'est tout ?"
+   },
+   "d_sneller": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Nog één ding: wie moet ik verwittigen als het verandert?",
+      "fr": "Encore une chose : qui je dois prévenir si ça change ?",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Ja, dat is alles. Bedankt, Filip.",
+      "fr": "Oui, c'est tout. Merci, Filip.",
+      "vers": "e_dank"
+     },
+     {
+      "nl": "Mag ik je donderdag nog eens bellen?",
+      "fr": "Je peux te rappeler jeudi ?",
+      "vers": "e_bel"
+     }
+    ],
+    "nl": "Rapper? Nee, het moet eerst gestript worden en opnieuw gespoten. Vrijdag is al snel. Dus: 5023 en 5061 woensdag, 5088 vrijdag. Is dat alles?",
+    "fr": "Plus vite ? Non, il faut d'abord le décaper et le repeindre. Vendredi, c'est déjà rapide. Donc : 5023 et 5061 mercredi, 5088 vendredi. C'est tout ?"
+   },
+   "d_waarom": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Nog één ding: wie moet ik verwittigen als het verandert?",
+      "fr": "Encore une chose : qui je dois prévenir si ça change ?",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Ja, dat is alles. Bedankt, Filip.",
+      "fr": "Oui, c'est tout. Merci, Filip.",
+      "vers": "e_dank"
+     },
+     {
+      "nl": "Mag ik je donderdag nog eens bellen?",
+      "fr": "Je peux te rappeler jeudi ?",
+      "vers": "e_bel"
+     }
+    ],
+    "nl": "Te dun gespoten, het werd afgekeurd bij de controle. Het moet opnieuw. Dus: 5023 en 5061 woensdag, 5088 vrijdag. Is dat alles?",
+    "fr": "Peint trop fin, ça a été refusé au contrôle. Il faut refaire. Donc : 5023 et 5061 mercredi, 5088 vendredi. C'est tout ?"
+   },
+   "e_ok": {
+    "fin": true,
+    "choix": [],
+    "nl": "Als het verandert, verwittig ik Ine, en zij laat het jou weten. Allee, ik moet terug naar de lijn. Salut!",
+    "fr": "Si ça change, je préviens Ine, et elle te le fait savoir. Allez, je dois retourner à la ligne. Salut !"
+   },
+   "e_dank": {
+    "fin": true,
+    "choix": [],
+    "nl": "Graag gedaan. Als er iets verandert, laat Ine het je weten. Salut!",
+    "fr": "Avec plaisir. Si quelque chose change, Ine te le fera savoir. Salut !"
+   },
+   "e_bel": {
+    "fin": true,
+    "choix": [],
+    "nl": "Bel liever Ine, ik sta op de lijn. Zij weet alles ook. Allee, salut!",
+    "fr": "Appelle plutôt Ine, je suis sur la ligne. Elle sait tout aussi. Allez, salut !"
+   }
+  }
+ },
+ "apr_heftruck_dringend": {
+  "debut": "n1",
+  "noeuds": {
+   "n1": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Rustig. Wie heeft wat gevraagd?",
+      "fr": "Doucement. Qui a demandé quoi ?",
+      "vers": "a_ok"
+     },
+     {
+      "nl": "De voormontage eerst, die heeft voorrang.",
+      "fr": "La voormontage d'abord, elle a la priorité.",
+      "vers": "a_voor"
+     },
+     {
+      "nl": "Dat weet ik ook niet. Wie roept het hardst?",
+      "fr": "Je ne sais pas non plus. Qui crie le plus fort ?",
+      "vers": "a_grap"
+     }
+    ],
+    "nl": "Ik word gek. Drie mensen zeggen dat hun stukken dringend zijn. Ik kan maar één ding tegelijk doen. Wat eerst?",
+    "fr": "Je deviens fou. Trois personnes disent que leurs pièces sont urgentes. Je ne peux faire qu'une chose à la fois. Quoi d'abord ?"
+   },
+   "a_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Welke lijn stilstaat als ze niets krijgt.",
+      "fr": "Quelle ligne s'arrête si elle ne reçoit rien.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Voor welke orders, en wanneer die vertrekken.",
+      "fr": "Pour quelles commandes, et quand elles partent.",
+      "vers": "b_orders"
+     },
+     {
+      "nl": "Wie het eerst gevraagd heeft.",
+      "fr": "Qui a demandé en premier.",
+      "vers": "b_eerst"
+     }
+    ],
+    "nl": "De voormontage wil profielen, de lakkerij wil een pallet terug, en de montage wil platen. Allemaal voor nu. Wat moet je weten?",
+    "fr": "La voormontage veut des profilés, la lakkerij veut une palette en retour, et le montage veut des plaques. Tous pour maintenant. Qu'est-ce que tu dois savoir ?"
+   },
+   "a_voor": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Welke lijn stilstaat als ze niets krijgt.",
+      "fr": "Quelle ligne s'arrête si elle ne reçoit rien.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Voor welke orders, en wanneer die vertrekken.",
+      "fr": "Pour quelles commandes, et quand elles partent.",
+      "vers": "b_orders"
+     },
+     {
+      "nl": "Wie het eerst gevraagd heeft.",
+      "fr": "Qui a demandé en premier.",
+      "vers": "b_eerst"
+     }
+    ],
+    "nl": "Ja, dat weet ik, maar de montage zegt dat haar lijn stilstaat. Wie wil wat: profielen voor de voormontage, een pallet voor de lakkerij, platen voor de montage. Wat moet je nog weten?",
+    "fr": "Oui, je sais, mais le montage dit que sa ligne est à l'arrêt. Qui veut quoi : des profilés pour la voormontage, une palette pour la lakkerij, des plaques pour le montage. Qu'est-ce que tu dois encore savoir ?"
+   },
+   "a_grap": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Welke lijn stilstaat als ze niets krijgt.",
+      "fr": "Quelle ligne s'arrête si elle ne reçoit rien.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Voor welke orders, en wanneer die vertrekken.",
+      "fr": "Pour quelles commandes, et quand elles partent.",
+      "vers": "b_orders"
+     },
+     {
+      "nl": "Wie het eerst gevraagd heeft.",
+      "fr": "Qui a demandé en premier.",
+      "vers": "b_eerst"
+     }
+    ],
+    "nl": "Haha, de montage, altijd. Maar serieus: profielen voor de voormontage, een pallet voor de lakkerij, platen voor de montage. Wat moet je weten?",
+    "fr": "Haha, le montage, toujours. Mais sérieusement : des profilés pour la voormontage, une palette pour la lakkerij, des plaques pour le montage. Qu'est-ce que tu dois savoir ?"
+   },
+   "b_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Eerst de profielen voor de voormontage.",
+      "fr": "D'abord les profilés pour la voormontage.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Eerst de platen voor de montage, die roepen het luidst.",
+      "fr": "D'abord les plaques pour le montage, ils crient le plus fort.",
+      "vers": "c_fout"
+     },
+     {
+      "nl": "En de pallet van de lakkerij, is die dringend?",
+      "fr": "Et la palette de la lakkerij, elle est urgente ?",
+      "vers": "c_lak"
+     }
+    ],
+    "nl": "De montage zegt dat ze stilstaan, maar ze hebben nog voor een uur. De voormontage heeft nog voor tien minuten. Wat doe ik eerst?",
+    "fr": "Le montage dit qu'ils sont à l'arrêt, mais ils en ont encore pour une heure. La voormontage en a encore pour dix minutes. Je fais quoi d'abord ?"
+   },
+   "b_orders": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Eerst de profielen voor de voormontage.",
+      "fr": "D'abord les profilés pour la voormontage.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Eerst de platen voor de montage, die roepen het luidst.",
+      "fr": "D'abord les plaques pour le montage, ils crient le plus fort.",
+      "vers": "c_fout"
+     },
+     {
+      "nl": "En de pallet van de lakkerij, is die dringend?",
+      "fr": "Et la palette de la lakkerij, elle est urgente ?",
+      "vers": "c_lak"
+     }
+    ],
+    "nl": "De orders van de voormontage vertrekken morgen, die van de montage donderdag. De voormontage heeft nog voor tien minuten. Wat doe ik eerst?",
+    "fr": "Les commandes de la voormontage partent demain, celles du montage jeudi. La voormontage en a encore pour dix minutes. Je fais quoi d'abord ?"
+   },
+   "b_eerst": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Eerst de profielen voor de voormontage.",
+      "fr": "D'abord les profilés pour la voormontage.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Eerst de platen voor de montage, die roepen het luidst.",
+      "fr": "D'abord les plaques pour le montage, ils crient le plus fort.",
+      "vers": "c_fout"
+     },
+     {
+      "nl": "En de pallet van de lakkerij, is die dringend?",
+      "fr": "Et la palette de la lakkerij, elle est urgente ?",
+      "vers": "c_lak"
+     }
+    ],
+    "nl": "Dat helpt niet, hè. Het is niet omdat je het eerst vraagt dat het dringend is. Maar de voormontage heeft nog voor tien minuten, de montage voor een uur. Wat doe ik eerst?",
+    "fr": "Ça n'aide pas, hein. Ce n'est pas parce que tu demandes en premier que c'est urgent. Mais la voormontage en a encore pour dix minutes, le montage pour une heure. Je fais quoi d'abord ?"
+   },
+   "c_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De platen voor de montage. De pallet van de lakkerij op het einde.",
+      "fr": "Les plaques pour le montage. La palette de la lakkerij à la fin.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "De pallet van de lakkerij, die ligt op de weg.",
+      "fr": "La palette de la lakkerij, elle est sur le chemin.",
+      "vers": "d_weg"
+     },
+     {
+      "nl": "Wat vind jij? Jij kent de weg beter.",
+      "fr": "Qu'est-ce que tu en penses ? Tu connais mieux le chemin.",
+      "vers": "d_jij"
+     }
+    ],
+    "nl": "Oké, dat is logisch. En daarna?",
+    "fr": "D'accord, c'est logique. Et après ?"
+   },
+   "c_fout": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De platen voor de montage. De pallet van de lakkerij op het einde.",
+      "fr": "Les plaques pour le montage. La palette de la lakkerij à la fin.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "De pallet van de lakkerij, die ligt op de weg.",
+      "fr": "La palette de la lakkerij, elle est sur le chemin.",
+      "vers": "d_weg"
+     },
+     {
+      "nl": "Wat vind jij? Jij kent de weg beter.",
+      "fr": "Qu'est-ce que tu en penses ? Tu connais mieux le chemin.",
+      "vers": "d_jij"
+     }
+    ],
+    "nl": "Luid roepen is niet dringend, hè. De voormontage heeft nog voor tien minuten, en ze heeft voorrang. Dus eerst de profielen. En daarna?",
+    "fr": "Crier fort, ce n'est pas urgent, hein. La voormontage en a encore pour dix minutes, et elle a la priorité. Donc d'abord les profilés. Et après ?"
+   },
+   "c_lak": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De platen voor de montage. De pallet van de lakkerij op het einde.",
+      "fr": "Les plaques pour le montage. La palette de la lakkerij à la fin.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "De pallet van de lakkerij, die ligt op de weg.",
+      "fr": "La palette de la lakkerij, elle est sur le chemin.",
+      "vers": "d_weg"
+     },
+     {
+      "nl": "Wat vind jij? Jij kent de weg beter.",
+      "fr": "Qu'est-ce que tu en penses ? Tu connais mieux le chemin.",
+      "vers": "d_jij"
+     }
+    ],
+    "nl": "Nee, het is een lege pallet, die kan wachten. Dus eerst de profielen voor de voormontage? En daarna?",
+    "fr": "Non, c'est une palette vide, elle peut attendre. Donc d'abord les profilés pour la voormontage ? Et après ?"
+   },
+   "d_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dat ze nog voor een uur hebben, en dat je binnen twintig minuten komt.",
+      "fr": "Qu'ils en ont encore pour une heure, et que tu viens dans vingt minutes.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Dat ik het zo beslist heb. Bel me als er een probleem is.",
+      "fr": "Que c'est moi qui l'ai décidé. Qu'ils m'appellent s'il y a un problème.",
+      "vers": "e_ik"
+     },
+     {
+      "nl": "Niets, het is zo.",
+      "fr": "Rien, c'est comme ça.",
+      "vers": "e_niets"
+     }
+    ],
+    "nl": "Goed. Maar de montage gaat boos zijn. Wat zeg ik tegen hen?",
+    "fr": "Bien. Mais le montage va être fâché. Qu'est-ce que je leur dis ?"
+   },
+   "d_weg": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dat ze nog voor een uur hebben, en dat je binnen twintig minuten komt.",
+      "fr": "Qu'ils en ont encore pour une heure, et que tu viens dans vingt minutes.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Dat ik het zo beslist heb. Bel me als er een probleem is.",
+      "fr": "Que c'est moi qui l'ai décidé. Qu'ils m'appellent s'il y a un problème.",
+      "vers": "e_ik"
+     },
+     {
+      "nl": "Niets, het is zo.",
+      "fr": "Rien, c'est comme ça.",
+      "vers": "e_niets"
+     }
+    ],
+    "nl": "Als ze op de weg ligt, oké, maar dan snel, want de montage wacht. Maar de montage gaat boos zijn. Wat zeg ik tegen hen?",
+    "fr": "Si elle est sur le chemin, d'accord, mais vite alors, parce que le montage attend. Mais le montage va être fâché. Qu'est-ce que je leur dis ?"
+   },
+   "d_jij": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dat ze nog voor een uur hebben, en dat je binnen twintig minuten komt.",
+      "fr": "Qu'ils en ont encore pour une heure, et que tu viens dans vingt minutes.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Dat ik het zo beslist heb. Bel me als er een probleem is.",
+      "fr": "Que c'est moi qui l'ai décidé. Qu'ils m'appellent s'il y a un problème.",
+      "vers": "e_ik"
+     },
+     {
+      "nl": "Niets, het is zo.",
+      "fr": "Rien, c'est comme ça.",
+      "vers": "e_niets"
+     }
+    ],
+    "nl": "Ik doe eerst de platen, de pallet op het einde. Maar de montage gaat boos zijn. Wat zeg ik tegen hen?",
+    "fr": "Je fais d'abord les plaques, la palette à la fin. Mais le montage va être fâché. Qu'est-ce que je leur dis ?"
+   },
+   "e_ok": {
+    "fin": true,
+    "choix": [],
+    "nl": "Goed, dat kan ik zeggen. Profielen, platen, pallet. Allee, ik ben weg. Merci, hè!",
+    "fr": "Bien, ça je peux le dire. Profilés, plaques, palette. Allez, je file. Merci, hein !"
+   },
+   "e_ik": {
+    "fin": true,
+    "choix": [],
+    "nl": "Oké, dan sturen ze ze naar jou. Profielen, platen, pallet. Allee, ik ben weg. Merci!",
+    "fr": "D'accord, alors je te les envoie. Profilés, plaques, palette. Allez, je file. Merci !"
+   },
+   "e_niets": {
+    "fin": true,
+    "choix": [],
+    "nl": "Haha, dat ga ik zo niet zeggen. Ik zeg dat ze nog voor een uur hebben. Profielen, platen, pallet. Allee, ik ben weg!",
+    "fr": "Haha, je ne vais pas dire ça comme ça. Je dis qu'ils en ont encore pour une heure. Profilés, plaques, palette. Allez, je file !"
+   }
+  }
+ },
+ "apr_inkoopgroep": {
+  "debut": "n1",
+  "noeuds": {
+   "n1": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Hallo Sandra. Ik bel voor een artikel in stockbreuk: 0214, de bevestigingsplaat.",
+      "fr": "Bonjour Sandra. J'appelle pour un article en rupture : le 0214, la plaque de fixation.",
+      "vers": "a_ok"
+     },
+     {
+      "nl": "Hallo, ik heb gezien dat jij de aankoper bent voor 0214.",
+      "fr": "Bonjour, j'ai vu que tu es l'acheteuse pour le 0214.",
+      "vers": "a_aankoper"
+     },
+     {
+      "nl": "Hallo, ik weet niet of ik bij jou juist ben. Het is voor een aankoopartikel.",
+      "fr": "Bonjour, je ne sais pas si je suis à la bonne personne. C'est pour un article d'achat.",
+      "vers": "a_juist"
+     }
+    ],
+    "nl": "Aankoop, met Sandra. Wat kan ik voor je doen?",
+    "fr": "Achat, Sandra à l'appareil. Qu'est-ce que je peux faire pour toi ?"
+   },
+   "a_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Voor de voormontage en de montage.",
+      "fr": "Pour la voormontage et le montage.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Voor de montage. Die lijn staat bijna stil.",
+      "fr": "Pour le montage. Cette ligne est presque à l'arrêt.",
+      "vers": "b_mont"
+     },
+     {
+      "nl": "Dat weet ik niet precies. Ik kijk het na.",
+      "fr": "Je ne sais pas exactement. Je vérifie.",
+      "vers": "b_weet"
+     }
+    ],
+    "nl": "0214, ja, daar hebben we problemen mee. Voor welke afdelingen?",
+    "fr": "Le 0214, oui, on a des problèmes avec. Pour quels départements ?"
+   },
+   "a_aankoper": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Voor de voormontage en de montage.",
+      "fr": "Pour la voormontage et le montage.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Voor de montage. Die lijn staat bijna stil.",
+      "fr": "Pour le montage. Cette ligne est presque à l'arrêt.",
+      "vers": "b_mont"
+     },
+     {
+      "nl": "Dat weet ik niet precies. Ik kijk het na.",
+      "fr": "Je ne sais pas exactement. Je vérifie.",
+      "vers": "b_weet"
+     }
+    ],
+    "nl": "Ja, dat klopt, het staat in mijn inkoopgroep. 0214, daar hebben we problemen mee. Voor welke afdelingen?",
+    "fr": "Oui, c'est juste, c'est dans mon groupe d'achat. Le 0214, on a des problèmes avec. Pour quels départements ?"
+   },
+   "a_juist": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Voor de voormontage en de montage.",
+      "fr": "Pour la voormontage et le montage.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Voor de montage. Die lijn staat bijna stil.",
+      "fr": "Pour le montage. Cette ligne est presque à l'arrêt.",
+      "vers": "b_mont"
+     },
+     {
+      "nl": "Dat weet ik niet precies. Ik kijk het na.",
+      "fr": "Je ne sais pas exactement. Je vérifie.",
+      "vers": "b_weet"
+     }
+    ],
+    "nl": "Welk artikel? Ah, 0214. Ja, dat staat in mijn inkoopgroep, je bent juist. Daar hebben we problemen mee. Voor welke afdelingen?",
+    "fr": "Quel article ? Ah, le 0214. Oui, c'est dans mon groupe d'achat, tu es à la bonne personne. On a des problèmes avec. Pour quels départements ?"
+   },
+   "b_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Tweehonderd stuks. Het staat sinds maandag op nul.",
+      "fr": "Deux cents pièces. C'est à zéro depuis lundi.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Tweehonderd. Sinds wanneer weet ik niet precies.",
+      "fr": "Deux cents. Depuis quand, je ne sais pas exactement.",
+      "vers": "c_weet"
+     },
+     {
+      "nl": "Zo veel mogelijk, het is dringend.",
+      "fr": "Le plus possible, c'est urgent.",
+      "vers": "c_vaag"
+     }
+    ],
+    "nl": "Oké. Hoeveel hebben jullie nodig, en sinds wanneer staat het op nul?",
+    "fr": "D'accord. Vous en avez besoin de combien, et depuis quand c'est à zéro ?"
+   },
+   "b_mont": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Tweehonderd stuks. Het staat sinds maandag op nul.",
+      "fr": "Deux cents pièces. C'est à zéro depuis lundi.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Tweehonderd. Sinds wanneer weet ik niet precies.",
+      "fr": "Deux cents. Depuis quand, je ne sais pas exactement.",
+      "vers": "c_weet"
+     },
+     {
+      "nl": "Zo veel mogelijk, het is dringend.",
+      "fr": "Le plus possible, c'est urgent.",
+      "vers": "c_vaag"
+     }
+    ],
+    "nl": "Alleen de montage? Ik dacht dat de voormontage het ook gebruikt. Hoe dan ook: hoeveel hebben jullie nodig, en sinds wanneer staat het op nul?",
+    "fr": "Seulement le montage ? Je croyais que la voormontage l'utilisait aussi. En tout cas : vous en avez besoin de combien, et depuis quand c'est à zéro ?"
+   },
+   "b_weet": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Tweehonderd stuks. Het staat sinds maandag op nul.",
+      "fr": "Deux cents pièces. C'est à zéro depuis lundi.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Tweehonderd. Sinds wanneer weet ik niet precies.",
+      "fr": "Deux cents. Depuis quand, je ne sais pas exactement.",
+      "vers": "c_weet"
+     },
+     {
+      "nl": "Zo veel mogelijk, het is dringend.",
+      "fr": "Le plus possible, c'est urgent.",
+      "vers": "c_vaag"
+     }
+    ],
+    "nl": "Doe dat, want dat moet ik weten voor de leverancier. Ik denk voormontage en montage. Hoeveel hebben jullie nodig, en sinds wanneer staat het op nul?",
+    "fr": "Fais-le, parce que je dois le savoir pour le fournisseur. Je pense voormontage et montage. Vous en avez besoin de combien, et depuis quand c'est à zéro ?"
+   },
+   "c_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Wanneer wordt de levering verwacht?",
+      "fr": "Quand est-ce que la livraison est attendue ?",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Kan de leverancier al een deel leveren?",
+      "fr": "Le fournisseur peut déjà livrer une partie ?",
+      "vers": "d_deel"
+     },
+     {
+      "nl": "Nee, ik wou het alleen melden.",
+      "fr": "Non, je voulais juste le signaler.",
+      "vers": "d_melden"
+     }
+    ],
+    "nl": "Tweehonderd, sinds maandag, genoteerd. Heb je nog een vraag?",
+    "fr": "Deux cents, depuis lundi, noté. Tu as encore une question ?"
+   },
+   "c_weet": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Wanneer wordt de levering verwacht?",
+      "fr": "Quand est-ce que la livraison est attendue ?",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Kan de leverancier al een deel leveren?",
+      "fr": "Le fournisseur peut déjà livrer une partie ?",
+      "vers": "d_deel"
+     },
+     {
+      "nl": "Nee, ik wou het alleen melden.",
+      "fr": "Non, je voulais juste le signaler.",
+      "vers": "d_melden"
+     }
+    ],
+    "nl": "Kijk het na in AX, de datum staat bij de laatste beweging. Tweehonderd, genoteerd. Heb je nog een vraag?",
+    "fr": "Vérifie dans AX, la date est au dernier mouvement. Deux cents, noté. Tu as encore une question ?"
+   },
+   "c_vaag": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Wanneer wordt de levering verwacht?",
+      "fr": "Quand est-ce que la livraison est attendue ?",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Kan de leverancier al een deel leveren?",
+      "fr": "Le fournisseur peut déjà livrer une partie ?",
+      "vers": "d_deel"
+     },
+     {
+      "nl": "Nee, ik wou het alleen melden.",
+      "fr": "Non, je voulais juste le signaler.",
+      "vers": "d_melden"
+     }
+    ],
+    "nl": "Zo veel mogelijk kan ik niet bestellen, hè. Ik heb een getal nodig. Ah, op het bord staat tweehonderd? Oké, genoteerd. Heb je nog een vraag?",
+    "fr": "Le plus possible, je ne peux pas commander ça, hein. J'ai besoin d'un chiffre. Ah, sur le tableau il y a deux cents ? D'accord, noté. Tu as encore une question ?"
+   },
+   "d_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja. Is een deellevering mogelijk, voor deze week?",
+      "fr": "Oui. Une livraison partielle est possible, pour cette semaine ?",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Ja, te laat. Dan moeten we de orders uitstellen.",
+      "fr": "Oui, trop tard. Alors on doit reporter les commandes.",
+      "vers": "e_uitstel"
+     },
+     {
+      "nl": "Ik weet het niet. Ik vraag het aan Jens.",
+      "fr": "Je ne sais pas. Je demande à Jens.",
+      "vers": "e_jens"
+     }
+    ],
+    "nl": "De volgende levering is volgende donderdag. Dat is laat voor jullie, hè?",
+    "fr": "La prochaine livraison, c'est jeudi prochain. C'est tard pour vous, hein ?"
+   },
+   "d_deel": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja. Is een deellevering mogelijk, voor deze week?",
+      "fr": "Oui. Une livraison partielle est possible, pour cette semaine ?",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Ja, te laat. Dan moeten we de orders uitstellen.",
+      "fr": "Oui, trop tard. Alors on doit reporter les commandes.",
+      "vers": "e_uitstel"
+     },
+     {
+      "nl": "Ik weet het niet. Ik vraag het aan Jens.",
+      "fr": "Je ne sais pas. Je demande à Jens.",
+      "vers": "e_jens"
+     }
+    ],
+    "nl": "Goede vraag. Ik bel ze vandaag. De volledige levering is pas volgende donderdag. Dat is laat voor jullie, hè?",
+    "fr": "Bonne question. Je les appelle aujourd'hui. La livraison complète, c'est seulement jeudi prochain. C'est tard pour vous, hein ?"
+   },
+   "d_melden": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja. Is een deellevering mogelijk, voor deze week?",
+      "fr": "Oui. Une livraison partielle est possible, pour cette semaine ?",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Ja, te laat. Dan moeten we de orders uitstellen.",
+      "fr": "Oui, trop tard. Alors on doit reporter les commandes.",
+      "vers": "e_uitstel"
+     },
+     {
+      "nl": "Ik weet het niet. Ik vraag het aan Jens.",
+      "fr": "Je ne sais pas. Je demande à Jens.",
+      "vers": "e_jens"
+     }
+    ],
+    "nl": "Goed dat je het meldt. De volgende levering is volgende donderdag. Dat is laat voor jullie, hè?",
+    "fr": "Bien que tu le signales. La prochaine livraison, c'est jeudi prochain. C'est tard pour vous, hein ?"
+   },
+   "e_ok": {
+    "fin": true,
+    "choix": [],
+    "nl": "Ik vraag aan de leverancier of ze vrijdag al vijftig stuks kunnen sturen. Ik laat het je vandaag nog weten. Tot later!",
+    "fr": "Je demande au fournisseur s'ils peuvent envoyer cinquante pièces dès vendredi. Je te le dis aujourd'hui encore. À plus tard !"
+   },
+   "e_uitstel": {
+    "fin": true,
+    "choix": [],
+    "nl": "Dat beslist Jens, niet wij. Maar ik vraag de leverancier of er een deellevering kan komen, en ik laat het je weten. Tot later!",
+    "fr": "Ça, c'est Jens qui décide, pas nous. Mais je demande au fournisseur s'il peut y avoir une livraison partielle, et je te le fais savoir. À plus tard !"
+   },
+   "e_jens": {
+    "fin": true,
+    "choix": [],
+    "nl": "Doe dat. Ik vraag ondertussen aan de leverancier of een deellevering kan. Ik bel je terug. Salut!",
+    "fr": "Fais ça. Moi, en attendant, je demande au fournisseur si une livraison partielle est possible. Je te rappelle. Salut !"
+   }
+  }
+ },
+ "apr_kaart_dubbel": {
+  "debut": "n1",
+  "noeuds": {
+   "n1": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik kijk het meteen na. Welke configuratie is het?",
+      "fr": "Je vérifie tout de suite. C'est quelle configuration ?",
+      "vers": "a_ok"
+     },
+     {
+      "nl": "Ik heb ze nog niet gezien. Ik doe ze straks.",
+      "fr": "Je ne les ai pas encore vues. Je les fais tout à l'heure.",
+      "vers": "a_later"
+     },
+     {
+      "nl": "Voor welke afdeling is die kaart? Voormontage?",
+      "fr": "Cette carte, c'est pour quel département ? La voormontage ?",
+      "vers": "a_afd"
+     }
+    ],
+    "nl": "Hé, ik heb vanmorgen een kaart in de bak gelegd voor de armsteunen, maar ik zie nog niks. Ik heb die stukken echt nodig vandaag! Kan je efkes kijken?",
+    "fr": "Hé, j'ai mis ce matin une carte dans le bac pour les accoudoirs, mais je ne vois toujours rien. J'ai vraiment besoin de ces pièces aujourd'hui ! Tu peux jeter un œil ?"
+   },
+   "a_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Er zijn al twee kaarten in omloop voor dezelfde configuratie.",
+      "fr": "Il y a déjà deux cartes en circulation pour la même configuration.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Ik zie twee kaarten, dus die van jou is de derde. Dat mag niet.",
+      "fr": "Je vois deux cartes, donc la tienne est la troisième. Ce n'est pas permis.",
+      "vers": "b_bot"
+     },
+     {
+      "nl": "Ik zie twee kaarten, maar ik weet niet voor welke afdeling.",
+      "fr": "Je vois deux cartes, mais je ne sais pas pour quel département.",
+      "vers": "b_afd"
+     }
+    ],
+    "nl": "De armsteun voor de grote schermen, configuratie veertig. Voor de voormontage van Oudeberg. Wat zie je?",
+    "fr": "L'accoudoir pour les grands stores, configuration quarante. Pour la voormontage d'Oudeberg. Tu vois quoi ?"
+   },
+   "a_later": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Er zijn al twee kaarten in omloop voor dezelfde configuratie.",
+      "fr": "Il y a déjà deux cartes en circulation pour la même configuration.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Ik zie twee kaarten, dus die van jou is de derde. Dat mag niet.",
+      "fr": "Je vois deux cartes, donc la tienne est la troisième. Ce n'est pas permis.",
+      "vers": "b_bot"
+     },
+     {
+      "nl": "Ik zie twee kaarten, maar ik weet niet voor welke afdeling.",
+      "fr": "Je vois deux cartes, mais je ne sais pas pour quel département.",
+      "vers": "b_afd"
+     }
+    ],
+    "nl": "Straks? Allee, de lijn staat bijna stil, hè. Het is de armsteun voor de grote schermen, configuratie veertig. Voor de voormontage van Oudeberg. Kan je efkes kijken?",
+    "fr": "Tout à l'heure ? Allez, la ligne est presque à l'arrêt, hein. C'est l'accoudoir pour les grands stores, configuration quarante. Pour la voormontage d'Oudeberg. Tu peux jeter un œil ?"
+   },
+   "a_afd": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Er zijn al twee kaarten in omloop voor dezelfde configuratie.",
+      "fr": "Il y a déjà deux cartes en circulation pour la même configuration.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Ik zie twee kaarten, dus die van jou is de derde. Dat mag niet.",
+      "fr": "Je vois deux cartes, donc la tienne est la troisième. Ce n'est pas permis.",
+      "vers": "b_bot"
+     },
+     {
+      "nl": "Ik zie twee kaarten, maar ik weet niet voor welke afdeling.",
+      "fr": "Je vois deux cartes, mais je ne sais pas pour quel département.",
+      "vers": "b_afd"
+     }
+    ],
+    "nl": "Ja, voormontage, hier in Oudeberg. De armsteun voor de grote schermen, configuratie veertig. Wat zie je?",
+    "fr": "Oui, la voormontage, ici à Oudeberg. L'accoudoir pour les grands stores, configuration quarante. Tu vois quoi ?"
+   },
+   "b_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Maximum twee dezelfde kaarten. Een derde is niet normaal.",
+      "fr": "Maximum deux cartes identiques. Une troisième, ce n'est pas normal.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Misschien is een van de twee voor een andere afdeling. Ik check het.",
+      "fr": "Peut-être qu'une des deux est pour un autre département. Je vérifie.",
+      "vers": "c_check"
+     },
+     {
+      "nl": "Dan is jouw kaart fout. Ik gooi ze weg.",
+      "fr": "Alors ta carte est fausse. Je la jette.",
+      "vers": "c_fout"
+     }
+    ],
+    "nl": "Twee? Maar ik heb er toch maar één gelegd! Wat betekent dat dan?",
+    "fr": "Deux ? Mais je n'en ai mis qu'une ! Ça veut dire quoi, alors ?"
+   },
+   "b_bot": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Maximum twee dezelfde kaarten. Een derde is niet normaal.",
+      "fr": "Maximum deux cartes identiques. Une troisième, ce n'est pas normal.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Misschien is een van de twee voor een andere afdeling. Ik check het.",
+      "fr": "Peut-être qu'une des deux est pour un autre département. Je vérifie.",
+      "vers": "c_check"
+     },
+     {
+      "nl": "Dan is jouw kaart fout. Ik gooi ze weg.",
+      "fr": "Alors ta carte est fausse. Je la jette.",
+      "vers": "c_fout"
+     }
+    ],
+    "nl": "Hola, rustig, hè. Ik wist dat niet. Waarom mag dat niet?",
+    "fr": "Holà, doucement, hein. Je ne savais pas. Pourquoi ce n'est pas permis ?"
+   },
+   "b_afd": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Maximum twee dezelfde kaarten. Een derde is niet normaal.",
+      "fr": "Maximum deux cartes identiques. Une troisième, ce n'est pas normal.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Misschien is een van de twee voor een andere afdeling. Ik check het.",
+      "fr": "Peut-être qu'une des deux est pour un autre département. Je vérifie.",
+      "vers": "c_check"
+     },
+     {
+      "nl": "Dan is jouw kaart fout. Ik gooi ze weg.",
+      "fr": "Alors ta carte est fausse. Je la jette.",
+      "vers": "c_fout"
+     }
+    ],
+    "nl": "Kijk eens goed, want die kaarten lijken op elkaar. Wat betekent dat dan, twee kaarten?",
+    "fr": "Regarde bien, parce que ces cartes se ressemblent. Ça veut dire quoi, alors, deux cartes ?"
+   },
+   "c_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik leg ze in het vakje van Geert. Hij beslist.",
+      "fr": "Je la mets dans le casier de Geert. C'est lui qui décide.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Eerst kijk ik of het echt dezelfde afdeling is.",
+      "fr": "D'abord je regarde si c'est vraiment le même département.",
+      "vers": "d_afd"
+     },
+     {
+      "nl": "Ik los ze gewoon op, dan heb je je stukken.",
+      "fr": "Je la résous simplement, comme ça tu as tes pièces.",
+      "vers": "d_fout"
+     }
+    ],
+    "nl": "Oké, maar ik heb die stukken nodig. Wat ga je met mijn kaart doen?",
+    "fr": "D'accord, mais j'ai besoin de ces pièces. Tu vas faire quoi avec ma carte ?"
+   },
+   "c_check": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dan zijn er maar twee voor jouw afdeling. Dat is normaal.",
+      "fr": "Alors il n'y en a que deux pour ton département. C'est normal.",
+      "vers": "e_twee"
+     },
+     {
+      "nl": "Dan los ik jouw kaart nu op.",
+      "fr": "Alors je résous ta carte maintenant.",
+      "vers": "e_nu"
+     },
+     {
+      "nl": "Wacht, ik tel ze nog eens, per afdeling.",
+      "fr": "Attends, je les recompte, par département.",
+      "vers": "e_tel"
+     }
+    ],
+    "nl": "Doe maar. Het zou kunnen, want de montage gebruikt die armsteun ook. Ja, kijk: één kaart is voor de montage. Dus?",
+    "fr": "Vas-y. Ça se pourrait, parce que le montage utilise aussi cet accoudoir. Oui, regarde : une carte est pour le montage. Donc ?"
+   },
+   "c_fout": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik kijk of er stock ligt op LV-0 of in het MIG.",
+      "fr": "Je regarde s'il y a du stock sur LV-0 ou au MIG.",
+      "vers": "f_stock"
+     },
+     {
+      "nl": "Ik verwittig Geert vandaag nog, met een mailtje.",
+      "fr": "Je préviens Geert aujourd'hui même, par un petit mail.",
+      "vers": "f_geert"
+     },
+     {
+      "nl": "Daar kan ik niets aan doen, sorry.",
+      "fr": "Je n'y peux rien, désolé.",
+      "vers": "f_niets"
+     }
+    ],
+    "nl": "Weggooien? Nee zeg, dat is mijn kaart! Een derde kaart gaat in het vakje van Geert, hij beslist. En ondertussen?",
+    "fr": "La jeter ? Non mais, c'est ma carte ! Une troisième carte va dans le casier de Geert, c'est lui qui décide. Et en attendant ?"
+   },
+   "d_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik kijk of er stock ligt op LV-0 of in het MIG.",
+      "fr": "Je regarde s'il y a du stock sur LV-0 ou au MIG.",
+      "vers": "f_stock"
+     },
+     {
+      "nl": "Ik verwittig Geert vandaag nog, met een mailtje.",
+      "fr": "Je préviens Geert aujourd'hui même, par un petit mail.",
+      "vers": "f_geert"
+     },
+     {
+      "nl": "Daar kan ik niets aan doen, sorry.",
+      "fr": "Je n'y peux rien, désolé.",
+      "vers": "f_niets"
+     }
+    ],
+    "nl": "Geert? Dat duurt dagen. En ondertussen?",
+    "fr": "Geert ? Ça prend des jours. Et en attendant ?"
+   },
+   "d_afd": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik kijk of er stock ligt op LV-0 of in het MIG.",
+      "fr": "Je regarde s'il y a du stock sur LV-0 ou au MIG.",
+      "vers": "f_stock"
+     },
+     {
+      "nl": "Ik verwittig Geert vandaag nog, met een mailtje.",
+      "fr": "Je préviens Geert aujourd'hui même, par un petit mail.",
+      "vers": "f_geert"
+     },
+     {
+      "nl": "Daar kan ik niets aan doen, sorry.",
+      "fr": "Je n'y peux rien, désolé.",
+      "vers": "f_niets"
+     }
+    ],
+    "nl": "Goed idee, want die kaarten lijken op elkaar. Maar als het dezelfde afdeling is, wat dan? En ondertussen?",
+    "fr": "Bonne idée, parce que ces cartes se ressemblent. Mais si c'est le même département, alors quoi ? Et en attendant ?"
+   },
+   "d_fout": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik kijk of er stock ligt op LV-0 of in het MIG.",
+      "fr": "Je regarde s'il y a du stock sur LV-0 ou au MIG.",
+      "vers": "f_stock"
+     },
+     {
+      "nl": "Ik verwittig Geert vandaag nog, met een mailtje.",
+      "fr": "Je préviens Geert aujourd'hui même, par un petit mail.",
+      "vers": "f_geert"
+     },
+     {
+      "nl": "Daar kan ik niets aan doen, sorry.",
+      "fr": "Je n'y peux rien, désolé.",
+      "vers": "f_niets"
+     }
+    ],
+    "nl": "Dat zou ik graag hebben, maar dan zijn er drie kaarten in omloop. Dat klopt niet, hè. Wat doen we dan, en ondertussen?",
+    "fr": "J'aimerais bien, mais alors il y a trois cartes en circulation. Ça ne va pas, hein. On fait quoi alors, et en attendant ?"
+   },
+   "e_twee": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik kijk nu naar de stock en ik zet het op de kaart.",
+      "fr": "Je regarde le stock maintenant et je le note sur la carte.",
+      "vers": "f_stock"
+     },
+     {
+      "nl": "Vandaag nog, als er iets op LV-0 ligt.",
+      "fr": "Aujourd'hui encore, s'il y a quelque chose sur LV-0.",
+      "vers": "f_vandaag"
+     },
+     {
+      "nl": "Dat weet ik niet. Ik bel je terug.",
+      "fr": "Je ne sais pas. Je te rappelle.",
+      "vers": "f_niets"
+     }
+    ],
+    "nl": "Zie je wel! Ik wist dat ik gelijk had. Wanneer heb ik mijn stukken dan?",
+    "fr": "Tu vois ! Je savais que j'avais raison. Alors j'ai mes pièces quand ?"
+   },
+   "e_nu": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik kijk nu naar de stock en ik zet het op de kaart.",
+      "fr": "Je regarde le stock maintenant et je le note sur la carte.",
+      "vers": "f_stock"
+     },
+     {
+      "nl": "Vandaag nog, als er iets op LV-0 ligt.",
+      "fr": "Aujourd'hui encore, s'il y a quelque chose sur LV-0.",
+      "vers": "f_vandaag"
+     },
+     {
+      "nl": "Dat weet ik niet. Ik bel je terug.",
+      "fr": "Je ne sais pas. Je te rappelle.",
+      "vers": "f_niets"
+     }
+    ],
+    "nl": "Merci! Dat is normaal, twee kaarten voor mijn afdeling. Wanneer heb ik mijn stukken dan?",
+    "fr": "Merci ! C'est normal, deux cartes pour mon département. Alors j'ai mes pièces quand ?"
+   },
+   "e_tel": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik kijk nu naar de stock en ik zet het op de kaart.",
+      "fr": "Je regarde le stock maintenant et je le note sur la carte.",
+      "vers": "f_stock"
+     },
+     {
+      "nl": "Vandaag nog, als er iets op LV-0 ligt.",
+      "fr": "Aujourd'hui encore, s'il y a quelque chose sur LV-0.",
+      "vers": "f_vandaag"
+     },
+     {
+      "nl": "Dat weet ik niet. Ik bel je terug.",
+      "fr": "Je ne sais pas. Je te rappelle.",
+      "vers": "f_niets"
+     }
+    ],
+    "nl": "Tel maar. Montage één, voormontage twee: dus twee voor ons, dat is normaal. Wanneer heb ik mijn stukken dan?",
+    "fr": "Compte. Montage une, voormontage deux : donc deux pour nous, c'est normal. Alors j'ai mes pièces quand ?"
+   },
+   "f_vandaag": {
+    "fin": true,
+    "choix": [],
+    "nl": "Vandaag nog zou top zijn. Zet op de achterkant waar ze liggen, dan haal ik ze zelf. Merci, hè!",
+    "fr": "Aujourd'hui, ce serait top. Écris au dos où elles sont, je viendrai les chercher moi-même. Merci, hein !"
+   },
+   "f_stock": {
+    "fin": true,
+    "choix": [],
+    "nl": "Super, merci. Zet op de achterkant waar ik ze kan halen, dan stuur ik iemand. Allee, tot straks!",
+    "fr": "Super, merci. Écris au dos où je peux les prendre, et j'envoie quelqu'un. Allez, à tout à l'heure !"
+   },
+   "f_geert": {
+    "fin": true,
+    "choix": [],
+    "nl": "Oké, maar kijk ook efkes naar de stock, hè. Misschien ligt er nog iets. Bedankt in ieder geval.",
+    "fr": "D'accord, mais regarde aussi le stock, hein. Il y a peut-être encore quelque chose. Merci en tout cas."
+   },
+   "f_niets": {
+    "fin": true,
+    "choix": [],
+    "nl": "Hm. Kijk dan toch even naar de stock op LV-0, misschien ligt er nog iets. Ik kom straks terug.",
+    "fr": "Hm. Regarde quand même le stock sur LV-0, il reste peut-être quelque chose. Je repasse tout à l'heure."
+   }
+  }
+ },
+ "apr_kaarten_scannen": {
+  "debut": "n1",
+  "noeuds": {
+   "n1": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Naar ZON, dan Productgegevensbeheer.",
+      "fr": "Dans ZON, puis Productgegevensbeheer.",
+      "vers": "a_ok"
+     },
+     {
+      "nl": "Naar Alle productieorders, denk ik.",
+      "fr": "Dans « Alle productieorders », je crois.",
+      "vers": "a_fout"
+     },
+     {
+      "nl": "Ik weet het niet meer. Kan je het nog eens tonen?",
+      "fr": "Je ne sais plus. Tu peux me remontrer ?",
+      "vers": "a_toon"
+     }
+    ],
+    "nl": "Oké, alle kaarten zijn opgelost. Nu moeten ze nog in AX. Waar ga je naartoe?",
+    "fr": "Bon, toutes les cartes sont résolues. Maintenant il faut encore les mettre dans AX. Tu vas où ?"
+   },
+   "a_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Lijst aanvraag montageplateau.",
+      "fr": "« Lijst aanvraag montageplateau ».",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Vrijgegeven producten.",
+      "fr": "« Vrijgegeven producten ».",
+      "vers": "b_fout"
+     },
+     {
+      "nl": "Is het de lijst met montageplateau in de naam?",
+      "fr": "C'est la liste avec « montageplateau » dans le nom ?",
+      "vers": "b_vraag"
+     }
+    ],
+    "nl": "Goed. En dan?",
+    "fr": "Bien. Et ensuite ?"
+   },
+   "a_fout": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Lijst aanvraag montageplateau.",
+      "fr": "« Lijst aanvraag montageplateau ».",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Vrijgegeven producten.",
+      "fr": "« Vrijgegeven producten ».",
+      "vers": "b_fout"
+     },
+     {
+      "nl": "Is het de lijst met montageplateau in de naam?",
+      "fr": "C'est la liste avec « montageplateau » dans le nom ?",
+      "vers": "b_vraag"
+     }
+    ],
+    "nl": "Nee, dat is voor het uitstel. Voor de kaarten ga je naar ZON, dan Productgegevensbeheer. En dan?",
+    "fr": "Non, ça c'est pour les reports. Pour les cartes, tu vas dans ZON, puis Productgegevensbeheer. Et ensuite ?"
+   },
+   "a_toon": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Lijst aanvraag montageplateau.",
+      "fr": "« Lijst aanvraag montageplateau ».",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Vrijgegeven producten.",
+      "fr": "« Vrijgegeven producten ».",
+      "vers": "b_fout"
+     },
+     {
+      "nl": "Is het de lijst met montageplateau in de naam?",
+      "fr": "C'est la liste avec « montageplateau » dans le nom ?",
+      "vers": "b_vraag"
+     }
+    ],
+    "nl": "Geen probleem. ZON, dan Productgegevensbeheer. Kijk, hier. En dan?",
+    "fr": "Pas de problème. ZON, puis Productgegevensbeheer. Regarde, ici. Et ensuite ?"
+   },
+   "b_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De scanner aansluiten.",
+      "fr": "Brancher le scanner.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Niets, ik klik gewoon op de knop.",
+      "fr": "Rien, je clique simplement sur le bouton.",
+      "vers": "c_fout"
+     },
+     {
+      "nl": "Kijken of de hoofdlettertoets uit staat?",
+      "fr": "Vérifier que la touche majuscules est désactivée ?",
+      "vers": "c_caps"
+     }
+    ],
+    "nl": "Juist. Daar zie je de knop Scan barcode. Wat moet je doen voor je begint te scannen?",
+    "fr": "Exact. Là, tu vois le bouton « Scan barcode ». Qu'est-ce que tu dois faire avant de commencer à scanner ?"
+   },
+   "b_fout": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De scanner aansluiten.",
+      "fr": "Brancher le scanner.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Niets, ik klik gewoon op de knop.",
+      "fr": "Rien, je clique simplement sur le bouton.",
+      "vers": "c_fout"
+     },
+     {
+      "nl": "Kijken of de hoofdlettertoets uit staat?",
+      "fr": "Vérifier que la touche majuscules est désactivée ?",
+      "vers": "c_caps"
+     }
+    ],
+    "nl": "Nee, dat is om de aankoper te vinden. Voor de kaarten is het Lijst aanvraag montageplateau. Daar zie je de knop Scan barcode. Wat moet je doen voor je begint te scannen?",
+    "fr": "Non, ça c'est pour trouver l'acheteur. Pour les cartes, c'est « Lijst aanvraag montageplateau ». Là, tu vois le bouton « Scan barcode ». Qu'est-ce que tu dois faire avant de commencer à scanner ?"
+   },
+   "b_vraag": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De scanner aansluiten.",
+      "fr": "Brancher le scanner.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Niets, ik klik gewoon op de knop.",
+      "fr": "Rien, je clique simplement sur le bouton.",
+      "vers": "c_fout"
+     },
+     {
+      "nl": "Kijken of de hoofdlettertoets uit staat?",
+      "fr": "Vérifier que la touche majuscules est désactivée ?",
+      "vers": "c_caps"
+     }
+    ],
+    "nl": "Ja, Lijst aanvraag montageplateau. Daar zie je de knop Scan barcode. Wat moet je doen voor je begint te scannen?",
+    "fr": "Oui, « Lijst aanvraag montageplateau ». Là, tu vois le bouton « Scan barcode ». Qu'est-ce que tu dois faire avant de commencer à scanner ?"
+   },
+   "c_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De hoofdlettertoets moet uit staan.",
+      "fr": "La touche majuscules doit être désactivée.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "De kaarten moeten in de juiste volgorde liggen.",
+      "fr": "Les cartes doivent être dans le bon ordre.",
+      "vers": "d_fout"
+     },
+     {
+      "nl": "Nee, wat dan?",
+      "fr": "Non, quoi donc ?",
+      "vers": "d_vraag"
+     }
+    ],
+    "nl": "Ja, de scanner aansluiten. En nog iets, anders gaat het niet. Weet je wat?",
+    "fr": "Oui, brancher le scanner. Et encore une chose, sinon ça ne passe pas. Tu sais quoi ?"
+   },
+   "c_fout": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De hoofdlettertoets moet uit staan.",
+      "fr": "La touche majuscules doit être désactivée.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "De kaarten moeten in de juiste volgorde liggen.",
+      "fr": "Les cartes doivent être dans le bon ordre.",
+      "vers": "d_fout"
+     },
+     {
+      "nl": "Nee, wat dan?",
+      "fr": "Non, quoi donc ?",
+      "vers": "d_vraag"
+     }
+    ],
+    "nl": "Dan gebeurt er niets, hè. Eerst de scanner aansluiten. En nog iets, anders gaat het niet. Weet je wat?",
+    "fr": "Alors il ne se passe rien, hein. D'abord brancher le scanner. Et encore une chose, sinon ça ne passe pas. Tu sais quoi ?"
+   },
+   "c_caps": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De scanner aansluiten.",
+      "fr": "Brancher le scanner.",
+      "vers": "d_aansl"
+     },
+     {
+      "nl": "Op Scan barcode klikken.",
+      "fr": "Cliquer sur « Scan barcode ».",
+      "vers": "d_klik"
+     },
+     {
+      "nl": "Is dat alles?",
+      "fr": "C'est tout ?",
+      "vers": "d_alles"
+     }
+    ],
+    "nl": "Ja! Dat vergeet iedereen. Als de hoofdlettertoets aan staat, gaat de scan niet door. En wat nog, voor je begint?",
+    "fr": "Oui ! Tout le monde oublie ça. Si la touche majuscules est activée, le scan ne passe pas. Et quoi d'autre, avant de commencer ?"
+   },
+   "d_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik klik op Scan barcode en ik scan de eerste kaart.",
+      "fr": "Je clique sur « Scan barcode » et je scanne la première carte.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Ik scan alle kaarten tegelijk.",
+      "fr": "Je scanne toutes les cartes en même temps.",
+      "vers": "e_fout"
+     },
+     {
+      "nl": "Ik kijk eerst wat op de achterkant staat.",
+      "fr": "Je regarde d'abord ce qui est écrit au dos.",
+      "vers": "e_achter"
+     }
+    ],
+    "nl": "Precies. Dat vergeet iedereen. Allee, begin maar. Zeg luidop wat je doet. Wat doe je eerst?",
+    "fr": "Exactement. Tout le monde oublie ça. Allez, commence. Dis à voix haute ce que tu fais. Tu fais quoi d'abord ?"
+   },
+   "d_fout": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik klik op Scan barcode en ik scan de eerste kaart.",
+      "fr": "Je clique sur « Scan barcode » et je scanne la première carte.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Ik scan alle kaarten tegelijk.",
+      "fr": "Je scanne toutes les cartes en même temps.",
+      "vers": "e_fout"
+     },
+     {
+      "nl": "Ik kijk eerst wat op de achterkant staat.",
+      "fr": "Je regarde d'abord ce qui est écrit au dos.",
+      "vers": "e_achter"
+     }
+    ],
+    "nl": "Nee, de volgorde maakt niet uit. Het is de hoofdlettertoets: die moet uit staan, anders gaat de scan niet door. Allee, begin maar. Zeg luidop wat je doet. Wat doe je eerst?",
+    "fr": "Non, l'ordre n'a pas d'importance. C'est la touche majuscules : elle doit être désactivée, sinon le scan ne passe pas. Allez, commence. Dis à voix haute ce que tu fais. Tu fais quoi d'abord ?"
+   },
+   "d_vraag": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik klik op Scan barcode en ik scan de eerste kaart.",
+      "fr": "Je clique sur « Scan barcode » et je scanne la première carte.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Ik scan alle kaarten tegelijk.",
+      "fr": "Je scanne toutes les cartes en même temps.",
+      "vers": "e_fout"
+     },
+     {
+      "nl": "Ik kijk eerst wat op de achterkant staat.",
+      "fr": "Je regarde d'abord ce qui est écrit au dos.",
+      "vers": "e_achter"
+     }
+    ],
+    "nl": "De hoofdlettertoets. Die moet uit staan, anders gaat de scan niet door. Allee, begin maar. Zeg luidop wat je doet. Wat doe je eerst?",
+    "fr": "La touche majuscules. Elle doit être désactivée, sinon le scan ne passe pas. Allez, commence. Dis à voix haute ce que tu fais. Tu fais quoi d'abord ?"
+   },
+   "d_aansl": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik klik op Scan barcode en ik scan de eerste kaart.",
+      "fr": "Je clique sur « Scan barcode » et je scanne la première carte.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Ik scan alle kaarten tegelijk.",
+      "fr": "Je scanne toutes les cartes en même temps.",
+      "vers": "e_fout"
+     },
+     {
+      "nl": "Ik kijk eerst wat op de achterkant staat.",
+      "fr": "Je regarde d'abord ce qui est écrit au dos.",
+      "vers": "e_achter"
+     }
+    ],
+    "nl": "Juist, de scanner aansluiten. Allee, begin maar. Zeg luidop wat je doet. Wat doe je eerst?",
+    "fr": "Exact, brancher le scanner. Allez, commence. Dis à voix haute ce que tu fais. Tu fais quoi d'abord ?"
+   },
+   "d_klik": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik klik op Scan barcode en ik scan de eerste kaart.",
+      "fr": "Je clique sur « Scan barcode » et je scanne la première carte.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Ik scan alle kaarten tegelijk.",
+      "fr": "Je scanne toutes les cartes en même temps.",
+      "vers": "e_fout"
+     },
+     {
+      "nl": "Ik kijk eerst wat op de achterkant staat.",
+      "fr": "Je regarde d'abord ce qui est écrit au dos.",
+      "vers": "e_achter"
+     }
+    ],
+    "nl": "Dat komt pas daarna. Eerst de scanner aansluiten. Allee, begin maar. Zeg luidop wat je doet. Wat doe je eerst?",
+    "fr": "Ça, c'est après. D'abord brancher le scanner. Allez, commence. Dis à voix haute ce que tu fais. Tu fais quoi d'abord ?"
+   },
+   "d_alles": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik klik op Scan barcode en ik scan de eerste kaart.",
+      "fr": "Je clique sur « Scan barcode » et je scanne la première carte.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Ik scan alle kaarten tegelijk.",
+      "fr": "Je scanne toutes les cartes en même temps.",
+      "vers": "e_fout"
+     },
+     {
+      "nl": "Ik kijk eerst wat op de achterkant staat.",
+      "fr": "Je regarde d'abord ce qui est écrit au dos.",
+      "vers": "e_achter"
+     }
+    ],
+    "nl": "Nee, ook de scanner aansluiten, hè. Allee, begin maar. Zeg luidop wat je doet. Wat doe je eerst?",
+    "fr": "Non, il faut aussi brancher le scanner, hein. Allez, commence. Dis à voix haute ce que tu fais. Tu fais quoi d'abord ?"
+   },
+   "e_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik scan de volgende kaart, één na één.",
+      "fr": "Je scanne la carte suivante, une par une.",
+      "vers": "f_ok"
+     },
+     {
+      "nl": "Ik moet eerst opslaan, toch?",
+      "fr": "Je dois d'abord enregistrer, non ?",
+      "vers": "f_opslaan"
+     },
+     {
+      "nl": "Deze gaat niet door. Wat doe ik verkeerd?",
+      "fr": "Celle-ci ne passe pas. Qu'est-ce que je fais de travers ?",
+      "vers": "f_fout"
+     }
+    ],
+    "nl": "Goed. Kijk, hij is erdoor. En de volgende?",
+    "fr": "Bien. Regarde, c'est passé. Et la suivante ?"
+   },
+   "e_fout": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik scan de volgende kaart, één na één.",
+      "fr": "Je scanne la carte suivante, une par une.",
+      "vers": "f_ok"
+     },
+     {
+      "nl": "Ik moet eerst opslaan, toch?",
+      "fr": "Je dois d'abord enregistrer, non ?",
+      "vers": "f_opslaan"
+     },
+     {
+      "nl": "Deze gaat niet door. Wat doe ik verkeerd?",
+      "fr": "Celle-ci ne passe pas. Qu'est-ce que je fais de travers ?",
+      "vers": "f_fout"
+     }
+    ],
+    "nl": "Nee, één na één, anders weet je niet welke erdoor is. Klik op Scan barcode en scan de eerste. Kijk, hij is erdoor. En de volgende?",
+    "fr": "Non, une par une, sinon tu ne sais pas laquelle est passée. Clique sur « Scan barcode » et scanne la première. Regarde, c'est passé. Et la suivante ?"
+   },
+   "e_achter": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik scan de volgende kaart, één na één.",
+      "fr": "Je scanne la carte suivante, une par une.",
+      "vers": "f_ok"
+     },
+     {
+      "nl": "Ik moet eerst opslaan, toch?",
+      "fr": "Je dois d'abord enregistrer, non ?",
+      "vers": "f_opslaan"
+     },
+     {
+      "nl": "Deze gaat niet door. Wat doe ik verkeerd?",
+      "fr": "Celle-ci ne passe pas. Qu'est-ce que je fais de travers ?",
+      "vers": "f_fout"
+     }
+    ],
+    "nl": "Goed idee om te checken of je het opgeschreven hebt. Ja, alles staat erop. Dan Scan barcode en de eerste kaart. Kijk, hij is erdoor. En de volgende?",
+    "fr": "Bonne idée de vérifier que tu l'as écrit. Oui, tout y est. Alors « Scan barcode » et la première carte. Regarde, c'est passé. Et la suivante ?"
+   },
+   "f_ok": {
+    "fin": true,
+    "choix": [],
+    "nl": "Ja, zo. Een na een, tot de stapel leeg is. Daarmee is de ronde afgesloten. Goed gedaan!",
+    "fr": "Oui, comme ça. Une par une, jusqu'à ce que la pile soit vide. Avec ça, la tournée est bouclée. Bien joué !"
+   },
+   "f_opslaan": {
+    "fin": true,
+    "choix": [],
+    "nl": "Nee, dat hoeft niet, het gaat vanzelf. Gewoon de volgende scannen, tot de stapel leeg is. Dan is de ronde afgesloten.",
+    "fr": "Non, pas besoin, ça se fait tout seul. Tu scannes simplement la suivante, jusqu'à ce que la pile soit vide. Alors la tournée est bouclée."
+   },
+   "f_fout": {
+    "fin": true,
+    "choix": [],
+    "nl": "Kijk naar je toetsenbord: de hoofdlettertoets staat weer aan. Zet hem uit en scan opnieuw. Zie je, nu gaat het. Tot de stapel leeg is!",
+    "fr": "Regarde ton clavier : la touche majuscules est de nouveau activée. Désactive-la et rescanne. Tu vois, maintenant ça passe. Jusqu'à ce que la pile soit vide !"
+   }
+  }
+ },
+ "apr_kanban_kaarten": {
+  "debut": "n1",
+  "noeuds": {
+   "n1": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Op AANKOOP, want het nummer begint met een nul.",
+      "fr": "Sur AANKOOP, parce que le numéro commence par un zéro.",
+      "vers": "a_ok"
+     },
+     {
+      "nl": "Op LAK, denk ik. Het is een plaat.",
+      "fr": "Sur LAK, je crois. C'est une plaque.",
+      "vers": "a_fout"
+     },
+     {
+      "nl": "Moet ik eerst naar de naam kijken, of naar het nummer?",
+      "fr": "Je dois d'abord regarder le nom, ou le numéro ?",
+      "vers": "a_vraag"
+     }
+    ],
+    "nl": "Goeiemorgen! Daar liggen de kaarten van vandaag. Neem de eerste maar: artikelnummer 0214, bevestigingsplaat. Op welk werkblad zet je die?",
+    "fr": "Bonjour ! Voilà les cartes du jour. Prends la première : article 0214, plaque de fixation. Sur quelle feuille tu la mets ?"
+   },
+   "a_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Op LAK, want het laatste woord is coated.",
+      "fr": "Sur LAK, parce que le dernier mot est coated.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Op ZAAG, want het is een profiel.",
+      "fr": "Sur ZAAG, parce que c'est un profil.",
+      "vers": "b_fout"
+     },
+     {
+      "nl": "Coated, dat is gelakt, toch? Dus lakkerij?",
+      "fr": "Coated, ça veut dire laqué, non ? Donc la lakkerij ?",
+      "vers": "b_vraag"
+     }
+    ],
+    "nl": "Juist, hè. Nul, één of twee vooraan: dat is altijd aankoop. Volgende: 5061, profiel zeshonderd coated. En die?",
+    "fr": "Exact. Zéro, un ou deux devant : c'est toujours l'achat. Suivante : 5061, profil six cents coated. Et celle-là ?"
+   },
+   "a_fout": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Op LAK, want het laatste woord is coated.",
+      "fr": "Sur LAK, parce que le dernier mot est coated.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Op ZAAG, want het is een profiel.",
+      "fr": "Sur ZAAG, parce que c'est un profil.",
+      "vers": "b_fout"
+     },
+     {
+      "nl": "Coated, dat is gelakt, toch? Dus lakkerij?",
+      "fr": "Coated, ça veut dire laqué, non ? Donc la lakkerij ?",
+      "vers": "b_vraag"
+     }
+    ],
+    "nl": "Nee, allee, kijk naar het nummer: het begint met een nul. Nul, één of twee vooraan is altijd aankoop. Volgende: 5061, profiel zeshonderd coated. En die?",
+    "fr": "Non, allez, regarde le numéro : il commence par un zéro. Zéro, un ou deux devant, c'est toujours l'achat. Suivante : 5061, profil six cents coated. Et celle-là ?"
+   },
+   "a_vraag": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Op LAK, want het laatste woord is coated.",
+      "fr": "Sur LAK, parce que le dernier mot est coated.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Op ZAAG, want het is een profiel.",
+      "fr": "Sur ZAAG, parce que c'est un profil.",
+      "vers": "b_fout"
+     },
+     {
+      "nl": "Coated, dat is gelakt, toch? Dus lakkerij?",
+      "fr": "Coated, ça veut dire laqué, non ? Donc la lakkerij ?",
+      "vers": "b_vraag"
+     }
+    ],
+    "nl": "Eerst het nummer. Nul, één of twee vooraan: aankoop. Anders kijk je naar het laatste woord van de naam. Dus 0214 gaat naar AANKOOP. Volgende: 5061, profiel zeshonderd coated. En die?",
+    "fr": "D'abord le numéro. Zéro, un ou deux devant : achat. Sinon tu regardes le dernier mot du nom. Donc le 0214 va sur AANKOOP. Suivante : 5061, profil six cents coated. Et celle-là ?"
+   },
+   "b_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De datum van vandaag, in de kolom datum van ontvangst.",
+      "fr": "La date d'aujourd'hui, dans la colonne date de réception.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "De datum van vandaag bij datum naar MIG.",
+      "fr": "La date d'aujourd'hui dans « datum naar MIG ».",
+      "vers": "c_fout"
+     },
+     {
+      "nl": "Moet ik eerst checken of de configuratie klopt?",
+      "fr": "Je dois d'abord vérifier que la configuration est bonne ?",
+      "vers": "c_vraag"
+     }
+    ],
+    "nl": "Goed zo. Coated is lakkerij, machined is zagerij. Je hebt de lijn gevonden. Wat vul je nu in?",
+    "fr": "Très bien. Coated, c'est la lakkerij, machined, la zagerij. Tu as trouvé la ligne. Qu'est-ce que tu remplis maintenant ?"
+   },
+   "b_fout": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De datum van vandaag, in de kolom datum van ontvangst.",
+      "fr": "La date d'aujourd'hui, dans la colonne date de réception.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "De datum van vandaag bij datum naar MIG.",
+      "fr": "La date d'aujourd'hui dans « datum naar MIG ».",
+      "vers": "c_fout"
+     },
+     {
+      "nl": "Moet ik eerst checken of de configuratie klopt?",
+      "fr": "Je dois d'abord vérifier que la configuration est bonne ?",
+      "vers": "c_vraag"
+     }
+    ],
+    "nl": "Nee, het is niet omdat het een profiel is dat het naar de zaag gaat, hè. Het laatste woord beslist: coated is lakkerij. Machined, dat is zagerij. Je hebt de lijn gevonden. Wat vul je nu in?",
+    "fr": "Non, ce n'est pas parce que c'est un profil que ça va à la scie, hein. C'est le dernier mot qui décide : coated, c'est la lakkerij. Machined, c'est la zagerij. Tu as trouvé la ligne. Qu'est-ce que tu remplis maintenant ?"
+   },
+   "b_vraag": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De datum van vandaag, in de kolom datum van ontvangst.",
+      "fr": "La date d'aujourd'hui, dans la colonne date de réception.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "De datum van vandaag bij datum naar MIG.",
+      "fr": "La date d'aujourd'hui dans « datum naar MIG ».",
+      "vers": "c_fout"
+     },
+     {
+      "nl": "Moet ik eerst checken of de configuratie klopt?",
+      "fr": "Je dois d'abord vérifier que la configuration est bonne ?",
+      "vers": "c_vraag"
+     }
+    ],
+    "nl": "Ja, dat klopt. Coated is gelakt, dus LAK. En machined gaat naar de zagerij. Je hebt de lijn gevonden. Wat vul je nu in?",
+    "fr": "Oui, c'est ça. Coated, c'est laqué, donc LAK. Et machined va à la zagerij. Tu as trouvé la ligne. Qu'est-ce que tu remplis maintenant ?"
+   },
+   "c_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik pas de lijn aan: honderd, zoals op de kaart.",
+      "fr": "Je corrige la ligne : cent, comme sur la carte.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Ik laat vijftig staan, dat is de oude hoeveelheid.",
+      "fr": "Je laisse cinquante, c'est l'ancienne quantité.",
+      "vers": "d_fout"
+     },
+     {
+      "nl": "Wie heeft dat veranderd? Moet ik dat ergens melden?",
+      "fr": "Qui a changé ça ? Je dois le signaler quelque part ?",
+      "vers": "d_vraag"
+     }
+    ],
+    "nl": "Perfect. Volgende kaart: 5023. Op de kaart staat honderd stuks, maar in de lijst staat vijftig. Wat doe je?",
+    "fr": "Parfait. Carte suivante : 5023. Sur la carte, il y a cent pièces, mais dans la liste il y en a cinquante. Tu fais quoi ?"
+   },
+   "c_fout": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik pas de lijn aan: honderd, zoals op de kaart.",
+      "fr": "Je corrige la ligne : cent, comme sur la carte.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Ik laat vijftig staan, dat is de oude hoeveelheid.",
+      "fr": "Je laisse cinquante, c'est l'ancienne quantité.",
+      "vers": "d_fout"
+     },
+     {
+      "nl": "Wie heeft dat veranderd? Moet ik dat ergens melden?",
+      "fr": "Qui a changé ça ? Je dois le signaler quelque part ?",
+      "vers": "d_vraag"
+     }
+    ],
+    "nl": "Nee, datum naar MIG laat je leeg. Die vul je pas in als de kaart terug naar het MIG gaat. Datum van ontvangst, dat is vandaag. Volgende kaart: 5023. Op de kaart staat honderd stuks, maar in de lijst staat vijftig. Wat doe je?",
+    "fr": "Non, « datum naar MIG », tu le laisses vide. Tu ne le remplis que quand la carte repart au MIG. La date de réception, c'est aujourd'hui. Carte suivante : 5023. Sur la carte, il y a cent pièces, mais dans la liste il y en a cinquante. Tu fais quoi ?"
+   },
+   "c_vraag": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik pas de lijn aan: honderd, zoals op de kaart.",
+      "fr": "Je corrige la ligne : cent, comme sur la carte.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Ik laat vijftig staan, dat is de oude hoeveelheid.",
+      "fr": "Je laisse cinquante, c'est l'ancienne quantité.",
+      "vers": "d_fout"
+     },
+     {
+      "nl": "Wie heeft dat veranderd? Moet ik dat ergens melden?",
+      "fr": "Qui a changé ça ? Je dois le signaler quelque part ?",
+      "vers": "d_vraag"
+     }
+    ],
+    "nl": "Goed dat je het vraagt. Artikelnummer eerst, dan de configuratie, en dan de datum van vandaag bij datum van ontvangst. Volgende kaart: 5023. Op de kaart staat honderd stuks, maar in de lijst staat vijftig. Wat doe je?",
+    "fr": "Bien que tu demandes. D'abord le numéro d'article, puis la configuration, et ensuite la date du jour à « datum van ontvangst ». Carte suivante : 5023. Sur la carte, il y a cent pièces, mais dans la liste il y en a cinquante. Tu fais quoi ?"
+   },
+   "d_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik kopieer de laatste lijn en ik verander nummer, configuratie, datum en hoeveelheid.",
+      "fr": "Je copie la dernière ligne et je change numéro, configuration, date et quantité.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Ik leg die kaart apart, want ze staat niet in de lijst.",
+      "fr": "Je mets cette carte de côté, parce qu'elle n'est pas dans la liste.",
+      "vers": "e_fout"
+     },
+     {
+      "nl": "Op welk werkblad? ZAAG, want machined?",
+      "fr": "Sur quelle feuille ? ZAAG, parce que machined ?",
+      "vers": "e_vraag"
+     }
+    ],
+    "nl": "Ja. De kaart heeft gelijk, niet de lijst. Nu deze: 5072, buis machined. Die staat niet in het werkblad. Wat doe je?",
+    "fr": "Oui. C'est la carte qui a raison, pas la liste. Maintenant celle-ci : 5072, tube machined. Elle n'est pas dans la feuille. Tu fais quoi ?"
+   },
+   "d_fout": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik kopieer de laatste lijn en ik verander nummer, configuratie, datum en hoeveelheid.",
+      "fr": "Je copie la dernière ligne et je change numéro, configuration, date et quantité.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Ik leg die kaart apart, want ze staat niet in de lijst.",
+      "fr": "Je mets cette carte de côté, parce qu'elle n'est pas dans la liste.",
+      "vers": "e_fout"
+     },
+     {
+      "nl": "Op welk werkblad? ZAAG, want machined?",
+      "fr": "Sur quelle feuille ? ZAAG, parce que machined ?",
+      "vers": "e_vraag"
+     }
+    ],
+    "nl": "Nee, dan klopt je lijst niet meer, hè. De kaart heeft gelijk: je zet honderd. Nu deze: 5072, buis machined. Die staat niet in het werkblad. Wat doe je?",
+    "fr": "Non, sinon ta liste n'est plus juste, hein. La carte a raison : tu mets cent. Maintenant celle-ci : 5072, tube machined. Elle n'est pas dans la feuille. Tu fais quoi ?"
+   },
+   "d_vraag": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik kopieer de laatste lijn en ik verander nummer, configuratie, datum en hoeveelheid.",
+      "fr": "Je copie la dernière ligne et je change numéro, configuration, date et quantité.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Ik leg die kaart apart, want ze staat niet in de lijst.",
+      "fr": "Je mets cette carte de côté, parce qu'elle n'est pas dans la liste.",
+      "vers": "e_fout"
+     },
+     {
+      "nl": "Op welk werkblad? ZAAG, want machined?",
+      "fr": "Sur quelle feuille ? ZAAG, parce que machined ?",
+      "vers": "e_vraag"
+     }
+    ],
+    "nl": "Nee, gewoon aanpassen, zonder te melden. De kaart heeft gelijk: honderd. Nu deze: 5072, buis machined. Die staat niet in het werkblad. Wat doe je?",
+    "fr": "Non, tu corriges, simplement, sans le signaler. La carte a raison : cent. Maintenant celle-ci : 5072, tube machined. Elle n'est pas dans la feuille. Tu fais quoi ?"
+   },
+   "e_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dat de kaart nog bij ons ligt.",
+      "fr": "Que la carte est encore chez nous.",
+      "vers": "f_ok"
+     },
+     {
+      "nl": "Dat de stukken al aan het MIG zijn.",
+      "fr": "Que les pièces sont déjà au MIG.",
+      "vers": "f_fout"
+     },
+     {
+      "nl": "Dat weet ik niet. Ik weet niet hoe ik dat moet zeggen.",
+      "fr": "Je ne sais pas. Je ne sais pas comment le dire.",
+      "vers": "f_vraag"
+     }
+    ],
+    "nl": "Zo doe ik het ook. Laatste vraag: bij een paar lijnen is datum naar MIG leeg. Wat wil dat zeggen?",
+    "fr": "C'est comme ça que je fais aussi. Dernière question : sur quelques lignes, « datum naar MIG » est vide. Qu'est-ce que ça veut dire ?"
+   },
+   "e_fout": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dat de kaart nog bij ons ligt.",
+      "fr": "Que la carte est encore chez nous.",
+      "vers": "f_ok"
+     },
+     {
+      "nl": "Dat de stukken al aan het MIG zijn.",
+      "fr": "Que les pièces sont déjà au MIG.",
+      "vers": "f_fout"
+     },
+     {
+      "nl": "Dat weet ik niet. Ik weet niet hoe ik dat moet zeggen.",
+      "fr": "Je ne sais pas. Je ne sais pas comment le dire.",
+      "vers": "f_vraag"
+     }
+    ],
+    "nl": "Nee, apart leggen niet, dan vergeten we ze. Je kopieert de laatste lijn en je verandert nummer, configuratie, datum en hoeveelheid. Laatste vraag: bij een paar lijnen is datum naar MIG leeg. Wat wil dat zeggen?",
+    "fr": "Non, pas de côté, sinon on les oublie. Tu copies la dernière ligne et tu changes numéro, configuration, date et quantité. Dernière question : sur quelques lignes, « datum naar MIG » est vide. Qu'est-ce que ça veut dire ?"
+   },
+   "e_vraag": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dat de kaart nog bij ons ligt.",
+      "fr": "Que la carte est encore chez nous.",
+      "vers": "f_ok"
+     },
+     {
+      "nl": "Dat de stukken al aan het MIG zijn.",
+      "fr": "Que les pièces sont déjà au MIG.",
+      "vers": "f_fout"
+     },
+     {
+      "nl": "Dat weet ik niet. Ik weet niet hoe ik dat moet zeggen.",
+      "fr": "Je ne sais pas. Je ne sais pas comment le dire.",
+      "vers": "f_vraag"
+     }
+    ],
+    "nl": "Ja, ZAAG. En dan kopieer je de laatste lijn en je verandert nummer, configuratie, datum en hoeveelheid. Laatste vraag: bij een paar lijnen is datum naar MIG leeg. Wat wil dat zeggen?",
+    "fr": "Oui, ZAAG. Et ensuite tu copies la dernière ligne et tu changes numéro, configuration, date et quantité. Dernière question : sur quelques lignes, « datum naar MIG » est vide. Qu'est-ce que ça veut dire ?"
+   },
+   "f_ok": {
+    "fin": true,
+    "choix": [],
+    "nl": "Juist. Die moeten we nog oplossen. Allee, je kan het. Morgen doe je de ronde alleen, ik kijk alleen nog mee.",
+    "fr": "Exact. Celles-là, on doit encore les résoudre. Allez, tu sais faire. Demain tu fais la tournée seul, je regarde juste."
+   },
+   "f_fout": {
+    "fin": true,
+    "choix": [],
+    "nl": "Nee, omgekeerd: leeg wil zeggen dat de kaart nog bij ons ligt. Die moeten we nog oplossen. Maar voor de rest zat je goed. Morgen doe je de ronde alleen.",
+    "fr": "Non, c'est l'inverse : vide veut dire que la carte est encore chez nous. Celles-là, on doit encore les résoudre. Mais pour le reste, c'était bon. Demain tu fais la tournée seul."
+   },
+   "f_vraag": {
+    "fin": true,
+    "choix": [],
+    "nl": "Geen probleem. Leeg wil zeggen: de kaart ligt nog bij ons, die moeten we nog oplossen. Onthoud dat, hè. Morgen doe je de ronde alleen, ik kijk mee.",
+    "fr": "Pas de problème. Vide, ça veut dire : la carte est encore chez nous, on doit encore la résoudre. Retiens ça, hein. Demain tu fais la tournée seul, je regarde."
+   }
+  }
+ },
+ "apr_kardex_vragen": {
+  "debut": "n1",
+  "noeuds": {
+   "n1": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Hallo Lotte. Ik heb een kaart van de lakkerij en ik kom twintig stuks tekort.",
+      "fr": "Bonjour Lotte. J'ai une carte de la lakkerij et il me manque vingt pièces.",
+      "vers": "a_ok"
+     },
+     {
+      "nl": "Hallo, mag ik twintig stuks uit de Kardex nemen?",
+      "fr": "Bonjour, je peux prendre vingt pièces dans le Kardex ?",
+      "vers": "a_direct"
+     },
+     {
+      "nl": "Hallo Lotte, heb je efkes tijd voor een vraag over de stock?",
+      "fr": "Bonjour Lotte, tu as un moment pour une question sur le stock ?",
+      "vers": "a_tijd"
+     }
+    ],
+    "nl": "Kardex, met Lotte. Wat is er?",
+    "fr": "Kardex, Lotte à l'appareil. Qu'est-ce qu'il y a ?"
+   },
+   "a_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Artikel 5061, profiel zeshonderd coated.",
+      "fr": "L'article 5061, profil six cents coated.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Wacht, ik kijk op de kaart. 5061.",
+      "fr": "Attends, je regarde sur la carte. 5061.",
+      "vers": "b_ok2"
+     },
+     {
+      "nl": "Het is voor de lakkerij, een profiel.",
+      "fr": "C'est pour la lakkerij, un profil.",
+      "vers": "b_vaag"
+     }
+    ],
+    "nl": "Twintig stuks, oké. Welk artikel is het?",
+    "fr": "Vingt pièces, d'accord. C'est quel article ?"
+   },
+   "a_direct": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Artikel 5061, profiel zeshonderd coated.",
+      "fr": "L'article 5061, profil six cents coated.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Wacht, ik kijk op de kaart. 5061.",
+      "fr": "Attends, je regarde sur la carte. 5061.",
+      "vers": "b_ok2"
+     },
+     {
+      "nl": "Het is voor de lakkerij, een profiel.",
+      "fr": "C'est pour la lakkerij, un profil.",
+      "vers": "b_vaag"
+     }
+    ],
+    "nl": "Ho, niet zo rap, hè. Uit de Kardex geef ik niet zomaar iets. Over welk artikel gaat het, en voor wie?",
+    "fr": "Ho, pas si vite, hein. Du Kardex, je ne donne pas comme ça. Il s'agit de quel article, et pour qui ?"
+   },
+   "a_tijd": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Artikel 5061, profiel zeshonderd coated.",
+      "fr": "L'article 5061, profil six cents coated.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Wacht, ik kijk op de kaart. 5061.",
+      "fr": "Attends, je regarde sur la carte. 5061.",
+      "vers": "b_ok2"
+     },
+     {
+      "nl": "Het is voor de lakkerij, een profiel.",
+      "fr": "C'est pour la lakkerij, un profil.",
+      "vers": "b_vaag"
+     }
+    ],
+    "nl": "Kort dan, want ik heb een order klaar te zetten. Over welk artikel gaat het?",
+    "fr": "Vite alors, parce que j'ai une commande à préparer. Il s'agit de quel article ?"
+   },
+   "b_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, LV-0 en het MIG zijn leeg. Daarom bel ik jou.",
+      "fr": "Oui, LV-0 et le MIG sont vides. C'est pour ça que je t'appelle.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Nee, nog niet. Moet ik dat eerst doen?",
+      "fr": "Non, pas encore. Je dois d'abord faire ça ?",
+      "vers": "c_nee"
+     },
+     {
+      "nl": "In het MIG lagen er tien, die heb ik al genomen.",
+      "fr": "Au MIG, il y en avait dix, je les ai déjà pris.",
+      "vers": "c_tien"
+     }
+    ],
+    "nl": "5061, ja, daar heb ik er nog wat van. Heb je al op LV-0 en in het MIG gekeken?",
+    "fr": "5061, oui, j'en ai encore un peu. Tu as déjà regardé sur LV-0 et au MIG ?"
+   },
+   "b_ok2": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, LV-0 en het MIG zijn leeg. Daarom bel ik jou.",
+      "fr": "Oui, LV-0 et le MIG sont vides. C'est pour ça que je t'appelle.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Nee, nog niet. Moet ik dat eerst doen?",
+      "fr": "Non, pas encore. Je dois d'abord faire ça ?",
+      "vers": "c_nee"
+     },
+     {
+      "nl": "In het MIG lagen er tien, die heb ik al genomen.",
+      "fr": "Au MIG, il y en avait dix, je les ai déjà pris.",
+      "vers": "c_tien"
+     }
+    ],
+    "nl": "Oké, 5061. Daar heb ik er nog wat van. Heb je al op LV-0 en in het MIG gekeken?",
+    "fr": "D'accord, 5061. J'en ai encore un peu. Tu as déjà regardé sur LV-0 et au MIG ?"
+   },
+   "b_vaag": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, LV-0 en het MIG zijn leeg. Daarom bel ik jou.",
+      "fr": "Oui, LV-0 et le MIG sont vides. C'est pour ça que je t'appelle.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Nee, nog niet. Moet ik dat eerst doen?",
+      "fr": "Non, pas encore. Je dois d'abord faire ça ?",
+      "vers": "c_nee"
+     },
+     {
+      "nl": "In het MIG lagen er tien, die heb ik al genomen.",
+      "fr": "Au MIG, il y en avait dix, je les ai déjà pris.",
+      "vers": "c_tien"
+     }
+    ],
+    "nl": "Een profiel voor de lakkerij, daar heb ik er honderd van. Geef me het artikelnummer, hè. Ah, 5061. Heb je al op LV-0 en in het MIG gekeken?",
+    "fr": "Un profil pour la lakkerij, j'en ai cent sortes. Donne-moi le numéro d'article, hein. Ah, le 5061. Tu as déjà regardé sur LV-0 et au MIG ?"
+   },
+   "c_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Twintig, maar als je er maar tien kan missen, is dat ook goed.",
+      "fr": "Vingt, mais si tu peux n'en céder que dix, c'est bien aussi.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Twintig. Zonder die stukken staat de lakkerij stil.",
+      "fr": "Vingt. Sans ces pièces, la lakkerij est à l'arrêt.",
+      "vers": "d_stil"
+     },
+     {
+      "nl": "Hoeveel kan je missen zonder zelf in de problemen te komen?",
+      "fr": "Tu peux en céder combien sans te mettre en difficulté ?",
+      "vers": "d_vraag"
+     }
+    ],
+    "nl": "Goed, dan begrijp ik het. Ik heb er dertig, maar die heb ik zelf ook nodig. Hoeveel heb je echt nodig?",
+    "fr": "Bon, alors je comprends. J'en ai trente, mais j'en ai besoin moi aussi. Tu en as vraiment besoin de combien ?"
+   },
+   "c_nee": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Twintig, maar als je er maar tien kan missen, is dat ook goed.",
+      "fr": "Vingt, mais si tu peux n'en céder que dix, c'est bien aussi.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Twintig. Zonder die stukken staat de lakkerij stil.",
+      "fr": "Vingt. Sans ces pièces, la lakkerij est à l'arrêt.",
+      "vers": "d_stil"
+     },
+     {
+      "nl": "Hoeveel kan je missen zonder zelf in de problemen te komen?",
+      "fr": "Tu peux en céder combien sans te mettre en difficulté ?",
+      "vers": "d_vraag"
+     }
+    ],
+    "nl": "Ja, altijd eerst LV-0, LV-I en het MIG, die mag je leegmaken. De Kardex is pas daarna. Maar goed, ik heb er dertig, en die heb ik zelf ook nodig. Hoeveel heb je echt nodig?",
+    "fr": "Oui, toujours d'abord LV-0, LV-I et le MIG, ceux-là tu peux les vider. Le Kardex, c'est seulement après. Mais bon, j'en ai trente, et j'en ai besoin moi aussi. Tu en as vraiment besoin de combien ?"
+   },
+   "c_tien": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Twintig, maar als je er maar tien kan missen, is dat ook goed.",
+      "fr": "Vingt, mais si tu peux n'en céder que dix, c'est bien aussi.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Twintig. Zonder die stukken staat de lakkerij stil.",
+      "fr": "Vingt. Sans ces pièces, la lakkerij est à l'arrêt.",
+      "vers": "d_stil"
+     },
+     {
+      "nl": "Hoeveel kan je missen zonder zelf in de problemen te komen?",
+      "fr": "Tu peux en céder combien sans te mettre en difficulté ?",
+      "vers": "d_vraag"
+     }
+    ],
+    "nl": "Goed zo, dan mis je er nog tien, geen twintig. Ik heb er dertig, maar die heb ik zelf ook nodig. Hoeveel heb je echt nodig?",
+    "fr": "Très bien, alors il t'en manque encore dix, pas vingt. J'en ai trente, mais j'en ai besoin moi aussi. Tu en as vraiment besoin de combien ?"
+   },
+   "d_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Kan je ze klaarleggen aan de Kardex? Dan schrijf ik dat op de kaart.",
+      "fr": "Tu peux les préparer au Kardex ? Alors je l'écris sur la carte.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Ik kom ze zelf halen en ik breng ze naar de lakkerij.",
+      "fr": "Je viens les chercher moi-même et je les apporte à la lakkerij.",
+      "vers": "e_zelf"
+     },
+     {
+      "nl": "Waar je wil. Zeg maar waar.",
+      "fr": "Où tu veux. Dis-moi où.",
+      "vers": "e_waar"
+     }
+    ],
+    "nl": "Tien kan ik missen, dat is geen probleem. Waar moet de lakkerij ze halen?",
+    "fr": "Dix, je peux les céder, pas de problème. Où est-ce que la lakkerij doit les chercher ?"
+   },
+   "d_stil": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Kan je ze klaarleggen aan de Kardex? Dan schrijf ik dat op de kaart.",
+      "fr": "Tu peux les préparer au Kardex ? Alors je l'écris sur la carte.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Ik kom ze zelf halen en ik breng ze naar de lakkerij.",
+      "fr": "Je viens les chercher moi-même et je les apporte à la lakkerij.",
+      "vers": "e_zelf"
+     },
+     {
+      "nl": "Waar je wil. Zeg maar waar.",
+      "fr": "Où tu veux. Dis-moi où.",
+      "vers": "e_waar"
+     }
+    ],
+    "nl": "Dat zegt iedereen, hè. Twintig kan niet, tien kan ik missen. Waar moet de lakkerij ze halen?",
+    "fr": "Tout le monde dit ça, hein. Vingt, ce n'est pas possible, dix je peux les céder. Où est-ce que la lakkerij doit les chercher ?"
+   },
+   "d_vraag": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Kan je ze klaarleggen aan de Kardex? Dan schrijf ik dat op de kaart.",
+      "fr": "Tu peux les préparer au Kardex ? Alors je l'écris sur la carte.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Ik kom ze zelf halen en ik breng ze naar de lakkerij.",
+      "fr": "Je viens les chercher moi-même et je les apporte à la lakkerij.",
+      "vers": "e_zelf"
+     },
+     {
+      "nl": "Waar je wil. Zeg maar waar.",
+      "fr": "Où tu veux. Dis-moi où.",
+      "vers": "e_waar"
+     }
+    ],
+    "nl": "Fijn dat je dat vraagt. Tien kan ik missen. Waar moet de lakkerij ze halen?",
+    "fr": "Sympa de demander. Dix, je peux les céder. Où est-ce que la lakkerij doit les chercher ?"
+   },
+   "e_ok": {
+    "fin": true,
+    "choix": [],
+    "nl": "Ik leg ze in het vak naast de Kardex, met 5061 erop. Schrijf dat op de achterkant van de kaart. Allee, salut!",
+    "fr": "Je les mets dans le casier à côté du Kardex, avec 5061 dessus. Écris-le au dos de la carte. Allez, salut !"
+   },
+   "e_zelf": {
+    "fin": true,
+    "choix": [],
+    "nl": "Dat mag, maar schrijf toch op de achterkant van de kaart waar ze vandaan komen. Tot straks!",
+    "fr": "D'accord, mais écris quand même au dos de la carte d'où elles viennent. À tout à l'heure !"
+   },
+   "e_waar": {
+    "fin": true,
+    "choix": [],
+    "nl": "Naast de Kardex, in het vak met 5061 erop. Vergeet niet om het op de achterkant van de kaart te zetten, hè. Salut!",
+    "fr": "À côté du Kardex, dans le casier avec 5061 dessus. N'oublie pas de le mettre au dos de la carte, hein. Salut !"
+   }
+  }
+ },
+ "apr_klein_magazijn": {
+  "debut": "n1",
+  "noeuds": {
+   "n1": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "In Productieorders. Ik filter het artikelnummer met sterretje nul één.",
+      "fr": "Dans Productieorders. Je filtre le numéro d'article avec étoile zéro un.",
+      "vers": "a_ok"
+     },
+     {
+      "nl": "In de pakbon van de kar?",
+      "fr": "Dans le bon du chariot ?",
+      "vers": "a_fout"
+     },
+     {
+      "nl": "Nee, niet meer. Kan je het nog eens tonen?",
+      "fr": "Non, plus. Tu peux me remontrer ?",
+      "vers": "a_toon"
+     }
+    ],
+    "nl": "Kijk, dit is kar B38. Acht schermen maximum per kar. Eerst kijken we in AX welke kleur en welke motor. Weet je nog waar dat staat?",
+    "fr": "Regarde, c'est le chariot B38. Huit stores maximum par chariot. D'abord on regarde dans AX quelle couleur et quel moteur. Tu te souviens où c'est ?"
+   },
+   "a_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "In het tabblad Bijlagen.",
+      "fr": "Dans l'onglet Bijlagen.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "In de opmerkingen.",
+      "fr": "Dans les commentaires.",
+      "vers": "b_fout"
+     },
+     {
+      "nl": "Is het het tabblad met de bijlagen?",
+      "fr": "C'est l'onglet avec les pièces jointes ?",
+      "vers": "b_vraag"
+     }
+    ],
+    "nl": "Juist. Dan kies je de kar. En waar zie je de details?",
+    "fr": "Exact. Ensuite tu choisis le chariot. Et où tu vois les détails ?"
+   },
+   "a_fout": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "In het tabblad Bijlagen.",
+      "fr": "Dans l'onglet Bijlagen.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "In de opmerkingen.",
+      "fr": "Dans les commentaires.",
+      "vers": "b_fout"
+     },
+     {
+      "nl": "Is het het tabblad met de bijlagen?",
+      "fr": "C'est l'onglet avec les pièces jointes ?",
+      "vers": "b_vraag"
+     }
+    ],
+    "nl": "Nee, op de kar staat bijna niets. In AX: Productieorders, en je filtert het artikelnummer met sterretje nul één. Dan kies je de kar. En waar zie je de details?",
+    "fr": "Non, sur le chariot il n'y a presque rien. Dans AX : Productieorders, et tu filtres le numéro d'article avec étoile zéro un. Ensuite tu choisis le chariot. Et où tu vois les détails ?"
+   },
+   "a_toon": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "In het tabblad Bijlagen.",
+      "fr": "Dans l'onglet Bijlagen.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "In de opmerkingen.",
+      "fr": "Dans les commentaires.",
+      "vers": "b_fout"
+     },
+     {
+      "nl": "Is het het tabblad met de bijlagen?",
+      "fr": "C'est l'onglet avec les pièces jointes ?",
+      "vers": "b_vraag"
+     }
+    ],
+    "nl": "Kijk: Productieorders, artikelnummer filteren met sterretje nul één. Dan kies je de kar. En waar zie je de details?",
+    "fr": "Regarde : Productieorders, filtrer le numéro d'article avec étoile zéro un. Ensuite tu choisis le chariot. Et où tu vois les détails ?"
+   },
+   "b_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Type knikarm, twee stuks, RAL negen nul nul één, motor, RH.",
+      "fr": "Type bras articulé, deux pièces, RAL neuf zéro zéro un, moteur, RH.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Twee stuks, wit, met een motor.",
+      "fr": "Deux pièces, blanc, avec un moteur.",
+      "vers": "c_half"
+     },
+     {
+      "nl": "Wat betekent RH?",
+      "fr": "Ça veut dire quoi, RH ?",
+      "vers": "c_rh"
+     }
+    ],
+    "nl": "Goed zo. Lees eens voor: wat staat er bij het eerste scherm?",
+    "fr": "Très bien. Lis-moi : qu'est-ce qu'il y a pour le premier store ?"
+   },
+   "b_fout": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Type knikarm, twee stuks, RAL negen nul nul één, motor, RH.",
+      "fr": "Type bras articulé, deux pièces, RAL neuf zéro zéro un, moteur, RH.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Twee stuks, wit, met een motor.",
+      "fr": "Deux pièces, blanc, avec un moteur.",
+      "vers": "c_half"
+     },
+     {
+      "nl": "Wat betekent RH?",
+      "fr": "Ça veut dire quoi, RH ?",
+      "vers": "c_rh"
+     }
+    ],
+    "nl": "Nee, in het tabblad Bijlagen. Daar staat alles. Lees eens voor: wat staat er bij het eerste scherm?",
+    "fr": "Non, dans l'onglet Bijlagen. Tout y est. Lis-moi : qu'est-ce qu'il y a pour le premier store ?"
+   },
+   "b_vraag": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Type knikarm, twee stuks, RAL negen nul nul één, motor, RH.",
+      "fr": "Type bras articulé, deux pièces, RAL neuf zéro zéro un, moteur, RH.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Twee stuks, wit, met een motor.",
+      "fr": "Deux pièces, blanc, avec un moteur.",
+      "vers": "c_half"
+     },
+     {
+      "nl": "Wat betekent RH?",
+      "fr": "Ça veut dire quoi, RH ?",
+      "vers": "c_rh"
+     }
+    ],
+    "nl": "Ja, Bijlagen. Daar staat alles. Lees eens voor: wat staat er bij het eerste scherm?",
+    "fr": "Oui, Bijlagen. Tout y est. Lis-moi : qu'est-ce qu'il y a pour le premier store ?"
+   },
+   "c_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Rechts. LH is links.",
+      "fr": "Droite. LH, c'est gauche.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Links, denk ik.",
+      "fr": "Gauche, je crois.",
+      "vers": "d_fout"
+     },
+     {
+      "nl": "Iets met de motor?",
+      "fr": "Quelque chose avec le moteur ?",
+      "vers": "d_motor"
+     }
+    ],
+    "nl": "Perfect. En RH, wat wil dat zeggen?",
+    "fr": "Parfait. Et RH, ça veut dire quoi ?"
+   },
+   "c_half": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Rechts. LH is links.",
+      "fr": "Droite. LH, c'est gauche.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Links, denk ik.",
+      "fr": "Gauche, je crois.",
+      "vers": "d_fout"
+     },
+     {
+      "nl": "Iets met de motor?",
+      "fr": "Quelque chose avec le moteur ?",
+      "vers": "d_motor"
+     }
+    ],
+    "nl": "Wit is niet genoeg, hè. Je zegt de RAL-kleur: negen nul nul één. En het type: knikarm. En dan nog RH. Wat wil dat zeggen?",
+    "fr": "Blanc, ça ne suffit pas, hein. Tu dis la couleur RAL : neuf zéro zéro un. Et le type : bras articulé. Et puis encore RH. Ça veut dire quoi ?"
+   },
+   "c_rh": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Rechts. LH is links.",
+      "fr": "Droite. LH, c'est gauche.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Links, denk ik.",
+      "fr": "Gauche, je crois.",
+      "vers": "d_fout"
+     },
+     {
+      "nl": "Iets met de motor?",
+      "fr": "Quelque chose avec le moteur ?",
+      "vers": "d_motor"
+     }
+    ],
+    "nl": "Goed dat je het vraagt. Wat denk je zelf: RH, LH?",
+    "fr": "Bien que tu demandes. Tu penses quoi, toi : RH, LH ?"
+   },
+   "d_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik neem er twee uit de doos.",
+      "fr": "J'en prends deux de la boîte.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Ik zet de hele doos op de kar.",
+      "fr": "Je mets toute la boîte sur le chariot.",
+      "vers": "e_fout"
+     },
+     {
+      "nl": "Mag ik de doos meegeven als ze de rest terugbrengen?",
+      "fr": "Je peux donner la boîte s'ils ramènent le reste ?",
+      "vers": "e_vraag"
+     }
+    ],
+    "nl": "Juist, rechts en links. Nu de stukken. Er ligt een doos met twintig armsteunen. Je hebt er twee nodig. Wat doe je?",
+    "fr": "Exact, droite et gauche. Maintenant les pièces. Il y a une boîte avec vingt accoudoirs. Tu en as besoin de deux. Tu fais quoi ?"
+   },
+   "d_fout": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik neem er twee uit de doos.",
+      "fr": "J'en prends deux de la boîte.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Ik zet de hele doos op de kar.",
+      "fr": "Je mets toute la boîte sur le chariot.",
+      "vers": "e_fout"
+     },
+     {
+      "nl": "Mag ik de doos meegeven als ze de rest terugbrengen?",
+      "fr": "Je peux donner la boîte s'ils ramènent le reste ?",
+      "vers": "e_vraag"
+     }
+    ],
+    "nl": "Nee, omgekeerd: RH is rechts, LH is links. Let goed op, anders monteren ze het verkeerd. Nu de stukken. Er ligt een doos met twintig armsteunen. Je hebt er twee nodig. Wat doe je?",
+    "fr": "Non, l'inverse : RH, c'est droite, LH, c'est gauche. Fais bien attention, sinon ils montent à l'envers. Maintenant les pièces. Il y a une boîte avec vingt accoudoirs. Tu en as besoin de deux. Tu fais quoi ?"
+   },
+   "d_motor": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik neem er twee uit de doos.",
+      "fr": "J'en prends deux de la boîte.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Ik zet de hele doos op de kar.",
+      "fr": "Je mets toute la boîte sur le chariot.",
+      "vers": "e_fout"
+     },
+     {
+      "nl": "Mag ik de doos meegeven als ze de rest terugbrengen?",
+      "fr": "Je peux donner la boîte s'ils ramènent le reste ?",
+      "vers": "e_vraag"
+     }
+    ],
+    "nl": "Nee, dat is de kant: RH is rechts, LH is links. Nu de stukken. Er ligt een doos met twintig armsteunen. Je hebt er twee nodig. Wat doe je?",
+    "fr": "Non, c'est le côté : RH, c'est droite, LH, c'est gauche. Maintenant les pièces. Il y a une boîte avec vingt accoudoirs. Tu en as besoin de deux. Tu fais quoi ?"
+   },
+   "e_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik noteer de kar in het boekje.",
+      "fr": "Je note le chariot dans le carnet.",
+      "vers": "f_ok"
+     },
+     {
+      "nl": "Niets, ik begin aan de volgende.",
+      "fr": "Rien, je commence le suivant.",
+      "vers": "f_niets"
+     },
+     {
+      "nl": "Moet ik iets in AX invullen?",
+      "fr": "Je dois remplir quelque chose dans AX ?",
+      "vers": "f_ax"
+     }
+    ],
+    "nl": "Juist, nooit een hele doos. Laatste: als de kar klaar is, wat doe je dan nog?",
+    "fr": "Exact, jamais une boîte entière. Dernière chose : quand le chariot est prêt, qu'est-ce que tu fais encore ?"
+   },
+   "e_fout": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik noteer de kar in het boekje.",
+      "fr": "Je note le chariot dans le carnet.",
+      "vers": "f_ok"
+     },
+     {
+      "nl": "Niets, ik begin aan de volgende.",
+      "fr": "Rien, je commence le suivant.",
+      "vers": "f_niets"
+     },
+     {
+      "nl": "Moet ik iets in AX invullen?",
+      "fr": "Je dois remplir quelque chose dans AX ?",
+      "vers": "f_ax"
+     }
+    ],
+    "nl": "Nee, nooit een hele doos. Je geeft alleen wat nodig is, anders zijn we alles kwijt. Laatste: als de kar klaar is, wat doe je dan nog?",
+    "fr": "Non, jamais une boîte entière. Tu donnes seulement ce qu'il faut, sinon on perd tout. Dernière chose : quand le chariot est prêt, qu'est-ce que tu fais encore ?"
+   },
+   "e_vraag": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik noteer de kar in het boekje.",
+      "fr": "Je note le chariot dans le carnet.",
+      "vers": "f_ok"
+     },
+     {
+      "nl": "Niets, ik begin aan de volgende.",
+      "fr": "Rien, je commence le suivant.",
+      "vers": "f_niets"
+     },
+     {
+      "nl": "Moet ik iets in AX invullen?",
+      "fr": "Je dois remplir quelque chose dans AX ?",
+      "vers": "f_ax"
+     }
+    ],
+    "nl": "Nee, dat komt nooit terug, hè. Je neemt er twee, niet meer. Laatste: als de kar klaar is, wat doe je dan nog?",
+    "fr": "Non, ça ne revient jamais, hein. Tu en prends deux, pas plus. Dernière chose : quand le chariot est prêt, qu'est-ce que tu fais encore ?"
+   },
+   "f_ok": {
+    "fin": true,
+    "choix": [],
+    "nl": "Ja, in mijn boekje, dan weet ik welke karren klaar zijn. Allee, de volgende is B39. Doe jij die maar.",
+    "fr": "Oui, dans mon carnet, comme ça je sais quels chariots sont prêts. Allez, le suivant, c'est le B39. Fais-le, toi."
+   },
+   "f_niets": {
+    "fin": true,
+    "choix": [],
+    "nl": "Eerst noteer je de kar in het boekje, anders weten we niet welke klaar zijn. Allee, de volgende is B39. Doe jij die maar.",
+    "fr": "D'abord tu notes le chariot dans le carnet, sinon on ne sait pas lesquels sont prêts. Allez, le suivant, c'est le B39. Fais-le, toi."
+   },
+   "f_ax": {
+    "fin": true,
+    "choix": [],
+    "nl": "Nee, ik noteer het gewoon in mijn boekje. Dat is genoeg. Allee, de volgende is B39. Doe jij die maar.",
+    "fr": "Non, je le note simplement dans mon carnet. Ça suffit. Allez, le suivant, c'est le B39. Fais-le, toi."
+   }
+  }
+ },
+ "apr_meerlevering": {
+  "debut": "n1",
+  "noeuds": {
+   "n1": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dat is een meerlevering. AX boekt niet meer in dan besteld.",
+      "fr": "C'est une surlivraison. AX n'enregistre pas plus que commandé.",
+      "vers": "a_ok"
+     },
+     {
+      "nl": "Kan je dan gewoon vijfhonderd inboeken?",
+      "fr": "Tu peux alors simplement enregistrer cinq cents ?",
+      "vers": "a_vijfh"
+     },
+     {
+      "nl": "Welk artikel is het?",
+      "fr": "C'est quel article ?",
+      "vers": "a_art"
+     }
+    ],
+    "nl": "Hé, die levering van Delmaro: vijfhonderdtwintig stuks in plaats van vijfhonderd. AX wil het niet inboeken. Wat doen we daarmee?",
+    "fr": "Hé, cette livraison de Delmaro : cinq cent vingt pièces au lieu de cinq cents. AX ne veut pas l'enregistrer. On en fait quoi ?"
+   },
+   "a_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, vijfhonderd inboeken, en de twintig apart zetten.",
+      "fr": "Oui, enregistrer cinq cents, et mettre les vingt de côté.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Nee, wacht, eerst vraag ik het aan de aankoop.",
+      "fr": "Non, attends, d'abord je demande à l'achat.",
+      "vers": "b_wacht"
+     },
+     {
+      "nl": "Ik weet het niet. Wat doe je normaal?",
+      "fr": "Je ne sais pas. Tu fais quoi normalement ?",
+      "vers": "b_normaal"
+     }
+    ],
+    "nl": "Ja, dat dacht ik ook. Mag ik dan vijfhonderd inboeken?",
+    "fr": "Oui, c'est ce que je pensais. Je peux alors enregistrer cinq cents ?"
+   },
+   "a_vijfh": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Die zetten we apart tot de aankoop beslist.",
+      "fr": "On les met de côté jusqu'à ce que l'achat décide.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Die stuur je terug naar Delmaro.",
+      "fr": "Tu les renvoies chez Delmaro.",
+      "vers": "c_terug"
+     },
+     {
+      "nl": "Die leggen we gewoon bij de rest.",
+      "fr": "On les met simplement avec le reste.",
+      "vers": "c_fout"
+     }
+    ],
+    "nl": "Vijfhonderd inboeken kan wel. Maar de twintig extra?",
+    "fr": "Enregistrer cinq cents, c'est possible. Mais les vingt en plus ?"
+   },
+   "a_art": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, vijfhonderd inboeken, en de twintig apart zetten.",
+      "fr": "Oui, enregistrer cinq cents, et mettre les vingt de côté.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Nee, wacht, eerst vraag ik het aan de aankoop.",
+      "fr": "Non, attends, d'abord je demande à l'achat.",
+      "vers": "b_wacht"
+     },
+     {
+      "nl": "Ik weet het niet. Wat doe je normaal?",
+      "fr": "Je ne sais pas. Tu fais quoi normalement ?",
+      "vers": "b_normaal"
+     }
+    ],
+    "nl": "0238, de bevestigingsplaat. Vijfhonderd besteld, vijfhonderdtwintig geleverd. Mag ik dan vijfhonderd inboeken?",
+    "fr": "Le 0238, la plaque de fixation. Cinq cents commandées, cinq cent vingt livrées. Je peux alors enregistrer cinq cents ?"
+   },
+   "b_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De aankoop. Ik bel Els: ze aanvaardt de meerlevering, of we sturen ze terug.",
+      "fr": "L'achat. J'appelle Els : elle accepte la surlivraison, ou on les renvoie.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Wij, hier aan het MIG.",
+      "fr": "Nous, ici au MIG.",
+      "vers": "d_fout"
+     },
+     {
+      "nl": "Geert, denk ik?",
+      "fr": "Geert, je crois ?",
+      "vers": "d_geert"
+     }
+    ],
+    "nl": "Oké. En wie beslist wat er met die twintig gebeurt?",
+    "fr": "D'accord. Et qui décide de ce qui arrive aux vingt ?"
+   },
+   "b_wacht": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De aankoop. Ik bel Els: ze aanvaardt de meerlevering, of we sturen ze terug.",
+      "fr": "L'achat. J'appelle Els : elle accepte la surlivraison, ou on les renvoie.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Wij, hier aan het MIG.",
+      "fr": "Nous, ici au MIG.",
+      "vers": "d_fout"
+     },
+     {
+      "nl": "Geert, denk ik?",
+      "fr": "Geert, je crois ?",
+      "vers": "d_geert"
+     }
+    ],
+    "nl": "Goed, maar de vrachtwagen moet niet wachten, hè. Vijfhonderd mag ik al inboeken. En wie beslist wat er met die twintig gebeurt?",
+    "fr": "D'accord, mais le camion ne doit pas attendre, hein. Cinq cents, je peux déjà les enregistrer. Et qui décide de ce qui arrive aux vingt ?"
+   },
+   "b_normaal": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De aankoop. Ik bel Els: ze aanvaardt de meerlevering, of we sturen ze terug.",
+      "fr": "L'achat. J'appelle Els : elle accepte la surlivraison, ou on les renvoie.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Wij, hier aan het MIG.",
+      "fr": "Nous, ici au MIG.",
+      "vers": "d_fout"
+     },
+     {
+      "nl": "Geert, denk ik?",
+      "fr": "Geert, je crois ?",
+      "vers": "d_geert"
+     }
+    ],
+    "nl": "Normaal boek ik vijfhonderd in en zet ik de rest apart. En wie beslist wat er met die twintig gebeurt?",
+    "fr": "Normalement j'enregistre cinq cents et je mets le reste de côté. Et qui décide de ce qui arrive aux vingt ?"
+   },
+   "c_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De aankoop. Ik bel Els: ze aanvaardt de meerlevering, of we sturen ze terug.",
+      "fr": "L'achat. J'appelle Els : elle accepte la surlivraison, ou on les renvoie.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Wij, hier aan het MIG.",
+      "fr": "Nous, ici au MIG.",
+      "vers": "d_fout"
+     },
+     {
+      "nl": "Geert, denk ik?",
+      "fr": "Geert, je crois ?",
+      "vers": "d_geert"
+     }
+    ],
+    "nl": "Goed. En wie beslist wat er met die twintig gebeurt?",
+    "fr": "Bien. Et qui décide de ce qui arrive aux vingt ?"
+   },
+   "c_terug": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De aankoop. Ik bel Els: ze aanvaardt de meerlevering, of we sturen ze terug.",
+      "fr": "L'achat. J'appelle Els : elle accepte la surlivraison, ou on les renvoie.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Wij, hier aan het MIG.",
+      "fr": "Nous, ici au MIG.",
+      "vers": "d_fout"
+     },
+     {
+      "nl": "Geert, denk ik?",
+      "fr": "Geert, je crois ?",
+      "vers": "d_geert"
+     }
+    ],
+    "nl": "Misschien, maar dat beslissen wij niet, hè. Eerst apart zetten. Wie beslist wat er met die twintig gebeurt?",
+    "fr": "Peut-être, mais ce n'est pas nous qui décidons, hein. D'abord, de côté. Qui décide de ce qui arrive aux vingt ?"
+   },
+   "c_fout": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De aankoop. Ik bel Els: ze aanvaardt de meerlevering, of we sturen ze terug.",
+      "fr": "L'achat. J'appelle Els : elle accepte la surlivraison, ou on les renvoie.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Wij, hier aan het MIG.",
+      "fr": "Nous, ici au MIG.",
+      "vers": "d_fout"
+     },
+     {
+      "nl": "Geert, denk ik?",
+      "fr": "Geert, je crois ?",
+      "vers": "d_geert"
+     }
+    ],
+    "nl": "Nee, dan klopt de stock niet meer, want ze staan nergens in AX. Apart zetten. En wie beslist wat er met die twintig gebeurt?",
+    "fr": "Non, alors le stock n'est plus juste, parce qu'elles ne sont nulle part dans AX. De côté. Et qui décide de ce qui arrive aux vingt ?"
+   },
+   "d_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Apart, met een briefje: meerlevering Delmaro, niet gebruiken.",
+      "fr": "De côté, avec un mot : surlivraison Delmaro, ne pas utiliser.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "In het rek, bij de andere 0238.",
+      "fr": "Dans le rayonnage, avec les autres 0238.",
+      "vers": "e_rek"
+     },
+     {
+      "nl": "Waar je plaats hebt.",
+      "fr": "Là où tu as de la place.",
+      "vers": "e_plaats"
+     }
+    ],
+    "nl": "Juist. En ondertussen, waar zet ik ze?",
+    "fr": "Exact. Et en attendant, je les mets où ?"
+   },
+   "d_fout": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Apart, met een briefje: meerlevering Delmaro, niet gebruiken.",
+      "fr": "De côté, avec un mot : surlivraison Delmaro, ne pas utiliser.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "In het rek, bij de andere 0238.",
+      "fr": "Dans le rayonnage, avec les autres 0238.",
+      "vers": "e_rek"
+     },
+     {
+      "nl": "Waar je plaats hebt.",
+      "fr": "Là où tu as de la place.",
+      "vers": "e_plaats"
+     }
+    ],
+    "nl": "Nee, wij boeken alleen in. Dat beslist de aankoop: Els aanvaardt de meerlevering, of we sturen ze terug. En ondertussen, waar zet ik ze?",
+    "fr": "Non, nous on enregistre seulement. C'est l'achat qui décide : Els accepte la surlivraison, ou on les renvoie. Et en attendant, je les mets où ?"
+   },
+   "d_geert": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Apart, met een briefje: meerlevering Delmaro, niet gebruiken.",
+      "fr": "De côté, avec un mot : surlivraison Delmaro, ne pas utiliser.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "In het rek, bij de andere 0238.",
+      "fr": "Dans le rayonnage, avec les autres 0238.",
+      "vers": "e_rek"
+     },
+     {
+      "nl": "Waar je plaats hebt.",
+      "fr": "Là où tu as de la place.",
+      "vers": "e_plaats"
+     }
+    ],
+    "nl": "Nee, daar moet je Geert niet mee lastigvallen. Dat is voor de aankoop, voor Els. En ondertussen, waar zet ik ze?",
+    "fr": "Non, il ne faut pas déranger Geert avec ça. C'est pour l'achat, pour Els. Et en attendant, je les mets où ?"
+   },
+   "e_ok": {
+    "fin": true,
+    "choix": [],
+    "nl": "Goed, ik zet ze daar in de hoek met een briefje. Jij belt Els, dan hoor ik het straks wel. Allee, merci!",
+    "fr": "Bien, je les mets là dans le coin avec un mot. Toi, tu appelles Els, comme ça j'aurai la réponse tout à l'heure. Allez, merci !"
+   },
+   "e_rek": {
+    "fin": true,
+    "choix": [],
+    "nl": "Nee, dan neemt iemand ze mee, en ze staan niet in AX. Ik zet ze apart met een briefje. Jij belt Els, hè.",
+    "fr": "Non, alors quelqu'un les prend, et elles ne sont pas dans AX. Je les mets de côté avec un mot. Toi, tu appelles Els, hein."
+   },
+   "e_plaats": {
+    "fin": true,
+    "choix": [],
+    "nl": "Oké, maar wel apart, met een briefje erop, anders neemt iemand ze mee. Jij belt Els. Allee, tot straks.",
+    "fr": "D'accord, mais bien à part, avec un mot dessus, sinon quelqu'un les prend. Toi, tu appelles Els. Allez, à tout à l'heure."
+   }
+  }
+ },
+ "apr_minder_ontvangen": {
+  "debut": "n1",
+  "noeuds": {
+   "n1": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Hallo Els. Een levering van Delmaro is niet volledig. We hebben er honderd te weinig.",
+      "fr": "Bonjour Els. Une livraison de Delmaro n'est pas complète. On en a cent de moins.",
+      "vers": "a_ok"
+     },
+     {
+      "nl": "Hallo, ik bel van het MIG. Er is een probleem met een levering.",
+      "fr": "Bonjour, j'appelle du MIG. Il y a un problème avec une livraison.",
+      "vers": "a_vaag"
+     },
+     {
+      "nl": "Hallo Els, ik heb een vraag over een bestelling van Delmaro.",
+      "fr": "Bonjour Els, j'ai une question sur une commande chez Delmaro.",
+      "vers": "a_vraag"
+     }
+    ],
+    "nl": "Met Els van aankoop. Ja, zeg het maar, wat is er?",
+    "fr": "Els, de l'achat. Oui, vas-y, qu'est-ce qu'il y a ?"
+   },
+   "a_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Het artikel is 0238. Besteld: vierduizend, geleverd: drieduizend negenhonderd.",
+      "fr": "L'article est le 0238. Commandé : quatre mille, livré : trois mille neuf cents.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "0238. Het bestelnummer staat op de pakbon, wacht.",
+      "fr": "Le 0238. Le numéro de commande est sur le bon de livraison, attends.",
+      "vers": "b_pakbon"
+     },
+     {
+      "nl": "Ik weet het nummer niet vanbuiten. Kan ik het je mailen?",
+      "fr": "Je ne connais pas le numéro par cœur. Je peux te l'envoyer par mail ?",
+      "vers": "b_mail"
+     }
+    ],
+    "nl": "Honderd te weinig? Geef me het bestelnummer, dan zoek ik het op. Welk artikel is het?",
+    "fr": "Cent de moins ? Donne-moi le numéro de commande, je cherche. C'est quel article ?"
+   },
+   "a_vaag": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Delmaro, artikel 0238. We hebben honderd stuks te weinig gekregen.",
+      "fr": "Delmaro, article 0238. On a reçu cent pièces de moins.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Een tekort. Het is van Delmaro.",
+      "fr": "Un manque. C'est de chez Delmaro.",
+      "vers": "b_delmaro"
+     },
+     {
+      "nl": "Ik weet het niet goed uit te leggen. Er zijn er te weinig.",
+      "fr": "Je ne sais pas bien l'expliquer. Il y en a trop peu.",
+      "vers": "b_uitleg"
+     }
+    ],
+    "nl": "Welk probleem? Welke leverancier, welk artikel?",
+    "fr": "Quel problème ? Quel fournisseur, quel article ?"
+   },
+   "a_vraag": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Delmaro, artikel 0238. We hebben honderd stuks te weinig gekregen.",
+      "fr": "Delmaro, article 0238. On a reçu cent pièces de moins.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Een tekort. Het is van Delmaro.",
+      "fr": "Un manque. C'est de chez Delmaro.",
+      "vers": "b_delmaro"
+     },
+     {
+      "nl": "Ik weet het niet goed uit te leggen. Er zijn er te weinig.",
+      "fr": "Je ne sais pas bien l'expliquer. Il y en a trop peu.",
+      "vers": "b_uitleg"
+     }
+    ],
+    "nl": "Zeg het maar. Over welke bestelling, welk artikel?",
+    "fr": "Vas-y. Quelle commande, quel article ?"
+   },
+   "b_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, drieduizend negenhonderd, zoals geleverd.",
+      "fr": "Oui, trois mille neuf cents, comme livré.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Nee, hij heeft vierduizend gevalideerd.",
+      "fr": "Non, il a validé quatre mille.",
+      "vers": "c_fout"
+     },
+     {
+      "nl": "Dat denk ik wel. Ik vraag het hem.",
+      "fr": "Je pense que oui. Je lui demande.",
+      "vers": "c_vraag"
+     }
+    ],
+    "nl": "Ah ja, ik zie het. Vierduizend besteld. Heeft Wim de echte hoeveelheid gevalideerd?",
+    "fr": "Ah oui, je vois. Quatre mille commandés. Est-ce que Wim a validé la quantité réelle ?"
+   },
+   "b_pakbon": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, drieduizend negenhonderd, zoals geleverd.",
+      "fr": "Oui, trois mille neuf cents, comme livré.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Nee, hij heeft vierduizend gevalideerd.",
+      "fr": "Non, il a validé quatre mille.",
+      "vers": "c_fout"
+     },
+     {
+      "nl": "Dat denk ik wel. Ik vraag het hem.",
+      "fr": "Je pense que oui. Je lui demande.",
+      "vers": "c_vraag"
+     }
+    ],
+    "nl": "Oké, ik heb het: artikel 0238, vierduizend besteld. Hoeveel zijn er binnengekomen? En heeft Wim dat gevalideerd?",
+    "fr": "D'accord, je l'ai : article 0238, quatre mille commandés. Il en est arrivé combien ? Et Wim l'a validé ?"
+   },
+   "b_mail": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, drieduizend negenhonderd, zoals geleverd.",
+      "fr": "Oui, trois mille neuf cents, comme livré.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Nee, hij heeft vierduizend gevalideerd.",
+      "fr": "Non, il a validé quatre mille.",
+      "vers": "c_fout"
+     },
+     {
+      "nl": "Dat denk ik wel. Ik vraag het hem.",
+      "fr": "Je pense que oui. Je lui demande.",
+      "vers": "c_vraag"
+     }
+    ],
+    "nl": "Niet nodig, ik zoek op artikel. 0238? Ja, ik zie het, vierduizend besteld. Heeft Wim de echte hoeveelheid gevalideerd?",
+    "fr": "Pas besoin, je cherche par article. Le 0238 ? Oui, je vois, quatre mille commandés. Est-ce que Wim a validé la quantité réelle ?"
+   },
+   "b_delmaro": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, drieduizend negenhonderd, zoals geleverd.",
+      "fr": "Oui, trois mille neuf cents, comme livré.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Nee, hij heeft vierduizend gevalideerd.",
+      "fr": "Non, il a validé quatre mille.",
+      "vers": "c_fout"
+     },
+     {
+      "nl": "Dat denk ik wel. Ik vraag het hem.",
+      "fr": "Je pense que oui. Je lui demande.",
+      "vers": "c_vraag"
+     }
+    ],
+    "nl": "Rustig, stap per stap. Welk artikel? Ah, 0238, vierduizend besteld. Hoeveel zijn er binnengekomen, en heeft Wim dat gevalideerd?",
+    "fr": "Doucement, étape par étape. Quel article ? Ah, le 0238, quatre mille commandés. Il en est arrivé combien, et Wim l'a validé ?"
+   },
+   "b_uitleg": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, drieduizend negenhonderd, zoals geleverd.",
+      "fr": "Oui, trois mille neuf cents, comme livré.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Nee, hij heeft vierduizend gevalideerd.",
+      "fr": "Non, il a validé quatre mille.",
+      "vers": "c_fout"
+     },
+     {
+      "nl": "Dat denk ik wel. Ik vraag het hem.",
+      "fr": "Je pense que oui. Je lui demande.",
+      "vers": "c_vraag"
+     }
+    ],
+    "nl": "Geen probleem, ik help je. Van welke leverancier, welk artikel? Ah, Delmaro, 0238, vierduizend besteld. Hoeveel zijn er binnengekomen, en heeft Wim dat gevalideerd?",
+    "fr": "Pas de problème, je t'aide. De quel fournisseur, quel article ? Ah, Delmaro, le 0238, quatre mille commandés. Il en est arrivé combien, et Wim l'a validé ?"
+   },
+   "c_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, doorgestreept, met de juiste hoeveelheid erop.",
+      "fr": "Oui, barré, avec la bonne quantité dessus.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Nee, nog niet. Ik zeg het tegen Wim.",
+      "fr": "Non, pas encore. Je le dis à Wim.",
+      "vers": "d_nee"
+     },
+     {
+      "nl": "Waarom is dat belangrijk?",
+      "fr": "Pourquoi c'est important ?",
+      "vers": "d_waarom"
+     }
+    ],
+    "nl": "Goed. En de barcode op het etiket, is die aangepast?",
+    "fr": "Bien. Et le code-barres sur l'étiquette, il a été corrigé ?"
+   },
+   "c_fout": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, doorgestreept, met de juiste hoeveelheid erop.",
+      "fr": "Oui, barré, avec la bonne quantité dessus.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Nee, nog niet. Ik zeg het tegen Wim.",
+      "fr": "Non, pas encore. Je le dis à Wim.",
+      "vers": "d_nee"
+     },
+     {
+      "nl": "Waarom is dat belangrijk?",
+      "fr": "Pourquoi c'est important ?",
+      "vers": "d_waarom"
+     }
+    ],
+    "nl": "Dan moet dat eerst gecorrigeerd worden, hè: we valideren wat er echt is, drieduizend negenhonderd. En de barcode op het etiket, is die aangepast?",
+    "fr": "Alors ça doit d'abord être corrigé, hein : on valide ce qu'il y a vraiment, trois mille neuf cents. Et le code-barres sur l'étiquette, il a été corrigé ?"
+   },
+   "c_vraag": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, doorgestreept, met de juiste hoeveelheid erop.",
+      "fr": "Oui, barré, avec la bonne quantité dessus.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Nee, nog niet. Ik zeg het tegen Wim.",
+      "fr": "Non, pas encore. Je le dis à Wim.",
+      "vers": "d_nee"
+     },
+     {
+      "nl": "Waarom is dat belangrijk?",
+      "fr": "Pourquoi c'est important ?",
+      "vers": "d_waarom"
+     }
+    ],
+    "nl": "Vraag het zeker, het moet drieduizend negenhonderd zijn. En de barcode op het etiket, is die aangepast?",
+    "fr": "Demande-lui, c'est sûr, ça doit être trois mille neuf cents. Et le code-barres sur l'étiquette, il a été corrigé ?"
+   },
+   "d_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Kan je Delmaro vragen om ze na te leveren?",
+      "fr": "Tu peux demander à Delmaro de les livrer après coup ?",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Kan je het tekort bestellen, zodat we op tijd zijn?",
+      "fr": "Tu peux commander le manque, pour qu'on soit à temps ?",
+      "vers": "e_bestel"
+     },
+     {
+      "nl": "Ik weet het niet. Wat doe je meestal?",
+      "fr": "Je ne sais pas. Tu fais quoi d'habitude ?",
+      "vers": "e_meestal"
+     }
+    ],
+    "nl": "Perfect. Wat wil je dat ik doe voor de honderd die ontbreken?",
+    "fr": "Parfait. Qu'est-ce que tu veux que je fasse pour les cent qui manquent ?"
+   },
+   "d_nee": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Kan je Delmaro vragen om ze na te leveren?",
+      "fr": "Tu peux demander à Delmaro de les livrer après coup ?",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Kan je het tekort bestellen, zodat we op tijd zijn?",
+      "fr": "Tu peux commander le manque, pour qu'on soit à temps ?",
+      "vers": "e_bestel"
+     },
+     {
+      "nl": "Ik weet het niet. Wat doe je meestal?",
+      "fr": "Je ne sais pas. Tu fais quoi d'habitude ?",
+      "vers": "e_meestal"
+     }
+    ],
+    "nl": "Doe dat snel, anders scant de magazijnier vierduizend. Wat wil je dat ik doe voor de honderd die ontbreken?",
+    "fr": "Fais-le vite, sinon le magasinier scanne quatre mille. Qu'est-ce que tu veux que je fasse pour les cent qui manquent ?"
+   },
+   "d_waarom": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Kan je Delmaro vragen om ze na te leveren?",
+      "fr": "Tu peux demander à Delmaro de les livrer après coup ?",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Kan je het tekort bestellen, zodat we op tijd zijn?",
+      "fr": "Tu peux commander le manque, pour qu'on soit à temps ?",
+      "vers": "e_bestel"
+     },
+     {
+      "nl": "Ik weet het niet. Wat doe je meestal?",
+      "fr": "Je ne sais pas. Tu fais quoi d'habitude ?",
+      "vers": "e_meestal"
+     }
+    ],
+    "nl": "Anders scant de magazijnier vierduizend, en dan klopt de stock niet meer. Wat wil je dat ik doe voor de honderd die ontbreken?",
+    "fr": "Sinon le magasinier scanne quatre mille, et alors le stock n'est plus juste. Qu'est-ce que tu veux que je fasse pour les cent qui manquent ?"
+   },
+   "e_ok": {
+    "fin": true,
+    "choix": [],
+    "nl": "Ik vraag een nalevering aan Delmaro en ik laat je de datum weten. Merci om het zo snel te melden!",
+    "fr": "Je demande à Delmaro une livraison complémentaire et je te dis la date. Merci de l'avoir signalé si vite !"
+   },
+   "e_bestel": {
+    "fin": true,
+    "choix": [],
+    "nl": "De bestelling staat nog open voor honderd, dus ik vraag Delmaro om ze na te leveren. Ik laat je de datum weten. Merci!",
+    "fr": "La commande reste ouverte pour cent, donc je demande à Delmaro de les livrer après. Je te dis la date. Merci !"
+   },
+   "e_meestal": {
+    "fin": true,
+    "choix": [],
+    "nl": "Meestal vraag ik een nalevering, de bestelling blijft open voor de rest. Dat doe ik nu. Ik laat je de datum weten.",
+    "fr": "D'habitude je demande une livraison complémentaire, la commande reste ouverte pour le reste. C'est ce que je fais maintenant. Je te dis la date."
+   }
+  }
+ },
+ "apr_ontvangst_mig": {
+  "debut": "n1",
+  "noeuds": {
+   "n1": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja. Is er één barcode per artikel?",
+      "fr": "Oui. Il y a un code-barres par article ?",
+      "vers": "a_ok"
+     },
+     {
+      "nl": "Ja, ik zie ze. Wat doe je ermee?",
+      "fr": "Oui, je les vois. Tu en fais quoi ?",
+      "vers": "a_wat"
+     },
+     {
+      "nl": "Is dat de pakbon van de leverancier?",
+      "fr": "C'est le bon de livraison du fournisseur ?",
+      "vers": "a_pakbon"
+     }
+    ],
+    "nl": "Kom maar mee naar de ontvangst. Ik toon je hoe we een levering valideren. Zie je die controlelijst met de barcodes?",
+    "fr": "Viens avec moi à la réception. Je te montre comment on valide une livraison. Tu vois cette liste de contrôle avec les codes-barres ?"
+   },
+   "a_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Als bewijs dat de levering gevalideerd is.",
+      "fr": "Comme preuve que la livraison est validée.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Voor de leverancier.",
+      "fr": "Pour le fournisseur.",
+      "vers": "b_lev"
+     },
+     {
+      "nl": "Geen idee. Waarom?",
+      "fr": "Aucune idée. Pourquoi ?",
+      "vers": "b_idee"
+     }
+    ],
+    "nl": "Juist, één per artikel. Ik scan ze, en dan druk ik de lijst af. Waarom denk je dat ik ze afdruk?",
+    "fr": "Exact, un par article. Je les scanne, et ensuite j'imprime la liste. Pourquoi tu crois que je l'imprime ?"
+   },
+   "a_wat": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Als bewijs dat de levering gevalideerd is.",
+      "fr": "Comme preuve que la livraison est validée.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Voor de leverancier.",
+      "fr": "Pour le fournisseur.",
+      "vers": "b_lev"
+     },
+     {
+      "nl": "Geen idee. Waarom?",
+      "fr": "Aucune idée. Pourquoi ?",
+      "vers": "b_idee"
+     }
+    ],
+    "nl": "Ik scan ze, één per artikel, en dan druk ik de lijst af. Waarom denk je dat ik ze afdruk?",
+    "fr": "Je les scanne, un par article, et ensuite j'imprime la liste. Pourquoi tu crois que je l'imprime ?"
+   },
+   "a_pakbon": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Als bewijs dat de levering gevalideerd is.",
+      "fr": "Comme preuve que la livraison est validée.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Voor de leverancier.",
+      "fr": "Pour le fournisseur.",
+      "vers": "b_lev"
+     },
+     {
+      "nl": "Geen idee. Waarom?",
+      "fr": "Aucune idée. Pourquoi ?",
+      "vers": "b_idee"
+     }
+    ],
+    "nl": "Nee, dat is onze eigen controlelijst. Eén barcode per artikel. Ik scan ze, en dan druk ik de lijst af. Waarom denk je dat ik ze afdruk?",
+    "fr": "Non, c'est notre propre liste de contrôle. Un code-barres par article. Je les scanne, et ensuite j'imprime la liste. Pourquoi tu crois que je l'imprime ?"
+   },
+   "b_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik pas de hoeveelheid aan naar driehonderdtien.",
+      "fr": "Je corrige la quantité à trois cent dix.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Ik laat driehonderd staan, dat is wat we besteld hebben.",
+      "fr": "Je laisse trois cents, c'est ce qu'on a commandé.",
+      "vers": "c_fout"
+     },
+     {
+      "nl": "Moet ik dat eerst aan de aankoop vragen?",
+      "fr": "Je dois d'abord demander à l'achat ?",
+      "vers": "c_vraag"
+     }
+    ],
+    "nl": "Precies, als bewijs. En elk artikel krijgt een journaal, een nummer. Kijk nu: de leverancier heeft driehonderdtien geleverd in plaats van driehonderd. Wat doe je?",
+    "fr": "Exactement, comme preuve. Et chaque article reçoit un journal, un numéro. Regarde maintenant : le fournisseur a livré trois cent dix au lieu de trois cents. Tu fais quoi ?"
+   },
+   "b_lev": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik pas de hoeveelheid aan naar driehonderdtien.",
+      "fr": "Je corrige la quantité à trois cent dix.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Ik laat driehonderd staan, dat is wat we besteld hebben.",
+      "fr": "Je laisse trois cents, c'est ce qu'on a commandé.",
+      "vers": "c_fout"
+     },
+     {
+      "nl": "Moet ik dat eerst aan de aankoop vragen?",
+      "fr": "Je dois d'abord demander à l'achat ?",
+      "vers": "c_vraag"
+     }
+    ],
+    "nl": "Nee, voor ons, als bewijs dat het gevalideerd is. En elk artikel krijgt een journaal, een nummer. Kijk nu: de leverancier heeft driehonderdtien geleverd in plaats van driehonderd. Wat doe je?",
+    "fr": "Non, pour nous, comme preuve que c'est validé. Et chaque article reçoit un journal, un numéro. Regarde maintenant : le fournisseur a livré trois cent dix au lieu de trois cents. Tu fais quoi ?"
+   },
+   "b_idee": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik pas de hoeveelheid aan naar driehonderdtien.",
+      "fr": "Je corrige la quantité à trois cent dix.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Ik laat driehonderd staan, dat is wat we besteld hebben.",
+      "fr": "Je laisse trois cents, c'est ce qu'on a commandé.",
+      "vers": "c_fout"
+     },
+     {
+      "nl": "Moet ik dat eerst aan de aankoop vragen?",
+      "fr": "Je dois d'abord demander à l'achat ?",
+      "vers": "c_vraag"
+     }
+    ],
+    "nl": "Als bewijs dat het gevalideerd is. En elk artikel krijgt een journaal, een nummer. Kijk nu: de leverancier heeft driehonderdtien geleverd in plaats van driehonderd. Wat doe je?",
+    "fr": "Comme preuve que c'est validé. Et chaque article reçoit un journal, un numéro. Regarde maintenant : le fournisseur a livré trois cent dix au lieu de trois cents. Tu fais quoi ?"
+   },
+   "c_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De barcode doorstrepen en de juiste hoeveelheid schrijven.",
+      "fr": "Barrer le code-barres et écrire la bonne quantité.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Een nieuw etiket afdrukken.",
+      "fr": "Imprimer une nouvelle étiquette.",
+      "vers": "d_nieuw"
+     },
+     {
+      "nl": "Waarom? De hoeveelheid is toch al aangepast?",
+      "fr": "Pourquoi ? La quantité est déjà corrigée, non ?",
+      "vers": "d_waarom"
+     }
+    ],
+    "nl": "Goed. Maar dat is niet genoeg. Wat moet je nog doen op het etiket?",
+    "fr": "Bien. Mais ça ne suffit pas. Qu'est-ce que tu dois encore faire sur l'étiquette ?"
+   },
+   "c_fout": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De barcode doorstrepen en de juiste hoeveelheid schrijven.",
+      "fr": "Barrer le code-barres et écrire la bonne quantité.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Een nieuw etiket afdrukken.",
+      "fr": "Imprimer une nouvelle étiquette.",
+      "vers": "d_nieuw"
+     },
+     {
+      "nl": "Waarom? De hoeveelheid is toch al aangepast?",
+      "fr": "Pourquoi ? La quantité est déjà corrigée, non ?",
+      "vers": "d_waarom"
+     }
+    ],
+    "nl": "Nee, we valideren wat er echt is, hè. Driehonderdtien dus. Maar dat is niet genoeg. Wat moet je nog doen op het etiket?",
+    "fr": "Non, on valide ce qu'il y a vraiment, hein. Donc trois cent dix. Mais ça ne suffit pas. Qu'est-ce que tu dois encore faire sur l'étiquette ?"
+   },
+   "c_vraag": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De barcode doorstrepen en de juiste hoeveelheid schrijven.",
+      "fr": "Barrer le code-barres et écrire la bonne quantité.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Een nieuw etiket afdrukken.",
+      "fr": "Imprimer une nouvelle étiquette.",
+      "vers": "d_nieuw"
+     },
+     {
+      "nl": "Waarom? De hoeveelheid is toch al aangepast?",
+      "fr": "Pourquoi ? La quantité est déjà corrigée, non ?",
+      "vers": "d_waarom"
+     }
+    ],
+    "nl": "Nee, je valideert wat er echt is: driehonderdtien. De aankoop ziet het daarna. Maar dat is niet genoeg. Wat moet je nog doen op het etiket?",
+    "fr": "Non, tu valides ce qu'il y a vraiment : trois cent dix. L'achat le voit ensuite. Mais ça ne suffit pas. Qu'est-ce que tu dois encore faire sur l'étiquette ?"
+   },
+   "d_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ze hebben twee barcodes. Ik moet ze allebei scannen.",
+      "fr": "Ils ont deux codes-barres. Je dois scanner les deux.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Die zijn langer, dus die gaan apart.",
+      "fr": "Ils sont plus longs, donc ils vont à part.",
+      "vers": "e_fout"
+     },
+     {
+      "nl": "Dat weet ik niet. Toon het me.",
+      "fr": "Je ne sais pas. Montre-moi.",
+      "vers": "e_toon"
+     }
+    ],
+    "nl": "Juist, anders scant de magazijnier de oude hoeveelheid. Laatste ding: de profielen. Wat is daar speciaal aan?",
+    "fr": "Exact, sinon le magasinier scanne l'ancienne quantité. Dernière chose : les profilés. Qu'est-ce qu'ils ont de spécial ?"
+   },
+   "d_nieuw": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ze hebben twee barcodes. Ik moet ze allebei scannen.",
+      "fr": "Ils ont deux codes-barres. Je dois scanner les deux.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Die zijn langer, dus die gaan apart.",
+      "fr": "Ils sont plus longs, donc ils vont à part.",
+      "vers": "e_fout"
+     },
+     {
+      "nl": "Dat weet ik niet. Toon het me.",
+      "fr": "Je ne sais pas. Montre-moi.",
+      "vers": "e_toon"
+     }
+    ],
+    "nl": "Dat kan niet, hier. Je streept de barcode door en je schrijft de juiste hoeveelheid erop, anders scant de magazijnier de oude. Laatste ding: de profielen. Wat is daar speciaal aan?",
+    "fr": "Ce n'est pas possible, ici. Tu barres le code-barres et tu écris la bonne quantité dessus, sinon le magasinier scanne l'ancienne. Dernière chose : les profilés. Qu'est-ce qu'ils ont de spécial ?"
+   },
+   "d_waarom": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ze hebben twee barcodes. Ik moet ze allebei scannen.",
+      "fr": "Ils ont deux codes-barres. Je dois scanner les deux.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Die zijn langer, dus die gaan apart.",
+      "fr": "Ils sont plus longs, donc ils vont à part.",
+      "vers": "e_fout"
+     },
+     {
+      "nl": "Dat weet ik niet. Toon het me.",
+      "fr": "Je ne sais pas. Montre-moi.",
+      "vers": "e_toon"
+     }
+    ],
+    "nl": "In AX wel, maar het etiket zegt nog driehonderd. Je streept de barcode door en schrijft de juiste hoeveelheid, anders scant de magazijnier de oude. Laatste ding: de profielen. Wat is daar speciaal aan?",
+    "fr": "Dans AX oui, mais l'étiquette dit encore trois cents. Tu barres le code-barres et tu écris la bonne quantité, sinon le magasinier scanne l'ancienne. Dernière chose : les profilés. Qu'est-ce qu'ils ont de spécial ?"
+   },
+   "e_ok": {
+    "fin": true,
+    "choix": [],
+    "nl": "Juist. En als er één barcode beschadigd is, moet je alles opnieuw doen met de aankoop. Dus voorzichtig, hè. Allee, dat is het.",
+    "fr": "Exact. Et si un code-barres est abîmé, il faut tout refaire avec l'achat. Donc attention, hein. Allez, c'est tout."
+   },
+   "e_fout": {
+    "fin": true,
+    "choix": [],
+    "nl": "Nee, ze hebben twee barcodes, en je scant ze allebei. Als er één beschadigd is, moet je alles opnieuw doen met de aankoop. Allee, dat is het.",
+    "fr": "Non, ils ont deux codes-barres, et tu scannes les deux. Si l'un est abîmé, il faut tout refaire avec l'achat. Allez, c'est tout."
+   },
+   "e_toon": {
+    "fin": true,
+    "choix": [],
+    "nl": "Kijk: hier één barcode, en daar nog één. Je scant ze allebei. Als er één beschadigd is, moet alles opnieuw met de aankoop. Allee, dat is het.",
+    "fr": "Regarde : un code-barres ici, et un autre là. Tu scannes les deux. Si l'un est abîmé, tout est à refaire avec l'achat. Allez, c'est tout."
+   }
+  }
+ },
+ "apr_stock_statisch": {
+  "debut": "n1",
+  "noeuds": {
+   "n1": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Vijftig voor de montage en honderd voor de voormontage.",
+      "fr": "Cinquante pour le montage et cent pour la voormontage.",
+      "vers": "a_fout"
+     },
+     {
+      "nl": "Eerst honderd voor de voormontage, en twintig voor de montage.",
+      "fr": "D'abord cent pour la voormontage, et vingt pour le montage.",
+      "vers": "a_ok"
+     },
+     {
+      "nl": "Ik weet het niet meer precies. Is er iets mis?",
+      "fr": "Je ne sais plus exactement. Il y a un problème ?",
+      "vers": "a_vraag"
+     }
+    ],
+    "nl": "Ik zie dat je de twee kaarten van artikel 5108 allebei opgelost hebt. Er lagen er honderdtwintig op LV-0. Hoe heb je dat verdeeld?",
+    "fr": "Je vois que tu as résolu les deux cartes de l'article 5108. Il y en avait cent vingt sur LV-0. Comment tu as réparti ?"
+   },
+   "a_fout": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Oei, ik heb dezelfde stock twee keer gegeven.",
+      "fr": "Oups, j'ai donné deux fois le même stock.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Maar LV-0 toonde nog honderdtwintig na de eerste kaart.",
+      "fr": "Mais LV-0 affichait encore cent vingt après la première carte.",
+      "vers": "b_cijfer"
+     },
+     {
+      "nl": "Nee, sorry, ik zie het niet.",
+      "fr": "Non, désolé, je ne vois pas.",
+      "vers": "b_uitleg"
+     }
+    ],
+    "nl": "Vijftig plus honderd, dat is honderdvijftig. Er lagen er maar honderdtwintig. Zie je het probleem?",
+    "fr": "Cinquante plus cent, ça fait cent cinquante. Il n'y en avait que cent vingt. Tu vois le problème ?"
+   },
+   "a_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Als gedeeltelijk opgelost: de datum, en in de opmerkingen twintig op vijftig.",
+      "fr": "En résolu partiellement : la date, et en commentaire vingt sur cinquante.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Ik heb gewoon de datum gezet.",
+      "fr": "J'ai juste mis la date.",
+      "vers": "c_datum"
+     },
+     {
+      "nl": "Daar heb ik niets voor genoteerd. Moet dat?",
+      "fr": "Je n'ai rien noté pour ça. Il faut ?",
+      "vers": "c_niets"
+     }
+    ],
+    "nl": "Dat is juist, de voormontage heeft voorrang. En de twintig van de montage, hoe heb je die genoteerd?",
+    "fr": "C'est juste, la voormontage a la priorité. Et les vingt pour le montage, tu les as notés comment ?"
+   },
+   "a_vraag": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Oei, ik heb dezelfde stock twee keer gegeven.",
+      "fr": "Oups, j'ai donné deux fois le même stock.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Maar LV-0 toonde nog honderdtwintig na de eerste kaart.",
+      "fr": "Mais LV-0 affichait encore cent vingt après la première carte.",
+      "vers": "b_cijfer"
+     },
+     {
+      "nl": "Nee, sorry, ik zie het niet.",
+      "fr": "Non, désolé, je ne vois pas.",
+      "vers": "b_uitleg"
+     }
+    ],
+    "nl": "Misschien. Er lagen er honderdtwintig, en de kaarten vroegen vijftig en honderd. Samen is dat honderdvijftig. Zie je het probleem?",
+    "fr": "Peut-être. Il y en avait cent vingt, et les cartes demandaient cinquante et cent. Ensemble, ça fait cent cinquante. Tu vois le problème ?"
+   },
+   "b_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De voormontage. Die krijgt de honderd.",
+      "fr": "La voormontage. Elle reçoit les cent.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "De montage, want die kaart lag er eerst.",
+      "fr": "Le montage, parce que cette carte était là en premier.",
+      "vers": "d_fout"
+     },
+     {
+      "nl": "Wie het eerst gevraagd heeft?",
+      "fr": "Celui qui a demandé en premier ?",
+      "vers": "d_fout2"
+     }
+    ],
+    "nl": "Ja. Het cijfer van LV-0 daalt niet vanzelf als je een kaart oplost. Je moet zelf aftrekken, hè. Wie had dan voorrang?",
+    "fr": "Oui. Le chiffre de LV-0 ne baisse pas tout seul quand tu résous une carte. Tu dois toi-même soustraire, hein. Qui avait la priorité, alors ?"
+   },
+   "b_cijfer": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De voormontage. Die krijgt de honderd.",
+      "fr": "La voormontage. Elle reçoit les cent.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "De montage, want die kaart lag er eerst.",
+      "fr": "Le montage, parce que cette carte était là en premier.",
+      "vers": "d_fout"
+     },
+     {
+      "nl": "Wie het eerst gevraagd heeft?",
+      "fr": "Celui qui a demandé en premier ?",
+      "vers": "d_fout2"
+     }
+    ],
+    "nl": "Precies, dat is de val. Het cijfer daalt niet vanzelf als je een kaart oplost. Je moet zelf aftrekken. Wie had dan voorrang?",
+    "fr": "Exactement, c'est le piège. Le chiffre ne baisse pas tout seul quand tu résous une carte. Tu dois soustraire toi-même. Qui avait la priorité, alors ?"
+   },
+   "b_uitleg": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De voormontage. Die krijgt de honderd.",
+      "fr": "La voormontage. Elle reçoit les cent.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "De montage, want die kaart lag er eerst.",
+      "fr": "Le montage, parce que cette carte était là en premier.",
+      "vers": "d_fout"
+     },
+     {
+      "nl": "Wie het eerst gevraagd heeft?",
+      "fr": "Celui qui a demandé en premier ?",
+      "vers": "d_fout2"
+     }
+    ],
+    "nl": "Kijk: het cijfer van LV-0 daalt niet vanzelf. Na je eerste kaart stond er nog honderdtwintig, maar in werkelijkheid waren er al vijftig weg. Wie had dan voorrang?",
+    "fr": "Regarde : le chiffre de LV-0 ne baisse pas tout seul. Après ta première carte, il affichait encore cent vingt, mais en réalité cinquante étaient déjà partis. Qui avait la priorité, alors ?"
+   },
+   "c_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Een extra lijn met dertig, en datum naar MIG leeg.",
+      "fr": "Une ligne en plus avec trente, et « datum naar MIG » vide.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Die vraag ik aan de Kardex.",
+      "fr": "Ceux-là, je les demande au Kardex.",
+      "vers": "e_kardex"
+     },
+     {
+      "nl": "Die laat ik op de kaart staan tot er stock is.",
+      "fr": "Je les laisse sur la carte jusqu'à ce qu'il y ait du stock.",
+      "vers": "e_kaart"
+     }
+    ],
+    "nl": "Perfect. En de dertig die nog ontbreken?",
+    "fr": "Parfait. Et les trente qui manquent encore ?"
+   },
+   "c_datum": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Een extra lijn met dertig, en datum naar MIG leeg.",
+      "fr": "Une ligne en plus avec trente, et « datum naar MIG » vide.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Die vraag ik aan de Kardex.",
+      "fr": "Ceux-là, je les demande au Kardex.",
+      "vers": "e_kardex"
+     },
+     {
+      "nl": "Die laat ik op de kaart staan tot er stock is.",
+      "fr": "Je les laisse sur la carte jusqu'à ce qu'il y ait du stock.",
+      "vers": "e_kaart"
+     }
+    ],
+    "nl": "Alleen de datum? Dan denkt iedereen dat alles opgelost is. Je zet ook in de opmerkingen: twintig op vijftig. En de dertig die nog ontbreken?",
+    "fr": "Juste la date ? Alors tout le monde croit que tout est résolu. Tu mets aussi en commentaire : vingt sur cinquante. Et les trente qui manquent encore ?"
+   },
+   "c_niets": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Een extra lijn met dertig, en datum naar MIG leeg.",
+      "fr": "Une ligne en plus avec trente, et « datum naar MIG » vide.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Die vraag ik aan de Kardex.",
+      "fr": "Ceux-là, je les demande au Kardex.",
+      "vers": "e_kardex"
+     },
+     {
+      "nl": "Die laat ik op de kaart staan tot er stock is.",
+      "fr": "Je les laisse sur la carte jusqu'à ce qu'il y ait du stock.",
+      "vers": "e_kaart"
+     }
+    ],
+    "nl": "Ja, dat moet. De datum, en in de opmerkingen twintig op vijftig. Anders denkt iedereen dat het klaar is. En de dertig die nog ontbreken?",
+    "fr": "Oui, il faut. La date, et en commentaire vingt sur cinquante. Sinon tout le monde croit que c'est fini. Et les trente qui manquent encore ?"
+   },
+   "d_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Als gedeeltelijk opgelost: de datum, en in de opmerkingen twintig op vijftig.",
+      "fr": "En résolu partiellement : la date, et en commentaire vingt sur cinquante.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Ik heb gewoon de datum gezet.",
+      "fr": "J'ai juste mis la date.",
+      "vers": "c_datum"
+     },
+     {
+      "nl": "Daar heb ik niets voor genoteerd. Moet dat?",
+      "fr": "Je n'ai rien noté pour ça. Il faut ?",
+      "vers": "c_niets"
+     }
+    ],
+    "nl": "Juist. Honderd voor de voormontage, en de twintig die overblijven voor de montage. Hoe noteer je dat?",
+    "fr": "Exact. Cent pour la voormontage, et les vingt qui restent pour le montage. Tu notes ça comment ?"
+   },
+   "d_fout": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Als gedeeltelijk opgelost: de datum, en in de opmerkingen twintig op vijftig.",
+      "fr": "En résolu partiellement : la date, et en commentaire vingt sur cinquante.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Ik heb gewoon de datum gezet.",
+      "fr": "J'ai juste mis la date.",
+      "vers": "c_datum"
+     },
+     {
+      "nl": "Daar heb ik niets voor genoteerd. Moet dat?",
+      "fr": "Je n'ai rien noté pour ça. Il faut ?",
+      "vers": "c_niets"
+     }
+    ],
+    "nl": "Nee, het is niet omdat ze er eerst lag. De voormontage heeft altijd voorrang. Dus honderd daar, twintig voor de montage. Hoe noteer je dat?",
+    "fr": "Non, ce n'est pas parce qu'elle était là en premier. La voormontage a toujours la priorité. Donc cent là-bas, vingt pour le montage. Tu notes ça comment ?"
+   },
+   "d_fout2": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Als gedeeltelijk opgelost: de datum, en in de opmerkingen twintig op vijftig.",
+      "fr": "En résolu partiellement : la date, et en commentaire vingt sur cinquante.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Ik heb gewoon de datum gezet.",
+      "fr": "J'ai juste mis la date.",
+      "vers": "c_datum"
+     },
+     {
+      "nl": "Daar heb ik niets voor genoteerd. Moet dat?",
+      "fr": "Je n'ai rien noté pour ça. Il faut ?",
+      "vers": "c_niets"
+     }
+    ],
+    "nl": "Nee, dat speelt geen rol. De voormontage heeft altijd voorrang. Dus honderd daar, twintig voor de montage. Hoe noteer je dat?",
+    "fr": "Non, ça ne joue pas. La voormontage a toujours la priorité. Donc cent là-bas, vingt pour le montage. Tu notes ça comment ?"
+   },
+   "e_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik stuur ze terug, dan komt ze sneller terug in het circuit.",
+      "fr": "Je la renvoie, comme ça elle revient plus vite dans le circuit.",
+      "vers": "f_ok"
+     },
+     {
+      "nl": "Ik hou ze hier tot alles er is.",
+      "fr": "Je la garde ici jusqu'à ce que tout soit là.",
+      "vers": "f_hou"
+     },
+     {
+      "nl": "Wat doe jij meestal?",
+      "fr": "Tu fais quoi d'habitude ?",
+      "vers": "f_vraag"
+     }
+    ],
+    "nl": "Heel goed. En de kaart van de montage, stuur je die terug naar het MIG of hou je ze hier?",
+    "fr": "Très bien. Et la carte du montage, tu la renvoies au MIG ou tu la gardes ici ?"
+   },
+   "e_kardex": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik stuur ze terug, dan komt ze sneller terug in het circuit.",
+      "fr": "Je la renvoie, comme ça elle revient plus vite dans le circuit.",
+      "vers": "f_ok"
+     },
+     {
+      "nl": "Ik hou ze hier tot alles er is.",
+      "fr": "Je la garde ici jusqu'à ce que tout soit là.",
+      "vers": "f_hou"
+     },
+     {
+      "nl": "Wat doe jij meestal?",
+      "fr": "Tu fais quoi d'habitude ?",
+      "vers": "f_vraag"
+     }
+    ],
+    "nl": "Dat kan, maar eerst noteer je het. Een extra lijn met dertig, en datum naar MIG leeg. En de kaart van de montage, stuur je die terug naar het MIG of hou je ze hier?",
+    "fr": "C'est possible, mais d'abord tu le notes. Une ligne en plus avec trente, et « datum naar MIG » vide. Et la carte du montage, tu la renvoies au MIG ou tu la gardes ici ?"
+   },
+   "e_kaart": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik stuur ze terug, dan komt ze sneller terug in het circuit.",
+      "fr": "Je la renvoie, comme ça elle revient plus vite dans le circuit.",
+      "vers": "f_ok"
+     },
+     {
+      "nl": "Ik hou ze hier tot alles er is.",
+      "fr": "Je la garde ici jusqu'à ce que tout soit là.",
+      "vers": "f_hou"
+     },
+     {
+      "nl": "Wat doe jij meestal?",
+      "fr": "Tu fais quoi d'habitude ?",
+      "vers": "f_vraag"
+     }
+    ],
+    "nl": "Dan zie je ze niet meer in de lijst. Je maakt een extra lijn met dertig, datum naar MIG leeg. En de kaart van de montage, stuur je die terug naar het MIG of hou je ze hier?",
+    "fr": "Alors tu ne la vois plus dans la liste. Tu fais une ligne en plus avec trente, « datum naar MIG » vide. Et la carte du montage, tu la renvoies au MIG ou tu la gardes ici ?"
+   },
+   "f_ok": {
+    "fin": true,
+    "choix": [],
+    "nl": "Juist, zo doen we het in de praktijk. Allee, goed gewerkt. Onthoud vooral: het cijfer van LV-0 daalt niet vanzelf.",
+    "fr": "Exact, c'est comme ça qu'on fait en pratique. Allez, bon travail. Retiens surtout : le chiffre de LV-0 ne baisse pas tout seul."
+   },
+   "f_hou": {
+    "fin": true,
+    "choix": [],
+    "nl": "In theorie kan dat, maar in de praktijk sturen we ze toch terug, dan komt ze sneller terug in het circuit. Voor de rest: goed gewerkt.",
+    "fr": "En théorie, c'est possible, mais en pratique on la renvoie quand même, comme ça elle revient plus vite dans le circuit. Pour le reste : bon travail."
+   },
+   "f_vraag": {
+    "fin": true,
+    "choix": [],
+    "nl": "Ik stuur ze terug, ook als ze maar gedeeltelijk opgelost is. Dan komt ze sneller terug in het circuit. Allee, goed gewerkt vandaag.",
+    "fr": "Je la renvoie, même si elle n'est résolue qu'en partie. Comme ça elle revient plus vite dans le circuit. Allez, bon travail aujourd'hui."
+   }
+  }
+ },
+ "apr_uitstel_mail": {
+  "debut": "n1",
+  "noeuds": {
+   "n1": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ja, ik heb hem gezien. Ik begin er meteen aan.",
+      "fr": "Oui, je l'ai vu. Je m'y mets tout de suite.",
+      "vers": "a_ok"
+     },
+     {
+      "nl": "Ja. Twee weken, door een tekort bij de leverancier, toch?",
+      "fr": "Oui. Deux semaines, à cause d'un manque chez le fournisseur, c'est ça ?",
+      "vers": "a_herh"
+     },
+     {
+      "nl": "Ik heb hem gezien, maar ik heb nog een paar vragen.",
+      "fr": "Je l'ai vu, mais j'ai encore quelques questions.",
+      "vers": "a_vraag"
+     }
+    ],
+    "nl": "Je hebt mijn mail gezien? Die vijf configuraties moeten twee weken uitgesteld worden. Lukt dat vandaag nog?",
+    "fr": "Tu as vu mon mail ? Ces cinq configurations doivent être reportées de deux semaines. Ça ira aujourd'hui ?"
+   },
+   "a_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "In Alle productieorders filter ik de configuratie met het ordernummer.",
+      "fr": "Dans « Alle productieorders », je filtre la configuration avec le numéro de commande.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Ik stuur een mail naar de klant.",
+      "fr": "J'envoie un mail au client.",
+      "vers": "b_fout"
+     },
+     {
+      "nl": "Ik zoek eerst welke afdeling het probleem veroorzaakt.",
+      "fr": "Je cherche d'abord quel département cause le problème.",
+      "vers": "b_afd"
+     }
+    ],
+    "nl": "Top. Hoe ga je te werk?",
+    "fr": "Top. Tu t'y prends comment ?"
+   },
+   "a_herh": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "In Alle productieorders filter ik de configuratie met het ordernummer.",
+      "fr": "Dans « Alle productieorders », je filtre la configuration avec le numéro de commande.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Ik stuur een mail naar de klant.",
+      "fr": "J'envoie un mail au client.",
+      "vers": "b_fout"
+     },
+     {
+      "nl": "Ik zoek eerst welke afdeling het probleem veroorzaakt.",
+      "fr": "Je cherche d'abord quel département cause le problème.",
+      "vers": "b_afd"
+     }
+    ],
+    "nl": "Juist, stockbreuk door de leverancier. De armblok staat op nul door een ontbrekend onderdeel. Hoe ga je te werk?",
+    "fr": "Exact, rupture de stock à cause du fournisseur. Le bloc de bras est à zéro à cause d'une pièce manquante. Tu t'y prends comment ?"
+   },
+   "a_vraag": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "In Alle productieorders filter ik de configuratie met het ordernummer.",
+      "fr": "Dans « Alle productieorders », je filtre la configuration avec le numéro de commande.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Ik stuur een mail naar de klant.",
+      "fr": "J'envoie un mail au client.",
+      "vers": "b_fout"
+     },
+     {
+      "nl": "Ik zoek eerst welke afdeling het probleem veroorzaakt.",
+      "fr": "Je cherche d'abord quel département cause le problème.",
+      "vers": "b_afd"
+     }
+    ],
+    "nl": "Zeg het maar. Maar vertel me eerst: hoe ga je te werk?",
+    "fr": "Vas-y. Mais dis-moi d'abord : tu t'y prends comment ?"
+   },
+   "b_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De lijn van de afdeling die de vertraging veroorzaakt.",
+      "fr": "La ligne du département qui cause le retard.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Alle lijnen, voor de zekerheid.",
+      "fr": "Toutes les lignes, par sécurité.",
+      "vers": "c_fout"
+     },
+     {
+      "nl": "De montage, want die is het laatst.",
+      "fr": "Le montage, parce que c'est le dernier.",
+      "vers": "c_mont"
+     }
+    ],
+    "nl": "Ja. Dan zie je meerdere lijnen. Welke lijn stel je uit?",
+    "fr": "Oui. Alors tu vois plusieurs lignes. Quelle ligne tu reportes ?"
+   },
+   "b_fout": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De lijn van de afdeling die de vertraging veroorzaakt.",
+      "fr": "La ligne du département qui cause le retard.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Alle lijnen, voor de zekerheid.",
+      "fr": "Toutes les lignes, par sécurité.",
+      "vers": "c_fout"
+     },
+     {
+      "nl": "De montage, want die is het laatst.",
+      "fr": "Le montage, parce que c'est le dernier.",
+      "vers": "c_mont"
+     }
+    ],
+    "nl": "Nee, die mail gaat vanzelf, op het einde. Eerst ga je naar Alle productieorders en filter je de configuratie met het ordernummer. Dan zie je meerdere lijnen. Welke lijn stel je uit?",
+    "fr": "Non, ce mail part tout seul, à la fin. D'abord tu vas dans « Alle productieorders » et tu filtres la configuration avec le numéro de commande. Alors tu vois plusieurs lignes. Quelle ligne tu reportes ?"
+   },
+   "b_afd": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De lijn van de afdeling die de vertraging veroorzaakt.",
+      "fr": "La ligne du département qui cause le retard.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Alle lijnen, voor de zekerheid.",
+      "fr": "Toutes les lignes, par sécurité.",
+      "vers": "c_fout"
+     },
+     {
+      "nl": "De montage, want die is het laatst.",
+      "fr": "Le montage, parce que c'est le dernier.",
+      "vers": "c_mont"
+     }
+    ],
+    "nl": "Goed, dat moet je weten. Je filtert in Alle productieorders de configuratie, en dan zie je meerdere lijnen. Welke lijn stel je uit?",
+    "fr": "Bien, ça tu dois le savoir. Tu filtres la configuration dans « Alle productieorders », et alors tu vois plusieurs lignes. Quelle ligne tu reportes ?"
+   },
+   "c_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De dichtstbijzijnde datum na twee weken. Meestal een donderdag.",
+      "fr": "La date la plus proche après deux semaines. Souvent un jeudi.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Twee weken na vandaag, precies.",
+      "fr": "Deux semaines après aujourd'hui, pile.",
+      "vers": "d_precies"
+     },
+     {
+      "nl": "Welke datum stelt het systeem voor?",
+      "fr": "Quelle date le système propose ?",
+      "vers": "d_vraag"
+     }
+    ],
+    "nl": "Precies. Naar welke datum?",
+    "fr": "Exactement. À quelle date ?"
+   },
+   "c_fout": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De dichtstbijzijnde datum na twee weken. Meestal een donderdag.",
+      "fr": "La date la plus proche après deux semaines. Souvent un jeudi.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Twee weken na vandaag, precies.",
+      "fr": "Deux semaines après aujourd'hui, pile.",
+      "vers": "d_precies"
+     },
+     {
+      "nl": "Welke datum stelt het systeem voor?",
+      "fr": "Quelle date le système propose ?",
+      "vers": "d_vraag"
+     }
+    ],
+    "nl": "Nee, dat is te veel, hè. Je stelt alleen de lijn uit van de afdeling die de vertraging veroorzaakt. Naar welke datum?",
+    "fr": "Non, c'est trop, hein. Tu reportes seulement la ligne du département qui cause le retard. À quelle date ?"
+   },
+   "c_mont": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De dichtstbijzijnde datum na twee weken. Meestal een donderdag.",
+      "fr": "La date la plus proche après deux semaines. Souvent un jeudi.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Twee weken na vandaag, precies.",
+      "fr": "Deux semaines après aujourd'hui, pile.",
+      "vers": "d_precies"
+     },
+     {
+      "nl": "Welke datum stelt het systeem voor?",
+      "fr": "Quelle date le système propose ?",
+      "vers": "d_vraag"
+     }
+    ],
+    "nl": "Niet altijd. Je stelt de lijn uit van de afdeling die de vertraging veroorzaakt. Kijk welke afdeling op dat onderdeel wacht. Naar welke datum?",
+    "fr": "Pas toujours. Tu reportes la ligne du département qui cause le retard. Regarde quel département attend cette pièce. À quelle date ?"
+   },
+   "d_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Het artikelnummer en de omschrijving, want de klant ziet dat.",
+      "fr": "Le numéro d'article et la description, parce que le client le voit.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Leverancier te laat.",
+      "fr": "Fournisseur en retard.",
+      "vers": "e_kort"
+     },
+     {
+      "nl": "Moet ik daar de naam van de leverancier zetten?",
+      "fr": "Je dois y mettre le nom du fournisseur ?",
+      "vers": "e_naam"
+     }
+    ],
+    "nl": "Ja. Dan vul je de case in. Wat zet je bij de reden?",
+    "fr": "Oui. Ensuite tu remplis le case. Tu mets quoi dans la raison ?"
+   },
+   "d_precies": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Het artikelnummer en de omschrijving, want de klant ziet dat.",
+      "fr": "Le numéro d'article et la description, parce que le client le voit.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Leverancier te laat.",
+      "fr": "Fournisseur en retard.",
+      "vers": "e_kort"
+     },
+     {
+      "nl": "Moet ik daar de naam van de leverancier zetten?",
+      "fr": "Je dois y mettre le nom du fournisseur ?",
+      "vers": "e_naam"
+     }
+    ],
+    "nl": "Bijna. Je neemt de dichtstbijzijnde leverdag, meestal een donderdag. Dan vul je de case in. Wat zet je bij de reden?",
+    "fr": "Presque. Tu prends le jour de livraison le plus proche, souvent un jeudi. Ensuite tu remplis le case. Tu mets quoi dans la raison ?"
+   },
+   "d_vraag": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Het artikelnummer en de omschrijving, want de klant ziet dat.",
+      "fr": "Le numéro d'article et la description, parce que le client le voit.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Leverancier te laat.",
+      "fr": "Fournisseur en retard.",
+      "vers": "e_kort"
+     },
+     {
+      "nl": "Moet ik daar de naam van de leverancier zetten?",
+      "fr": "Je dois y mettre le nom du fournisseur ?",
+      "vers": "e_naam"
+     }
+    ],
+    "nl": "Je kiest zelf: de dichtstbijzijnde datum, meestal een donderdag. Dan vul je de case in. Wat zet je bij de reden?",
+    "fr": "Tu choisis toi-même : la date la plus proche, souvent un jeudi. Ensuite tu remplis le case. Tu mets quoi dans la raison ?"
+   },
+   "e_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dringend of niet dringend, en volledig of deelleveringen.",
+      "fr": "Urgent ou pas urgent, et complet ou livraisons partielles.",
+      "vers": "f_ok"
+     },
+     {
+      "nl": "Ik denk de datum en de reden nog eens.",
+      "fr": "Je pense la date et la raison encore une fois.",
+      "vers": "f_fout"
+     },
+     {
+      "nl": "Is het dringend? En mag het in deelleveringen? Dat wou ik jou vragen.",
+      "fr": "C'est urgent ? Et ça peut être en livraisons partielles ? Je voulais te le demander.",
+      "vers": "f_vraag"
+     }
+    ],
+    "nl": "Juist, de klant ziet die reden. En dan nog twee vragen in de case. Weet je welke?",
+    "fr": "Exact, le client voit cette raison. Et ensuite encore deux questions dans le case. Tu sais lesquelles ?"
+   },
+   "e_kort": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dringend of niet dringend, en volledig of deelleveringen.",
+      "fr": "Urgent ou pas urgent, et complet ou livraisons partielles.",
+      "vers": "f_ok"
+     },
+     {
+      "nl": "Ik denk de datum en de reden nog eens.",
+      "fr": "Je pense la date et la raison encore une fois.",
+      "vers": "f_fout"
+     },
+     {
+      "nl": "Is het dringend? En mag het in deelleveringen? Dat wou ik jou vragen.",
+      "fr": "C'est urgent ? Et ça peut être en livraisons partielles ? Je voulais te le demander.",
+      "vers": "f_vraag"
+     }
+    ],
+    "nl": "Te kort. De klant ziet de reden, dus je zet het artikelnummer en de omschrijving. En dan nog twee vragen in de case. Weet je welke?",
+    "fr": "Trop court. Le client voit la raison, donc tu mets le numéro d'article et la description. Et ensuite encore deux questions dans le case. Tu sais lesquelles ?"
+   },
+   "e_naam": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dringend of niet dringend, en volledig of deelleveringen.",
+      "fr": "Urgent ou pas urgent, et complet ou livraisons partielles.",
+      "vers": "f_ok"
+     },
+     {
+      "nl": "Ik denk de datum en de reden nog eens.",
+      "fr": "Je pense la date et la raison encore une fois.",
+      "vers": "f_fout"
+     },
+     {
+      "nl": "Is het dringend? En mag het in deelleveringen? Dat wou ik jou vragen.",
+      "fr": "C'est urgent ? Et ça peut être en livraisons partielles ? Je voulais te le demander.",
+      "vers": "f_vraag"
+     }
+    ],
+    "nl": "Nee, nooit de leverancier, de klant ziet dat. Het artikelnummer en de omschrijving. En dan nog twee vragen in de case. Weet je welke?",
+    "fr": "Non, jamais le fournisseur, le client le voit. Le numéro d'article et la description. Et ensuite encore deux questions dans le case. Tu sais lesquelles ?"
+   },
+   "f_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Bevestig gewijzigde verzenddatum, dan gaat er een mail naar de klant.",
+      "fr": "« Bevestig gewijzigde verzenddatum », alors un mail part au client.",
+      "vers": "g_ok"
+     },
+     {
+      "nl": "Dan sla ik op en ben ik klaar.",
+      "fr": "Alors j'enregistre et j'ai fini.",
+      "vers": "g_half"
+     },
+     {
+      "nl": "Moet ik de activiteit nog afsluiten?",
+      "fr": "Je dois encore clôturer l'activité ?",
+      "vers": "g_act"
+     }
+    ],
+    "nl": "Goed. Voor deze: niet dringend, en volledig. En als alles ingevuld is?",
+    "fr": "Bien. Pour celles-ci : pas urgent, et complet. Et quand tout est rempli ?"
+   },
+   "f_fout": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Bevestig gewijzigde verzenddatum, dan gaat er een mail naar de klant.",
+      "fr": "« Bevestig gewijzigde verzenddatum », alors un mail part au client.",
+      "vers": "g_ok"
+     },
+     {
+      "nl": "Dan sla ik op en ben ik klaar.",
+      "fr": "Alors j'enregistre et j'ai fini.",
+      "vers": "g_half"
+     },
+     {
+      "nl": "Moet ik de activiteit nog afsluiten?",
+      "fr": "Je dois encore clôturer l'activité ?",
+      "vers": "g_act"
+     }
+    ],
+    "nl": "Nee: dringend of niet dringend, en volledig of deelleveringen. Voor deze: niet dringend, en volledig. En als alles ingevuld is?",
+    "fr": "Non : urgent ou pas urgent, et complet ou livraisons partielles. Pour celles-ci : pas urgent, et complet. Et quand tout est rempli ?"
+   },
+   "f_vraag": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Bevestig gewijzigde verzenddatum, dan gaat er een mail naar de klant.",
+      "fr": "« Bevestig gewijzigde verzenddatum », alors un mail part au client.",
+      "vers": "g_ok"
+     },
+     {
+      "nl": "Dan sla ik op en ben ik klaar.",
+      "fr": "Alors j'enregistre et j'ai fini.",
+      "vers": "g_half"
+     },
+     {
+      "nl": "Moet ik de activiteit nog afsluiten?",
+      "fr": "Je dois encore clôturer l'activité ?",
+      "vers": "g_act"
+     }
+    ],
+    "nl": "Goed dat je het vraagt: niet dringend, en volledig, geen deelleveringen. En als alles ingevuld is?",
+    "fr": "Bien que tu demandes : pas urgent, et complet, pas de livraisons partielles. Et quand tout est rempli ?"
+   },
+   "g_ok": {
+    "fin": true,
+    "choix": [],
+    "nl": "Ja, en daarna zet je de activiteit op afgesloten. Dan is het in orde. Laat me weten als je klaar bent met de vijf.",
+    "fr": "Oui, et ensuite tu mets l'activité sur clôturée. Alors c'est en ordre. Dis-moi quand tu as fini les cinq."
+   },
+   "g_half": {
+    "fin": true,
+    "choix": [],
+    "nl": "Bijna. Eerst Bevestig gewijzigde verzenddatum, dan krijgt de klant een mail, en dan de activiteit op afgesloten. Laat me weten als je klaar bent.",
+    "fr": "Presque. D'abord « Bevestig gewijzigde verzenddatum », alors le client reçoit un mail, puis l'activité sur clôturée. Dis-moi quand tu as fini."
+   },
+   "g_act": {
+    "fin": true,
+    "choix": [],
+    "nl": "Ja, op het einde: afgesloten. Maar eerst Bevestig gewijzigde verzenddatum, dan krijgt de klant een mail. Allee, succes met de vijf!",
+    "fr": "Oui, à la fin : clôturée. Mais d'abord « Bevestig gewijzigde verzenddatum », alors le client reçoit un mail. Allez, bon courage pour les cinq !"
+   }
+  }
+ },
+ "apr_welke_po_lijn": {
+  "debut": "n1",
+  "noeuds": {
+   "n1": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ik moet een order uitstellen, maar ik zie vier lijnen. Welke moet ik nemen?",
+      "fr": "Je dois reporter une commande, mais je vois quatre lignes. Laquelle je dois prendre ?",
+      "vers": "a_ok"
+     },
+     {
+      "nl": "Ik weet niet welke lijn ik moet uitstellen. Ik weet niet hoe ik dat moet zeggen.",
+      "fr": "Je ne sais pas quelle ligne reporter. Je ne sais pas comment le dire.",
+      "vers": "a_hulp"
+     },
+     {
+      "nl": "Heb je efkes tijd? Het gaat over een uitstel in AX.",
+      "fr": "Tu as un moment ? C'est à propos d'un report dans AX.",
+      "vers": "a_tijd"
+     }
+    ],
+    "nl": "Zeg het maar, waar zit je mee?",
+    "fr": "Vas-y, qu'est-ce qui te bloque ?"
+   },
+   "a_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De lakkerij heeft de verkeerde kleur. Het moet opnieuw.",
+      "fr": "La lakkerij a la mauvaise couleur. Il faut refaire.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Ik weet het niet. Geert heeft het gevraagd.",
+      "fr": "Je ne sais pas. C'est Geert qui l'a demandé.",
+      "vers": "b_weet"
+     },
+     {
+      "nl": "Een tekort bij de aankoop, denk ik.",
+      "fr": "Un manque à l'achat, je crois.",
+      "vers": "b_denk"
+     }
+    ],
+    "nl": "Laat eens zien. Zagerij, lakkerij, voormontage, montage. Waarom moet het uitgesteld worden?",
+    "fr": "Montre voir. Zagerij, lakkerij, voormontage, montage. Pourquoi ça doit être reporté ?"
+   },
+   "a_hulp": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De lakkerij heeft de verkeerde kleur. Het moet opnieuw.",
+      "fr": "La lakkerij a la mauvaise couleur. Il faut refaire.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Ik weet het niet. Geert heeft het gevraagd.",
+      "fr": "Je ne sais pas. C'est Geert qui l'a demandé.",
+      "vers": "b_weet"
+     },
+     {
+      "nl": "Een tekort bij de aankoop, denk ik.",
+      "fr": "Un manque à l'achat, je crois.",
+      "vers": "b_denk"
+     }
+    ],
+    "nl": "Geen probleem, toon het me. Zagerij, lakkerij, voormontage, montage: vier lijnen. Waarom moet het uitgesteld worden?",
+    "fr": "Pas de problème, montre-moi. Zagerij, lakkerij, voormontage, montage : quatre lignes. Pourquoi ça doit être reporté ?"
+   },
+   "a_tijd": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De lakkerij heeft de verkeerde kleur. Het moet opnieuw.",
+      "fr": "La lakkerij a la mauvaise couleur. Il faut refaire.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Ik weet het niet. Geert heeft het gevraagd.",
+      "fr": "Je ne sais pas. C'est Geert qui l'a demandé.",
+      "vers": "b_weet"
+     },
+     {
+      "nl": "Een tekort bij de aankoop, denk ik.",
+      "fr": "Un manque à l'achat, je crois.",
+      "vers": "b_denk"
+     }
+    ],
+    "nl": "Voor een uitstel altijd. Laat eens zien. Zagerij, lakkerij, voormontage, montage. Waarom moet het uitgesteld worden?",
+    "fr": "Pour un report, toujours. Montre voir. Zagerij, lakkerij, voormontage, montage. Pourquoi ça doit être reporté ?"
+   },
+   "b_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De lijn van de lakkerij.",
+      "fr": "La ligne de la lakkerij.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "De montage, want daar komt het order binnen.",
+      "fr": "Le montage, parce que c'est là que la commande arrive.",
+      "vers": "c_mont"
+     },
+     {
+      "nl": "Alle vier, om zeker te zijn?",
+      "fr": "Les quatre, pour être sûr ?",
+      "vers": "c_alle"
+     }
+    ],
+    "nl": "Dan is de lakkerij de oorzaak. Welke lijn stel je dan uit?",
+    "fr": "Alors c'est la lakkerij qui est la cause. Quelle ligne tu reportes, alors ?"
+   },
+   "b_weet": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De lijn van de lakkerij.",
+      "fr": "La ligne de la lakkerij.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "De montage, want daar komt het order binnen.",
+      "fr": "Le montage, parce que c'est là que la commande arrive.",
+      "vers": "c_mont"
+     },
+     {
+      "nl": "Alle vier, om zeker te zijn?",
+      "fr": "Les quatre, pour être sûr ?",
+      "vers": "c_alle"
+     }
+    ],
+    "nl": "Dan vraag je het eerst aan Geert, hè. Stel dat het de lakkerij is, met een verkeerde kleur. Welke lijn stel je dan uit?",
+    "fr": "Alors tu lui demandes d'abord, hein. Imaginons que c'est la lakkerij, avec une mauvaise couleur. Quelle ligne tu reportes, alors ?"
+   },
+   "b_denk": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De lijn van de lakkerij.",
+      "fr": "La ligne de la lakkerij.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "De montage, want daar komt het order binnen.",
+      "fr": "Le montage, parce que c'est là que la commande arrive.",
+      "vers": "c_mont"
+     },
+     {
+      "nl": "Alle vier, om zeker te zijn?",
+      "fr": "Les quatre, pour être sûr ?",
+      "vers": "c_alle"
+     }
+    ],
+    "nl": "Denk is niet genoeg. Hier is het de lakkerij: verkeerde kleur, het moet opnieuw. Welke lijn stel je dan uit?",
+    "fr": "Croire, ça ne suffit pas. Ici, c'est la lakkerij : mauvaise couleur, il faut refaire. Quelle ligne tu reportes, alors ?"
+   },
+   "c_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Die schuift mee op, want ze komt na de lakkerij.",
+      "fr": "Il est décalé aussi, parce qu'il vient après la lakkerij.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Niets, de montage blijft op dezelfde datum.",
+      "fr": "Rien, le montage reste à la même date.",
+      "vers": "d_fout"
+     },
+     {
+      "nl": "Moet ik de montage dan ook zelf aanpassen?",
+      "fr": "Je dois alors aussi modifier le montage moi-même ?",
+      "vers": "d_vraag"
+     }
+    ],
+    "nl": "Juist. En wat gebeurt er dan met de montage?",
+    "fr": "Exact. Et qu'est-ce qui se passe alors pour le montage ?"
+   },
+   "c_mont": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Die schuift mee op, want ze komt na de lakkerij.",
+      "fr": "Il est décalé aussi, parce qu'il vient après la lakkerij.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Niets, de montage blijft op dezelfde datum.",
+      "fr": "Rien, le montage reste à la même date.",
+      "vers": "d_fout"
+     },
+     {
+      "nl": "Moet ik de montage dan ook zelf aanpassen?",
+      "fr": "Je dois alors aussi modifier le montage moi-même ?",
+      "vers": "d_vraag"
+     }
+    ],
+    "nl": "Nee, het is niet omdat het order daar binnenkomt dat het de oorzaak is. De lakkerij is de oorzaak, dus die lijn. En wat gebeurt er dan met de montage?",
+    "fr": "Non, ce n'est pas parce que la commande arrive là que c'est la cause. La lakkerij est la cause, donc cette ligne-là. Et qu'est-ce qui se passe alors pour le montage ?"
+   },
+   "c_alle": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Die schuift mee op, want ze komt na de lakkerij.",
+      "fr": "Il est décalé aussi, parce qu'il vient après la lakkerij.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Niets, de montage blijft op dezelfde datum.",
+      "fr": "Rien, le montage reste à la même date.",
+      "vers": "d_fout"
+     },
+     {
+      "nl": "Moet ik de montage dan ook zelf aanpassen?",
+      "fr": "Je dois alors aussi modifier le montage moi-même ?",
+      "vers": "d_vraag"
+     }
+    ],
+    "nl": "Nee, dan zit je planning helemaal scheef. Alleen de lijn van de oorzaak: de lakkerij. En wat gebeurt er dan met de montage?",
+    "fr": "Non, alors ton planning est complètement de travers. Seulement la ligne de la cause : la lakkerij. Et qu'est-ce qui se passe alors pour le montage ?"
+   },
+   "d_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dat het order vrijgegeven is voor de productie. Ze mogen beginnen.",
+      "fr": "Que la commande est lancée pour la production. Ils peuvent commencer.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Dat het al klaar is.",
+      "fr": "Que c'est déjà fini.",
+      "vers": "e_fout"
+     },
+     {
+      "nl": "En wat is het verschil met Gepland en Geraamd?",
+      "fr": "Et quelle est la différence avec « Gepland » et « Geraamd » ?",
+      "vers": "e_vraag"
+     }
+    ],
+    "nl": "Precies. Laatste ding: kijk naar de status. Wat betekent Vrijgegeven?",
+    "fr": "Exactement. Dernière chose : regarde le statut. Ça veut dire quoi, « Vrijgegeven » ?"
+   },
+   "d_fout": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dat het order vrijgegeven is voor de productie. Ze mogen beginnen.",
+      "fr": "Que la commande est lancée pour la production. Ils peuvent commencer.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Dat het al klaar is.",
+      "fr": "Que c'est déjà fini.",
+      "vers": "e_fout"
+     },
+     {
+      "nl": "En wat is het verschil met Gepland en Geraamd?",
+      "fr": "Et quelle est la différence avec « Gepland » et « Geraamd » ?",
+      "vers": "e_vraag"
+     }
+    ],
+    "nl": "Nee, die schuift mee op, want ze komt na de lakkerij. Je moet dat niet zelf aanpassen. Laatste ding: kijk naar de status. Wat betekent Vrijgegeven?",
+    "fr": "Non, il est décalé aussi, parce qu'il vient après la lakkerij. Tu ne dois pas le modifier toi-même. Dernière chose : regarde le statut. Ça veut dire quoi, « Vrijgegeven » ?"
+   },
+   "d_vraag": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dat het order vrijgegeven is voor de productie. Ze mogen beginnen.",
+      "fr": "Que la commande est lancée pour la production. Ils peuvent commencer.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Dat het al klaar is.",
+      "fr": "Que c'est déjà fini.",
+      "vers": "e_fout"
+     },
+     {
+      "nl": "En wat is het verschil met Gepland en Geraamd?",
+      "fr": "Et quelle est la différence avec « Gepland » et « Geraamd » ?",
+      "vers": "e_vraag"
+     }
+    ],
+    "nl": "Nee, die schuift vanzelf mee op, want ze komt na de lakkerij. Laatste ding: kijk naar de status. Wat betekent Vrijgegeven?",
+    "fr": "Non, il se décale tout seul, parce qu'il vient après la lakkerij. Dernière chose : regarde le statut. Ça veut dire quoi, « Vrijgegeven » ?"
+   },
+   "e_ok": {
+    "fin": true,
+    "choix": [],
+    "nl": "Juist. Geraamd is nog maar een schatting, Gepland staat in de planning, Vrijgegeven mag beginnen. Allee, je kan verder.",
+    "fr": "Exact. « Geraamd », c'est encore une estimation, « Gepland » est au planning, « Vrijgegeven » peut commencer. Allez, tu peux continuer."
+   },
+   "e_fout": {
+    "fin": true,
+    "choix": [],
+    "nl": "Nee, klaar is het nog niet. Vrijgegeven wil zeggen: ze mogen beginnen. Geraamd is een schatting, Gepland staat in de planning. Allee, je kan verder.",
+    "fr": "Non, ce n'est pas encore fini. « Vrijgegeven » veut dire : ils peuvent commencer. « Geraamd », c'est une estimation, « Gepland » est au planning. Allez, tu peux continuer."
+   },
+   "e_vraag": {
+    "fin": true,
+    "choix": [],
+    "nl": "Geraamd is nog maar een schatting. Gepland staat in de planning. Vrijgegeven: ze mogen beginnen. Dat is de volgorde. Allee, je kan verder.",
+    "fr": "« Geraamd », c'est encore une estimation. « Gepland » est au planning. « Vrijgegeven » : ils peuvent commencer. C'est l'ordre. Allez, tu peux continuer."
+   }
+  }
  }
 }

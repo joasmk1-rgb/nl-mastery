@@ -1,0 +1,76 @@
+# Valider une réception au MIG avec Wim. Rédigé par Claude à partir de ses notes de travail.
+# Feuille de contrôle avec un code-barres par article ; on scanne puis on imprime comme preuve ; un journal par article.
+# 310 au lieu de 300 : corriger la quantité ET barrer le code-barres de l'étiquette avec la bonne quantité.
+# Profilés : deux codes-barres, scanner les deux ; si l'un est abîmé, tout recommencer avec l'achat.
+situation: apr_ontvangst_mig
+
+@n1
+Kom maar mee naar de ontvangst. Ik toon je hoe we een levering valideren. Zie je die controlelijst met de barcodes? | Viens avec moi à la réception. Je te montre comment on valide une livraison. Tu vois cette liste de contrôle avec les codes-barres ?
+- Ja. Is er één barcode per artikel? | Oui. Il y a un code-barres par article ? > a_ok
+- Ja, ik zie ze. Wat doe je ermee? | Oui, je les vois. Tu en fais quoi ? > a_wat
+- Is dat de pakbon van de leverancier? | C'est le bon de livraison du fournisseur ? > a_pakbon
+
+@a_ok
+Juist, één per artikel. Ik scan ze, en dan druk ik de lijst af. Waarom denk je dat ik ze afdruk? | Exact, un par article. Je les scanne, et ensuite j'imprime la liste. Pourquoi tu crois que je l'imprime ?
+- Als bewijs dat de levering gevalideerd is. | Comme preuve que la livraison est validée. > b_ok
+- Voor de leverancier. | Pour le fournisseur. > b_lev
+- Geen idee. Waarom? | Aucune idée. Pourquoi ? > b_idee
+
+@a_wat
+Ik scan ze, één per artikel, en dan druk ik de lijst af. Waarom denk je dat ik ze afdruk? | Je les scanne, un par article, et ensuite j'imprime la liste. Pourquoi tu crois que je l'imprime ?
+= a_ok
+
+@a_pakbon
+Nee, dat is onze eigen controlelijst. Eén barcode per artikel. Ik scan ze, en dan druk ik de lijst af. Waarom denk je dat ik ze afdruk? | Non, c'est notre propre liste de contrôle. Un code-barres par article. Je les scanne, et ensuite j'imprime la liste. Pourquoi tu crois que je l'imprime ?
+= a_ok
+
+@b_ok
+Precies, als bewijs. En elk artikel krijgt een journaal, een nummer. Kijk nu: de leverancier heeft driehonderdtien geleverd in plaats van driehonderd. Wat doe je? | Exactement, comme preuve. Et chaque article reçoit un journal, un numéro. Regarde maintenant : le fournisseur a livré trois cent dix au lieu de trois cents. Tu fais quoi ?
+- Ik pas de hoeveelheid aan naar driehonderdtien. | Je corrige la quantité à trois cent dix. > c_ok
+- Ik laat driehonderd staan, dat is wat we besteld hebben. | Je laisse trois cents, c'est ce qu'on a commandé. > c_fout
+- Moet ik dat eerst aan de aankoop vragen? | Je dois d'abord demander à l'achat ? > c_vraag
+
+@b_lev
+Nee, voor ons, als bewijs dat het gevalideerd is. En elk artikel krijgt een journaal, een nummer. Kijk nu: de leverancier heeft driehonderdtien geleverd in plaats van driehonderd. Wat doe je? | Non, pour nous, comme preuve que c'est validé. Et chaque article reçoit un journal, un numéro. Regarde maintenant : le fournisseur a livré trois cent dix au lieu de trois cents. Tu fais quoi ?
+= b_ok
+
+@b_idee
+Als bewijs dat het gevalideerd is. En elk artikel krijgt een journaal, een nummer. Kijk nu: de leverancier heeft driehonderdtien geleverd in plaats van driehonderd. Wat doe je? | Comme preuve que c'est validé. Et chaque article reçoit un journal, un numéro. Regarde maintenant : le fournisseur a livré trois cent dix au lieu de trois cents. Tu fais quoi ?
+= b_ok
+
+@c_ok
+Goed. Maar dat is niet genoeg. Wat moet je nog doen op het etiket? | Bien. Mais ça ne suffit pas. Qu'est-ce que tu dois encore faire sur l'étiquette ?
+- De barcode doorstrepen en de juiste hoeveelheid schrijven. | Barrer le code-barres et écrire la bonne quantité. > d_ok
+- Een nieuw etiket afdrukken. | Imprimer une nouvelle étiquette. > d_nieuw
+- Waarom? De hoeveelheid is toch al aangepast? | Pourquoi ? La quantité est déjà corrigée, non ? > d_waarom
+
+@c_fout
+Nee, we valideren wat er echt is, hè. Driehonderdtien dus. Maar dat is niet genoeg. Wat moet je nog doen op het etiket? | Non, on valide ce qu'il y a vraiment, hein. Donc trois cent dix. Mais ça ne suffit pas. Qu'est-ce que tu dois encore faire sur l'étiquette ?
+= c_ok
+
+@c_vraag
+Nee, je valideert wat er echt is: driehonderdtien. De aankoop ziet het daarna. Maar dat is niet genoeg. Wat moet je nog doen op het etiket? | Non, tu valides ce qu'il y a vraiment : trois cent dix. L'achat le voit ensuite. Mais ça ne suffit pas. Qu'est-ce que tu dois encore faire sur l'étiquette ?
+= c_ok
+
+@d_ok
+Juist, anders scant de magazijnier de oude hoeveelheid. Laatste ding: de profielen. Wat is daar speciaal aan? | Exact, sinon le magasinier scanne l'ancienne quantité. Dernière chose : les profilés. Qu'est-ce qu'ils ont de spécial ?
+- Ze hebben twee barcodes. Ik moet ze allebei scannen. | Ils ont deux codes-barres. Je dois scanner les deux. > e_ok
+- Die zijn langer, dus die gaan apart. | Ils sont plus longs, donc ils vont à part. > e_fout
+- Dat weet ik niet. Toon het me. | Je ne sais pas. Montre-moi. > e_toon
+
+@d_nieuw
+Dat kan niet, hier. Je streept de barcode door en je schrijft de juiste hoeveelheid erop, anders scant de magazijnier de oude. Laatste ding: de profielen. Wat is daar speciaal aan? | Ce n'est pas possible, ici. Tu barres le code-barres et tu écris la bonne quantité dessus, sinon le magasinier scanne l'ancienne. Dernière chose : les profilés. Qu'est-ce qu'ils ont de spécial ?
+= d_ok
+
+@d_waarom
+In AX wel, maar het etiket zegt nog driehonderd. Je streept de barcode door en schrijft de juiste hoeveelheid, anders scant de magazijnier de oude. Laatste ding: de profielen. Wat is daar speciaal aan? | Dans AX oui, mais l'étiquette dit encore trois cents. Tu barres le code-barres et tu écris la bonne quantité, sinon le magasinier scanne l'ancienne. Dernière chose : les profilés. Qu'est-ce qu'ils ont de spécial ?
+= d_ok
+
+@e_ok fin
+Juist. En als er één barcode beschadigd is, moet je alles opnieuw doen met de aankoop. Dus voorzichtig, hè. Allee, dat is het. | Exact. Et si un code-barres est abîmé, il faut tout refaire avec l'achat. Donc attention, hein. Allez, c'est tout.
+
+@e_fout fin
+Nee, ze hebben twee barcodes, en je scant ze allebei. Als er één beschadigd is, moet je alles opnieuw doen met de aankoop. Allee, dat is het. | Non, ils ont deux codes-barres, et tu scannes les deux. Si l'un est abîmé, il faut tout refaire avec l'achat. Allez, c'est tout.
+
+@e_toon fin
+Kijk: hier één barcode, en daar nog één. Je scant ze allebei. Als er één beschadigd is, moet alles opnieuw met de aankoop. Allee, dat is het. | Regarde : un code-barres ici, et un autre là. Tu scannes les deux. Si l'un est abîmé, tout est à refaire avec l'achat. Allez, c'est tout.

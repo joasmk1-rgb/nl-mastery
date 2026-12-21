@@ -1,0 +1,93 @@
+# Une troisième carte identique (Lien, voormontage d'Oudeberg). Rédigé par Claude à partir de ses notes de travail.
+# Règle : 2 cartes identiques au plus (même configuratie ET même afdeling) ; une 3e va dans le casier de Geert.
+situation: apr_kaart_dubbel
+
+@n1
+Hé, ik heb vanmorgen een kaart in de bak gelegd voor de armsteunen, maar ik zie nog niks. Ik heb die stukken echt nodig vandaag! Kan je efkes kijken? | Hé, j'ai mis ce matin une carte dans le bac pour les accoudoirs, mais je ne vois toujours rien. J'ai vraiment besoin de ces pièces aujourd'hui ! Tu peux jeter un œil ?
+- Ik kijk het meteen na. Welke configuratie is het? | Je vérifie tout de suite. C'est quelle configuration ? > a_ok
+- Ik heb ze nog niet gezien. Ik doe ze straks. | Je ne les ai pas encore vues. Je les fais tout à l'heure. > a_later
+- Voor welke afdeling is die kaart? Voormontage? | Cette carte, c'est pour quel département ? La voormontage ? > a_afd
+
+@a_ok
+De armsteun voor de grote schermen, configuratie veertig. Voor de voormontage van Oudeberg. Wat zie je? | L'accoudoir pour les grands stores, configuration quarante. Pour la voormontage d'Oudeberg. Tu vois quoi ?
+- Er zijn al twee kaarten in omloop voor dezelfde configuratie. | Il y a déjà deux cartes en circulation pour la même configuration. > b_ok
+- Ik zie twee kaarten, dus die van jou is de derde. Dat mag niet. | Je vois deux cartes, donc la tienne est la troisième. Ce n'est pas permis. > b_bot
+- Ik zie twee kaarten, maar ik weet niet voor welke afdeling. | Je vois deux cartes, mais je ne sais pas pour quel département. > b_afd
+
+@a_later
+Straks? Allee, de lijn staat bijna stil, hè. Het is de armsteun voor de grote schermen, configuratie veertig. Voor de voormontage van Oudeberg. Kan je efkes kijken? | Tout à l'heure ? Allez, la ligne est presque à l'arrêt, hein. C'est l'accoudoir pour les grands stores, configuration quarante. Pour la voormontage d'Oudeberg. Tu peux jeter un œil ?
+= a_ok
+
+@a_afd
+Ja, voormontage, hier in Oudeberg. De armsteun voor de grote schermen, configuratie veertig. Wat zie je? | Oui, la voormontage, ici à Oudeberg. L'accoudoir pour les grands stores, configuration quarante. Tu vois quoi ?
+= a_ok
+
+@b_ok
+Twee? Maar ik heb er toch maar één gelegd! Wat betekent dat dan? | Deux ? Mais je n'en ai mis qu'une ! Ça veut dire quoi, alors ?
+- Maximum twee dezelfde kaarten. Een derde is niet normaal. | Maximum deux cartes identiques. Une troisième, ce n'est pas normal. > c_ok
+- Misschien is een van de twee voor een andere afdeling. Ik check het. | Peut-être qu'une des deux est pour un autre département. Je vérifie. > c_check
+- Dan is jouw kaart fout. Ik gooi ze weg. | Alors ta carte est fausse. Je la jette. > c_fout
+
+@b_bot
+Hola, rustig, hè. Ik wist dat niet. Waarom mag dat niet? | Holà, doucement, hein. Je ne savais pas. Pourquoi ce n'est pas permis ?
+= b_ok
+
+@b_afd
+Kijk eens goed, want die kaarten lijken op elkaar. Wat betekent dat dan, twee kaarten? | Regarde bien, parce que ces cartes se ressemblent. Ça veut dire quoi, alors, deux cartes ?
+= b_ok
+
+@c_ok
+Oké, maar ik heb die stukken nodig. Wat ga je met mijn kaart doen? | D'accord, mais j'ai besoin de ces pièces. Tu vas faire quoi avec ma carte ?
+- Ik leg ze in het vakje van Geert. Hij beslist. | Je la mets dans le casier de Geert. C'est lui qui décide. > d_ok
+- Eerst kijk ik of het echt dezelfde afdeling is. | D'abord je regarde si c'est vraiment le même département. > d_afd
+- Ik los ze gewoon op, dan heb je je stukken. | Je la résous simplement, comme ça tu as tes pièces. > d_fout
+
+@c_check
+Doe maar. Het zou kunnen, want de montage gebruikt die armsteun ook. Ja, kijk: één kaart is voor de montage. Dus? | Vas-y. Ça se pourrait, parce que le montage utilise aussi cet accoudoir. Oui, regarde : une carte est pour le montage. Donc ?
+- Dan zijn er maar twee voor jouw afdeling. Dat is normaal. | Alors il n'y en a que deux pour ton département. C'est normal. > e_twee
+- Dan los ik jouw kaart nu op. | Alors je résous ta carte maintenant. > e_nu
+- Wacht, ik tel ze nog eens, per afdeling. | Attends, je les recompte, par département. > e_tel
+
+@c_fout
+Weggooien? Nee zeg, dat is mijn kaart! Een derde kaart gaat in het vakje van Geert, hij beslist. En ondertussen? | La jeter ? Non mais, c'est ma carte ! Une troisième carte va dans le casier de Geert, c'est lui qui décide. Et en attendant ?
+= d_ok
+
+@d_ok
+Geert? Dat duurt dagen. En ondertussen? | Geert ? Ça prend des jours. Et en attendant ?
+- Ik kijk of er stock ligt op LV-0 of in het MIG. | Je regarde s'il y a du stock sur LV-0 ou au MIG. > f_stock
+- Ik verwittig Geert vandaag nog, met een mailtje. | Je préviens Geert aujourd'hui même, par un petit mail. > f_geert
+- Daar kan ik niets aan doen, sorry. | Je n'y peux rien, désolé. > f_niets
+
+@d_afd
+Goed idee, want die kaarten lijken op elkaar. Maar als het dezelfde afdeling is, wat dan? En ondertussen? | Bonne idée, parce que ces cartes se ressemblent. Mais si c'est le même département, alors quoi ? Et en attendant ?
+= d_ok
+
+@d_fout
+Dat zou ik graag hebben, maar dan zijn er drie kaarten in omloop. Dat klopt niet, hè. Wat doen we dan, en ondertussen? | J'aimerais bien, mais alors il y a trois cartes en circulation. Ça ne va pas, hein. On fait quoi alors, et en attendant ?
+= d_ok
+
+@e_twee
+Zie je wel! Ik wist dat ik gelijk had. Wanneer heb ik mijn stukken dan? | Tu vois ! Je savais que j'avais raison. Alors j'ai mes pièces quand ?
+- Ik kijk nu naar de stock en ik zet het op de kaart. | Je regarde le stock maintenant et je le note sur la carte. > f_stock
+- Vandaag nog, als er iets op LV-0 ligt. | Aujourd'hui encore, s'il y a quelque chose sur LV-0. > f_vandaag
+- Dat weet ik niet. Ik bel je terug. | Je ne sais pas. Je te rappelle. > f_niets
+
+@e_nu
+Merci! Dat is normaal, twee kaarten voor mijn afdeling. Wanneer heb ik mijn stukken dan? | Merci ! C'est normal, deux cartes pour mon département. Alors j'ai mes pièces quand ?
+= e_twee
+
+@e_tel
+Tel maar. Montage één, voormontage twee: dus twee voor ons, dat is normaal. Wanneer heb ik mijn stukken dan? | Compte. Montage une, voormontage deux : donc deux pour nous, c'est normal. Alors j'ai mes pièces quand ?
+= e_twee
+
+@f_vandaag fin
+Vandaag nog zou top zijn. Zet op de achterkant waar ze liggen, dan haal ik ze zelf. Merci, hè! | Aujourd'hui, ce serait top. Écris au dos où elles sont, je viendrai les chercher moi-même. Merci, hein !
+
+@f_stock fin
+Super, merci. Zet op de achterkant waar ik ze kan halen, dan stuur ik iemand. Allee, tot straks! | Super, merci. Écris au dos où je peux les prendre, et j'envoie quelqu'un. Allez, à tout à l'heure !
+
+@f_geert fin
+Oké, maar kijk ook efkes naar de stock, hè. Misschien ligt er nog iets. Bedankt in ieder geval. | D'accord, mais regarde aussi le stock, hein. Il y a peut-être encore quelque chose. Merci en tout cas.
+
+@f_niets fin
+Hm. Kijk dan toch even naar de stock op LV-0, misschien ligt er nog iets. Ik kom straks terug. | Hm. Regarde quand même le stock sur LV-0, il reste peut-être quelque chose. Je repasse tout à l'heure.

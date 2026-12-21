@@ -1,0 +1,89 @@
+# Préparer les chariots au petit magasin avec Nathalie. Rédigé par Claude à partir de ses notes de travail.
+# Maximum 8 stores par chariot ; par store : type, quantité, couleur RAL, moteur, RH (droite) ou LH (gauche) ;
+# dans Productieorders → filtrer Artikelnummer avec *01 → le chariot → onglet Bijlagen. Jamais une boîte entière.
+situation: apr_klein_magazijn
+
+@n1
+Kijk, dit is kar B38. Acht schermen maximum per kar. Eerst kijken we in AX welke kleur en welke motor. Weet je nog waar dat staat? | Regarde, c'est le chariot B38. Huit stores maximum par chariot. D'abord on regarde dans AX quelle couleur et quel moteur. Tu te souviens où c'est ?
+- In Productieorders. Ik filter het artikelnummer met sterretje nul één. | Dans Productieorders. Je filtre le numéro d'article avec étoile zéro un. > a_ok
+- In de pakbon van de kar? | Dans le bon du chariot ? > a_fout
+- Nee, niet meer. Kan je het nog eens tonen? | Non, plus. Tu peux me remontrer ? > a_toon
+
+@a_ok
+Juist. Dan kies je de kar. En waar zie je de details? | Exact. Ensuite tu choisis le chariot. Et où tu vois les détails ?
+- In het tabblad Bijlagen. | Dans l'onglet Bijlagen. > b_ok
+- In de opmerkingen. | Dans les commentaires. > b_fout
+- Is het het tabblad met de bijlagen? | C'est l'onglet avec les pièces jointes ? > b_vraag
+
+@a_fout
+Nee, op de kar staat bijna niets. In AX: Productieorders, en je filtert het artikelnummer met sterretje nul één. Dan kies je de kar. En waar zie je de details? | Non, sur le chariot il n'y a presque rien. Dans AX : Productieorders, et tu filtres le numéro d'article avec étoile zéro un. Ensuite tu choisis le chariot. Et où tu vois les détails ?
+= a_ok
+
+@a_toon
+Kijk: Productieorders, artikelnummer filteren met sterretje nul één. Dan kies je de kar. En waar zie je de details? | Regarde : Productieorders, filtrer le numéro d'article avec étoile zéro un. Ensuite tu choisis le chariot. Et où tu vois les détails ?
+= a_ok
+
+@b_ok
+Goed zo. Lees eens voor: wat staat er bij het eerste scherm? | Très bien. Lis-moi : qu'est-ce qu'il y a pour le premier store ?
+- Type knikarm, twee stuks, RAL negen nul nul één, motor, RH. | Type bras articulé, deux pièces, RAL neuf zéro zéro un, moteur, RH. > c_ok
+- Twee stuks, wit, met een motor. | Deux pièces, blanc, avec un moteur. > c_half
+- Wat betekent RH? | Ça veut dire quoi, RH ? > c_rh
+
+@b_fout
+Nee, in het tabblad Bijlagen. Daar staat alles. Lees eens voor: wat staat er bij het eerste scherm? | Non, dans l'onglet Bijlagen. Tout y est. Lis-moi : qu'est-ce qu'il y a pour le premier store ?
+= b_ok
+
+@b_vraag
+Ja, Bijlagen. Daar staat alles. Lees eens voor: wat staat er bij het eerste scherm? | Oui, Bijlagen. Tout y est. Lis-moi : qu'est-ce qu'il y a pour le premier store ?
+= b_ok
+
+@c_ok
+Perfect. En RH, wat wil dat zeggen? | Parfait. Et RH, ça veut dire quoi ?
+- Rechts. LH is links. | Droite. LH, c'est gauche. > d_ok
+- Links, denk ik. | Gauche, je crois. > d_fout
+- Iets met de motor? | Quelque chose avec le moteur ? > d_motor
+
+@c_half
+Wit is niet genoeg, hè. Je zegt de RAL-kleur: negen nul nul één. En het type: knikarm. En dan nog RH. Wat wil dat zeggen? | Blanc, ça ne suffit pas, hein. Tu dis la couleur RAL : neuf zéro zéro un. Et le type : bras articulé. Et puis encore RH. Ça veut dire quoi ?
+= c_ok
+
+@c_rh
+Goed dat je het vraagt. Wat denk je zelf: RH, LH? | Bien que tu demandes. Tu penses quoi, toi : RH, LH ?
+= c_ok
+
+@d_ok
+Juist, rechts en links. Nu de stukken. Er ligt een doos met twintig armsteunen. Je hebt er twee nodig. Wat doe je? | Exact, droite et gauche. Maintenant les pièces. Il y a une boîte avec vingt accoudoirs. Tu en as besoin de deux. Tu fais quoi ?
+- Ik neem er twee uit de doos. | J'en prends deux de la boîte. > e_ok
+- Ik zet de hele doos op de kar. | Je mets toute la boîte sur le chariot. > e_fout
+- Mag ik de doos meegeven als ze de rest terugbrengen? | Je peux donner la boîte s'ils ramènent le reste ? > e_vraag
+
+@d_fout
+Nee, omgekeerd: RH is rechts, LH is links. Let goed op, anders monteren ze het verkeerd. Nu de stukken. Er ligt een doos met twintig armsteunen. Je hebt er twee nodig. Wat doe je? | Non, l'inverse : RH, c'est droite, LH, c'est gauche. Fais bien attention, sinon ils montent à l'envers. Maintenant les pièces. Il y a une boîte avec vingt accoudoirs. Tu en as besoin de deux. Tu fais quoi ?
+= d_ok
+
+@d_motor
+Nee, dat is de kant: RH is rechts, LH is links. Nu de stukken. Er ligt een doos met twintig armsteunen. Je hebt er twee nodig. Wat doe je? | Non, c'est le côté : RH, c'est droite, LH, c'est gauche. Maintenant les pièces. Il y a une boîte avec vingt accoudoirs. Tu en as besoin de deux. Tu fais quoi ?
+= d_ok
+
+@e_ok
+Juist, nooit een hele doos. Laatste: als de kar klaar is, wat doe je dan nog? | Exact, jamais une boîte entière. Dernière chose : quand le chariot est prêt, qu'est-ce que tu fais encore ?
+- Ik noteer de kar in het boekje. | Je note le chariot dans le carnet. > f_ok
+- Niets, ik begin aan de volgende. | Rien, je commence le suivant. > f_niets
+- Moet ik iets in AX invullen? | Je dois remplir quelque chose dans AX ? > f_ax
+
+@e_fout
+Nee, nooit een hele doos. Je geeft alleen wat nodig is, anders zijn we alles kwijt. Laatste: als de kar klaar is, wat doe je dan nog? | Non, jamais une boîte entière. Tu donnes seulement ce qu'il faut, sinon on perd tout. Dernière chose : quand le chariot est prêt, qu'est-ce que tu fais encore ?
+= e_ok
+
+@e_vraag
+Nee, dat komt nooit terug, hè. Je neemt er twee, niet meer. Laatste: als de kar klaar is, wat doe je dan nog? | Non, ça ne revient jamais, hein. Tu en prends deux, pas plus. Dernière chose : quand le chariot est prêt, qu'est-ce que tu fais encore ?
+= e_ok
+
+@f_ok fin
+Ja, in mijn boekje, dan weet ik welke karren klaar zijn. Allee, de volgende is B39. Doe jij die maar. | Oui, dans mon carnet, comme ça je sais quels chariots sont prêts. Allez, le suivant, c'est le B39. Fais-le, toi.
+
+@f_niets fin
+Eerst noteer je de kar in het boekje, anders weten we niet welke klaar zijn. Allee, de volgende is B39. Doe jij die maar. | D'abord tu notes le chariot dans le carnet, sinon on ne sait pas lesquels sont prêts. Allez, le suivant, c'est le B39. Fais-le, toi.
+
+@f_ax fin
+Nee, ik noteer het gewoon in mijn boekje. Dat is genoeg. Allee, de volgende is B39. Doe jij die maar. | Non, je le note simplement dans mon carnet. Ça suffit. Allez, le suivant, c'est le B39. Fais-le, toi.
