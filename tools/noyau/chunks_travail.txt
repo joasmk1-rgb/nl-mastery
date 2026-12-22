@@ -37,3 +37,10 @@ de babbel | la petite discussion | een babbel | Kom straks eens langs voor een b
 evident | évident, qui va de soi | niet evident | Het is niet evident om iemand te vinden. | Ce n'est pas évident de trouver quelqu'un.
 idealiter | idéalement | idealiter | Idealiter is alles klaar tegen vrijdag. | Idéalement, tout est prêt pour vendredi.
 vlot | facilement, avec aisance | vlot communiceren | Je moet vlot communiceren met het magazijn. | Il faut communiquer facilement avec l'entrepôt.
+het proefdossier | le dossier de test | een proefdossier | Ik heb nog een proefdossier met 2025 en 2026. | J'ai encore un dossier de test avec 2025 et 2026.
+vergoeden | rembourser, indemniser | niet vergoed | Maar dat is niet vergoed. | Mais ce n'est pas remboursé.
+de lakkaart | la carte de peinture | de lakkaarten sorteren | We gaan de lakkaarten sorteren. | On va trier les cartes de peinture.
+de stapel | la pile | twee stapels | We maken twee stapels, met en zonder PO. | On fait deux piles, avec et sans PO.
+overnemen | reprendre (une tâche) | dat van jou overnemen | Ik ga dat van jou overnemen. | Je vais reprendre ça à ta place.
+navragen bij | se renseigner auprès de | navragen bij Ine | Ik ga dat navragen bij Ine. | Je vais me renseigner auprès d'Ine.
+uitverkocht | épuisé, plus disponible | altijd uitverkocht | Dat is altijd uitverkocht. | C'est toujours épuisé.

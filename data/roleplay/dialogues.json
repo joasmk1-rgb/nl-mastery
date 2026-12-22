@@ -3952,6 +3952,381 @@
    }
   }
  },
+ "apr_lakkaarten_maandag": {
+  "debut": "n1",
+  "noeuds": {
+   "n1": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "We doen dat elke maandagochtend. Eerst sorteren we de kaarten.",
+      "fr": "On fait ça chaque lundi matin. D'abord on trie les cartes.",
+      "vers": "a_ok"
+     },
+     {
+      "nl": "Rustig, de eerste weken doen we het samen.",
+      "fr": "Tranquille, les premières semaines on le fait ensemble.",
+      "vers": "a_samen"
+     },
+     {
+      "nl": "Het is makkelijk, je gaat het wel zien.",
+      "fr": "C'est facile, tu verras bien.",
+      "vers": "a_vaag"
+     }
+    ],
+    "nl": "Goeiemorgen! Kevin zei dat ik de lakkaarten van jou ga overnemen. Ik heb dat nog nooit gedaan. Waar beginnen we?",
+    "fr": "Bonjour ! Kevin a dit que je vais reprendre les cartes de peinture. Je n'ai jamais fait ça. On commence par où ?"
+   },
+   "a_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Twee stapels: kaarten met een PO en kaarten zonder PO.",
+      "fr": "Deux piles : les cartes avec un PO et les cartes sans PO.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Kijk of er een PO-nummer op staat.",
+      "fr": "Regarde s'il y a un numéro de PO dessus.",
+      "vers": "b_nummer"
+     },
+     {
+      "nl": "Op kleur, van licht naar donker.",
+      "fr": "Par couleur, du clair au foncé.",
+      "vers": "b_kleur"
+     }
+    ],
+    "nl": "Elke maandag, oké. En hoe sorteer je die? Ze zien er allemaal hetzelfde uit.",
+    "fr": "Chaque lundi, d'accord. Et tu les tries comment ? Elles se ressemblent toutes."
+   },
+   "a_samen": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Twee stapels: kaarten met een PO en kaarten zonder PO.",
+      "fr": "Deux piles : les cartes avec un PO et les cartes sans PO.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Kijk of er een PO-nummer op staat.",
+      "fr": "Regarde s'il y a un numéro de PO dessus.",
+      "vers": "b_nummer"
+     },
+     {
+      "nl": "Op kleur, van licht naar donker.",
+      "fr": "Par couleur, du clair au foncé.",
+      "vers": "b_kleur"
+     }
+    ],
+    "nl": "Ah, gelukkig, want alleen zie ik dat nog niet zitten. En hoe sorteer je die kaarten?",
+    "fr": "Ah, heureusement, parce que seul, je ne m'y vois pas encore. Et tu les tries comment, ces cartes ?"
+   },
+   "a_vaag": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Twee stapels: kaarten met een PO en kaarten zonder PO.",
+      "fr": "Deux piles : les cartes avec un PO et les cartes sans PO.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Kijk of er een PO-nummer op staat.",
+      "fr": "Regarde s'il y a un numéro de PO dessus.",
+      "vers": "b_nummer"
+     },
+     {
+      "nl": "Op kleur, van licht naar donker.",
+      "fr": "Par couleur, du clair au foncé.",
+      "vers": "b_kleur"
+     }
+    ],
+    "nl": "Allee, zo leer ik het niet, hè. Zeg eens concreet: hoe sorteer je die kaarten?",
+    "fr": "Allez, comme ça je n'apprends pas, hein. Dis-moi concrètement : tu les tries comment, ces cartes ?"
+   },
+   "b_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Met een PO is het werk al besteld. Zonder PO nog niet.",
+      "fr": "Avec un PO, le travail est déjà commandé. Sans PO, pas encore.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "De PO is het nummer van het order in AX.",
+      "fr": "Le PO, c'est le numéro de l'ordre dans AX.",
+      "vers": "c_ax"
+     },
+     {
+      "nl": "Dat weet ik ook niet goed, dat vragen we aan Ine.",
+      "fr": "Je ne sais pas très bien non plus, on va demander à Ine.",
+      "vers": "c_ine"
+     }
+    ],
+    "nl": "Met en zonder PO. Wat is het verschil eigenlijk?",
+    "fr": "Avec et sans PO. C'est quoi la différence, en fait ?"
+   },
+   "b_nummer": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Met een PO is het werk al besteld. Zonder PO nog niet.",
+      "fr": "Avec un PO, le travail est déjà commandé. Sans PO, pas encore.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "De PO is het nummer van het order in AX.",
+      "fr": "Le PO, c'est le numéro de l'ordre dans AX.",
+      "vers": "c_ax"
+     },
+     {
+      "nl": "Dat weet ik ook niet goed, dat vragen we aan Ine.",
+      "fr": "Je ne sais pas très bien non plus, on va demander à Ine.",
+      "vers": "c_ine"
+     }
+    ],
+    "nl": "Ah, hier staat er één op, en hier niet. Dus twee stapels. Wat is het verschil eigenlijk?",
+    "fr": "Ah, ici il y en a un, et ici non. Donc deux piles. C'est quoi la différence, en fait ?"
+   },
+   "b_kleur": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Met een PO is het werk al besteld. Zonder PO nog niet.",
+      "fr": "Avec un PO, le travail est déjà commandé. Sans PO, pas encore.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "De PO is het nummer van het order in AX.",
+      "fr": "Le PO, c'est le numéro de l'ordre dans AX.",
+      "vers": "c_ax"
+     },
+     {
+      "nl": "Dat weet ik ook niet goed, dat vragen we aan Ine.",
+      "fr": "Je ne sais pas très bien non plus, on va demander à Ine.",
+      "vers": "c_ine"
+     }
+    ],
+    "nl": "Op kleur? Kevin zei iets van met en zonder PO. Wat is het verschil eigenlijk?",
+    "fr": "Par couleur ? Kevin a parlé de avec et sans PO. C'est quoi la différence, en fait ?"
+   },
+   "c_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Die leg je apart, en je vraagt het na bij Ine.",
+      "fr": "Tu la mets à part, et tu te renseignes auprès d'Ine.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Eerst kijk je in AX of er toch een order is.",
+      "fr": "D'abord tu regardes dans AX s'il y a quand même un ordre.",
+      "vers": "d_ax"
+     },
+     {
+      "nl": "Die gooi je weg.",
+      "fr": "Tu la jettes.",
+      "vers": "d_weg"
+     }
+    ],
+    "nl": "Ah ja, nu snap ik het. En als ik een kaart zonder PO vind, wat doe ik dan?",
+    "fr": "Ah oui, maintenant je comprends. Et si je trouve une carte sans PO, je fais quoi ?"
+   },
+   "c_ax": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Die leg je apart, en je vraagt het na bij Ine.",
+      "fr": "Tu la mets à part, et tu te renseignes auprès d'Ine.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Eerst kijk je in AX of er toch een order is.",
+      "fr": "D'abord tu regardes dans AX s'il y a quand même un ordre.",
+      "vers": "d_ax"
+     },
+     {
+      "nl": "Die gooi je weg.",
+      "fr": "Tu la jettes.",
+      "vers": "d_weg"
+     }
+    ],
+    "nl": "Oké, dus met een nummer is het al ingepland. En als ik een kaart zonder PO vind, wat doe ik dan?",
+    "fr": "D'accord, donc avec un numéro c'est déjà planifié. Et si je trouve une carte sans PO, je fais quoi ?"
+   },
+   "c_ine": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Die leg je apart, en je vraagt het na bij Ine.",
+      "fr": "Tu la mets à part, et tu te renseignes auprès d'Ine.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Eerst kijk je in AX of er toch een order is.",
+      "fr": "D'abord tu regardes dans AX s'il y a quand même un ordre.",
+      "vers": "d_ax"
+     },
+     {
+      "nl": "Die gooi je weg.",
+      "fr": "Tu la jettes.",
+      "vers": "d_weg"
+     }
+    ],
+    "nl": "Ik denk dat het met een PO al besteld is, en zonder nog niet. En als ik er één zonder vind, wat doe ik dan?",
+    "fr": "Je pense qu'avec un PO c'est déjà commandé, et sans, pas encore. Et si j'en trouve une sans, je fais quoi ?"
+   },
+   "d_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ine weet waar alles ligt. Je mag haar altijd iets vragen.",
+      "fr": "Ine sait où tout se trouve. Tu peux toujours lui demander.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Kom mee, ik toon je efkes de lakkerij.",
+      "fr": "Viens, je te montre rapidement la peinture.",
+      "vers": "e_toon"
+     },
+     {
+      "nl": "Bel mij gerust, ik zit hier vlakbij.",
+      "fr": "Appelle-moi sans problème, je suis juste à côté.",
+      "vers": "e_bel"
+     }
+    ],
+    "nl": "Bij Ine, goed. En als ik iets niet vind? Ik ken de lakkerij nog niet zo goed.",
+    "fr": "Chez Ine, bien. Et si je ne trouve pas quelque chose ? Je ne connais pas encore très bien la peinture."
+   },
+   "d_ax": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ine weet waar alles ligt. Je mag haar altijd iets vragen.",
+      "fr": "Ine sait où tout se trouve. Tu peux toujours lui demander.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Kom mee, ik toon je efkes de lakkerij.",
+      "fr": "Viens, je te montre rapidement la peinture.",
+      "vers": "e_toon"
+     },
+     {
+      "nl": "Bel mij gerust, ik zit hier vlakbij.",
+      "fr": "Appelle-moi sans problème, je suis juste à côté.",
+      "vers": "e_bel"
+     }
+    ],
+    "nl": "Slim, dan stoor ik niemand voor niets. En als ik iets niet vind in de lakkerij zelf?",
+    "fr": "Malin, comme ça je ne dérange personne pour rien. Et si je ne trouve pas quelque chose dans la peinture même ?"
+   },
+   "d_weg": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Ine weet waar alles ligt. Je mag haar altijd iets vragen.",
+      "fr": "Ine sait où tout se trouve. Tu peux toujours lui demander.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Kom mee, ik toon je efkes de lakkerij.",
+      "fr": "Viens, je te montre rapidement la peinture.",
+      "vers": "e_toon"
+     },
+     {
+      "nl": "Bel mij gerust, ik zit hier vlakbij.",
+      "fr": "Appelle-moi sans problème, je suis juste à côté.",
+      "vers": "e_bel"
+     }
+    ],
+    "nl": "Weggooien? Dat meen je niet! Ik leg ze liever apart voor Ine. En als ik iets niet vind in de lakkerij?",
+    "fr": "La jeter ? Tu plaisantes ! Je préfère la mettre à part pour Ine. Et si je ne trouve pas quelque chose dans la peinture ?"
+   },
+   "e_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Eerst twee of drie weken samen, en eind januari doe je het alleen.",
+      "fr": "D'abord deux ou trois semaines ensemble, et fin janvier tu le fais seul.",
+      "vers": "f_ok"
+     },
+     {
+      "nl": "Als je je zeker voelt. We bekijken het elke maandag.",
+      "fr": "Quand tu te sens sûr. On regarde ça chaque lundi.",
+      "vers": "f_zeker"
+     },
+     {
+      "nl": "Vanaf volgende week al.",
+      "fr": "Dès la semaine prochaine.",
+      "vers": "f_snel"
+     }
+    ],
+    "nl": "Top. En vanaf wanneer moet ik het alleen doen?",
+    "fr": "Super. Et à partir de quand je dois le faire seul ?"
+   },
+   "e_toon": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Eerst twee of drie weken samen, en eind januari doe je het alleen.",
+      "fr": "D'abord deux ou trois semaines ensemble, et fin janvier tu le fais seul.",
+      "vers": "f_ok"
+     },
+     {
+      "nl": "Als je je zeker voelt. We bekijken het elke maandag.",
+      "fr": "Quand tu te sens sûr. On regarde ça chaque lundi.",
+      "vers": "f_zeker"
+     },
+     {
+      "nl": "Vanaf volgende week al.",
+      "fr": "Dès la semaine prochaine.",
+      "vers": "f_snel"
+     }
+    ],
+    "nl": "Graag, dan zie ik het eens in het echt. En vanaf wanneer moet ik het alleen doen?",
+    "fr": "Volontiers, comme ça je le vois en vrai. Et à partir de quand je dois le faire seul ?"
+   },
+   "e_bel": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Eerst twee of drie weken samen, en eind januari doe je het alleen.",
+      "fr": "D'abord deux ou trois semaines ensemble, et fin janvier tu le fais seul.",
+      "vers": "f_ok"
+     },
+     {
+      "nl": "Als je je zeker voelt. We bekijken het elke maandag.",
+      "fr": "Quand tu te sens sûr. On regarde ça chaque lundi.",
+      "vers": "f_zeker"
+     },
+     {
+      "nl": "Vanaf volgende week al.",
+      "fr": "Dès la semaine prochaine.",
+      "vers": "f_snel"
+     }
+    ],
+    "nl": "Dat stelt me gerust. En vanaf wanneer moet ik het alleen doen?",
+    "fr": "Ça me rassure. Et à partir de quand je dois le faire seul ?"
+   },
+   "f_ok": {
+    "fin": true,
+    "choix": [],
+    "nl": "Eind januari, dat is haalbaar. Allee, geef mij die eerste stapel maar, dan begin ik.",
+    "fr": "Fin janvier, c'est faisable. Allez, donne-moi cette première pile, je commence."
+   },
+   "f_zeker": {
+    "fin": true,
+    "choix": [],
+    "nl": "Dat vind ik goed. Dan leer ik het tenminste juist. Allee, we beginnen eraan!",
+    "fr": "Ça me va. Comme ça au moins j'apprends correctement. Allez, on s'y met !"
+   },
+   "f_snel": {
+    "fin": true,
+    "choix": [],
+    "nl": "Oei, volgende week al, dat is wel snel. Doe er toch maar twee weken bij, dan maak ik geen fouten.",
+    "fr": "Aïe, dès la semaine prochaine, c'est rapide. Ajoute quand même deux semaines, comme ça je ne fais pas d'erreurs."
+   }
+  }
+ },
  "apr_meerlevering": {
   "debut": "n1",
   "noeuds": {
@@ -4920,6 +5295,381 @@
     "choix": [],
     "nl": "Kijk: hier één barcode, en daar nog één. Je scant ze allebei. Als er één beschadigd is, moet alles opnieuw met de aankoop. Allee, dat is het.",
     "fr": "Regarde : un code-barres ici, et un autre là. Tu scannes les deux. Si l'un est abîmé, tout est à refaire avec l'achat. Allez, c'est tout."
+   }
+  }
+ },
+ "apr_speciale_artikelen": {
+  "debut": "n1",
+  "noeuds": {
+   "n1": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Nee, nog niets. Moet ik dat zelf opvolgen?",
+      "fr": "Non, encore rien. Je dois suivre ça moi-même ?",
+      "vers": "a_ok"
+     },
+     {
+      "nl": "Nee, maar dat komt automatisch in het systeem, toch?",
+      "fr": "Non, mais ça arrive automatiquement dans le système, non ?",
+      "vers": "a_auto"
+     },
+     {
+      "nl": "Wat is er zo speciaal aan die artikelen?",
+      "fr": "Qu'est-ce qu'ils ont de si spécial, ces articles ?",
+      "vers": "a_wat"
+     }
+    ],
+    "nl": "Zeg, die twee speciale artikelen op je lijst, die K300 en die K900: heb jij daar al iets van gehoord?",
+    "fr": "Dis, ces deux articles spéciaux sur ta liste, le K300 et le K900 : tu en as déjà eu des nouvelles ?"
+   },
+   "a_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Volgende week donderdag. Dat begint dicht te komen, hè.",
+      "fr": "Jeudi de la semaine prochaine. Ça commence à approcher, hein.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Volgende week donderdag. We hebben nog tijd genoeg.",
+      "fr": "Jeudi de la semaine prochaine. On a encore bien le temps.",
+      "vers": "b_tijd"
+     },
+     {
+      "nl": "Wacht, ik zoek het even op. Kolom leverdatum, juist?",
+      "fr": "Attends, je cherche. Colonne date de livraison, c'est ça ?",
+      "vers": "b_zoek"
+     }
+    ],
+    "nl": "Ja. Normaal gezien moet je niets vragen, dat komt ook naar jou weer. Maar je moet wel naar de datum kijken. Wat staat er bij die K300?",
+    "fr": "Oui. Normalement tu ne dois rien demander, ça te revient aussi. Mais tu dois quand même regarder la date. Qu'est-ce qu'il y a pour le K300 ?"
+   },
+   "a_auto": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Volgende week donderdag. Dat begint dicht te komen, hè.",
+      "fr": "Jeudi de la semaine prochaine. Ça commence à approcher, hein.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Volgende week donderdag. We hebben nog tijd genoeg.",
+      "fr": "Jeudi de la semaine prochaine. On a encore bien le temps.",
+      "vers": "b_tijd"
+     },
+     {
+      "nl": "Wacht, ik zoek het even op. Kolom leverdatum, juist?",
+      "fr": "Attends, je cherche. Colonne date de livraison, c'est ça ?",
+      "vers": "b_zoek"
+     }
+    ],
+    "nl": "Nee, juist niet. De gewone artikelen wel, maar de speciale moet je met de hand opvolgen. Dus kijk eens: wat staat er bij die K300?",
+    "fr": "Non, justement pas. Les articles normaux oui, mais les spéciaux, tu dois les suivre à la main. Donc regarde : qu'est-ce qu'il y a pour le K300 ?"
+   },
+   "a_wat": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Volgende week donderdag. Dat begint dicht te komen, hè.",
+      "fr": "Jeudi de la semaine prochaine. Ça commence à approcher, hein.",
+      "vers": "b_ok"
+     },
+     {
+      "nl": "Volgende week donderdag. We hebben nog tijd genoeg.",
+      "fr": "Jeudi de la semaine prochaine. On a encore bien le temps.",
+      "vers": "b_tijd"
+     },
+     {
+      "nl": "Wacht, ik zoek het even op. Kolom leverdatum, juist?",
+      "fr": "Attends, je cherche. Colonne date de livraison, c'est ça ?",
+      "vers": "b_zoek"
+     }
+    ],
+    "nl": "Die worden apart gemaakt, niet in serie. Daarom volgt het systeem dat niet vanzelf op. Kijk eens naar de datum: wat staat er bij die K300?",
+    "fr": "Ils sont fabriqués à part, pas en série. C'est pour ça que le système ne les suit pas tout seul. Regarde la date : qu'est-ce qu'il y a pour le K300 ?"
+   },
+   "b_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dan vraag ik aan Rik of hij dat al heeft.",
+      "fr": "Alors je demande à Rik s'il l'a déjà.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Dan stuur ik een mail naar iedereen.",
+      "fr": "Alors j'envoie un mail à tout le monde.",
+      "vers": "c_mail"
+     },
+     {
+      "nl": "Aan wie moet ik dat vragen?",
+      "fr": "À qui je dois demander ça ?",
+      "vers": "c_wie"
+     }
+    ],
+    "nl": "Voilà, dat is een beetje te dicht. Wat doe je dan?",
+    "fr": "Voilà, c'est un peu trop proche. Tu fais quoi, alors ?"
+   },
+   "b_tijd": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dan vraag ik aan Rik of hij dat al heeft.",
+      "fr": "Alors je demande à Rik s'il l'a déjà.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Dan stuur ik een mail naar iedereen.",
+      "fr": "Alors j'envoie un mail à tout le monde.",
+      "vers": "c_mail"
+     },
+     {
+      "nl": "Aan wie moet ik dat vragen?",
+      "fr": "À qui je dois demander ça ?",
+      "vers": "c_wie"
+     }
+    ],
+    "nl": "Pas op, hè. Zo'n speciaal stuk is niet op één dag klaar. Donderdag is dichtbij. Wat doe je dan?",
+    "fr": "Attention, hein. Une pièce spéciale comme ça n'est pas prête en un jour. Jeudi, c'est proche. Tu fais quoi, alors ?"
+   },
+   "b_zoek": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dan vraag ik aan Rik of hij dat al heeft.",
+      "fr": "Alors je demande à Rik s'il l'a déjà.",
+      "vers": "c_ok"
+     },
+     {
+      "nl": "Dan stuur ik een mail naar iedereen.",
+      "fr": "Alors j'envoie un mail à tout le monde.",
+      "vers": "c_mail"
+     },
+     {
+      "nl": "Aan wie moet ik dat vragen?",
+      "fr": "À qui je dois demander ça ?",
+      "vers": "c_wie"
+     }
+    ],
+    "nl": "Juist, die kolom. Ik zie het al: volgende week donderdag. Dat is een beetje te dicht. Wat doe je dan?",
+    "fr": "Exact, cette colonne. Je le vois déjà : jeudi de la semaine prochaine. C'est un peu trop proche. Tu fais quoi, alors ?"
+   },
+   "c_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Gewoon: dag Rik, heb je die K300 al? Ik heb hem donderdag nodig.",
+      "fr": "Simplement : salut Rik, tu as déjà le K300 ? J'en ai besoin jeudi.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Ik bel hem elke dag tot het klaar is.",
+      "fr": "Je l'appelle tous les jours jusqu'à ce que ce soit prêt.",
+      "vers": "d_elke"
+     },
+     {
+      "nl": "Beter bellen of beter mailen, denk je?",
+      "fr": "Mieux vaut appeler ou écrire, tu penses ?",
+      "vers": "d_hoe"
+     }
+    ],
+    "nl": "Goed. En hoe vraag je dat? Hij heeft het druk, hè.",
+    "fr": "Bien. Et tu le demandes comment ? Il est très occupé, hein."
+   },
+   "c_mail": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Gewoon: dag Rik, heb je die K300 al? Ik heb hem donderdag nodig.",
+      "fr": "Simplement : salut Rik, tu as déjà le K300 ? J'en ai besoin jeudi.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Ik bel hem elke dag tot het klaar is.",
+      "fr": "Je l'appelle tous les jours jusqu'à ce que ce soit prêt.",
+      "vers": "d_elke"
+     },
+     {
+      "nl": "Beter bellen of beter mailen, denk je?",
+      "fr": "Mieux vaut appeler ou écrire, tu penses ?",
+      "vers": "d_hoe"
+     }
+    ],
+    "nl": "Naar iedereen? Allee, nee, dan antwoordt er niemand. Je gaat rechtstreeks naar Rik. En hoe vraag je dat?",
+    "fr": "À tout le monde ? Allez, non, alors personne ne répond. Tu vas directement chez Rik. Et tu le demandes comment ?"
+   },
+   "c_wie": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Gewoon: dag Rik, heb je die K300 al? Ik heb hem donderdag nodig.",
+      "fr": "Simplement : salut Rik, tu as déjà le K300 ? J'en ai besoin jeudi.",
+      "vers": "d_ok"
+     },
+     {
+      "nl": "Ik bel hem elke dag tot het klaar is.",
+      "fr": "Je l'appelle tous les jours jusqu'à ce que ce soit prêt.",
+      "vers": "d_elke"
+     },
+     {
+      "nl": "Beter bellen of beter mailen, denk je?",
+      "fr": "Mieux vaut appeler ou écrire, tu penses ?",
+      "vers": "d_hoe"
+     }
+    ],
+    "nl": "Aan Rik, rechtstreeks. Hij maakt die speciale stukken. En hoe vraag je dat?",
+    "fr": "À Rik, directement. C'est lui qui fait ces pièces spéciales. Et tu le demandes comment ?"
+   },
+   "d_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dat zijn aankoopstukken. Die geef ik door aan Sandra van aankoop.",
+      "fr": "Ce sont des pièces achetées. Je les transmets à Sandra des achats.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Die laat ik gewoon op mijn lijst staan.",
+      "fr": "Je les laisse simplement sur ma liste.",
+      "vers": "e_laat"
+     },
+     {
+      "nl": "Dat weet ik niet. Maken wij die zelf?",
+      "fr": "Je ne sais pas. On les fabrique nous-mêmes ?",
+      "vers": "e_weet"
+     }
+    ],
+    "nl": "Perfect, kort en duidelijk. En dan die schuifpanelen, dat andere nummer op je lijst. Wat doe je daarmee?",
+    "fr": "Parfait, court et clair. Et puis ces panneaux coulissants, l'autre numéro sur ta liste. Tu en fais quoi ?"
+   },
+   "d_elke": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dat zijn aankoopstukken. Die geef ik door aan Sandra van aankoop.",
+      "fr": "Ce sont des pièces achetées. Je les transmets à Sandra des achats.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Die laat ik gewoon op mijn lijst staan.",
+      "fr": "Je les laisse simplement sur ma liste.",
+      "vers": "e_laat"
+     },
+     {
+      "nl": "Dat weet ik niet. Maken wij die zelf?",
+      "fr": "Je ne sais pas. On les fabrique nous-mêmes ?",
+      "vers": "e_weet"
+     }
+    ],
+    "nl": "Elke dag? Dan wordt hij zot, hè. Eén keer vragen is genoeg. En die schuifpanelen op je lijst, wat doe je daarmee?",
+    "fr": "Tous les jours ? Il va devenir fou, hein. Demander une fois suffit. Et ces panneaux coulissants sur ta liste, tu en fais quoi ?"
+   },
+   "d_hoe": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "Dat zijn aankoopstukken. Die geef ik door aan Sandra van aankoop.",
+      "fr": "Ce sont des pièces achetées. Je les transmets à Sandra des achats.",
+      "vers": "e_ok"
+     },
+     {
+      "nl": "Die laat ik gewoon op mijn lijst staan.",
+      "fr": "Je les laisse simplement sur ma liste.",
+      "vers": "e_laat"
+     },
+     {
+      "nl": "Dat weet ik niet. Maken wij die zelf?",
+      "fr": "Je ne sais pas. On les fabrique nous-mêmes ?",
+      "vers": "e_weet"
+     }
+    ],
+    "nl": "Loop gewoon efkes langs, dat gaat het snelst. En die schuifpanelen op je lijst, wat doe je daarmee?",
+    "fr": "Passe simplement le voir, c'est le plus rapide. Et ces panneaux coulissants sur ta liste, tu en fais quoi ?"
+   },
+   "e_ok": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De K300 vraag ik aan Rik, de schuifpanelen gaan naar aankoop.",
+      "fr": "Le K300, je le demande à Rik, les panneaux coulissants vont aux achats.",
+      "vers": "f_ok"
+     },
+     {
+      "nl": "En de K900 houd ik in het oog, want die datum is nog ver.",
+      "fr": "Et le K900, je le garde à l'œil, parce que cette date est encore loin.",
+      "vers": "f_k9"
+     },
+     {
+      "nl": "Ik schrijf het op, dan vergeet ik niets.",
+      "fr": "Je le note, comme ça je n'oublie rien.",
+      "vers": "f_nota"
+     }
+    ],
+    "nl": "Klopt, klopt. Bij aankoop, niet bij ons. Kan je het nog eens samenvatten, zodat ik zeker ben?",
+    "fr": "C'est ça, c'est ça. Chez les achats, pas chez nous. Tu peux résumer encore une fois, pour que je sois sûr ?"
+   },
+   "e_laat": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De K300 vraag ik aan Rik, de schuifpanelen gaan naar aankoop.",
+      "fr": "Le K300, je le demande à Rik, les panneaux coulissants vont aux achats.",
+      "vers": "f_ok"
+     },
+     {
+      "nl": "En de K900 houd ik in het oog, want die datum is nog ver.",
+      "fr": "Et le K900, je le garde à l'œil, parce que cette date est encore loin.",
+      "vers": "f_k9"
+     },
+     {
+      "nl": "Ik schrijf het op, dan vergeet ik niets.",
+      "fr": "Je le note, comme ça je n'oublie rien.",
+      "vers": "f_nota"
+     }
+    ],
+    "nl": "Nee, want dan kijkt er niemand naar. Dat moet naar aankoop, naar Sandra. Kan je het nog eens samenvatten, zodat ik zeker ben?",
+    "fr": "Non, parce qu'alors personne ne regarde. Ça doit aller aux achats, chez Sandra. Tu peux résumer encore une fois, pour que je sois sûr ?"
+   },
+   "e_weet": {
+    "fin": false,
+    "choix": [
+     {
+      "nl": "De K300 vraag ik aan Rik, de schuifpanelen gaan naar aankoop.",
+      "fr": "Le K300, je le demande à Rik, les panneaux coulissants vont aux achats.",
+      "vers": "f_ok"
+     },
+     {
+      "nl": "En de K900 houd ik in het oog, want die datum is nog ver.",
+      "fr": "Et le K900, je le garde à l'œil, parce que cette date est encore loin.",
+      "vers": "f_k9"
+     },
+     {
+      "nl": "Ik schrijf het op, dan vergeet ik niets.",
+      "fr": "Je le note, comme ça je n'oublie rien.",
+      "vers": "f_nota"
+     }
+    ],
+    "nl": "Nee, die kopen we. Dus dat moet naar aankoop, naar Sandra. Kan je het nog eens samenvatten, zodat ik zeker ben?",
+    "fr": "Non, on les achète. Donc ça doit aller aux achats, chez Sandra. Tu peux résumer encore une fois, pour que je sois sûr ?"
+   },
+   "f_ok": {
+    "fin": true,
+    "choix": [],
+    "nl": "Voilà, dat klopt dus. En als Rik iets zegt, zet je de nieuwe datum erbij. Goed bezig, hè!",
+    "fr": "Voilà, donc c'est correct. Et si Rik dit quelque chose, tu ajoutes la nouvelle date. Bon travail, hein !"
+   },
+   "f_k9": {
+    "fin": true,
+    "choix": [],
+    "nl": "Heel goed, dat was ik bijna vergeten. De K300 naar Rik, de K900 in het oog houden. Tot straks!",
+    "fr": "Très bien, j'avais presque oublié. Le K300 chez Rik, le K900 à garder à l'œil. À tout à l'heure !"
+   },
+   "f_nota": {
+    "fin": true,
+    "choix": [],
+    "nl": "Dat is het beste. Zet er de datum en de naam bij, dan weet je morgen nog wie wat doet. Allee, tot straks!",
+    "fr": "C'est le mieux. Ajoute la date et le nom, comme ça demain tu sais encore qui fait quoi. Allez, à tout à l'heure !"
    }
   }
  },

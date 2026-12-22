@@ -1976,6 +1976,242 @@
    "_source": "notes_joas_anonymisees"
   },
   {
+   "id": "wrk_speciale_artikelen",
+   "titre": "Les articles spéciaux et les panneaux coulissants",
+   "contexte": "Kevin passe à ton bureau avec la liste. Certains articles sont fabriqués à part et le système ne les suit pas : il t'explique quand il faut demander, et à qui. Puis tu vas voir Rik, qui les fabrique.",
+   "roles": {
+    "A": "Kevin · supply chain",
+    "B": "Toi",
+    "C": "Rik · speciale stukken"
+   },
+   "lignes": [
+    {
+     "qui": "A",
+     "nl": "Heb je efkes tijd? Ik wil die speciale artikelen met jou overlopen.",
+     "fr": "Tu as une minute ? Je veux parcourir ces articles spéciaux avec toi."
+    },
+    {
+     "qui": "B",
+     "nl": "Ja, zeg maar. Is dat die K300 en die K900 op mijn lijst?",
+     "fr": "Oui, dis-moi. C'est le K300 et le K900 sur ma liste ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Juist. Die worden apart gemaakt, dus dat loopt niet automatisch zoals de rest.",
+     "fr": "Exact. Ils sont fabriqués à part, donc ça ne tourne pas automatiquement comme le reste."
+    },
+    {
+     "qui": "B",
+     "nl": "Dus ik moet zelf vragen wanneer ze klaar zijn?",
+     "fr": "Donc je dois demander moi-même quand ils sont prêts ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Normaal gezien moet je niets vragen. Normaal gezien komt dat ook naar jou weer.",
+     "fr": "Normalement tu ne dois rien demander. Normalement ça te revient aussi."
+    },
+    {
+     "qui": "B",
+     "nl": "Ah, oké. En wanneer moet ik dan wel iets doen?",
+     "fr": "Ah, d'accord. Et quand est-ce que je dois faire quelque chose, alors ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Als je ziet dat een datum een beetje te dicht begint te komen, dan kan je wel een keer vragen van: heb je dat al?",
+     "fr": "Si tu vois qu'une date commence à être un peu trop proche, là tu peux quand même demander une fois : tu l'as déjà ?"
+    },
+    {
+     "qui": "B",
+     "nl": "En aan wie vraag ik dat? Aan jou?",
+     "fr": "Et je demande ça à qui ? À toi ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Nee, rechtstreeks aan Rik. Hij maakt ze, dus hij weet het.",
+     "fr": "Non, directement à Rik. C'est lui qui les fait, donc il sait."
+    },
+    {
+     "qui": "B",
+     "nl": "Goed. En die schuifpanelen, wat moet ik daarmee doen?",
+     "fr": "Bien. Et ces panneaux coulissants, je dois en faire quoi ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Dat moet je bij aankoop zetten. Die kopen we, die maken we niet zelf.",
+     "fr": "Ça, tu dois le mettre chez les achats. On les achète, on ne les fait pas nous-mêmes."
+    },
+    {
+     "qui": "B",
+     "nl": "Dus dat blijft niet op mijn lijst staan?",
+     "fr": "Donc ça ne reste pas sur ma liste ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Nee, nee. Naar aankoop, en dan ben je ervan af.",
+     "fr": "Non, non. Aux achats, et tu en es débarrassé."
+    },
+    {
+     "qui": "B",
+     "nl": "Oké. Ik loop dan efkes langs bij Rik, want die K300 is voor donderdag.",
+     "fr": "D'accord. Je passe voir Rik alors, parce que le K300 est pour jeudi."
+    },
+    {
+     "qui": "A",
+     "nl": "Doe dat, ja.",
+     "fr": "Fais ça, oui."
+    },
+    {
+     "qui": "B",
+     "nl": "Dag Rik! Heb je die K300 al, voor donderdag?",
+     "fr": "Salut Rik ! Tu as déjà le K300, pour jeudi ?"
+    },
+    {
+     "qui": "C",
+     "nl": "Die K300? Wacht, hè. Ja, die ligt hier, maar hij is nog niet gelakt.",
+     "fr": "Le K300 ? Attends, hein. Oui, il est là, mais il n'est pas encore laqué."
+    },
+    {
+     "qui": "B",
+     "nl": "Gaat dat nog lukken tegen donderdag?",
+     "fr": "Ça va encore aller pour jeudi ?"
+    },
+    {
+     "qui": "C",
+     "nl": "Donderdag wel, ja. Maar die K900, dat is voor mij een hoop werk. Dat wordt volgende week.",
+     "fr": "Jeudi, oui. Mais le K900, c'est beaucoup de travail pour moi. Ce sera la semaine prochaine."
+    },
+    {
+     "qui": "B",
+     "nl": "Dat is geen probleem, die datum is nog ver. Ik zet het erbij.",
+     "fr": "Ce n'est pas un problème, cette date est encore loin. Je le note."
+    },
+    {
+     "qui": "C",
+     "nl": "Voilà. Dan klopt dat dus.",
+     "fr": "Voilà. Donc c'est correct."
+    },
+    {
+     "qui": "B",
+     "nl": "Klopt, klopt. Merci, hè!",
+     "fr": "C'est ça, c'est ça. Merci, hein !"
+    }
+   ],
+   "_source": "notes_joas_anonymisees"
+  },
+  {
+   "id": "wrk_lakkaarten_maandag",
+   "titre": "Lundi matin : trier les cartes de peinture",
+   "contexte": "Ine montre à Stijn comment on trie les cartes de peinture le lundi matin. Il va reprendre la tâche fin janvier, tu l'accompagnes les premières semaines.",
+   "roles": {
+    "A": "Ine · verantwoordelijke lakkerij",
+    "B": "Toi",
+    "C": "Stijn · magazijn"
+   },
+   "lignes": [
+    {
+     "qui": "A",
+     "nl": "Goeiemorgen, mannen. Het is maandag, dus we doen de lakkaarten.",
+     "fr": "Bonjour, les gars. On est lundi, donc on fait les cartes de peinture."
+    },
+    {
+     "qui": "C",
+     "nl": "Is dat elke maandag?",
+     "fr": "C'est chaque lundi ?"
+    },
+    {
+     "qui": "A",
+     "nl": "In principe elke maandagochtend, ja. Dan weten we wat er deze week gelakt moet worden.",
+     "fr": "En principe chaque lundi matin, oui. Comme ça on sait ce qui doit être laqué cette semaine."
+    },
+    {
+     "qui": "B",
+     "nl": "We maken twee stapels, hè: met PO en zonder PO.",
+     "fr": "On fait deux piles, hein : avec PO et sans PO."
+    },
+    {
+     "qui": "C",
+     "nl": "En waar zie ik dat?",
+     "fr": "Et je vois ça où ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Hier, rechts op de kaart. Staat er een nummer, dan is er een order.",
+     "fr": "Ici, à droite sur la carte. S'il y a un numéro, il y a un ordre."
+    },
+    {
+     "qui": "A",
+     "nl": "En die zonder nummer leg je apart. Niet weggooien, hè!",
+     "fr": "Et celles sans numéro, tu les mets à part. Pas jeter, hein !"
+    },
+    {
+     "qui": "C",
+     "nl": "Nee, nee. En dan?",
+     "fr": "Non, non. Et ensuite ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Dan kijk ik in AX of er toch iets bestaat. Als ik niets vind, vraag ik het aan Ine.",
+     "fr": "Ensuite je regarde dans AX si quelque chose existe quand même. Si je ne trouve rien, je demande à Ine."
+    },
+    {
+     "qui": "A",
+     "nl": "En hoe vroeger op de dag, hoe beter, want om tien uur begint de eerste kleur.",
+     "fr": "Et plus c'est tôt dans la journée, mieux c'est, parce qu'à dix heures la première couleur commence."
+    },
+    {
+     "qui": "C",
+     "nl": "Oei, en als ik te laat ben?",
+     "fr": "Aïe, et si je suis en retard ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Dan schuift dat naar de volgende dag. Dat is niet erg voor één keer, maar niet elke week.",
+     "fr": "Alors ça glisse au lendemain. Ce n'est pas grave pour une fois, mais pas chaque semaine."
+    },
+    {
+     "qui": "C",
+     "nl": "Moet ik dat vanaf nu alleen doen?",
+     "fr": "Je dois faire ça seul dès maintenant ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Nee, nee. De eerste twee, drie weken doen we het samen.",
+     "fr": "Non, non. Les deux, trois premières semaines, on le fait ensemble."
+    },
+    {
+     "qui": "A",
+     "nl": "En eind januari doe je het alleen.",
+     "fr": "Et fin janvier, tu le fais seul."
+    },
+    {
+     "qui": "C",
+     "nl": "Oké. En als ik iets niet vind in de lakkerij?",
+     "fr": "D'accord. Et si je ne trouve pas quelque chose à la peinture ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Dan kom je naar mij. Ik weet normaal gezien waar alles ligt.",
+     "fr": "Alors tu viens me voir. Normalement je sais où tout se trouve."
+    },
+    {
+     "qui": "B",
+     "nl": "Hier, begin maar met deze stapel. Ik doe de andere.",
+     "fr": "Tiens, commence avec cette pile. Je fais l'autre."
+    },
+    {
+     "qui": "C",
+     "nl": "Deze heeft een nummer, deze ook, deze niet.",
+     "fr": "Celle-ci a un numéro, celle-ci aussi, celle-ci non."
+    },
+    {
+     "qui": "B",
+     "nl": "Voilà, zo simpel is het.",
+     "fr": "Voilà, c'est aussi simple que ça."
+    }
+   ],
+   "_source": "notes_joas_anonymisees"
+  },
+  {
    "id": "wrk_dag_afsluiten",
    "titre": "Fin de journée avec Kevin",
    "contexte": "17 h : Kevin fait le point avec toi sur la liste, les réponses manquantes et ce que tu fais demain en premier.",

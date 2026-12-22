@@ -1,0 +1,87 @@
+# Articles spéciaux : pas de suivi automatique, on surveille la date et on relance. Rédigé par Claude à partir de ses notes de travail.
+situation: apr_speciale_artikelen
+
+@n1
+Zeg, die twee speciale artikelen op je lijst, die K300 en die K900: heb jij daar al iets van gehoord? | Dis, ces deux articles spéciaux sur ta liste, le K300 et le K900 : tu en as déjà eu des nouvelles ?
+- Nee, nog niets. Moet ik dat zelf opvolgen? | Non, encore rien. Je dois suivre ça moi-même ? > a_ok
+- Nee, maar dat komt automatisch in het systeem, toch? | Non, mais ça arrive automatiquement dans le système, non ? > a_auto
+- Wat is er zo speciaal aan die artikelen? | Qu'est-ce qu'ils ont de si spécial, ces articles ? > a_wat
+
+@a_ok
+Ja. Normaal gezien moet je niets vragen, dat komt ook naar jou weer. Maar je moet wel naar de datum kijken. Wat staat er bij die K300? | Oui. Normalement tu ne dois rien demander, ça te revient aussi. Mais tu dois quand même regarder la date. Qu'est-ce qu'il y a pour le K300 ?
+- Volgende week donderdag. Dat begint dicht te komen, hè. | Jeudi de la semaine prochaine. Ça commence à approcher, hein. > b_ok
+- Volgende week donderdag. We hebben nog tijd genoeg. | Jeudi de la semaine prochaine. On a encore bien le temps. > b_tijd
+- Wacht, ik zoek het even op. Kolom leverdatum, juist? | Attends, je cherche. Colonne date de livraison, c'est ça ? > b_zoek
+
+@a_auto
+Nee, juist niet. De gewone artikelen wel, maar de speciale moet je met de hand opvolgen. Dus kijk eens: wat staat er bij die K300? | Non, justement pas. Les articles normaux oui, mais les spéciaux, tu dois les suivre à la main. Donc regarde : qu'est-ce qu'il y a pour le K300 ?
+= a_ok
+
+@a_wat
+Die worden apart gemaakt, niet in serie. Daarom volgt het systeem dat niet vanzelf op. Kijk eens naar de datum: wat staat er bij die K300? | Ils sont fabriqués à part, pas en série. C'est pour ça que le système ne les suit pas tout seul. Regarde la date : qu'est-ce qu'il y a pour le K300 ?
+= a_ok
+
+@b_ok
+Voilà, dat is een beetje te dicht. Wat doe je dan? | Voilà, c'est un peu trop proche. Tu fais quoi, alors ?
+- Dan vraag ik aan Rik of hij dat al heeft. | Alors je demande à Rik s'il l'a déjà. > c_ok
+- Dan stuur ik een mail naar iedereen. | Alors j'envoie un mail à tout le monde. > c_mail
+- Aan wie moet ik dat vragen? | À qui je dois demander ça ? > c_wie
+
+@b_tijd
+Pas op, hè. Zo'n speciaal stuk is niet op één dag klaar. Donderdag is dichtbij. Wat doe je dan? | Attention, hein. Une pièce spéciale comme ça n'est pas prête en un jour. Jeudi, c'est proche. Tu fais quoi, alors ?
+= b_ok
+
+@b_zoek
+Juist, die kolom. Ik zie het al: volgende week donderdag. Dat is een beetje te dicht. Wat doe je dan? | Exact, cette colonne. Je le vois déjà : jeudi de la semaine prochaine. C'est un peu trop proche. Tu fais quoi, alors ?
+= b_ok
+
+@c_ok
+Goed. En hoe vraag je dat? Hij heeft het druk, hè. | Bien. Et tu le demandes comment ? Il est très occupé, hein.
+- Gewoon: dag Rik, heb je die K300 al? Ik heb hem donderdag nodig. | Simplement : salut Rik, tu as déjà le K300 ? J'en ai besoin jeudi. > d_ok
+- Ik bel hem elke dag tot het klaar is. | Je l'appelle tous les jours jusqu'à ce que ce soit prêt. > d_elke
+- Beter bellen of beter mailen, denk je? | Mieux vaut appeler ou écrire, tu penses ? > d_hoe
+
+@c_mail
+Naar iedereen? Allee, nee, dan antwoordt er niemand. Je gaat rechtstreeks naar Rik. En hoe vraag je dat? | À tout le monde ? Allez, non, alors personne ne répond. Tu vas directement chez Rik. Et tu le demandes comment ?
+= c_ok
+
+@c_wie
+Aan Rik, rechtstreeks. Hij maakt die speciale stukken. En hoe vraag je dat? | À Rik, directement. C'est lui qui fait ces pièces spéciales. Et tu le demandes comment ?
+= c_ok
+
+@d_ok
+Perfect, kort en duidelijk. En dan die schuifpanelen, dat andere nummer op je lijst. Wat doe je daarmee? | Parfait, court et clair. Et puis ces panneaux coulissants, l'autre numéro sur ta liste. Tu en fais quoi ?
+- Dat zijn aankoopstukken. Die geef ik door aan Sandra van aankoop. | Ce sont des pièces achetées. Je les transmets à Sandra des achats. > e_ok
+- Die laat ik gewoon op mijn lijst staan. | Je les laisse simplement sur ma liste. > e_laat
+- Dat weet ik niet. Maken wij die zelf? | Je ne sais pas. On les fabrique nous-mêmes ? > e_weet
+
+@d_elke
+Elke dag? Dan wordt hij zot, hè. Eén keer vragen is genoeg. En die schuifpanelen op je lijst, wat doe je daarmee? | Tous les jours ? Il va devenir fou, hein. Demander une fois suffit. Et ces panneaux coulissants sur ta liste, tu en fais quoi ?
+= d_ok
+
+@d_hoe
+Loop gewoon efkes langs, dat gaat het snelst. En die schuifpanelen op je lijst, wat doe je daarmee? | Passe simplement le voir, c'est le plus rapide. Et ces panneaux coulissants sur ta liste, tu en fais quoi ?
+= d_ok
+
+@e_ok
+Klopt, klopt. Bij aankoop, niet bij ons. Kan je het nog eens samenvatten, zodat ik zeker ben? | C'est ça, c'est ça. Chez les achats, pas chez nous. Tu peux résumer encore une fois, pour que je sois sûr ?
+- De K300 vraag ik aan Rik, de schuifpanelen gaan naar aankoop. | Le K300, je le demande à Rik, les panneaux coulissants vont aux achats. > f_ok
+- En de K900 houd ik in het oog, want die datum is nog ver. | Et le K900, je le garde à l'œil, parce que cette date est encore loin. > f_k9
+- Ik schrijf het op, dan vergeet ik niets. | Je le note, comme ça je n'oublie rien. > f_nota
+
+@e_laat
+Nee, want dan kijkt er niemand naar. Dat moet naar aankoop, naar Sandra. Kan je het nog eens samenvatten, zodat ik zeker ben? | Non, parce qu'alors personne ne regarde. Ça doit aller aux achats, chez Sandra. Tu peux résumer encore une fois, pour que je sois sûr ?
+= e_ok
+
+@e_weet
+Nee, die kopen we. Dus dat moet naar aankoop, naar Sandra. Kan je het nog eens samenvatten, zodat ik zeker ben? | Non, on les achète. Donc ça doit aller aux achats, chez Sandra. Tu peux résumer encore une fois, pour que je sois sûr ?
+= e_ok
+
+@f_ok fin
+Voilà, dat klopt dus. En als Rik iets zegt, zet je de nieuwe datum erbij. Goed bezig, hè! | Voilà, donc c'est correct. Et si Rik dit quelque chose, tu ajoutes la nouvelle date. Bon travail, hein !
+
+@f_k9 fin
+Heel goed, dat was ik bijna vergeten. De K300 naar Rik, de K900 in het oog houden. Tot straks! | Très bien, j'avais presque oublié. Le K300 chez Rik, le K900 à garder à l'œil. À tout à l'heure !
+
+@f_nota fin
+Dat is het beste. Zet er de datum en de naam bij, dan weet je morgen nog wie wat doet. Allee, tot straks! | C'est le mieux. Ajoute la date et le nom, comme ça demain tu sais encore qui fait quoi. Allez, à tout à l'heure !

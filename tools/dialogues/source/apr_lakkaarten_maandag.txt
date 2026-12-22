@@ -1,0 +1,87 @@
+# Le tri des cartes de peinture du lundi, à expliquer à Stijn qui va le reprendre. Rédigé par Claude à partir de ses notes de travail.
+situation: apr_lakkaarten_maandag
+
+@n1
+Goeiemorgen! Kevin zei dat ik de lakkaarten van jou ga overnemen. Ik heb dat nog nooit gedaan. Waar beginnen we? | Bonjour ! Kevin a dit que je vais reprendre les cartes de peinture. Je n'ai jamais fait ça. On commence par où ?
+- We doen dat elke maandagochtend. Eerst sorteren we de kaarten. | On fait ça chaque lundi matin. D'abord on trie les cartes. > a_ok
+- Rustig, de eerste weken doen we het samen. | Tranquille, les premières semaines on le fait ensemble. > a_samen
+- Het is makkelijk, je gaat het wel zien. | C'est facile, tu verras bien. > a_vaag
+
+@a_ok
+Elke maandag, oké. En hoe sorteer je die? Ze zien er allemaal hetzelfde uit. | Chaque lundi, d'accord. Et tu les tries comment ? Elles se ressemblent toutes.
+- Twee stapels: kaarten met een PO en kaarten zonder PO. | Deux piles : les cartes avec un PO et les cartes sans PO. > b_ok
+- Kijk of er een PO-nummer op staat. | Regarde s'il y a un numéro de PO dessus. > b_nummer
+- Op kleur, van licht naar donker. | Par couleur, du clair au foncé. > b_kleur
+
+@a_samen
+Ah, gelukkig, want alleen zie ik dat nog niet zitten. En hoe sorteer je die kaarten? | Ah, heureusement, parce que seul, je ne m'y vois pas encore. Et tu les tries comment, ces cartes ?
+= a_ok
+
+@a_vaag
+Allee, zo leer ik het niet, hè. Zeg eens concreet: hoe sorteer je die kaarten? | Allez, comme ça je n'apprends pas, hein. Dis-moi concrètement : tu les tries comment, ces cartes ?
+= a_ok
+
+@b_ok
+Met en zonder PO. Wat is het verschil eigenlijk? | Avec et sans PO. C'est quoi la différence, en fait ?
+- Met een PO is het werk al besteld. Zonder PO nog niet. | Avec un PO, le travail est déjà commandé. Sans PO, pas encore. > c_ok
+- De PO is het nummer van het order in AX. | Le PO, c'est le numéro de l'ordre dans AX. > c_ax
+- Dat weet ik ook niet goed, dat vragen we aan Ine. | Je ne sais pas très bien non plus, on va demander à Ine. > c_ine
+
+@b_nummer
+Ah, hier staat er één op, en hier niet. Dus twee stapels. Wat is het verschil eigenlijk? | Ah, ici il y en a un, et ici non. Donc deux piles. C'est quoi la différence, en fait ?
+= b_ok
+
+@b_kleur
+Op kleur? Kevin zei iets van met en zonder PO. Wat is het verschil eigenlijk? | Par couleur ? Kevin a parlé de avec et sans PO. C'est quoi la différence, en fait ?
+= b_ok
+
+@c_ok
+Ah ja, nu snap ik het. En als ik een kaart zonder PO vind, wat doe ik dan? | Ah oui, maintenant je comprends. Et si je trouve une carte sans PO, je fais quoi ?
+- Die leg je apart, en je vraagt het na bij Ine. | Tu la mets à part, et tu te renseignes auprès d'Ine. > d_ok
+- Eerst kijk je in AX of er toch een order is. | D'abord tu regardes dans AX s'il y a quand même un ordre. > d_ax
+- Die gooi je weg. | Tu la jettes. > d_weg
+
+@c_ax
+Oké, dus met een nummer is het al ingepland. En als ik een kaart zonder PO vind, wat doe ik dan? | D'accord, donc avec un numéro c'est déjà planifié. Et si je trouve une carte sans PO, je fais quoi ?
+= c_ok
+
+@c_ine
+Ik denk dat het met een PO al besteld is, en zonder nog niet. En als ik er één zonder vind, wat doe ik dan? | Je pense qu'avec un PO c'est déjà commandé, et sans, pas encore. Et si j'en trouve une sans, je fais quoi ?
+= c_ok
+
+@d_ok
+Bij Ine, goed. En als ik iets niet vind? Ik ken de lakkerij nog niet zo goed. | Chez Ine, bien. Et si je ne trouve pas quelque chose ? Je ne connais pas encore très bien la peinture.
+- Ine weet waar alles ligt. Je mag haar altijd iets vragen. | Ine sait où tout se trouve. Tu peux toujours lui demander. > e_ok
+- Kom mee, ik toon je efkes de lakkerij. | Viens, je te montre rapidement la peinture. > e_toon
+- Bel mij gerust, ik zit hier vlakbij. | Appelle-moi sans problème, je suis juste à côté. > e_bel
+
+@d_ax
+Slim, dan stoor ik niemand voor niets. En als ik iets niet vind in de lakkerij zelf? | Malin, comme ça je ne dérange personne pour rien. Et si je ne trouve pas quelque chose dans la peinture même ?
+= d_ok
+
+@d_weg
+Weggooien? Dat meen je niet! Ik leg ze liever apart voor Ine. En als ik iets niet vind in de lakkerij? | La jeter ? Tu plaisantes ! Je préfère la mettre à part pour Ine. Et si je ne trouve pas quelque chose dans la peinture ?
+= d_ok
+
+@e_ok
+Top. En vanaf wanneer moet ik het alleen doen? | Super. Et à partir de quand je dois le faire seul ?
+- Eerst twee of drie weken samen, en eind januari doe je het alleen. | D'abord deux ou trois semaines ensemble, et fin janvier tu le fais seul. > f_ok
+- Als je je zeker voelt. We bekijken het elke maandag. | Quand tu te sens sûr. On regarde ça chaque lundi. > f_zeker
+- Vanaf volgende week al. | Dès la semaine prochaine. > f_snel
+
+@e_toon
+Graag, dan zie ik het eens in het echt. En vanaf wanneer moet ik het alleen doen? | Volontiers, comme ça je le vois en vrai. Et à partir de quand je dois le faire seul ?
+= e_ok
+
+@e_bel
+Dat stelt me gerust. En vanaf wanneer moet ik het alleen doen? | Ça me rassure. Et à partir de quand je dois le faire seul ?
+= e_ok
+
+@f_ok fin
+Eind januari, dat is haalbaar. Allee, geef mij die eerste stapel maar, dan begin ik. | Fin janvier, c'est faisable. Allez, donne-moi cette première pile, je commence.
+
+@f_zeker fin
+Dat vind ik goed. Dan leer ik het tenminste juist. Allee, we beginnen eraan! | Ça me va. Comme ça au moins j'apprends correctement. Allez, on s'y met !
+
+@f_snel fin
+Oei, volgende week al, dat is wel snel. Doe er toch maar twee weken bij, dan maak ik geen fouten. | Aïe, dès la semaine prochaine, c'est rapide. Ajoute quand même deux semaines, comme ça je ne fais pas d'erreurs.

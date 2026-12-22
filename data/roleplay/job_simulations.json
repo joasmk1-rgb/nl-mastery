@@ -2466,6 +2466,44 @@
       "_source": "transcriptions_joas_anonymisees"
     },
     {
+      "id": "apr_speciale_artikelen",
+      "metier": "admin_productie",
+      "poste": "administratief medewerker productie",
+      "role": "reel",
+      "canal": "collegue_interne",
+      "type": "administratif",
+      "niveau": "B1",
+      "contexte": "Deux articles spéciaux traînent sur ta liste. Kevin passe à ton bureau. Ces articles sont fabriqués à part : le système ne les suit pas tout seul. D'habitude on ne demande rien, mais quand la date commence à être trop proche, on demande une fois à Rik, qui les fabrique. Les panneaux coulissants, eux, sont achetés : à transmettre à Sandra, aux achats.",
+      "amorce": "Zeg, die twee speciale artikelen op je lijst, die K300 en die K900: heb jij daar al iets van gehoord?",
+      "vocabulaire_cible": [
+        "opvolgen",
+        "te dicht",
+        "de leverdatum",
+        "het schuifpaneel",
+        "normaal gezien"
+      ],
+      "_source": "transcriptions_joas_anonymisees"
+    },
+    {
+      "id": "apr_lakkaarten_maandag",
+      "metier": "admin_productie",
+      "poste": "administratief medewerker productie",
+      "role": "reel",
+      "canal": "collegue_interne",
+      "type": "presentation",
+      "niveau": "B1",
+      "contexte": "Lundi matin, le tri des cartes de peinture. Stijn va reprendre cette tâche : deux ou trois semaines avec toi, puis seul fin janvier. Explique-lui : chaque lundi matin, deux piles, les cartes avec un PO et les cartes sans PO ; sans PO, on met à part et on demande à Ine, qui sait aussi où tout se trouve à la peinture.",
+      "amorce": "Goeiemorgen! Kevin zei dat ik de lakkaarten van jou ga overnemen. Ik heb dat nog nooit gedaan. Waar beginnen we?",
+      "vocabulaire_cible": [
+        "de lakkaart",
+        "sorteren",
+        "de stapel",
+        "overnemen",
+        "navragen"
+      ],
+      "_source": "transcriptions_joas_anonymisees"
+    },
+    {
       "id": "sap_standup",
       "metier": "it_sap",
       "poste": "junior SAP-consultant",

@@ -3022,6 +3022,56 @@
         "Décider sans connaître les dates de départ."
       ]
     },
+    "apr_speciale_artikelen": {
+      "titre": "Suivre un article spécial",
+      "etapes": [
+        {
+          "fr": "Repérer les articles que le système ne suit pas tout seul.",
+          "phrase": "Die speciale artikelen moet ik met de hand opvolgen."
+        },
+        {
+          "fr": "Regarder la date avant de déranger quelqu'un.",
+          "phrase": "Normaal gezien moet je niets vragen, maar die datum begint dicht te komen."
+        },
+        {
+          "fr": "Demander une seule fois, à la bonne personne.",
+          "phrase": "Dag Rik, heb je die K300 al? Ik heb hem donderdag nodig."
+        },
+        {
+          "fr": "Transmettre aux achats ce qui est acheté.",
+          "phrase": "Dat zijn aankoopstukken, die geef ik door aan aankoop."
+        }
+      ],
+      "a_eviter": [
+        "Attendre le jour même pour demander.",
+        "Relancer tous les jours, ou écrire à tout le monde à la fois."
+      ]
+    },
+    "apr_lakkaarten_maandag": {
+      "titre": "Trier les cartes de peinture et passer la main",
+      "etapes": [
+        {
+          "fr": "Dire quand la tâche se fait.",
+          "phrase": "We doen dat elke maandagochtend."
+        },
+        {
+          "fr": "Faire deux piles.",
+          "phrase": "Twee stapels: kaarten met een PO en kaarten zonder PO."
+        },
+        {
+          "fr": "Dire quoi faire d'une carte sans PO.",
+          "phrase": "Die leg je apart, en je vraagt het na bij Ine."
+        },
+        {
+          "fr": "Se mettre d'accord sur la suite.",
+          "phrase": "Eerst twee of drie weken samen, en eind januari doe je het alleen."
+        }
+      ],
+      "a_eviter": [
+        "Expliquer trop vaguement : « tu verras bien ».",
+        "Laisser la personne seule dès la première semaine."
+      ]
+    },
     "sap_standup": {
       "titre": "Faire son point au daily stand-up",
       "etapes": [
