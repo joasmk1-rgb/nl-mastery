@@ -22268,12 +22268,28 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
         function acoursClean(t) {
             return String(t || '').replace(/\s*=\s*/g, ' : ').replace(/\s*→\s*/g, ', donne ').replace(/\s+\/\s+/g, ' ou ').replace(/\s\+\s/g, ' plus ').replace(/[*_#]/g, '').replace(/\s+/g, ' ').trim();
         }
-        function acoursModules() { return MODRP_IDS.filter(id => modRpData[id] && (modRpData[id].etapes || []).length); }
+        // Séances B1 / B2 (data/modules_conv) : chaque séance devient une étape, avec le contenu à écouter de cours_audio.json.
+        const acoursConv = {};
+        async function acoursLoad() {
+            await modRpLoadAll();
+            if (studyLangCode() !== 'nl' || Object.keys(acoursConv).length) return;
+            const [cd, au] = await Promise.all([convLoad().catch(() => null), fetch('data/modules_conv/cours_audio.json').then(r => r.ok ? r.json() : null).catch(() => null)]);
+            const seances = au && au.seances || {};
+            ((cd && cd.modules) || []).forEach(mo => {
+                const etapes = (mo.seances || []).map(se => {
+                    const c = seances[mo.id + ':' + se.id];
+                    return c ? Object.assign({ titre: se.titre, intro: se.intro_fr }, c) : null;
+                }).filter(Boolean);
+                if (etapes.length) acoursConv['conv:' + mo.id] = { id: 'conv:' + mo.id, niveau: mo.niveau, titre: mo.titre, objectif: mo.objectif, etapes };
+            });
+        }
+        function acoursMod(id) { return modRpData[id] || acoursConv[id]; }
+        function acoursModules() { return MODRP_IDS.filter(id => modRpData[id] && (modRpData[id].etapes || []).length).concat(Object.keys(acoursConv)); }
         function acoursState() {
             const ids = acoursModules();
             const s = state.audioCours || {};
             const id = ids.includes(s.id) ? s.id : carCurrentModule();
-            const m = modRpData[id];
+            const m = acoursMod(id);
             return { id, e: m && Number.isInteger(s.e) && s.e >= 0 && s.e < m.etapes.length ? s.e : 0 };
         }
         // Le script d'une étape : une liste de { k: fr | mix | nl | gap, text, qui, rate, show: { nl, fr, h } }.
@@ -22381,14 +22397,14 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
             v.classList.add('active');
             setActiveNav('nav-apprendre', 'parcours');
             v.innerHTML = '<p class="report-meta">Chargement des cours…</p>';
-            await modRpLoadAll();
+            await acoursLoad();
             acoursRender();
             window.scrollTo(0, 0);
         }
         function acoursRender() {
             const v = document.getElementById('acours-view');
             if (!v) return;
-            const ids = acoursModules(), pos = acoursState(), m = modRpData[pos.id];
+            const ids = acoursModules(), pos = acoursState(), m = acoursMod(pos.id);
             if (!m) { v.innerHTML = '<p class="report-meta">Pas de cours disponible pour l\'instant.</p>'; return; }
             const playing = !!(acoursRunning && conjAudioRun === acoursRunning);
             v.innerHTML = `
@@ -22396,7 +22412,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
                 <p class="section-subtitle" style="margin-top:0;">Ton prof te donne le cours : tu écoutes, c'est tout. Quand il pose une question, il laisse un petit blanc, puis il donne la réponse. Il enchaîne tout seul les étapes et les modules.</p>
                 <div class="conj-card conj-audio">
                     <div class="conj-audio-label">Module</div>
-                    <select class="acours-select" onchange="acoursSet(this.value, 0)" ${playing ? 'disabled' : ''}>${ids.map(id => `<option value="${id}"${id === pos.id ? ' selected' : ''}>${rpEscapeHtml(modRpData[id].niveau + ' · ' + modRpData[id].titre)}</option>`).join('')}</select>
+                    <select class="acours-select" onchange="acoursSet(this.value, 0)" ${playing ? 'disabled' : ''}>${ids.map(id => `<option value="${id}"${id === pos.id ? ' selected' : ''}>${rpEscapeHtml(acoursMod(id).niveau + ' · ' + acoursMod(id).titre)}</option>`).join('')}</select>
                     <div class="conj-audio-label">À partir de</div>
                     <div class="conj-audio-chips">${m.etapes.map((e, i) => `<button type="button" class="conj-filter-chip${i === pos.e ? ' active' : ''}" onclick="acoursSet('${pos.id}', ${i})" ${playing ? 'disabled' : ''}>${i + 1}. ${rpEscapeHtml(e.titre)}</button>`).join('')}</div>
                     ${playing ? '' : audioTimerHtml('acoursRender', { zero: "Jusqu'à la fin du module" })}
@@ -22427,7 +22443,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
         }
         async function acoursPlay() {
             conjAudioStop();
-            await modRpLoadAll();
+            await acoursLoad();
             const run = { stop: false, paused: false, skip: false, wakeLock: null, viewId: 'acours-view' };
             conjAudioRun = acoursRunning = run;
             audioTimerStart(run);
@@ -22447,7 +22463,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
                 }
             };
             while (!run.stop && id) {
-                const m = modRpData[id];
+                const m = acoursMod(id);
                 if (first) {
                     const hello = { k: 'fr', text: acoursPick(run.sleep ? 'bonsoir' : 'bonjour') + (e ? ` On reprend le module ${m.titre}, à l'étape ${e + 1}.` : ` Aujourd'hui : ${m.titre}.`) };
                     acoursShow({ show: { fr: hello.text } }, m.titre);
@@ -22473,7 +22489,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
                 if (e + 1 < m.etapes.length) { e++; continue; }
                 // Fin du module : le suivant, sauf écoute « jusqu'à la fin du module ».
                 const next = ids[ids.indexOf(id) + 1];
-                await say({ k: 'fr', text: `Bravo, tu as fini le module ${m.titre}.` + (next ? ` Prochain module : ${modRpData[next].titre}.` : ' C\'était le dernier module.') });
+                await say({ k: 'fr', text: `Bravo, tu as fini le module ${m.titre}.` + (next ? ` Prochain module : ${acoursMod(next).titre}.` : ' C\'était le dernier module.') });
                 state.audioCours = { id: next || id, e: 0 }; save();
                 if (oneModule || !next) break;
                 id = next; e = 0;

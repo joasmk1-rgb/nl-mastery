@@ -1,0 +1,2453 @@
+{
+ "_doc": "Cours à écouter des séances B1 / B2 (clé = module:séance de b1.json / b2.json). Même forme qu'une étape des modules A1-A2 : roles, dialogue, vocab.mots, regle (écrite pour être DITE), exercices. Lu par le bloc « Cours à écouter » de app.js, sans Gemini. Rédigé par Claude (_source redige_claude).",
+ "_source": "redige_claude",
+ "seances": {
+  "b1_t1:s1": {
+   "roles": {
+    "A": "Ruben, un ami",
+    "B": "Toi"
+   },
+   "dialogue": [
+    {
+     "qui": "A",
+     "nl": "Hé, zaterdag kom ik naar je feestje. Kun je me zeggen hoe ik er het best geraak?",
+     "fr": "Hé, samedi je viens à ta fête. Tu peux me dire comment j'y arrive le mieux ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Ja, natuurlijk. Neem je de trein of kom je met de auto?",
+     "fr": "Oui, bien sûr. Tu prends le train ou tu viens en voiture ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Met de trein, denk ik. Weet jij of er 's avonds nog treinen terug zijn?",
+     "fr": "En train, je pense. Tu sais s'il y a encore des trains pour rentrer le soir ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Ja, de laatste vertrekt om tien over elf.",
+     "fr": "Oui, le dernier part à onze heures dix."
+    },
+    {
+     "qui": "A",
+     "nl": "Oké. En vanaf het station?",
+     "fr": "D'accord. Et depuis la gare ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Eerst neem je bus drie tot aan de markt. Daarna steek je over en ga je rechtdoor.",
+     "fr": "D'abord tu prends le bus trois jusqu'au marché. Ensuite tu traverses et tu vas tout droit."
+    },
+    {
+     "qui": "A",
+     "nl": "Wacht, als ik het goed begrijp: bus drie, uitstappen aan de markt, en dan rechtdoor?",
+     "fr": "Attends, si je comprends bien : bus trois, descendre au marché, et puis tout droit ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Juist. Tot slot bel je aan bij nummer twaalf, naast de bakker.",
+     "fr": "Exact. Pour finir, tu sonnes au numéro douze, à côté de la boulangerie."
+    },
+    {
+     "qui": "A",
+     "nl": "Perfect. Moet ik iets meebrengen?",
+     "fr": "Parfait. Je dois apporter quelque chose ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Nee hoor, alleen je goed humeur. Het begint om acht uur.",
+     "fr": "Non, juste ta bonne humeur. Ça commence à huit heures."
+    },
+    {
+     "qui": "A",
+     "nl": "Super, tot zaterdag dan!",
+     "fr": "Super, à samedi alors !"
+    }
+   ],
+   "vocab": {
+    "mots": [
+     {
+      "nl": "geraken",
+      "fr": "arriver à aller quelque part"
+     },
+     {
+      "nl": "de halte",
+      "fr": "l'arrêt"
+     },
+     {
+      "nl": "uitstappen",
+      "fr": "descendre (du bus)"
+     },
+     {
+      "nl": "oversteken",
+      "fr": "traverser"
+     },
+     {
+      "nl": "rechtdoor",
+      "fr": "tout droit"
+     },
+     {
+      "nl": "aanbellen",
+      "fr": "sonner (à la porte)"
+     },
+     {
+      "nl": "vertrekken",
+      "fr": "partir"
+     },
+     {
+      "nl": "meebrengen",
+      "fr": "apporter"
+     },
+     {
+      "nl": "vooraf",
+      "fr": "à l'avance"
+     },
+     {
+      "nl": "reserveren",
+      "fr": "réserver"
+     }
+    ]
+   },
+   "regle": {
+    "titre": "Les questions polies : le verbe part à la fin",
+    "explication": "Quand tu poses une question polie, tu commences souvent par « Kun je me zeggen », ou par « Weet jij ». La vraie question devient alors une petite phrase à l'intérieur, et son verbe part tout au bout. « Hoe laat begint het? » devient « Kun je me zeggen hoe laat het begint? ». Pour une question où on répond oui ou non, on ajoute le petit mot « of », qui veut dire si. « Is er een trein? » devient « Weet jij of er een trein is? ». C'est exactement la même règle qu'après « dat » et « omdat » : dans la petite phrase, le verbe attend la fin.",
+    "exemples": [
+     {
+      "nl": "Kun je me zeggen hoe laat het begint?",
+      "fr": "Tu peux me dire à quelle heure ça commence ?"
+     },
+     {
+      "nl": "Weet jij of ik vooraf moet reserveren?",
+      "fr": "Tu sais si je dois réserver à l'avance ?"
+     },
+     {
+      "nl": "Ik vraag me af waar de halte is.",
+      "fr": "Je me demande où est l'arrêt."
+     },
+     {
+      "nl": "Weet u wanneer de laatste trein vertrekt?",
+      "fr": "Vous savez quand part le dernier train ?"
+     }
+    ]
+   },
+   "exercices": [
+    {
+     "type": "qcm",
+     "q": "« Tu sais où est l'arrêt ? »",
+     "choices": [
+      "Weet jij waar is de halte?",
+      "Weet jij waar de halte is?",
+      "Weet jij de halte waar is?"
+     ],
+     "answer": 1
+    },
+    {
+     "type": "traduire",
+     "fr": "Tu sais si c'est ouvert le lundi ?",
+     "answer": "Weet jij of het op maandag open is?"
+    },
+    {
+     "type": "trou",
+     "phrase": "Kun je me zeggen hoeveel het ___?",
+     "answer": "kost",
+     "fr": "Tu peux me dire combien ça coûte ?"
+    },
+    {
+     "type": "dire",
+     "fr": "D'abord tu prends le bus trois, ensuite tu traverses.",
+     "nl": "Eerst neem je bus drie, daarna steek je over."
+    },
+    {
+     "type": "ecoute",
+     "nl": "Als ik het goed begrijp, moet ik eerst het formulier invullen.",
+     "fr": "Si je comprends bien, je dois d'abord remplir le formulaire."
+    },
+    {
+     "type": "repondre",
+     "question": "Hoe kom ik het best bij jou thuis?",
+     "question_fr": "Comment je viens le mieux chez toi ?",
+     "exemple": "Je neemt het best de tram tot aan het station, en daarna is het vijf minuten te voet."
+    }
+   ]
+  },
+  "b1_t1:s2": {
+   "roles": {
+    "A": "Femke, ta colocataire",
+    "B": "Toi"
+   },
+   "dialogue": [
+    {
+     "qui": "A",
+     "nl": "Hé, heb je het bericht van Tom gehoord? Het was echt lang.",
+     "fr": "Hé, tu as écouté le message de Tom ? Il était vraiment long."
+    },
+    {
+     "qui": "B",
+     "nl": "Ja. Kort samengevat: hij vraagt of we zaterdag om tien uur kunnen komen helpen met verhuizen.",
+     "fr": "Oui. En résumé : il demande si on peut venir l'aider à déménager samedi à dix heures."
+    },
+    {
+     "qui": "A",
+     "nl": "Om tien uur? Dat is vroeg, hè.",
+     "fr": "À dix heures ? C'est tôt, hein."
+    },
+    {
+     "qui": "B",
+     "nl": "Ik weet het. Maar het belangrijkste is dat hij een busje gehuurd heeft, en dat moet om vier uur terug.",
+     "fr": "Je sais. Mais le plus important, c'est qu'il a loué une camionnette, et elle doit être rendue à quatre heures."
+    },
+    {
+     "qui": "A",
+     "nl": "Ah, dan snap ik het. En jij, hoe gaat het met je rug? Je was toch bij de dokter?",
+     "fr": "Ah, alors je comprends. Et toi, comment va ton dos ? Tu étais chez le médecin, non ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Ja, ik ben gisteren bij de dokter geweest. Hij heeft gezegd dat ik een week rust moet nemen.",
+     "fr": "Oui, je suis allé chez le médecin hier. Il a dit que je dois me reposer une semaine."
+    },
+    {
+     "qui": "A",
+     "nl": "Dan kun je zaterdag niet tillen!",
+     "fr": "Alors tu ne peux pas porter de charges samedi !"
+    },
+    {
+     "qui": "B",
+     "nl": "Nee, maar ik kan wel de dozen inpakken, zodat jullie sneller klaar zijn.",
+     "fr": "Non, mais je peux faire les cartons, pour que vous ayez fini plus vite."
+    },
+    {
+     "qui": "A",
+     "nl": "Goed idee. Zeg, mag ik nog iets anders zeggen? Het stoort me een beetje dat de keuken altijd vol afwas staat.",
+     "fr": "Bonne idée. Dis, je peux dire encore autre chose ? Ça me dérange un peu que la cuisine soit toujours pleine de vaisselle."
+    },
+    {
+     "qui": "B",
+     "nl": "Sorry, dat komt doordat ik deze week laat thuiskwam. Ik zou graag een planning maken, want zo vergeten we niets.",
+     "fr": "Désolé, c'est parce que je suis rentré tard cette semaine. J'aimerais faire un planning, parce qu'ainsi on n'oublie rien."
+    },
+    {
+     "qui": "A",
+     "nl": "Prima. En jij, hoe voel je je daarbij? Ik wil niet zeuren.",
+     "fr": "Très bien. Et toi, comment tu te sens par rapport à ça ? Je ne veux pas râler."
+    },
+    {
+     "qui": "B",
+     "nl": "Nee, helemaal niet. Je hebt gelijk.",
+     "fr": "Non, pas du tout. Tu as raison."
+    }
+   ],
+   "vocab": {
+    "mots": [
+     {
+      "nl": "samenvatten",
+      "fr": "résumer"
+     },
+     {
+      "nl": "het bericht",
+      "fr": "le message"
+     },
+     {
+      "nl": "verhuizen",
+      "fr": "déménager"
+     },
+     {
+      "nl": "huren",
+      "fr": "louer"
+     },
+     {
+      "nl": "tillen",
+      "fr": "soulever, porter"
+     },
+     {
+      "nl": "inpakken",
+      "fr": "emballer, faire les cartons"
+     },
+     {
+      "nl": "de afwas",
+      "fr": "la vaisselle"
+     },
+     {
+      "nl": "storen",
+      "fr": "déranger"
+     },
+     {
+      "nl": "zeuren",
+      "fr": "râler, rouspéter"
+     },
+     {
+      "nl": "nood hebben aan",
+      "fr": "avoir besoin de"
+     }
+    ]
+   },
+   "regle": {
+    "titre": "Want ou omdat : même sens, pas le même ordre",
+    "explication": "« Want » et « omdat » veulent dire tous les deux parce que. Mais ils ne rangent pas la phrase de la même façon. Après « want », la phrase continue normalement : « want zo vergeten we niets ». Après « omdat », le verbe part à la fin : « omdat ik vroeg moet opstaan ». À l'oral, beaucoup de Flamands disent « want » : c'est plus simple, et c'est parfaitement correct. Le petit mot « zodat », pour que, fonctionne comme « omdat » : le verbe va au bout. « Ik pak de dozen in, zodat jullie sneller klaar zijn. »",
+    "exemples": [
+     {
+      "nl": "Ik blijf thuis, want ik ben moe.",
+      "fr": "Je reste à la maison, parce que je suis fatigué."
+     },
+     {
+      "nl": "Ik blijf thuis, omdat ik moe ben.",
+      "fr": "Je reste à la maison, parce que je suis fatigué."
+     },
+     {
+      "nl": "Ik zou graag wat meer rust willen, omdat ik vroeg moet opstaan.",
+      "fr": "J'aimerais un peu plus de calme, parce que je dois me lever tôt."
+     },
+     {
+      "nl": "Ik bel hem nu, zodat hij het vandaag nog weet.",
+      "fr": "Je l'appelle maintenant, pour qu'il le sache dès aujourd'hui."
+     }
+    ]
+   },
+   "exercices": [
+    {
+     "type": "qcm",
+     "q": "« Parce que je dois travailler » avec omdat :",
+     "choices": [
+      "omdat ik moet werken",
+      "omdat moet ik werken",
+      "omdat ik werken moet niet"
+     ],
+     "answer": 0
+    },
+    {
+     "type": "trou",
+     "phrase": "Ik pak de dozen in, ___ jullie sneller klaar zijn.",
+     "answer": "zodat",
+     "fr": "Je fais les cartons, pour que vous ayez fini plus vite."
+    },
+    {
+     "type": "traduire",
+     "fr": "Ça me dérange un peu que tu rentres si tard.",
+     "answer": "Het stoort me een beetje dat je zo laat thuiskomt."
+    },
+    {
+     "type": "dire",
+     "fr": "En résumé : il vient samedi à dix heures.",
+     "nl": "Kort samengevat: hij komt zaterdag om tien uur."
+    },
+    {
+     "type": "ecoute",
+     "nl": "Hij heeft gezegd dat ik een week rust moet nemen.",
+     "fr": "Il a dit que je dois me reposer une semaine."
+    },
+    {
+     "type": "repondre",
+     "question": "Wat zou jij liever doen dit weekend?",
+     "question_fr": "Qu'est-ce que tu préférerais faire ce week-end ?",
+     "exemple": "Ik zou liever thuisblijven, omdat ik heel moe ben."
+    }
+   ]
+  },
+  "b1_t2:s1": {
+   "roles": {
+    "A": "Eva, une amie",
+    "B": "Toi"
+   },
+   "dialogue": [
+    {
+     "qui": "A",
+     "nl": "En, hoe was je reis naar Spanje?",
+     "fr": "Alors, c'était comment, ton voyage en Espagne ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Allee, een echt avontuur! Eerst hadden we pech met de auto.",
+     "fr": "Allez, une vraie aventure ! D'abord on a eu un pépin avec la voiture."
+    },
+    {
+     "qui": "A",
+     "nl": "Echt? Wat is er gebeurd?",
+     "fr": "Vraiment ? Qu'est-ce qui s'est passé ?"
+    },
+    {
+     "qui": "B",
+     "nl": "We reden al drie uur, toen er plots een lampje begon te branden.",
+     "fr": "On roulait depuis trois heures quand tout à coup un voyant s'est allumé."
+    },
+    {
+     "qui": "A",
+     "nl": "Oei. En toen?",
+     "fr": "Aïe. Et alors ?"
+    },
+    {
+     "qui": "B",
+     "nl": "We zijn gestopt bij een garage. De garagist zei dat het niet ernstig was.",
+     "fr": "On s'est arrêtés dans un garage. Le garagiste a dit que ce n'était pas grave."
+    },
+    {
+     "qui": "A",
+     "nl": "Gelukkig!",
+     "fr": "Heureusement !"
+    },
+    {
+     "qui": "B",
+     "nl": "Ja, maar toen we eindelijk aankwamen, regende het. Twee dagen lang!",
+     "fr": "Oui, mais quand on est enfin arrivés, il pleuvait. Pendant deux jours !"
+    },
+    {
+     "qui": "A",
+     "nl": "Nee toch! En daarna?",
+     "fr": "Non ! Et après ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Daarna was het prachtig weer. Uiteindelijk hebben we toch een fijne week gehad.",
+     "fr": "Après, il a fait un temps magnifique. Finalement, on a quand même passé une bonne semaine."
+    },
+    {
+     "qui": "A",
+     "nl": "En als je opnieuw kon kiezen, zou je weer gaan?",
+     "fr": "Et si tu pouvais choisir à nouveau, tu y retournerais ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Zeker. Als ik de lotto zou winnen, zou ik er zelfs een huisje kopen.",
+     "fr": "Sûr. Si je gagnais au loto, j'y achèterais même une petite maison."
+    }
+   ],
+   "vocab": {
+    "mots": [
+     {
+      "nl": "de reis",
+      "fr": "le voyage"
+     },
+     {
+      "nl": "pech hebben",
+      "fr": "avoir un pépin, pas de chance"
+     },
+     {
+      "nl": "gebeuren",
+      "fr": "se passer, arriver"
+     },
+     {
+      "nl": "plots",
+      "fr": "tout à coup"
+     },
+     {
+      "nl": "het lampje",
+      "fr": "le voyant, la petite lampe"
+     },
+     {
+      "nl": "ernstig",
+      "fr": "grave"
+     },
+     {
+      "nl": "aankomen",
+      "fr": "arriver"
+     },
+     {
+      "nl": "eindelijk",
+      "fr": "enfin"
+     },
+     {
+      "nl": "uiteindelijk",
+      "fr": "finalement"
+     },
+     {
+      "nl": "toen",
+      "fr": "quand, à ce moment-là (au passé)"
+     }
+    ]
+   },
+   "regle": {
+    "titre": "Raconter au passé : le décor et les faits",
+    "explication": "Pour raconter, le néerlandais utilise deux passés, un peu comme le français. Le passé composé, avec « hebben » ou « zijn », donne les faits : « We zijn gestopt », on s'est arrêtés. L'imparfait donne le décor, ce qui était en train de se passer : « het regende », il pleuvait, « we reden », on roulait. Pour dire quand, au passé, on utilise « toen », et le verbe part à la fin : « toen we aankwamen », quand on est arrivés. Ensuite la phrase principale commence par son verbe : « Toen we aankwamen, regende het. »",
+    "exemples": [
+     {
+      "nl": "Toen we aankwamen, regende het.",
+      "fr": "Quand on est arrivés, il pleuvait."
+     },
+     {
+      "nl": "We reden al drie uur.",
+      "fr": "On roulait depuis trois heures."
+     },
+     {
+      "nl": "Vorig jaar zijn we naar Spanje gereden.",
+      "fr": "L'année passée, on est allés en Espagne en voiture."
+     },
+     {
+      "nl": "Als ik de lotto zou winnen, zou ik een huis kopen.",
+      "fr": "Si je gagnais au loto, j'achèterais une maison."
+     }
+    ]
+   },
+   "exercices": [
+    {
+     "type": "trou",
+     "phrase": "Toen we ___, regende het.",
+     "answer": "aankwamen",
+     "fr": "Quand on est arrivés, il pleuvait."
+    },
+    {
+     "type": "traduire",
+     "fr": "Nous sommes partis tôt le matin.",
+     "answer": "We zijn 's morgens vroeg vertrokken."
+    },
+    {
+     "type": "qcm",
+     "q": "« Si je gagnais au loto, je voyagerais » :",
+     "choices": [
+      "Als ik de lotto win, ik zou reizen.",
+      "Als ik de lotto zou winnen, zou ik reizen.",
+      "Als ik zou de lotto winnen, ik reis."
+     ],
+     "answer": 1
+    },
+    {
+     "type": "dire",
+     "fr": "Après, il a fait très beau.",
+     "nl": "Daarna was het heel mooi weer."
+    },
+    {
+     "type": "ecoute",
+     "nl": "Uiteindelijk hebben we toch een fijne week gehad.",
+     "fr": "Finalement, on a quand même passé une bonne semaine."
+    },
+    {
+     "type": "repondre",
+     "question": "Wat zou je doen als je de lotto won?",
+     "question_fr": "Que ferais-tu si tu gagnais au loto ?",
+     "exemple": "Als ik de lotto won, zou ik eerst een lange reis maken."
+    }
+   ]
+  },
+  "b1_t2:s2": {
+   "roles": {
+    "A": "Eva, une amie",
+    "B": "Toi"
+   },
+   "dialogue": [
+    {
+     "qui": "A",
+     "nl": "Heb jij die nieuwe serie al gezien, over die verpleegster?",
+     "fr": "Tu as déjà vu cette nouvelle série, sur l'infirmière ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Ja! Het is een serie over een vrouw die in een ziekenhuis in Antwerpen werkt.",
+     "fr": "Oui ! C'est une série sur une femme qui travaille dans un hôpital à Anvers."
+    },
+    {
+     "qui": "A",
+     "nl": "En, wat vond je ervan?",
+     "fr": "Et, tu en as pensé quoi ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Ik vond het echt ontroerend. In het begin is het wat traag, maar dan wordt het heel spannend.",
+     "fr": "Je l'ai trouvée vraiment émouvante. Au début c'est un peu lent, mais ensuite ça devient très prenant."
+    },
+    {
+     "qui": "A",
+     "nl": "Hoe eindigt het?",
+     "fr": "Comment ça se termine ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Haha, ik ga het einde niet verklappen! Je moet ze zeker bekijken.",
+     "fr": "Haha, je ne vais pas te dévoiler la fin ! Tu dois absolument la regarder."
+    },
+    {
+     "qui": "A",
+     "nl": "Oké. Zeg, in de serie werkt haar man altijd thuis. Wat vind jij eigenlijk van thuiswerken?",
+     "fr": "D'accord. Dis, dans la série, son mari travaille toujours à la maison. Tu penses quoi, toi, du télétravail ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Ik vind dat thuiswerken veel voordelen heeft, omdat je geen tijd verliest in de file.",
+     "fr": "Je trouve que le télétravail a beaucoup d'avantages, parce qu'on ne perd pas de temps dans les bouchons."
+    },
+    {
+     "qui": "A",
+     "nl": "Daar ben ik het niet helemaal mee eens. Ik mis mijn collega's.",
+     "fr": "Je ne suis pas tout à fait d'accord. Mes collègues me manquent."
+    },
+    {
+     "qui": "B",
+     "nl": "Dat begrijp ik. Volgens mij is twee dagen thuis en drie op kantoor de beste oplossing.",
+     "fr": "Je comprends. Selon moi, deux jours à la maison et trois au bureau, c'est la meilleure solution."
+    },
+    {
+     "qui": "A",
+     "nl": "Ja, daar zit iets in.",
+     "fr": "Oui, il y a du vrai là-dedans."
+    }
+   ],
+   "vocab": {
+    "mots": [
+     {
+      "nl": "de serie",
+      "fr": "la série"
+     },
+     {
+      "nl": "ontroerend",
+      "fr": "émouvant"
+     },
+     {
+      "nl": "spannend",
+      "fr": "palpitant, prenant"
+     },
+     {
+      "nl": "verklappen",
+      "fr": "dévoiler, divulgâcher"
+     },
+     {
+      "nl": "aanraden",
+      "fr": "conseiller, recommander"
+     },
+     {
+      "nl": "het voordeel",
+      "fr": "l'avantage"
+     },
+     {
+      "nl": "het nadeel",
+      "fr": "l'inconvénient"
+     },
+     {
+      "nl": "de file",
+      "fr": "l'embouteillage"
+     },
+     {
+      "nl": "missen",
+      "fr": "manquer (à quelqu'un)"
+     },
+     {
+      "nl": "het eens zijn met",
+      "fr": "être d'accord avec"
+     }
+    ]
+   },
+   "regle": {
+    "titre": "Donner son avis : deux constructions",
+    "explication": "Il y a deux façons très courantes de donner ton avis. La première : « Ik vind dat », je trouve que. Comme après tout « dat », le verbe part à la fin : « Ik vind dat thuiswerken veel voordelen heeft ». La deuxième : « Volgens mij », selon moi. Là, pas de petite phrase : le verbe vient tout de suite après, puis le sujet. « Volgens mij is het de beste oplossing. » Pour réagir, retiens : « Daar ben ik het mee eens », je suis d'accord, et « Daar ben ik het niet helemaal mee eens », je ne suis pas tout à fait d'accord.",
+    "exemples": [
+     {
+      "nl": "Ik vind dat het einde te snel gaat.",
+      "fr": "Je trouve que la fin va trop vite."
+     },
+     {
+      "nl": "Volgens mij is het een goed idee.",
+      "fr": "Selon moi, c'est une bonne idée."
+     },
+     {
+      "nl": "Daar ben ik het niet helemaal mee eens.",
+      "fr": "Je ne suis pas tout à fait d'accord."
+     },
+     {
+      "nl": "Ik zou het je eerlijk gezegd niet aanraden.",
+      "fr": "Honnêtement, je ne te le conseillerais pas."
+     }
+    ]
+   },
+   "exercices": [
+    {
+     "type": "qcm",
+     "q": "« Selon moi, c'est une bonne idée » :",
+     "choices": [
+      "Volgens mij het is een goed idee.",
+      "Volgens mij is het een goed idee.",
+      "Volgens mij een goed idee het is."
+     ],
+     "answer": 1
+    },
+    {
+     "type": "traduire",
+     "fr": "Je ne suis pas tout à fait d'accord.",
+     "answer": "Daar ben ik het niet helemaal mee eens."
+    },
+    {
+     "type": "trou",
+     "phrase": "Ik vind dat het einde te snel ___.",
+     "answer": "gaat",
+     "fr": "Je trouve que la fin va trop vite."
+    },
+    {
+     "type": "dire",
+     "fr": "Honnêtement, je ne te le conseillerais pas.",
+     "nl": "Ik zou het je eerlijk gezegd niet aanraden."
+    },
+    {
+     "type": "ecoute",
+     "nl": "In het begin is het wat traag, maar dan wordt het heel spannend.",
+     "fr": "Au début c'est un peu lent, mais ensuite ça devient très prenant."
+    },
+    {
+     "type": "repondre",
+     "question": "Wat vind jij van sociale media?",
+     "question_fr": "Tu penses quoi des réseaux sociaux ?",
+     "exemple": "Ik vind ze handig om contact te houden, maar ik zit er soms te veel op."
+    }
+   ]
+  },
+  "b1_t3:s1": {
+   "roles": {
+    "A": "l'employée de la commune",
+    "B": "Toi"
+   },
+   "dialogue": [
+    {
+     "qui": "A",
+     "nl": "Goedemorgen, waarmee kan ik u helpen?",
+     "fr": "Bonjour, en quoi puis-je vous aider ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Goedemorgen, ik had graag wat informatie over een nieuwe identiteitskaart. Mijn kaart is vervallen.",
+     "fr": "Bonjour, j'aimerais des informations sur une nouvelle carte d'identité. Ma carte est périmée."
+    },
+    {
+     "qui": "A",
+     "nl": "Dan moet u eerst online een afspraak maken. Hebt u dat gedaan?",
+     "fr": "Alors vous devez d'abord prendre rendez-vous en ligne. Vous l'avez fait ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Nee, sorry. Ik heb lang moeten zoeken op de website, maar ik heb het niet gevonden.",
+     "fr": "Non, désolé. J'ai dû chercher longtemps sur le site, mais je ne l'ai pas trouvé."
+    },
+    {
+     "qui": "A",
+     "nl": "Geen probleem, ik kan nu ook een afspraak voor u maken. Volgende dinsdag om tien uur?",
+     "fr": "Pas de problème, je peux aussi vous fixer un rendez-vous maintenant. Mardi prochain à dix heures ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Dat past. Welke documenten moet ik meebrengen?",
+     "fr": "Ça me va. Quels documents je dois apporter ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Uw oude kaart en een recente pasfoto. Betalen doet u aan het loket, met de bankkaart.",
+     "fr": "Votre ancienne carte et une photo d'identité récente. Vous payez au guichet, par carte bancaire."
+    },
+    {
+     "qui": "B",
+     "nl": "Sorry, kunt u dat iets trager herhalen?",
+     "fr": "Pardon, vous pouvez répéter un peu plus lentement ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Natuurlijk. De oude kaart, een pasfoto, en u betaalt aan het loket.",
+     "fr": "Bien sûr. L'ancienne carte, une photo, et vous payez au guichet."
+    },
+    {
+     "qui": "B",
+     "nl": "Dus eerst kom ik dinsdag met de foto, en daarna krijg ik een brief?",
+     "fr": "Donc d'abord je viens mardi avec la photo, et ensuite je reçois une lettre ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Juist. Na ongeveer drie weken krijgt u een brief met de codes. Dan kunt u de kaart komen afhalen.",
+     "fr": "Exact. Après environ trois semaines, vous recevez une lettre avec les codes. Ensuite vous pouvez venir chercher la carte."
+    },
+    {
+     "qui": "B",
+     "nl": "Mag ik nog eens herhalen om zeker te zijn? Dinsdag tien uur, oude kaart, pasfoto.",
+     "fr": "Je peux répéter pour être sûr ? Mardi dix heures, ancienne carte, photo."
+    },
+    {
+     "qui": "A",
+     "nl": "Helemaal juist. Tot dinsdag!",
+     "fr": "Tout à fait. À mardi !"
+    }
+   ],
+   "vocab": {
+    "mots": [
+     {
+      "nl": "de identiteitskaart",
+      "fr": "la carte d'identité"
+     },
+     {
+      "nl": "vervallen",
+      "fr": "périmé, expiré"
+     },
+     {
+      "nl": "de afspraak",
+      "fr": "le rendez-vous"
+     },
+     {
+      "nl": "de pasfoto",
+      "fr": "la photo d'identité"
+     },
+     {
+      "nl": "het loket",
+      "fr": "le guichet"
+     },
+     {
+      "nl": "afhalen",
+      "fr": "aller chercher, retirer"
+     },
+     {
+      "nl": "het formulier",
+      "fr": "le formulaire"
+     },
+     {
+      "nl": "invullen",
+      "fr": "remplir"
+     },
+     {
+      "nl": "herhalen",
+      "fr": "répéter"
+     },
+     {
+      "nl": "trager",
+      "fr": "plus lentement"
+     }
+    ]
+   },
+   "regle": {
+    "titre": "Moeten, kunnen, mogen au passé : deux infinitifs à la fin",
+    "explication": "Au passé composé, un verbe comme « moeten », « kunnen » ou « mogen » ne prend pas de participe quand il est suivi d'un autre verbe. On met alors deux infinitifs à la fin de la phrase. « Ik heb lang moeten zoeken », j'ai dû chercher longtemps. « Ik heb niet kunnen komen », je n'ai pas pu venir. L'auxiliaire est presque toujours « hebben ». Retiens l'image : à la fin, d'abord le verbe modal, puis le verbe principal.",
+    "exemples": [
+     {
+      "nl": "Ik heb lang moeten zoeken.",
+      "fr": "J'ai dû chercher longtemps."
+     },
+     {
+      "nl": "Ik heb niet kunnen komen.",
+      "fr": "Je n'ai pas pu venir."
+     },
+     {
+      "nl": "We hebben drie weken moeten wachten.",
+      "fr": "Nous avons dû attendre trois semaines."
+     },
+     {
+      "nl": "Hij heeft het niet mogen zeggen.",
+      "fr": "Il n'a pas eu le droit de le dire."
+     }
+    ]
+   },
+   "exercices": [
+    {
+     "type": "traduire",
+     "fr": "Je n'ai pas pu venir.",
+     "answer": "Ik heb niet kunnen komen."
+    },
+    {
+     "type": "trou",
+     "phrase": "Ik heb drie weken moeten ___.",
+     "answer": "wachten",
+     "fr": "J'ai dû attendre trois semaines."
+    },
+    {
+     "type": "qcm",
+     "q": "« J'ai dû remplir un formulaire » :",
+     "choices": [
+      "Ik heb een formulier moeten invullen.",
+      "Ik heb een formulier gemoeten invullen.",
+      "Ik moest heb een formulier invullen."
+     ],
+     "answer": 0
+    },
+    {
+     "type": "dire",
+     "fr": "Vous pouvez répéter un peu plus lentement ?",
+     "nl": "Kunt u dat iets trager herhalen?"
+    },
+    {
+     "type": "ecoute",
+     "nl": "Na ongeveer drie weken krijgt u een brief met de codes.",
+     "fr": "Après environ trois semaines, vous recevez une lettre avec les codes."
+    },
+    {
+     "type": "repondre",
+     "question": "Welke documenten hebt u bij?",
+     "question_fr": "Quels documents avez-vous avec vous ?",
+     "exemple": "Ik heb mijn oude kaart en een recente pasfoto bij."
+    }
+   ]
+  },
+  "b1_t3:s2": {
+   "roles": {
+    "A": "monsieur Peeters, le propriétaire",
+    "B": "Toi"
+   },
+   "dialogue": [
+    {
+     "qui": "A",
+     "nl": "Met Peeters.",
+     "fr": "Peeters à l'appareil."
+    },
+    {
+     "qui": "B",
+     "nl": "Goedemiddag meneer Peeters, u spreekt met uw huurder van de tweede verdieping. Ik bel over de verwarming.",
+     "fr": "Bonjour monsieur Peeters, c'est votre locataire du deuxième étage. J'appelle pour le chauffage."
+    },
+    {
+     "qui": "A",
+     "nl": "Ah ja. Is ze nog altijd kapot?",
+     "fr": "Ah oui. Il est toujours en panne ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Ja. Het begon vorige week, toen de verwarming uitviel. Sindsdien hebben we ook geen warm water meer.",
+     "fr": "Oui. Ça a commencé la semaine passée, quand le chauffage est tombé en panne. Depuis, on n'a plus d'eau chaude non plus."
+    },
+    {
+     "qui": "A",
+     "nl": "Dat is vervelend. Maar de technieker is toch langsgekomen?",
+     "fr": "C'est embêtant. Mais le technicien est bien passé, non ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Nee, ik heb al twee keer gebeld, maar er is niemand gekomen. Daarom bel ik nu u.",
+     "fr": "Non, j'ai déjà appelé deux fois, mais personne n'est venu. C'est pourquoi je vous appelle, vous."
+    },
+    {
+     "qui": "A",
+     "nl": "Hm. Dat wist ik niet.",
+     "fr": "Hm. Je ne le savais pas."
+    },
+    {
+     "qui": "B",
+     "nl": "Ik ben echt niet tevreden, want het duurt al twee weken. Doordat het zo koud is, slapen we slecht.",
+     "fr": "Je ne suis vraiment pas content, parce que ça dure depuis deux semaines. Comme il fait si froid, on dort mal."
+    },
+    {
+     "qui": "A",
+     "nl": "Ik begrijp het. Ik bel de firma vandaag nog.",
+     "fr": "Je comprends. J'appelle l'entreprise aujourd'hui même."
+    },
+    {
+     "qui": "B",
+     "nl": "Ik zou willen dat het deze week nog hersteld wordt. Kunt u mij laten weten wanneer de technieker komt?",
+     "fr": "J'aimerais que ce soit réparé cette semaine encore. Vous pouvez me dire quand le technicien vient ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Ja, ik stuur u vanavond een berichtje.",
+     "fr": "Oui, je vous envoie un petit message ce soir."
+    },
+    {
+     "qui": "B",
+     "nl": "Dank u. Hoewel het vervelend is, ben ik blij dat het nu vooruitgaat.",
+     "fr": "Merci. Même si c'est embêtant, je suis content que ça avance maintenant."
+    }
+   ],
+   "vocab": {
+    "mots": [
+     {
+      "nl": "de huurder",
+      "fr": "le locataire"
+     },
+     {
+      "nl": "de verwarming",
+      "fr": "le chauffage"
+     },
+     {
+      "nl": "uitvallen",
+      "fr": "tomber en panne"
+     },
+     {
+      "nl": "sindsdien",
+      "fr": "depuis (ce moment-là)"
+     },
+     {
+      "nl": "de technieker",
+      "fr": "le technicien"
+     },
+     {
+      "nl": "herstellen",
+      "fr": "réparer"
+     },
+     {
+      "nl": "vervelend",
+      "fr": "embêtant, pénible"
+     },
+     {
+      "nl": "tevreden",
+      "fr": "satisfait, content"
+     },
+     {
+      "nl": "de factuur",
+      "fr": "la facture"
+     },
+     {
+      "nl": "vooruitgaan",
+      "fr": "avancer, progresser"
+     }
+    ]
+   },
+   "regle": {
+    "titre": "Daarom, daardoor, dus : le verbe juste après",
+    "explication": "Pour dire c'est pourquoi, on utilise « daarom », et pour dire à cause de ça, « daardoor ». Ces mots ouvrent une phrase principale : le verbe vient juste après, puis le sujet. « Daarom bel ik u », c'est pourquoi je vous appelle. Avec « omdat » ou « doordat », c'est l'inverse : ils ouvrent une petite phrase, et le verbe part à la fin. « omdat niemand gekomen is ». La nuance : « daarom » et « omdat » donnent une raison, un choix. « Daardoor » et « doordat » donnent une cause, souvent sans que personne l'ait voulu. Et « hoewel », bien que, envoie lui aussi le verbe à la fin.",
+    "exemples": [
+     {
+      "nl": "Niemand is gekomen. Daarom bel ik u.",
+      "fr": "Personne n'est venu. C'est pourquoi je vous appelle."
+     },
+     {
+      "nl": "Ik bel u, omdat niemand gekomen is.",
+      "fr": "Je vous appelle parce que personne n'est venu."
+     },
+     {
+      "nl": "Doordat het zo koud is, slapen we slecht.",
+      "fr": "Comme il fait si froid, on dort mal."
+     },
+     {
+      "nl": "Hoewel het vervelend is, blijf ik vriendelijk.",
+      "fr": "Même si c'est embêtant, je reste aimable."
+     }
+    ]
+   },
+   "exercices": [
+    {
+     "type": "qcm",
+     "q": "« C'est pourquoi je vous appelle » :",
+     "choices": [
+      "Daarom ik bel u.",
+      "Daarom bel ik u.",
+      "Daarom ik u bel."
+     ],
+     "answer": 1
+    },
+    {
+     "type": "trou",
+     "phrase": "Ik bel u, ___ niemand gekomen is.",
+     "answer": "omdat",
+     "fr": "Je vous appelle parce que personne n'est venu."
+    },
+    {
+     "type": "traduire",
+     "fr": "Depuis, nous n'avons plus d'eau chaude.",
+     "answer": "Sindsdien hebben we geen warm water meer."
+    },
+    {
+     "type": "dire",
+     "fr": "Vous pouvez me dire quand le technicien vient ?",
+     "nl": "Kunt u mij laten weten wanneer de technieker komt?"
+    },
+    {
+     "type": "ecoute",
+     "nl": "De gemeente laat weten dat er vanaf maandag werken zijn in onze straat.",
+     "fr": "La commune fait savoir qu'il y a des travaux dans notre rue à partir de lundi."
+    },
+    {
+     "type": "repondre",
+     "question": "Sinds wanneer werkt de verwarming niet meer?",
+     "question_fr": "Depuis quand le chauffage ne marche plus ?",
+     "exemple": "Sinds vorige week. Het begon op dinsdag, toen het plots heel koud werd."
+    }
+   ]
+  },
+  "b1_t4:s1": {
+   "roles": {
+    "A": "Nora, une collègue",
+    "B": "Toi"
+   },
+   "dialogue": [
+    {
+     "qui": "A",
+     "nl": "Hé, je was gisteren op die opleiding, hè? Hoe was het?",
+     "fr": "Hé, tu étais à cette formation hier, hein ? C'était comment ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Ja, over het nieuwe magazijnsysteem. Het was interessant, maar lang.",
+     "fr": "Oui, sur le nouveau système d'entrepôt. C'était intéressant, mais long."
+    },
+    {
+     "qui": "A",
+     "nl": "En wat hebben ze gezegd? Ik kon er niet bij zijn.",
+     "fr": "Et qu'est-ce qu'ils ont dit ? Je n'ai pas pu y être."
+    },
+    {
+     "qui": "B",
+     "nl": "Kort samengevat: vanaf volgende week moeten we alles scannen, ook de kleine leveringen.",
+     "fr": "En résumé : à partir de la semaine prochaine, on doit tout scanner, même les petites livraisons."
+    },
+    {
+     "qui": "A",
+     "nl": "Alles? Ook de pakjes?",
+     "fr": "Tout ? Même les colis ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Ja. Voor jou verandert er vooral dat je de etiketten zelf moet afdrukken.",
+     "fr": "Oui. Pour toi, ce qui change surtout, c'est que tu dois imprimer les étiquettes toi-même."
+    },
+    {
+     "qui": "A",
+     "nl": "Oké. En als er een fout is?",
+     "fr": "D'accord. Et s'il y a une erreur ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Dan meld je het meteen aan de verantwoordelijke. Ze hebben gezegd dat dat heel belangrijk is.",
+     "fr": "Alors tu le signales tout de suite au responsable. Ils ont dit que c'est très important."
+    },
+    {
+     "qui": "A",
+     "nl": "Begrepen. Zeg, jij hebt vroeger toch al in een magazijn gewerkt?",
+     "fr": "Compris. Dis, tu as déjà travaillé dans un entrepôt avant, non ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Ja, na mijn studies heb ik twee jaar in een magazijn gewerkt. Op een dag was er een groot probleem met een levering.",
+     "fr": "Oui, après mes études, j'ai travaillé deux ans dans un entrepôt. Un jour, il y a eu un gros problème avec une livraison."
+    },
+    {
+     "qui": "A",
+     "nl": "Wat was er gebeurd?",
+     "fr": "Qu'est-ce qui s'était passé ?"
+    },
+    {
+     "qui": "B",
+     "nl": "De klant had de verkeerde stukken gekregen. Ik heb het meteen gemeld, en daardoor hebben we het snel kunnen oplossen.",
+     "fr": "Le client avait reçu les mauvaises pièces. Je l'ai signalé tout de suite, et grâce à ça on a pu le régler vite."
+    },
+    {
+     "qui": "A",
+     "nl": "Goed gedaan. Dus je kent het systeem eigenlijk al een beetje.",
+     "fr": "Bien joué. Donc tu connais déjà un peu le système, en fait."
+    }
+   ],
+   "vocab": {
+    "mots": [
+     {
+      "nl": "de opleiding",
+      "fr": "la formation"
+     },
+     {
+      "nl": "het magazijn",
+      "fr": "l'entrepôt, le magasin"
+     },
+     {
+      "nl": "de levering",
+      "fr": "la livraison"
+     },
+     {
+      "nl": "het pakje",
+      "fr": "le colis"
+     },
+     {
+      "nl": "het etiket",
+      "fr": "l'étiquette"
+     },
+     {
+      "nl": "afdrukken",
+      "fr": "imprimer"
+     },
+     {
+      "nl": "melden",
+      "fr": "signaler"
+     },
+     {
+      "nl": "de verantwoordelijke",
+      "fr": "le responsable"
+     },
+     {
+      "nl": "oplossen",
+      "fr": "résoudre, régler"
+     },
+     {
+      "nl": "de ervaring",
+      "fr": "l'expérience"
+     }
+    ]
+   },
+   "regle": {
+    "titre": "Rapporter ce qui a été dit : dat, et les verbes à la fin",
+    "explication": "Pour rapporter ce que quelqu'un a dit, on utilise « Ze hebben gezegd dat », ils ont dit que, ou « Hij vertelde dat », il racontait que. Ensuite vient la phrase rapportée, avec le verbe à la fin. Quand cette petite phrase est au passé composé, les deux verbes vont au bout : le participe et l'auxiliaire. « dat hij het gemeld heeft », ou « dat hij het heeft gemeld ». Les deux ordres sont corrects, et à l'oral en Flandre on entend souvent l'auxiliaire en premier.",
+    "exemples": [
+     {
+      "nl": "Ze hebben gezegd dat we alles moeten scannen.",
+      "fr": "Ils ont dit qu'on doit tout scanner."
+     },
+     {
+      "nl": "Hij zei dat hij het meteen gemeld had.",
+      "fr": "Il a dit qu'il l'avait signalé tout de suite."
+     },
+     {
+      "nl": "Ik denk dat de klant de verkeerde stukken heeft gekregen.",
+      "fr": "Je pense que le client a reçu les mauvaises pièces."
+     },
+     {
+      "nl": "In de vergadering hebben ze beslist dat we vroeger beginnen.",
+      "fr": "En réunion, ils ont décidé qu'on commence plus tôt."
+     }
+    ]
+   },
+   "exercices": [
+    {
+     "type": "trou",
+     "phrase": "Ze hebben gezegd dat we alles moeten ___.",
+     "answer": "scannen",
+     "fr": "Ils ont dit qu'on doit tout scanner."
+    },
+    {
+     "type": "traduire",
+     "fr": "Il a dit qu'il l'avait signalé tout de suite.",
+     "answer": "Hij zei dat hij het meteen gemeld had."
+    },
+    {
+     "type": "qcm",
+     "q": "« Je pense qu'il a oublié » :",
+     "choices": [
+      "Ik denk dat hij is vergeten het.",
+      "Ik denk dat hij het vergeten is.",
+      "Ik denk dat is hij het vergeten."
+     ],
+     "answer": 1
+    },
+    {
+     "type": "dire",
+     "fr": "En résumé : à partir de la semaine prochaine, on scanne tout.",
+     "nl": "Kort samengevat: vanaf volgende week scannen we alles."
+    },
+    {
+     "type": "ecoute",
+     "nl": "Op een dag was er een groot probleem met een levering.",
+     "fr": "Un jour, il y a eu un gros problème avec une livraison."
+    },
+    {
+     "type": "repondre",
+     "question": "Kun je iets vertellen over je vorige job?",
+     "question_fr": "Tu peux raconter quelque chose sur ton ancien travail ?",
+     "exemple": "Na mijn studies heb ik twee jaar in een magazijn gewerkt, en daar heb ik veel geleerd."
+    }
+   ]
+  },
+  "b1_t4:s2": {
+   "roles": {
+    "A": "Jan, le responsable",
+    "B": "Toi"
+   },
+   "dialogue": [
+    {
+     "qui": "A",
+     "nl": "Goed, we moeten kiezen tussen twee nieuwe uurroosters. Wat denk jij?",
+     "fr": "Bon, on doit choisir entre deux nouveaux horaires. Tu en penses quoi ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Mag ik eerst iets vragen? Optie A begint om zes uur, en optie B om acht uur, toch?",
+     "fr": "Je peux d'abord poser une question ? L'option A commence à six heures, et l'option B à huit heures, c'est ça ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Juist. Met optie A zijn we om twee uur klaar.",
+     "fr": "Exact. Avec l'option A, on a fini à deux heures."
+    },
+    {
+     "qui": "B",
+     "nl": "Aan de ene kant is optie A beter voor de klanten, want de leveringen vertrekken vroeger. Aan de andere kant is zes uur heel vroeg voor wie met de bus komt.",
+     "fr": "D'un côté, l'option A est meilleure pour les clients, parce que les livraisons partent plus tôt. De l'autre, six heures, c'est très tôt pour ceux qui viennent en bus."
+    },
+    {
+     "qui": "A",
+     "nl": "Dat is waar. Er rijdt dan nog bijna geen bus.",
+     "fr": "C'est vrai. Il n'y a presque pas encore de bus à cette heure-là."
+    },
+    {
+     "qui": "B",
+     "nl": "Volgens mij is optie B beter, omdat iedereen op tijd kan zijn. In mijn vorige job begonnen we bijvoorbeeld om zes uur, en elke week was er wel iemand te laat.",
+     "fr": "Selon moi, l'option B est meilleure, parce que tout le monde peut être à l'heure. Dans mon ancien travail, par exemple, on commençait à six heures, et chaque semaine il y avait quelqu'un en retard."
+    },
+    {
+     "qui": "A",
+     "nl": "Ik begrijp je punt, maar de klanten willen hun pakjes vroeger.",
+     "fr": "Je comprends ton point de vue, mais les clients veulent leurs colis plus tôt."
+    },
+    {
+     "qui": "B",
+     "nl": "Dan stel ik voor dat we twee ploegen maken: een kleine ploeg om zes uur, en de rest om acht uur.",
+     "fr": "Alors je propose qu'on fasse deux équipes : une petite équipe à six heures, et le reste à huit heures."
+    },
+    {
+     "qui": "A",
+     "nl": "Hm, dat is een goed compromis. Het is wel moeilijker om te plannen.",
+     "fr": "Hm, c'est un bon compromis. C'est quand même plus difficile à planifier."
+    },
+    {
+     "qui": "B",
+     "nl": "Klopt, maar het is eerlijker dan één uur voor iedereen. Kortom, ik ben voor de twee ploegen.",
+     "fr": "C'est vrai, mais c'est plus juste qu'une seule heure pour tout le monde. Bref, je suis pour les deux équipes."
+    },
+    {
+     "qui": "A",
+     "nl": "Goed, ik leg het morgen aan de hele ploeg voor.",
+     "fr": "Bien, je le présente demain à toute l'équipe."
+    }
+   ],
+   "vocab": {
+    "mots": [
+     {
+      "nl": "het uurrooster",
+      "fr": "l'horaire"
+     },
+     {
+      "nl": "de ploeg",
+      "fr": "l'équipe"
+     },
+     {
+      "nl": "kiezen",
+      "fr": "choisir"
+     },
+     {
+      "nl": "het compromis",
+      "fr": "le compromis"
+     },
+     {
+      "nl": "eerlijk",
+      "fr": "juste, honnête"
+     },
+     {
+      "nl": "voorstellen",
+      "fr": "proposer"
+     },
+     {
+      "nl": "voorleggen",
+      "fr": "soumettre, présenter"
+     },
+     {
+      "nl": "aan de ene kant",
+      "fr": "d'un côté"
+     },
+     {
+      "nl": "aan de andere kant",
+      "fr": "de l'autre côté"
+     },
+     {
+      "nl": "kortom",
+      "fr": "bref, en somme"
+     }
+    ]
+   },
+   "regle": {
+    "titre": "Comparer : beter dan, eerlijker dan",
+    "explication": "Pour comparer, on ajoute « er » à l'adjectif, puis « dan », qui veut dire que. « Goedkoop » devient « goedkoper dan », moins cher que. « Eerlijk », « eerlijker dan ». Quand l'adjectif finit par un « r », on ajoute « der » : « duur », « duurder ». Quelques formes sont irrégulières, comme en français : « goed », « beter », « best », et « veel », « meer », « meest ». Pour argumenter, enchaîne : « aan de ene kant », d'un côté, « aan de andere kant », de l'autre, et conclus par « kortom », bref.",
+    "exemples": [
+     {
+      "nl": "Optie B is beter dan optie A.",
+      "fr": "L'option B est meilleure que l'option A."
+     },
+     {
+      "nl": "Het is duurder dan vorig jaar.",
+      "fr": "C'est plus cher que l'année passée."
+     },
+     {
+      "nl": "De fiets is goedkoper en gezonder.",
+      "fr": "Le vélo est moins cher et plus sain."
+     },
+     {
+      "nl": "Kortom, ik ben voor de tweede optie.",
+      "fr": "Bref, je suis pour la deuxième option."
+     }
+    ]
+   },
+   "exercices": [
+    {
+     "type": "trou",
+     "phrase": "Optie B is ___ dan optie A.",
+     "answer": "beter",
+     "fr": "L'option B est meilleure que l'option A."
+    },
+    {
+     "type": "traduire",
+     "fr": "C'est plus cher que l'année passée.",
+     "answer": "Het is duurder dan vorig jaar."
+    },
+    {
+     "type": "qcm",
+     "q": "« C'est plus juste » :",
+     "choices": [
+      "Het is meer eerlijk.",
+      "Het is eerlijker.",
+      "Het is eerlijkst dan."
+     ],
+     "answer": 1
+    },
+    {
+     "type": "dire",
+     "fr": "Je comprends ton point de vue, mais je vois les choses autrement.",
+     "nl": "Ik begrijp je punt, maar ik zie het anders."
+    },
+    {
+     "type": "ecoute",
+     "nl": "Aan de andere kant is zes uur heel vroeg voor wie met de bus komt.",
+     "fr": "De l'autre côté, six heures, c'est très tôt pour ceux qui viennent en bus."
+    },
+    {
+     "type": "repondre",
+     "question": "Wat is volgens jou beter: met de auto of met de fiets naar het werk?",
+     "question_fr": "Selon toi, qu'est-ce qui est mieux : aller au travail en voiture ou à vélo ?",
+     "exemple": "Volgens mij is de fiets beter, omdat het goedkoper en gezonder is."
+    }
+   ]
+  },
+  "b2_v1:s1": {
+   "roles": {
+    "A": "Tom, un nouveau voisin",
+    "B": "Toi"
+   },
+   "dialogue": [
+    {
+     "qui": "A",
+     "nl": "Sorry dat ik stoor. Ik ben hier pas komen wonen en ik snap niets van het afval. Kun je me dat uitleggen?",
+     "fr": "Désolé de te déranger. Je viens d'emménager ici et je ne comprends rien aux déchets. Tu peux m'expliquer ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Natuurlijk. Om te beginnen moet je weten dat we hier alles in vier soorten sorteren.",
+     "fr": "Bien sûr. Pour commencer, il faut savoir qu'ici on trie tout en quatre sortes."
+    },
+    {
+     "qui": "A",
+     "nl": "Vier? In mijn vorige gemeente waren het er maar twee.",
+     "fr": "Quatre ? Dans ma commune d'avant, il n'y en avait que deux."
+    },
+    {
+     "qui": "B",
+     "nl": "Ja, dat hangt af van de gemeente. Hier heb je eerst de blauwe zak, voor PMD: plastic flessen, blikjes en drankkartons.",
+     "fr": "Oui, ça dépend de la commune. Ici, tu as d'abord le sac bleu, pour le PMD : bouteilles en plastique, canettes et briques de boisson."
+    },
+    {
+     "qui": "A",
+     "nl": "Oké, de blauwe zak. En papier?",
+     "fr": "D'accord, le sac bleu. Et le papier ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Papier en karton bind je samen, of je steekt het in een doos. Dat wordt om de twee weken opgehaald.",
+     "fr": "Le papier et le carton, tu les attaches ensemble, ou tu les mets dans une boîte. C'est ramassé toutes les deux semaines."
+    },
+    {
+     "qui": "A",
+     "nl": "En de rest?",
+     "fr": "Et le reste ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Groente- en fruitafval gaat in de groene container. Al de rest is restafval, in de grijze zak.",
+     "fr": "Les déchets de fruits et légumes vont dans le conteneur vert. Tout le reste, ce sont les déchets résiduels, dans le sac gris."
+    },
+    {
+     "qui": "A",
+     "nl": "Moet ik die zakken ergens kopen?",
+     "fr": "Je dois acheter ces sacs quelque part ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Ja, in de supermarkt of aan het loket van de gemeente. Concreet betekent dat dat je per zak betaalt. Hoe minder restafval, hoe minder je betaalt.",
+     "fr": "Oui, au supermarché ou au guichet de la commune. Concrètement, ça veut dire que tu paies par sac. Moins tu as de déchets résiduels, moins tu paies."
+    },
+    {
+     "qui": "A",
+     "nl": "Slim. En wanneer zet ik ze buiten?",
+     "fr": "Malin. Et quand est-ce que je les sors ?"
+    },
+    {
+     "qui": "B",
+     "nl": "De avond voor de ophaling, maar niet voor acht uur 's avonds. Anders riskeer je een boete.",
+     "fr": "Le soir avant le ramassage, mais pas avant huit heures du soir. Sinon tu risques une amende."
+    },
+    {
+     "qui": "A",
+     "nl": "Als ik het goed begrijp: blauw voor PMD, grijs voor de rest, en papier apart. Klopt dat?",
+     "fr": "Si je comprends bien : bleu pour le PMD, gris pour le reste, et le papier à part. C'est ça ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Helemaal. En de ophaalkalender staat in de app van de gemeente.",
+     "fr": "Tout à fait. Et le calendrier de ramassage est dans l'application de la commune."
+    }
+   ],
+   "vocab": {
+    "mots": [
+     {
+      "nl": "het afval",
+      "fr": "les déchets"
+     },
+     {
+      "nl": "sorteren",
+      "fr": "trier"
+     },
+     {
+      "nl": "het restafval",
+      "fr": "les déchets résiduels"
+     },
+     {
+      "nl": "de verpakking",
+      "fr": "l'emballage"
+     },
+     {
+      "nl": "ophalen",
+      "fr": "ramasser, venir chercher"
+     },
+     {
+      "nl": "de ophaling",
+      "fr": "le ramassage"
+     },
+     {
+      "nl": "buitenzetten",
+      "fr": "sortir (dehors)"
+     },
+     {
+      "nl": "de boete",
+      "fr": "l'amende"
+     },
+     {
+      "nl": "afhangen van",
+      "fr": "dépendre de"
+     },
+     {
+      "nl": "concreet",
+      "fr": "concrètement"
+     }
+    ]
+   },
+   "regle": {
+    "titre": "Expliquer un fonctionnement : le passif et hoe meer, hoe beter",
+    "explication": "Quand on explique comment marche un système, la personne qui agit compte peu. On utilise alors le passif, avec « worden » et le participe : « Het papier wordt opgehaald », le papier est ramassé. Au passé : « Het is opgehaald », il a été ramassé. Pour dire qu'on fait quelque chose en général : « Er wordt hier veel gesorteerd », on trie beaucoup ici. Retiens aussi « hoe meer, hoe beter », plus il y en a, mieux c'est. Dans les deux parties, le verbe part à la fin : « Hoe minder restafval je hebt, hoe minder je betaalt. » Et pour structurer : « om te beginnen », pour commencer, « concreet betekent dat », concrètement ça veut dire.",
+    "exemples": [
+     {
+      "nl": "Het papier wordt om de twee weken opgehaald.",
+      "fr": "Le papier est ramassé toutes les deux semaines."
+     },
+     {
+      "nl": "Er wordt hier veel gesorteerd.",
+      "fr": "On trie beaucoup ici."
+     },
+     {
+      "nl": "Hoe meer je sorteert, hoe minder je betaalt.",
+      "fr": "Plus tu tries, moins tu paies."
+     },
+     {
+      "nl": "Om te beginnen moet je weten dat alles gesorteerd wordt.",
+      "fr": "Pour commencer, il faut savoir que tout est trié."
+     }
+    ]
+   },
+   "exercices": [
+    {
+     "type": "trou",
+     "phrase": "Het papier ___ om de twee weken opgehaald.",
+     "answer": "wordt",
+     "fr": "Le papier est ramassé toutes les deux semaines."
+    },
+    {
+     "type": "traduire",
+     "fr": "Plus tu tries, moins tu paies.",
+     "answer": "Hoe meer je sorteert, hoe minder je betaalt."
+    },
+    {
+     "type": "qcm",
+     "q": "« C'est ramassé le lundi » :",
+     "choices": [
+      "Het wordt op maandag opgehaald.",
+      "Het wordt opgehaald op maandag worden.",
+      "Het is op maandag ophalen."
+     ],
+     "answer": 0
+    },
+    {
+     "type": "dire",
+     "fr": "Pour commencer, il faut savoir que tout est trié.",
+     "nl": "Om te beginnen moet je weten dat alles gesorteerd wordt."
+    },
+    {
+     "type": "ecoute",
+     "nl": "Concreet betekent dat dat je per zak betaalt.",
+     "fr": "Concrètement, ça veut dire que tu paies par sac."
+    },
+    {
+     "type": "repondre",
+     "question": "Kun je kort uitleggen wat je in je job doet?",
+     "question_fr": "Tu peux expliquer brièvement ce que tu fais dans ton travail ?",
+     "exemple": "Om te beginnen volg ik de bestellingen op. Concreet betekent dat dat ik elke ochtend de leveringen controleer."
+    }
+   ]
+  },
+  "b2_v1:s2": {
+   "roles": {
+    "A": "la responsable, en réunion",
+    "B": "Toi"
+   },
+   "dialogue": [
+    {
+     "qui": "A",
+     "nl": "Goedemorgen allemaal. Ik wil het vandaag hebben over de vertragingen in de levering.",
+     "fr": "Bonjour à tous. Aujourd'hui, je voudrais parler des retards de livraison."
+    },
+    {
+     "qui": "A",
+     "nl": "Eerst de cijfers: vorige maand vertrok één levering op vijf te laat.",
+     "fr": "D'abord les chiffres : le mois passé, une livraison sur cinq est partie en retard."
+    },
+    {
+     "qui": "A",
+     "nl": "Daar zijn twee oorzaken voor. Enerzijds missen we vaak stukken van de leveranciers, anderzijds plannen we de ploegen te krap.",
+     "fr": "Il y a deux causes à ça. D'une part, il nous manque souvent des pièces des fournisseurs, d'autre part, on planifie les équipes trop juste."
+    },
+    {
+     "qui": "B",
+     "nl": "Mag ik even iets vragen? Gaat het vooral over de grote klanten?",
+     "fr": "Je peux poser une question ? Ça concerne surtout les gros clients ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Goede vraag. Ja, vooral over de bestellingen van meer dan honderd stuks.",
+     "fr": "Bonne question. Oui, surtout les commandes de plus de cent pièces."
+    },
+    {
+     "qui": "A",
+     "nl": "Daarom stel ik een plan in drie stappen voor. Ten eerste bestellen we de kritische stukken twee weken vroeger.",
+     "fr": "C'est pourquoi je propose un plan en trois étapes. Premièrement, on commande les pièces critiques deux semaines plus tôt."
+    },
+    {
+     "qui": "A",
+     "nl": "Ten tweede komt er elke maandag een korte planningsvergadering. En tot slot volgen we elke week de cijfers op.",
+     "fr": "Deuxièmement, il y aura chaque lundi une courte réunion de planning. Et pour finir, on suit les chiffres chaque semaine."
+    },
+    {
+     "qui": "B",
+     "nl": "En wie doet wat?",
+     "fr": "Et qui fait quoi ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Aankoop doet de bestellingen, de ploegleiders de vergadering, en jij houdt de cijfers bij.",
+     "fr": "Les achats font les commandes, les chefs d'équipe la réunion, et toi, tu tiens les chiffres à jour."
+    },
+    {
+     "qui": "B",
+     "nl": "Oké. Als ik het samenvat: één levering op vijf is te laat, door ontbrekende stukken en een te krappe planning. Tegen eind volgende maand moet dat beter, met drie maatregelen.",
+     "fr": "D'accord. Si je résume : une livraison sur cinq est en retard, à cause de pièces manquantes et d'un planning trop serré. D'ici la fin du mois prochain, ça doit s'améliorer, avec trois mesures."
+    },
+    {
+     "qui": "A",
+     "nl": "Perfect samengevat.",
+     "fr": "Parfaitement résumé."
+    }
+   ],
+   "vocab": {
+    "mots": [
+     {
+      "nl": "de vertraging",
+      "fr": "le retard"
+     },
+     {
+      "nl": "de oorzaak",
+      "fr": "la cause"
+     },
+     {
+      "nl": "krap",
+      "fr": "serré, juste"
+     },
+     {
+      "nl": "de maatregel",
+      "fr": "la mesure"
+     },
+     {
+      "nl": "bijhouden",
+      "fr": "tenir à jour"
+     },
+     {
+      "nl": "opvolgen",
+      "fr": "suivre (un dossier)"
+     },
+     {
+      "nl": "de ploegleider",
+      "fr": "le chef d'équipe"
+     },
+     {
+      "nl": "enerzijds",
+      "fr": "d'une part"
+     },
+     {
+      "nl": "anderzijds",
+      "fr": "d'autre part"
+     },
+     {
+      "nl": "ten eerste",
+      "fr": "premièrement"
+     }
+    ]
+   },
+   "regle": {
+    "titre": "Résumer un exposé : dire qui dit quoi",
+    "explication": "Pour résumer un exposé, tu rapportes ce que la personne a dit, sans la citer mot à mot. « De spreker heeft het over », l'orateur parle de. « Ze legt uit dat », elle explique que, et là le verbe va à la fin. « Volgens haar », selon elle, est suivi tout de suite du verbe : « Volgens haar is het een probleem van planning ». Pour annoncer la fin : « Haar conclusie is dat ». Et pour organiser ton résumé : « ten eerste », « ten tweede », « tot slot ».",
+    "exemples": [
+     {
+      "nl": "Ze heeft het over de vertragingen in de levering.",
+      "fr": "Elle parle des retards de livraison."
+     },
+     {
+      "nl": "Ze legt uit dat we te krap plannen.",
+      "fr": "Elle explique qu'on planifie trop juste."
+     },
+     {
+      "nl": "Volgens haar is het vooral een probleem van planning.",
+      "fr": "Selon elle, c'est surtout un problème de planning."
+     },
+     {
+      "nl": "Haar conclusie is dat we vroeger moeten bestellen.",
+      "fr": "Sa conclusion est qu'on doit commander plus tôt."
+     }
+    ]
+   },
+   "exercices": [
+    {
+     "type": "trou",
+     "phrase": "Ze legt uit dat de leveringen te laat ___.",
+     "answer": "vertrekken",
+     "fr": "Elle explique que les livraisons partent en retard."
+    },
+    {
+     "type": "qcm",
+     "q": "« Selon elle, c'est un problème de planning » :",
+     "choices": [
+      "Volgens haar het is een planningsprobleem.",
+      "Volgens haar is het een planningsprobleem.",
+      "Volgens haar een planningsprobleem is het."
+     ],
+     "answer": 1
+    },
+    {
+     "type": "traduire",
+     "fr": "Il parle des retards de livraison.",
+     "answer": "Hij heeft het over de vertragingen in de levering."
+    },
+    {
+     "type": "dire",
+     "fr": "Premièrement, on commande plus tôt.",
+     "nl": "Ten eerste bestellen we vroeger."
+    },
+    {
+     "type": "ecoute",
+     "nl": "Enerzijds missen we vaak stukken van de leveranciers, anderzijds plannen we de ploegen te krap.",
+     "fr": "D'une part il nous manque souvent des pièces des fournisseurs, d'autre part on planifie les équipes trop juste."
+    },
+    {
+     "type": "repondre",
+     "question": "Wat is de conclusie van de vergadering?",
+     "question_fr": "Quelle est la conclusion de la réunion ?",
+     "exemple": "De conclusie is dat we de stukken vroeger bestellen en elke week de cijfers opvolgen."
+    }
+   ]
+  },
+  "b2_v1:s3": {
+   "roles": {
+    "A": "Nathan, du service clients",
+    "B": "Toi"
+   },
+   "dialogue": [
+    {
+     "qui": "A",
+     "nl": "Goedemiddag, u spreekt met Nathan van de klantendienst. Waarmee kan ik u helpen?",
+     "fr": "Bonjour, Nathan du service clients. En quoi puis-je vous aider ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Goedemiddag. Ik bel in verband met mijn laatste factuur. Ik denk dat er een fout in staat.",
+     "fr": "Bonjour. J'appelle au sujet de ma dernière facture. Je pense qu'il y a une erreur."
+    },
+    {
+     "qui": "A",
+     "nl": "Mag ik uw klantnummer?",
+     "fr": "Je peux avoir votre numéro de client ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Ja, vier vijf zeven, twee nul acht. Ik moet ineens driehonderd euro bijbetalen, terwijl mijn verbruik gedaald is.",
+     "fr": "Oui, quatre cinq sept, deux zéro huit. Je dois tout à coup payer trois cents euros en plus, alors que ma consommation a baissé."
+    },
+    {
+     "qui": "A",
+     "nl": "Ik kijk even. Ah, ik zie dat we uw meterstand geschat hebben.",
+     "fr": "Je regarde. Ah, je vois que nous avons estimé votre relevé de compteur."
+    },
+    {
+     "qui": "B",
+     "nl": "Dat dacht ik al. Ik begrijp uw standpunt, maar voor mij is dit echt een probleem. Ik heb mijn meterstand in maart nochtans doorgegeven.",
+     "fr": "C'est ce que je pensais. Je comprends votre point de vue, mais pour moi c'est vraiment un problème. J'ai pourtant transmis mon relevé en mars."
+    },
+    {
+     "qui": "A",
+     "nl": "Dan is die waarschijnlijk niet goed verwerkt. Sorry daarvoor.",
+     "fr": "Alors il n'a probablement pas été bien traité. Désolé."
+    },
+    {
+     "qui": "B",
+     "nl": "Het zou al veel helpen als u de factuur opnieuw berekent met de echte meterstand.",
+     "fr": "Ça aiderait déjà beaucoup si vous recalculiez la facture avec le vrai relevé."
+    },
+    {
+     "qui": "A",
+     "nl": "Dat kan, maar dat duurt ongeveer twee weken.",
+     "fr": "C'est possible, mais ça prend environ deux semaines."
+    },
+    {
+     "qui": "B",
+     "nl": "Ik ben bereid om te wachten, op voorwaarde dat de betaling intussen opgeschort wordt.",
+     "fr": "Je suis prêt à attendre, à condition que le paiement soit suspendu entre-temps."
+    },
+    {
+     "qui": "A",
+     "nl": "Dat is mogelijk. Ik zet de factuur on hold.",
+     "fr": "C'est possible. Je mets la facture en attente."
+    },
+    {
+     "qui": "B",
+     "nl": "Kunt u mij dat schriftelijk bevestigen? Dan heb ik een bewijs.",
+     "fr": "Vous pouvez me le confirmer par écrit ? Comme ça, j'ai une preuve."
+    },
+    {
+     "qui": "A",
+     "nl": "Natuurlijk, u krijgt vandaag nog een e-mail.",
+     "fr": "Bien sûr, vous recevez un e-mail aujourd'hui même."
+    },
+    {
+     "qui": "B",
+     "nl": "Dank u. Dan stel ik voor dat we het zo afspreken.",
+     "fr": "Merci. Alors je propose qu'on convienne de ça."
+    }
+   ],
+   "vocab": {
+    "mots": [
+     {
+      "nl": "de klantendienst",
+      "fr": "le service clients"
+     },
+     {
+      "nl": "de factuur",
+      "fr": "la facture"
+     },
+     {
+      "nl": "de meterstand",
+      "fr": "le relevé de compteur"
+     },
+     {
+      "nl": "schatten",
+      "fr": "estimer"
+     },
+     {
+      "nl": "het verbruik",
+      "fr": "la consommation"
+     },
+     {
+      "nl": "bijbetalen",
+      "fr": "payer un supplément"
+     },
+     {
+      "nl": "opschorten",
+      "fr": "suspendre"
+     },
+     {
+      "nl": "op voorwaarde dat",
+      "fr": "à condition que"
+     },
+     {
+      "nl": "schriftelijk",
+      "fr": "par écrit"
+     },
+     {
+      "nl": "het bewijs",
+      "fr": "la preuve"
+     }
+    ]
+   },
+   "regle": {
+    "titre": "Poli mais ferme : le conditionnel avec zou",
+    "explication": "Pour demander quelque chose avec fermeté sans être agressif, le néerlandais aime le conditionnel avec « zou ». « Het zou al veel helpen als u », ça aiderait déjà beaucoup si vous. « Zou u kunnen kijken of », pourriez-vous regarder si. Le verbe principal part à la fin, à l'infinitif : « Zou u de factuur opnieuw kunnen berekenen? ». Pour poser une condition : « op voorwaarde dat », à condition que, et là aussi le verbe va à la fin. Et pour montrer que tu as entendu l'autre avant de dire non : « Ik begrijp uw standpunt, maar ».",
+    "exemples": [
+     {
+      "nl": "Zou u de factuur opnieuw kunnen berekenen?",
+      "fr": "Pourriez-vous recalculer la facture ?"
+     },
+     {
+      "nl": "Het zou al veel helpen als u mij terugbelt.",
+      "fr": "Ça aiderait déjà beaucoup si vous me rappeliez."
+     },
+     {
+      "nl": "Ik ben bereid om te betalen, op voorwaarde dat het in twee keer mag.",
+      "fr": "Je suis prêt à payer, à condition que ce soit possible en deux fois."
+     },
+     {
+      "nl": "Ik begrijp uw standpunt, maar voor mij is dit echt een probleem.",
+      "fr": "Je comprends votre point de vue, mais pour moi c'est vraiment un problème."
+     }
+    ]
+   },
+   "exercices": [
+    {
+     "type": "trou",
+     "phrase": "Zou u de factuur opnieuw kunnen ___?",
+     "answer": "berekenen",
+     "fr": "Pourriez-vous recalculer la facture ?"
+    },
+    {
+     "type": "traduire",
+     "fr": "Je suis prêt à payer, à condition que ce soit possible en deux fois.",
+     "answer": "Ik ben bereid om te betalen, op voorwaarde dat het in twee keer mag."
+    },
+    {
+     "type": "qcm",
+     "q": "« Ça aiderait si vous me rappeliez » :",
+     "choices": [
+      "Het zou helpen als u mij terugbelt.",
+      "Het zou helpen als u terugbelt mij.",
+      "Het helpt zou als u mij terugbelt."
+     ],
+     "answer": 0
+    },
+    {
+     "type": "dire",
+     "fr": "Je comprends votre point de vue, mais pour moi c'est vraiment un problème.",
+     "nl": "Ik begrijp uw standpunt, maar voor mij is dit echt een probleem."
+    },
+    {
+     "type": "ecoute",
+     "nl": "Ik zie dat we uw meterstand geschat hebben.",
+     "fr": "Je vois que nous avons estimé votre relevé de compteur."
+    },
+    {
+     "type": "repondre",
+     "question": "Wat verwacht u concreet van ons?",
+     "question_fr": "Qu'attendez-vous concrètement de nous ?",
+     "exemple": "Ik zou graag hebben dat u de factuur opnieuw berekent met de echte meterstand."
+    }
+   ]
+  },
+  "b2_v2:s1": {
+   "roles": {
+    "A": "Wout, un ami",
+    "B": "Toi"
+   },
+   "dialogue": [
+    {
+     "qui": "A",
+     "nl": "Heb je het gehoord? Ze willen de vierdagenweek invoeren in mijn bedrijf.",
+     "fr": "Tu as entendu ? Ils veulent introduire la semaine de quatre jours dans mon entreprise."
+    },
+    {
+     "qui": "B",
+     "nl": "Interessant. Enerzijds biedt het veel voordelen: een lang weekend, minder files.",
+     "fr": "Intéressant. D'une part, ça offre beaucoup d'avantages : un long week-end, moins d'embouteillages."
+    },
+    {
+     "qui": "A",
+     "nl": "Ja, maar je werkt dan wel tien uur per dag.",
+     "fr": "Oui, mais tu travailles alors dix heures par jour."
+    },
+    {
+     "qui": "B",
+     "nl": "Je hebt gelijk dat de dagen langer zijn, maar je vergeet dat je een hele dag wint.",
+     "fr": "Tu as raison de dire que les journées sont plus longues, mais tu oublies que tu gagnes une journée entière."
+    },
+    {
+     "qui": "A",
+     "nl": "Hm. Na acht uur werken ben ik al kapot. Tien uur, dat is te veel.",
+     "fr": "Hm. Après huit heures de travail, je suis déjà épuisé. Dix heures, c'est trop."
+    },
+    {
+     "qui": "B",
+     "nl": "Dat argument snijdt hout. Hoewel het vermoeiend is, denk ik toch dat veel mensen het zouden willen.",
+     "fr": "Cet argument tient la route. Même si c'est fatigant, je pense quand même que beaucoup de gens le voudraient."
+    },
+    {
+     "qui": "A",
+     "nl": "En de klanten? Die bellen ook op vrijdag.",
+     "fr": "Et les clients ? Ils appellent aussi le vendredi."
+    },
+    {
+     "qui": "B",
+     "nl": "Stel dat iedereen op een andere dag vrij is, dan is er elke dag iemand.",
+     "fr": "Supposons que chacun soit libre un jour différent, alors il y a quelqu'un tous les jours."
+    },
+    {
+     "qui": "A",
+     "nl": "Dat wordt een puzzel voor de planning.",
+     "fr": "Ça va être un casse-tête pour le planning."
+    },
+    {
+     "qui": "B",
+     "nl": "Klopt. Ik wil mijn standpunt wel wat nuanceren: het hangt echt af van de job.",
+     "fr": "C'est vrai. Je veux bien nuancer un peu ma position : ça dépend vraiment du travail."
+    },
+    {
+     "qui": "A",
+     "nl": "Dat is waar. In een winkel lijkt me dat moeilijker.",
+     "fr": "C'est vrai. Dans un magasin, ça me semble plus difficile."
+    },
+    {
+     "qui": "B",
+     "nl": "Alles bij elkaar genomen ben ik eerder voor, maar dan op vrijwillige basis.",
+     "fr": "Tout bien considéré, je suis plutôt pour, mais sur une base volontaire."
+    }
+   ],
+   "vocab": {
+    "mots": [
+     {
+      "nl": "invoeren",
+      "fr": "introduire, instaurer"
+     },
+     {
+      "nl": "de vierdagenweek",
+      "fr": "la semaine de quatre jours"
+     },
+     {
+      "nl": "vermoeiend",
+      "fr": "fatigant"
+     },
+     {
+      "nl": "het standpunt",
+      "fr": "le point de vue, la position"
+     },
+     {
+      "nl": "nuanceren",
+      "fr": "nuancer"
+     },
+     {
+      "nl": "vrijwillig",
+      "fr": "volontaire"
+     },
+     {
+      "nl": "hoewel",
+      "fr": "bien que, même si"
+     },
+     {
+      "nl": "stel dat",
+      "fr": "supposons que"
+     },
+     {
+      "nl": "dat argument snijdt hout",
+      "fr": "cet argument tient la route"
+     },
+     {
+      "nl": "alles bij elkaar genomen",
+      "fr": "tout bien considéré"
+     }
+    ]
+   },
+   "regle": {
+    "titre": "Hoewel et stel dat : nuancer et faire une hypothèse",
+    "explication": "« Hoewel » veut dire bien que, ou même si. Il ouvre une petite phrase, donc le verbe part à la fin : « hoewel het vermoeiend is ». Si tu commences par cette petite phrase, la phrase principale commence par son verbe : « Hoewel het duur is, denk ik toch dat het de moeite waard is ». Le mot « toch », quand même, renforce le contraste. Pour une hypothèse, « stel dat », supposons que, avec le verbe à la fin, puis « dan » et le verbe. Et pour reconnaître l'argument de l'autre : « Je hebt gelijk dat, maar je vergeet dat ».",
+    "exemples": [
+     {
+      "nl": "Hoewel het vermoeiend is, zouden veel mensen het willen.",
+      "fr": "Même si c'est fatigant, beaucoup de gens le voudraient."
+     },
+     {
+      "nl": "Hoewel het duurder is, kies ik toch die optie.",
+      "fr": "Bien que ce soit plus cher, je choisis quand même cette option."
+     },
+     {
+      "nl": "Stel dat de regering het invoert, dan verandert er veel.",
+      "fr": "Supposons que le gouvernement l'instaure, alors beaucoup de choses changent."
+     },
+     {
+      "nl": "Je hebt gelijk dat het duurder is, maar je vergeet de kwaliteit.",
+      "fr": "Tu as raison de dire que c'est plus cher, mais tu oublies la qualité."
+     }
+    ]
+   },
+   "exercices": [
+    {
+     "type": "trou",
+     "phrase": "Hoewel het duurder ___, kies ik toch die optie.",
+     "answer": "is",
+     "fr": "Bien que ce soit plus cher, je choisis quand même cette option."
+    },
+    {
+     "type": "qcm",
+     "q": "« Même si c'est cher, je l'achète quand même » :",
+     "choices": [
+      "Hoewel het is duur, ik koop het toch.",
+      "Hoewel het duur is, koop ik het toch.",
+      "Hoewel duur het is, koop ik toch het."
+     ],
+     "answer": 1
+    },
+    {
+     "type": "traduire",
+     "fr": "Tu as raison de dire que c'est plus cher, mais tu oublies la qualité.",
+     "answer": "Je hebt gelijk dat het duurder is, maar je vergeet de kwaliteit."
+    },
+    {
+     "type": "dire",
+     "fr": "Tout bien considéré, je suis plutôt pour.",
+     "nl": "Alles bij elkaar genomen ben ik eerder voor."
+    },
+    {
+     "type": "ecoute",
+     "nl": "Stel dat iedereen op een andere dag vrij is, dan is er elke dag iemand.",
+     "fr": "Supposons que chacun soit libre un jour différent, alors il y a quelqu'un tous les jours."
+    },
+    {
+     "type": "repondre",
+     "question": "Wat denk jij van de vierdagenweek?",
+     "question_fr": "Tu penses quoi de la semaine de quatre jours ?",
+     "exemple": "Enerzijds vind ik het een goed idee, anderzijds zijn de dagen dan heel lang."
+    }
+   ]
+  },
+  "b2_v2:s2": {
+   "roles": {
+    "A": "Bram, le chef d'équipe",
+    "B": "Toi"
+   },
+   "dialogue": [
+    {
+     "qui": "A",
+     "nl": "Oké, de klachten over beschadigde pakjes stijgen. Wat is volgens jullie het probleem?",
+     "fr": "Bon, les plaintes pour colis abîmés augmentent. Selon vous, quel est le problème ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Mag ik even inpikken? Ik heb de klachten van deze maand bekeken.",
+     "fr": "Je peux intervenir un instant ? J'ai regardé les plaintes de ce mois-ci."
+    },
+    {
+     "qui": "A",
+     "nl": "Graag.",
+     "fr": "Volontiers."
+    },
+    {
+     "qui": "B",
+     "nl": "Het probleem ontstaat vooral doordat de dozen te groot zijn. Als gevolg daarvan schuiven de stukken heen en weer.",
+     "fr": "Le problème vient surtout du fait que les boîtes sont trop grandes. En conséquence, les pièces glissent d'un côté à l'autre."
+    },
+    {
+     "qui": "A",
+     "nl": "En dat is de enige oorzaak?",
+     "fr": "Et c'est la seule cause ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Nee, een tweede oorzaak is dat we op vrijdag te snel inpakken, omdat de vrachtwagen vroeg vertrekt.",
+     "fr": "Non, une deuxième cause, c'est qu'on emballe trop vite le vendredi, parce que le camion part tôt."
+    },
+    {
+     "qui": "A",
+     "nl": "Hm. Nieuwe dozen kosten geld, hè.",
+     "fr": "Hm. De nouvelles boîtes, ça coûte de l'argent, hein."
+    },
+    {
+     "qui": "B",
+     "nl": "Dat kost inderdaad wat, maar op lange termijn besparen we op de terugzendingen.",
+     "fr": "Ça coûte un peu, c'est vrai, mais à long terme on économise sur les retours."
+    },
+    {
+     "qui": "A",
+     "nl": "Ik ben niet zeker dat de directie daarmee akkoord gaat.",
+     "fr": "Je ne suis pas sûr que la direction soit d'accord avec ça."
+    },
+    {
+     "qui": "B",
+     "nl": "Ik denk dat we eigenlijk hetzelfde willen, alleen op een andere manier. Zullen we het eerst een maand uittesten, met één klant?",
+     "fr": "Je pense qu'au fond on veut la même chose, juste d'une autre manière. Et si on le testait d'abord un mois, avec un seul client ?"
+    },
+    {
+     "qui": "A",
+     "nl": "Dat lijkt me redelijk.",
+     "fr": "Ça me semble raisonnable."
+    },
+    {
+     "qui": "B",
+     "nl": "Als ik het samenvat: we testen een maand kleinere dozen voor één klant, en op vrijdag vertrekt de vrachtwagen een uur later.",
+     "fr": "Si je résume : on teste un mois des boîtes plus petites pour un client, et le vendredi le camion part une heure plus tard."
+    },
+    {
+     "qui": "A",
+     "nl": "Akkoord. Ik bel de transporteur vandaag nog.",
+     "fr": "D'accord. J'appelle le transporteur aujourd'hui même."
+    }
+   ],
+   "vocab": {
+    "mots": [
+     {
+      "nl": "de klacht",
+      "fr": "la plainte, la réclamation"
+     },
+     {
+      "nl": "beschadigd",
+      "fr": "abîmé, endommagé"
+     },
+     {
+      "nl": "ontstaan",
+      "fr": "naître, venir de"
+     },
+     {
+      "nl": "het gevolg",
+      "fr": "la conséquence"
+     },
+     {
+      "nl": "besparen",
+      "fr": "économiser"
+     },
+     {
+      "nl": "de terugzending",
+      "fr": "le retour (d'un colis)"
+     },
+     {
+      "nl": "uittesten",
+      "fr": "tester, essayer"
+     },
+     {
+      "nl": "redelijk",
+      "fr": "raisonnable"
+     },
+     {
+      "nl": "inpikken",
+      "fr": "intervenir (dans une discussion)"
+     },
+     {
+      "nl": "op lange termijn",
+      "fr": "à long terme"
+     }
+    ]
+   },
+   "regle": {
+    "titre": "Proposer sans imposer : zullen we, om te",
+    "explication": "Pour proposer sans imposer, commence par « Zullen we », et si on, avec l'infinitif à la fin : « Zullen we het eerst uittesten? ». Tu peux aussi dire « Mijn voorstel zou zijn om », ma proposition serait de, puis « te » et l'infinitif tout au bout : « om het eerst een maand uit te testen ». Remarque : avec un verbe à particule comme « uittesten », le « te » se glisse au milieu, « uit te testen ». Pour donner une cause en réunion : « doordat », avec le verbe à la fin, et pour la conséquence : « als gevolg daarvan », suivi du verbe.",
+    "exemples": [
+     {
+      "nl": "Zullen we het eerst een maand uittesten?",
+      "fr": "Et si on le testait d'abord un mois ?"
+     },
+     {
+      "nl": "Mijn voorstel zou zijn om kleinere dozen te gebruiken.",
+      "fr": "Ma proposition serait d'utiliser des boîtes plus petites."
+     },
+     {
+      "nl": "Het probleem ontstaat doordat de dozen te groot zijn.",
+      "fr": "Le problème vient du fait que les boîtes sont trop grandes."
+     },
+     {
+      "nl": "Als gevolg daarvan schuiven de stukken heen en weer.",
+      "fr": "En conséquence, les pièces glissent d'un côté à l'autre."
+     }
+    ]
+   },
+   "exercices": [
+    {
+     "type": "trou",
+     "phrase": "Mijn voorstel zou zijn om kleinere dozen te ___.",
+     "answer": "gebruiken",
+     "fr": "Ma proposition serait d'utiliser des boîtes plus petites."
+    },
+    {
+     "type": "qcm",
+     "q": "« Et si on le testait d'abord ? » :",
+     "choices": [
+      "Zullen we eerst het testen?",
+      "Zullen we het eerst testen?",
+      "Zullen we testen het eerst?"
+     ],
+     "answer": 1
+    },
+    {
+     "type": "traduire",
+     "fr": "Le problème vient surtout du fait que les boîtes sont trop grandes.",
+     "answer": "Het probleem ontstaat vooral doordat de dozen te groot zijn."
+    },
+    {
+     "type": "dire",
+     "fr": "Je peux intervenir un instant ?",
+     "nl": "Mag ik even inpikken?"
+    },
+    {
+     "type": "ecoute",
+     "nl": "Dat kost inderdaad wat, maar op lange termijn besparen we op de terugzendingen.",
+     "fr": "Ça coûte un peu, c'est vrai, mais à long terme on économise sur les retours."
+    },
+    {
+     "type": "repondre",
+     "question": "Wat stel jij voor?",
+     "question_fr": "Qu'est-ce que tu proposes ?",
+     "exemple": "Mijn voorstel zou zijn om het eerst een maand uit te testen, met één klant."
+    }
+   ]
+  },
+  "b2_v2:s3": {
+   "roles": {
+    "A": "Eva, une amie",
+    "B": "Toi"
+   },
+   "dialogue": [
+    {
+     "qui": "A",
+     "nl": "Heb je die reclame gehoord? Met onze lening wordt uw droom vandaag nog werkelijkheid!",
+     "fr": "Tu as entendu cette pub ? Avec notre prêt, votre rêve devient réalité dès aujourd'hui !"
+    },
+    {
+     "qui": "B",
+     "nl": "Ja. Ze proberen ons te overtuigen dat lenen makkelijk en leuk is.",
+     "fr": "Oui. Ils essaient de nous convaincre qu'emprunter est facile et sympa."
+    },
+    {
+     "qui": "A",
+     "nl": "Ze spelen vooral in op het gevoel, hè.",
+     "fr": "Ils jouent surtout sur les émotions, hein."
+    },
+    {
+     "qui": "B",
+     "nl": "Precies. En de kleine lettertjes zeggen ze heel snel op het einde. Ik vind het weinig overtuigend.",
+     "fr": "Exactement. Et les petits caractères, ils les disent très vite à la fin. Je ne trouve pas ça très convaincant."
+    },
+    {
+     "qui": "A",
+     "nl": "Haha, ze verkopen gebakken lucht. Zeg, en dat bericht van de stad over het parkeren?",
+     "fr": "Haha, ils vendent du vent. Dis, et ce message de la ville sur le stationnement ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Ah ja. Vanaf volgende maand geldt dat je overal in het centrum moet betalen, ook op zondag.",
+     "fr": "Ah oui. À partir du mois prochain, on doit payer partout dans le centre, même le dimanche."
+    },
+    {
+     "qui": "A",
+     "nl": "Echt? Ook de bewoners?",
+     "fr": "Vraiment ? Même les habitants ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Nee, dat geldt niet voor bewoners, behalve als ze twee auto's hebben.",
+     "fr": "Non, ça ne vaut pas pour les habitants, sauf s'ils ont deux voitures."
+    },
+    {
+     "qui": "A",
+     "nl": "En hoe krijg je zo'n bewonerskaart?",
+     "fr": "Et comment on obtient une carte de riverain ?"
+    },
+    {
+     "qui": "B",
+     "nl": "Wie daar recht op heeft, moet een aanvraag doen bij de stad. De kaart wordt dan per post opgestuurd.",
+     "fr": "Ceux qui y ont droit doivent faire une demande à la ville. La carte est ensuite envoyée par la poste."
+    },
+    {
+     "qui": "A",
+     "nl": "De schepen zei op de radio dat het een stap vooruit is.",
+     "fr": "L'échevin a dit à la radio que c'est un pas en avant."
+    },
+    {
+     "qui": "B",
+     "nl": "Eigenlijk bedoelt hij dat de stad meer geld wil, maar hij zegt het niet rechtstreeks.",
+     "fr": "En fait, il veut dire que la ville veut plus d'argent, mais il ne le dit pas directement."
+    },
+    {
+     "qui": "A",
+     "nl": "Jij bent kritisch vandaag!",
+     "fr": "Tu es critique aujourd'hui !"
+    },
+    {
+     "qui": "B",
+     "nl": "Ik laat me geen knollen voor citroenen verkopen.",
+     "fr": "Je ne me laisse pas rouler dans la farine."
+    }
+   ],
+   "vocab": {
+    "mots": [
+     {
+      "nl": "de reclame",
+      "fr": "la publicité"
+     },
+     {
+      "nl": "overtuigen",
+      "fr": "convaincre"
+     },
+     {
+      "nl": "inspelen op",
+      "fr": "jouer sur, exploiter"
+     },
+     {
+      "nl": "de kleine lettertjes",
+      "fr": "les petits caractères"
+     },
+     {
+      "nl": "de bewoner",
+      "fr": "l'habitant, le riverain"
+     },
+     {
+      "nl": "de aanvraag",
+      "fr": "la demande"
+     },
+     {
+      "nl": "gelden voor",
+      "fr": "valoir pour, s'appliquer à"
+     },
+     {
+      "nl": "rechtstreeks",
+      "fr": "directement"
+     },
+     {
+      "nl": "gebakken lucht verkopen",
+      "fr": "vendre du vent"
+     },
+     {
+      "nl": "iemand knollen voor citroenen verkopen",
+      "fr": "rouler quelqu'un dans la farine"
+     }
+    ]
+   },
+   "regle": {
+    "titre": "Les expressions imagées, et ce qu'on dit sans le dire",
+    "explication": "Le néerlandais parlé aime les images. « Gebakken lucht verkopen », mot à mot vendre de l'air cuit, c'est vendre du vent. « Iemand knollen voor citroenen verkopen », vendre des navets pour des citrons, c'est rouler quelqu'un dans la farine. « Dat argument snijdt hout », cet argument coupe du bois, veut dire qu'il tient la route. Pour dire ce que quelqu'un veut dire sans le dire, utilise « Eigenlijk bedoelt hij dat », en fait il veut dire que, avec le verbe à la fin. Et si tu ne comprends pas une expression, demande simplement : « Wat bedoel je daarmee? »",
+    "exemples": [
+     {
+      "nl": "Ze verkopen gebakken lucht.",
+      "fr": "Ils vendent du vent."
+     },
+     {
+      "nl": "Ik laat me geen knollen voor citroenen verkopen.",
+      "fr": "Je ne me laisse pas rouler dans la farine."
+     },
+     {
+      "nl": "Eigenlijk bedoelt hij dat de stad meer geld wil.",
+      "fr": "En fait, il veut dire que la ville veut plus d'argent."
+     },
+     {
+      "nl": "Wat bedoel je daarmee?",
+      "fr": "Qu'est-ce que tu veux dire par là ?"
+     }
+    ]
+   },
+   "exercices": [
+    {
+     "type": "qcm",
+     "q": "« Hij verkoopt gebakken lucht » veut dire :",
+     "choices": [
+      "il vend du pain frais",
+      "il vend du vent",
+      "il cuisine très bien"
+     ],
+     "answer": 1
+    },
+    {
+     "type": "traduire",
+     "fr": "Ça ne vaut pas pour les habitants.",
+     "answer": "Dat geldt niet voor de bewoners."
+    },
+    {
+     "type": "trou",
+     "phrase": "De kaart ___ per post opgestuurd.",
+     "answer": "wordt",
+     "fr": "La carte est envoyée par la poste."
+    },
+    {
+     "type": "dire",
+     "fr": "En fait, il veut dire que la ville veut plus d'argent.",
+     "nl": "Eigenlijk bedoelt hij dat de stad meer geld wil."
+    },
+    {
+     "type": "ecoute",
+     "nl": "Wie daar recht op heeft, moet een aanvraag doen bij de stad.",
+     "fr": "Ceux qui y ont droit doivent faire une demande à la ville."
+    },
+    {
+     "type": "repondre",
+     "question": "Wat vind je van die reclame?",
+     "question_fr": "Tu penses quoi de cette publicité ?",
+     "exemple": "Ik vind ze weinig overtuigend, want ze spelen alleen in op het gevoel."
+    }
+   ]
+  }
+ }
+}
