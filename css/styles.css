@@ -1265,6 +1265,43 @@
         .guide-ex .conj-card { background: none; box-shadow: none; border: none; padding: 0; margin: 0; text-align: center; }
         .guide-ex .conj-question-fr { font-size: 1.5rem !important; line-height: 1.35; }
         .guide-ex .conj-question-hint { font-size: 0.9rem; }
+        .guide-head:has(~ .guide-chat .guide-ex) .guide-title, .guide-head:has(~ .guide-chat .guide-ex) .guide-controls > :not([onclick*="guideSkip"]) { display: none; }
+
+        /* ===== 🔗 Relier les mots : un exercice, toute la page ===== */
+        .md-stage { position: fixed; inset: 0; z-index: 1500; display: flex; flex-direction: column; align-items: center; background: var(--bg); padding: calc(14px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px)); overflow-y: auto; }
+        body[data-view="pairs-view"] :is(header, .bottom-nav) { display: none; }
+        .md-stage > * { width: 100%; max-width: 620px; flex: none; }
+        .md-top { display: flex; align-items: center; gap: 12px; }
+        .md-x { border: none; background: none; color: var(--text-secondary); font-size: 1.5rem; line-height: 1; width: 44px; height: 44px; margin-left: -10px; cursor: pointer; }
+        .md-bar { flex: 1; height: 14px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+        .md-bar > div { height: 100%; width: 0; border-radius: 999px; background: var(--success); transition: width .3s; }
+        .md-skip { border: none; background: none; color: var(--text-secondary); font: inherit; font-size: 0.85rem; font-weight: 600; padding: 10px 0; cursor: pointer; }
+        .md-title { font-size: 1.25rem; font-weight: 800; text-align: center; margin: 14px 0; }
+        .md-title:empty { display: none; }
+        .md-stage > .md-body { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; }
+        .md-foot { min-height: 62px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; margin-top: 14px; }
+        .md-foot .btn { margin: 0; width: 100%; max-width: none; min-height: 54px; font-size: 1.05rem; }
+        .md-word { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; width: 100%; min-height: 46vh; padding: 24px 18px; border: 2px solid var(--border); border-radius: 26px; background: var(--card-bg); color: var(--text); font: inherit; cursor: pointer; animation: mdIn .2s ease-out; }
+        .md-nl { font-size: clamp(1.7rem, 8vw, 2.7rem); font-weight: 800; line-height: 1.2; text-wrap: balance; overflow-wrap: anywhere; }
+        .md-spk { font-size: 1.7rem; }
+        .md-fr { font-size: 1.3rem; color: var(--text-secondary); text-wrap: balance; }
+        .md-q { font-size: clamp(1.5rem, 7vw, 2.2rem); font-weight: 800; text-align: center; line-height: 1.25; margin: 0 0 28px; text-wrap: balance; }
+        .md-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; grid-auto-rows: minmax(clamp(60px, 11.5vh, 96px), auto); }
+        .md-grid.ear { grid-template-columns: 0.55fr 1fr; }
+        .md-grid.find.long { grid-template-columns: 1fr; }
+        .md-card { border: 2px solid var(--border); border-bottom-width: 5px; border-radius: 18px; background: var(--card-bg); color: var(--text); font: inherit; font-size: 1.18rem; font-weight: 700; line-height: 1.25; padding: 8px 10px; cursor: pointer; overflow-wrap: anywhere; hyphens: auto; touch-action: manipulation; transition: background .12s, border-color .12s, opacity .3s; }
+        .md-grid.long .md-card { font-size: 0.98rem; font-weight: 600; }
+        .md-grid.ear .md-card[data-side="l"] { font-size: 1.6rem; }
+        .md-card.sel { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 16%, var(--card-bg)); }
+        .md-card.ok { border-color: var(--success); background: color-mix(in srgb, var(--success) 22%, var(--card-bg)); }
+        .md-grid:not(.find) .md-card.ok { opacity: .38; transition: opacity .5s .35s; pointer-events: none; }
+        .md-card.ko { border-color: var(--wrong); background: color-mix(in srgb, var(--wrong) 20%, var(--card-bg)); animation: mdShake .3s; }
+        .md-card.off { opacity: .45; }
+        .md-end { width: 100%; }
+        @keyframes mdIn { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+        @keyframes mdShake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+        @media (prefers-reduced-motion: reduce) { .md-word, .md-card.ko { animation: none; } }
+
         /* Ce que le micro a entendu : affiché, jamais tapé */
         .mic-said { flex: 1; min-width: 0; width: 100%; box-sizing: border-box; margin: 0; resize: none; field-sizing: content; max-height: 30vh; padding: 12px 14px; border: 2px solid var(--border); border-radius: 14px; background: var(--card-bg); color: var(--text); font: inherit; line-height: 1.4; }
         .mic-said.mic-fr { border-color: #2563eb; }

@@ -1760,7 +1760,7 @@ async function adminToggleBeta(uid, newVal) {
 const USAGE_LABELS = {
     'home-view': '🏠 Accueil', 'routine-view': '☀️ Routine / entraînements', 'vocab-view': '📚 Vocabulaire', 'vocabcat-view': '📚 Fiche de catégorie',
     'wordlist-view': '📋 Liste de mots', 'conjugaison-view': '🔤 Conjugaison', 'conj-training-view': '🔤 Entraînement conjugaison', 'separable-training-view': '🔤 Verbes séparables',
-    'memory-view': '🎮 Jeu Memory', 'timeattack-view': '🎮 Rush', 'swipe-view': '🎮 Swipe', 'anagram-view': '🎮 Anagrammes', 'test-view': '📏 Test de vocabulaire',
+    'pairs-view': '🔗 Relier les mots', 'memory-view': '🎮 Jeu Memory', 'timeattack-view': '🎮 Rush', 'swipe-view': '🎮 Swipe', 'anagram-view': '🎮 Anagrammes', 'test-view': '📏 Test de vocabulaire',
     'apprendre-view': '🎓 Cours (parcours)', 'modguide-view': '🎓 Session guidée (module)', 'modrp-view': '🎓 Module (sommaire)', 'ordre-view': '🧩 Ordre des mots',
     'lesson-view': '📖 Leçon de grammaire', 'exercise-view': '✏️ Exercices', 'comprendre-view': '📖 Comprendre', 'prof-view': '🧑‍🏫 Cours particulier',
     'talk-view': '💬 Discuter', 'roleplay-view': '💼 Jeu de rôle / travail / formation', 'replay-view': '🎬 Rejouer un entretien', 'prep-view': '📚 Kit de préparation',
@@ -3045,6 +3045,11 @@ if (firebaseAvailable) {
                 const articleCount = getArticleReviewItems().length;
                 if (studyLangCode() !== 'nl' && !langHas('complet')) {
                     voc.innerHTML = `
+                    <div class="hub-card accent" style="grid-column:1 / -1;" onclick="showPairs()">
+                        <span class="hub-card-icon">🔗</span>
+                        <div class="hub-card-title">Relier les mots</div>
+                        <div class="hub-card-desc">10 nouveaux mots, les plus courants d'abord</div>
+                    </div>
                     <div class="hub-card" style="grid-column:1 / -1;" onclick="showConjugaison()"><span class="hub-card-icon">🔤</span><div class="hub-card-title">Conjugaison ${studyLang().nom}</div><div class="hub-card-desc">${conjugationData.length} verbes fréquents, quatre temps, avec entraînement écrit et audio.</div></div>
                     <div class="hub-card" style="grid-column:1 / -1;" onclick="vocabListenOpen()"><span class="hub-card-icon">🎧</span><div class="hub-card-title">Écoute en continu</div><div class="hub-card-desc">Mots et conjugaison, en boucle ou 😴</div></div>
                     <div class="hub-card" style="grid-column:1 / -1;" onclick="studyReturnFn = showVocab; startRevision()"><span class="hub-card-icon">🔁</span><div class="hub-card-title">Mots à revoir</div><div class="hub-card-desc">${wordCount} mot${wordCount > 1 ? 's' : ''} à réviser, avec ton tuteur.</div></div>
@@ -3052,6 +3057,11 @@ if (firebaseAvailable) {
                     return;
                 }
                 voc.innerHTML = `
+                    <div class="hub-card accent" style="grid-column:1 / -1;" onclick="showPairs()">
+                        <span class="hub-card-icon">🔗</span>
+                        <div class="hub-card-title">Relier les mots</div>
+                        <div class="hub-card-desc">10 nouveaux mots, les plus courants d'abord</div>
+                    </div>
                     <div class="hub-card" style="grid-column:1 / -1;" onclick="showConjugaison()">
                         <span class="hub-card-icon">🔤</span>
                         <div class="hub-card-title">Conjugaison</div>
@@ -7413,6 +7423,7 @@ Reste bref et concret, évite les corrections interminables. Ne remets jamais en
                 <div class="cat-bar" style="margin-bottom:var(--space-3);"><div class="cat-bar-fill" style="width:${pct}%"></div></div>
                 <div class="hub-grid single">
                     <div class="hub-card accent" onclick="vocabTrain()"><span class="hub-card-icon">✍️</span><div class="hub-card-title">S'entraîner</div><div class="hub-card-desc">Avec ton tuteur, à l'oral ou avec les cartes : du plus courant au plus rare, par paquets.</div></div>
+                    <div class="hub-card" onclick="showPairs(vocabCurrent.kind, vocabCurrent.key)"><span class="hub-card-icon">🔗</span><div class="hub-card-title">Relier les mots</div><div class="hub-card-desc">10 mots à découvrir, relier et retrouver.</div></div>
                     <div class="hub-card" onclick="vocabListen()"><span class="hub-card-icon">🎧</span><div class="hub-card-title">Écouter</div><div class="hub-card-desc">Les mots lus en néerlandais et en français, mains libres.</div></div>
                     <div class="hub-card" onclick="vocabTalk()"><span class="hub-card-icon">💬</span><div class="hub-card-title">En parler</div><div class="hub-card-desc">Une conversation avec ton tuteur qui t'amène à employer 8 de ces mots, puis le bilan des mots placés.</div></div>
                     ${kind === 'file' ? `<div class="hub-card" onclick="showWordList('vocab', '${key}')"><span class="hub-card-icon">📋</span><div class="hub-card-title">Voir la liste</div><div class="hub-card-desc">Chercher, filtrer, sélectionner des mots pour en faire une liste.</div></div>` : ''}
@@ -8107,7 +8118,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             ]
         };
         const NAV_VIEW_TAB = {
-            'conjugaison-view': 'train', 'conj-training-view': 'train', 'vocabcat-view': 'mots', 'wordlist-view': 'mots',
+            'conjugaison-view': 'train', 'conj-training-view': 'train', 'pairs-view': 'train', 'vocabcat-view': 'mots', 'wordlist-view': 'mots',
             'memory-view': 'jeux', 'anagram-view': 'jeux', 'timeattack-view': 'jeux', 'swipe-view': 'jeux', 'swipe-select-view': 'jeux',
             'apprendre-view': 'parcours', 'modguide-view': 'parcours', 'modrp-view': 'parcours', 'lesson-view': 'parcours', 'prof-view': 'prof', 'comprendre-view': 'grammaire', 'ordre-view': 'ordre',
             'talk-view': 'discuter', 'roleplay-view': 'travail', 'replay-view': 'travail', 'prep-view': 'travail', 'tutor-view': 'travail', 'listen-view': 'ecouter', 'scene-view': 'ecouter', 'car-view': 'voiture', 'acours-view': 'parcours'
@@ -8196,7 +8207,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
         function navHistoryLeave(id) {
             const stops = {
                 'talk-view': () => talkStop(), 'routine-view': () => routineQuitRun(), 'replay-view': () => rpReplayStop(),
-                'listen-view': () => listenStop(), 'car-view': () => carStop(), 'modguide-view': () => guideStopListen(),
+                'listen-view': () => listenStop(), 'car-view': () => carStop(), 'modguide-view': () => { mdStop(); guideStopListen(); }, 'pairs-view': () => mdStop(),
                 'prof-view': () => profStopAudio(), 'timeattack-view': () => rushStop(),
                 'roleplay-view': () => { if (rpIsRecording && rpRecognition) rpRecognition.stop(); }
             };
@@ -17026,6 +17037,246 @@ Réponds UNIQUEMENT en JSON : {"forces": ["2 ou 3 points forts précis, avec un 
             return null;
         }
 
+        // ===== Relier les mots (Joas, 23 décembre 2026 : « que la personne qui commence puisse se driller
+        // sur les mots et les retrouver dans la langue cible, et que ce soit central, pas sur un bout de
+        // page ») =====
+        // Un seul moteur plein écran, sans Gemini, pour l'étape « mots » des modules guidés et pour
+        // Vocabulaire (showPairs). Par paquets de 5 au plus : découvrir (un mot en grand, lu) → relier
+        // français / langue étudiée → relier à l'oreille → retrouver parmi 4 cartes ; un raté revient
+        // jusqu'à être réussi, puis une dernière fois à la fin. mdRun rend { total, missed, skipped } ou
+        // null (quitté). L'exercice est posé DANS l'écran en cours : le bouton retour le ferme avec lui.
+        let md = null;
+        const mdSaid = nl => String(nl || '').split(/\s*\/\s*/)[0].replace(/\([^)]*\)/g, '').trim();
+        const mdFr = fr => String(fr || '').split(/\s*\/\s*/).filter(Boolean).slice(0, 2).join(' / ');
+        const mdKey = t => normalize(String(t || ''));
+        const mdSame = (a, b) => mdKey(a.nl) === mdKey(b.nl) || mdKey(mdFr(a.fr)) === mdKey(mdFr(b.fr));
+        const mdWait = ms => new Promise(r => setTimeout(r, ms));
+
+        // Paquets de taille égale (jamais un dernier paquet d'un seul mot).
+        function mdPacks(items) {
+            const n = Math.max(1, Math.ceil(items.length / 5)), out = [];
+            for (let i = 0; i < n; i++) out.push(items.slice(Math.round(i * items.length / n), Math.round((i + 1) * items.length / n)));
+            return out.filter(p => p.length);
+        }
+
+        async function mdSay(d, ...parts) {
+            const k = ++d.voice, ss = window.speechSynthesis;
+            if (!ss) return;
+            if (ss.speaking || ss.pending) { ss.cancel(); await mdWait(150); }
+            for (const [text, lang, rate] of parts) {
+                if (md !== d || d.voice !== k) return;
+                await conjAudioSpeak(text, lang, rate);
+            }
+        }
+        const mdSayNl = (d, x) => mdSay(d, [mdSaid(x.nl), 'nl', 0.85]);
+
+        function mdStop() {
+            const d = md;
+            if (!d) return;
+            md = null;
+            try { window.speechSynthesis.cancel(); } catch (e) { /* pas de voix */ }
+            d.el.remove();
+            if (d.resolve) d.resolve(null);
+        }
+        function mdBar(d, add) {
+            d.done += add || 0;
+            d.el.querySelector('.md-bar > div').style.width = Math.min(100, Math.round(d.done / Math.max(1, d.total) * 100)) + '%';
+        }
+        // Affiche une question ; setup branche les boutons et appelle ok(valeur). Rend null si on quitte.
+        function mdAsk(d, title, body, foot, setup) {
+            if (md !== d) return Promise.resolve(null);
+            d.el.querySelector('.md-title').textContent = title;
+            d.el.querySelector('.md-body').innerHTML = body;
+            d.el.querySelector('.md-foot').innerHTML = foot || '';
+            return new Promise(resolve => {
+                d.resolve = v => { d.resolve = null; resolve(v); };
+                setup(v => { if (md === d && d.resolve) d.resolve(v); });
+            });
+        }
+        const mdLong = list => list.some(t => String(t).length > 22) ? ' long' : '';
+
+        // 1) Découvrir. « Je le connais » (Vocabulaire) : le mot sort, un autre prend sa place.
+        async function mdDiscover(d, pack) {
+            for (let i = 0; i < pack.length; i++) {
+                const x = pack[i];
+                const say = () => mdSay(d, [mdSaid(x.nl), 'nl', 0.85], [mdSaid(x.fr), 'fr', 1.05]);
+                const v = await mdAsk(d, 'Découvre le mot', `<button type="button" class="md-word" aria-label="Réécouter"><span class="md-nl">${rpEscapeHtml(x.nl)}</span><span class="md-spk">🔊</span><span class="md-fr">${rpEscapeHtml(mdFr(x.fr))}</span></button>`,
+                    `<button type="button" class="btn btn-green" data-v="next">Suivant ➜</button>${d.o.known ? '<button type="button" class="cards-idk" data-v="known">✅ Je le connais déjà</button>' : ''}`,
+                    ok => {
+                        d.el.querySelector('.md-word').onclick = say;
+                        d.el.querySelectorAll('.md-foot button').forEach(b => { b.onclick = () => ok(b.dataset.v); });
+                        say();
+                    });
+                if (v === null || v === 'skip') return v;
+                if (v === 'known') {
+                    d.o.known(x);
+                    const other = d.o.more && d.o.more();
+                    if (other) { pack[i] = other; d.all.push(other); i--; continue; }
+                    pack.splice(i, 1);
+                    i--;
+                    d.total -= 4;
+                    mdBar(d, 0);
+                    continue;
+                }
+                mdBar(d, 1);
+            }
+            return pack;
+        }
+
+        // 2) et 3) Relier. ear : 🔊 à gauche au lieu du français.
+        async function mdMatch(d, pack, ear) {
+            const right = cardShuffle(pack);
+            const long = mdLong(pack.map(x => x.nl).concat(ear ? [] : pack.map(x => mdFr(x.fr))));
+            const cell = (side, i, html, label) => `<button type="button" class="md-card" data-side="${side}" data-i="${i}"${label ? ` aria-label="${label}"` : ''}>${html}</button>`;
+            const rows = pack.map((x, i) => cell('l', i, ear ? '🔊' : rpEscapeHtml(mdFr(x.fr)), ear ? 'Écouter le mot ' + (i + 1) : '') + cell('r', i, rpEscapeHtml(right[i].nl))).join('');
+            const v = await mdAsk(d, ear ? 'Écoute 🔊 et touche le mot entendu' : 'Relie les mots', `<div class="md-grid${ear ? ' ear' : ''}${long}">${rows}</div>`, '', ok => {
+                let sel = null, left = pack.length;
+                const item = b => (b.dataset.side === 'l' ? pack : right)[+b.dataset.i];
+                d.el.querySelectorAll('.md-card').forEach(b => {
+                    b.onclick = () => {
+                        if (b.classList.contains('ok') || b.classList.contains('ko')) return;
+                        const x = item(b), isNl = b.dataset.side === 'r';
+                        if (ear ? !isNl : isNl) mdSayNl(d, x);
+                        if (!sel || sel.dataset.side === b.dataset.side) {
+                            if (sel) sel.classList.remove('sel');
+                            sel = b;
+                            b.classList.add('sel');
+                            return;
+                        }
+                        const a = sel;
+                        sel = null;
+                        a.classList.remove('sel');
+                        const good = mdSame(item(a), x);
+                        answerFx(good);
+                        [a, b].forEach(c => c.classList.add(good ? 'ok' : 'ko'));
+                        if (!good) {
+                            d.missed.add(a.dataset.side === 'l' ? item(a) : x);
+                            setTimeout(() => [a, b].forEach(c => c.classList.remove('ko')), 550);
+                            return;
+                        }
+                        mdBar(d, 1);
+                        if (!--left) setTimeout(() => ok(true), 700);
+                    };
+                });
+            });
+            return v;
+        }
+
+        // 4) Retrouver le mot parmi 4 cartes. Un raté est redemandé un peu plus loin.
+        async function mdFind(d, pack, last) {
+            const queue = cardShuffle(pack), first = new Set(pack);
+            while (queue.length) {
+                const x = queue.shift();
+                const near = y => Math.abs(mdKey(y.nl).length - mdKey(x.nl).length) + (y.file === x.file ? 0 : 4) + Math.random() * 5;
+                const decoys = [];
+                cardShuffle(d.all.concat(d.o.decoys || [])).map(y => [near(y), y]).sort((p, q) => p[0] - q[0]).forEach(([, y]) => {
+                    if (decoys.length < 3 && !mdSame(y, x) && !decoys.some(z => mdKey(z.nl) === mdKey(y.nl))) decoys.push(y);
+                });
+                const cards = cardShuffle([x].concat(decoys));
+                const good = await mdAsk(d, last ? 'Encore une fois, ceux qui résistent' : 'Retrouve le mot', `<div class="md-q">${rpEscapeHtml(mdFr(x.fr))}</div>
+                    <div class="md-grid find${mdLong(cards.map(c => c.nl))}">${cards.map((c, i) => `<button type="button" class="md-card" data-i="${i}">${rpEscapeHtml(c.nl)}</button>`).join('')}</div>`,
+                    '<button type="button" class="cards-idk">🤷 Je ne sais pas</button>', ok => {
+                        const btns = [...d.el.querySelectorAll('.md-card')], foot = d.el.querySelector('.md-foot');
+                        let over = false;
+                        const pick = b => {
+                            if (over) return;
+                            over = true;
+                            const yes = !!b && cards[+b.dataset.i] === x;
+                            answerFx(yes);
+                            btns.forEach((c, i) => c.classList.add(cards[i] === x ? 'ok' : c === b ? 'ko' : 'off'));
+                            const said = mdSayNl(d, x);
+                            if (yes) { foot.innerHTML = ''; Promise.all([mdWait(700), Promise.race([said, mdWait(1800)])]).then(() => ok(true)); return; }
+                            foot.innerHTML = '<button type="button" class="btn btn-green">Continuer ➜</button>';
+                            foot.firstChild.onclick = () => ok(false);
+                        };
+                        btns.forEach(b => { b.onclick = () => pick(b); });
+                        foot.firstChild.onclick = () => pick(null);
+                    });
+                if (good === null || good === 'skip') return good;
+                if (!last && first.delete(x) && d.o.mark) d.o.mark(x, good, good && !d.missed.has(x));
+                if (good) mdBar(d, last ? 0 : 1);
+                else { d.missed.add(x); queue.splice(Math.min(2, queue.length), 0, x); }
+            }
+            return true;
+        }
+
+        // o : packs, decoys, mark(mot, juste, sansFaute), known(mot), more(), onExit(), skip (« Je les connais »)
+        async function mdRun(host, o) {
+            mdStop();
+            const el = document.createElement('div');
+            el.className = 'md-stage';
+            el.innerHTML = `<div class="md-top"><button type="button" class="md-x" aria-label="Quitter">✕</button><div class="md-bar"><div></div></div>${o.skip ? '<button type="button" class="md-skip">Je les connais ⏭</button>' : ''}</div>
+                <div class="md-title"></div><div class="md-body"></div><div class="md-foot"></div>`;
+            host.appendChild(el);
+            const packs = o.packs.map(p => p.slice()), all = [].concat(...packs);
+            const d = md = { el, o, all, missed: new Set(), total: all.length * 4, done: 0, voice: 0, resolve: null };
+            el.querySelector('.md-x').onclick = () => { mdStop(); o.onExit(); };
+            if (o.skip) el.querySelector('.md-skip').onclick = () => { if (d.resolve) d.resolve('skip'); };
+            let n = 0;
+            const run = async () => {
+                for (const p of packs) {
+                    const pack = await mdDiscover(d, p);
+                    if (!Array.isArray(pack)) return pack;
+                    if (!pack.length) continue;
+                    n += pack.length;
+                    for (const f of [() => pack.length > 1 ? mdMatch(d, pack, false) : (mdBar(d, 1), true),
+                        () => pack.length > 1 && window.speechSynthesis ? mdMatch(d, pack, true) : (mdBar(d, pack.length), true),
+                        () => mdFind(d, pack)]) {
+                        const v = await f();
+                        if (v !== true) return v;
+                    }
+                }
+                return packs.length > 1 && d.missed.size ? mdFind(d, [...d.missed], true) : true;
+            };
+            const res = await run();
+            if (md !== d || res === null) return null;
+            return { total: n, missed: [...d.missed], skipped: res === 'skip', d };
+        }
+
+        // Vocabulaire → 🔗 Relier les mots : 10 mots pas encore sus, du plus courant au plus rare (tout le
+        // vocabulaire, ou la fiche ouverte). Su = réussi sans faute dans deux séances (rushRecord).
+        let mdSeen = new Set();
+        async function showPairs(kind, key) {
+            conjAudioStop();
+            const src = (kind ? vocabItems(kind, key) : fondWords(5000)).filter(i => i.nl && i.fr);
+            const todo = src.filter(i => !state.stats.trueMastered[i.id + '::fr2nl'] && !isActiveWord(i.id));
+            let pool = (todo.length ? todo : src).filter(i => !mdSeen.has(i.id));
+            if (!pool.length) { mdSeen = new Set(); pool = todo.length ? todo : src; }
+            if (!pool.length) { alert('Aucun mot à travailler ici pour le moment.'); return; }
+            const take = () => { const x = pool.shift(); if (x) mdSeen.add(x.id); return x; };
+            pool = pool.slice();
+            const items = [];
+            while (items.length < 10 && pool.length) items.push(take());
+            let v = document.getElementById('pairs-view');
+            if (!v) {
+                v = document.createElement('div');
+                v.id = 'pairs-view';
+                v.className = 'view';
+                const ref = document.getElementById('listen-view');
+                ref.parentNode.insertBefore(v, ref);
+            }
+            const back = () => { if (kind) vocabOpenCat(kind, key); else showVocab('train'); };
+            document.querySelectorAll('.view').forEach(x => x.classList.remove('active'));
+            v.innerHTML = '';
+            v.classList.add('active');
+            setActiveNav('nav-vocab', 'train');
+            const r = await mdRun(v, {
+                packs: mdPacks(items), decoys: src.slice(0, 200), onExit: back, more: take,
+                known: x => { const k = x.id + '::fr2nl'; state.stats.trueMastered[k] = true; state.stats.wrongCount[k] = 0; if (!state.mastered.includes(k)) state.mastered.push(k); save(); },
+                mark: (x, ok, clean) => { if (!ok || clean) rushRecord({ item: x, toNl: true }, ok); save(); }
+            });
+            if (!r) return;
+            const d = r.d;
+            d.done = d.total;
+            mdBar(d, 0);
+            d.el.querySelector('.md-title').textContent = '';
+            d.el.querySelector('.md-foot').innerHTML = '';
+            const row = x => `<div class="prep-row"><span class="prep-nl">${rpEscapeHtml(x.nl)}</span><span class="prep-fr">${rpEscapeHtml(mdFr(x.fr))}</span><span class="prep-actions">${speakBtnHtml(mdSaid(x.nl))}</span></div>`;
+            d.el.querySelector('.md-body').innerHTML = `<div class="md-end"><div class="md-q">${r.total ? `🎉 ${r.total} mot${r.total > 1 ? 's' : ''} travaillé${r.total > 1 ? 's' : ''}` : '👏 Tu les connaissais tous'}</div>
+                ${nextStepHtml({ kind: 'mots', silent: true, again: { label: '🔗 10 autres mots', run: () => showPairs(kind, key) }, back: { label: '← Retour', run: back } })}
+                ${r.missed.length ? `<p class="report-meta">Ceux qui t'ont résisté :</p>${r.missed.map(row).join('')}` : r.total ? '<p class="report-meta">Sans aucune faute !</p>' : ''}</div>`;
+        }
+
         const GUIDE_BEATS = ['scene', 'portrait', 'vocab', 'ecoute', 'jouer', 'regle', 'exercices', 'jeu'];
         const GUIDE_BEAT_LABELS = { scene: 'Mise en situation', portrait: 'Toi', vocab: 'Les mots', ecoute: 'Écoute', jouer: 'À toi de jouer', regle: 'La règle', exercices: 'Exercices', jeu: 'Jeu de rôle' };
         const GUIDE_PORTRAIT_Q = {
@@ -17303,17 +17554,26 @@ Réponds UNIQUEMENT en JSON : {"forces": ["2 ou 3 points forts précis, avec un 
             async vocab(e, token) {
                 const verbFr = v => { const c = conjugationData.find(x => x.infinitief === v); return c ? c.fr : ''; };
                 const items = e.vocab.verbes.map(v => ({ nl: v, fr: verbFr(v) })).concat(e.vocab.mots, e.vocab.phrases || []);
-                await gSay('Voici les mots dont tu vas avoir besoin. Écoute-les une fois :');
-                if (!guideAlive(token)) return;
-                guideBubble('info', `<div class="guide-vocab">${items.map(x => `<div class="prep-row"><span class="prep-nl">${rpEscapeHtml(x.nl)}</span><span class="prep-fr">${rpEscapeHtml(x.fr || '')}</span><span class="prep-actions">${speakBtnHtml(x.nl)}</span></div>`).join('')}</div>`);
-                for (const x of items) {
-                    if (!guideAlive(token) || guide.skipBeat) break;
-                    await conjAudioSay(x.nl, 'nl', 0.85);
-                    if (x.fr) await conjAudioSay(x.fr.replace(/\s*\/\s*/g, ', '), 'fr', 1.1);
-                    await conjAudioWait(350);
-                }
+                await gSay("On apprend d'abord les mots de cette étape.");
                 if (!guideAlive(token) || guide.skipBeat) return;
-                await guideButtons([['ok', "➡️ C'est bon, on continue"]]);
+                // Mots et phrases en paquets séparés, sauf s'il n'y a qu'une ou deux phrases.
+                const short = items.filter(x => x.nl && x.fr), ph = e.vocab.phrases || [];
+                const words = ph.length > 2 ? short.filter(x => !ph.includes(x)) : short;
+                const r = await mdRun(document.getElementById('modguide-view'), {
+                    packs: mdPacks(words).concat(ph.length > 2 ? mdPacks(short.filter(x => ph.includes(x))) : []),
+                    skip: true,
+                    onExit: () => { guideQuit(); showApprendre(); },
+                    // Le même mot dans Vocabulaire profite de l'exercice.
+                    mark: (x, ok, clean) => {
+                        const it = fullDb.find(i => mdKey(i.nl) === mdKey(x.nl));
+                        if (it && (!ok || clean)) { rushRecord({ item: it, toNl: true }, ok); save(); }
+                    }
+                });
+                if (!r) return;
+                mdStop();
+                if (!guideAlive(token)) return;
+                guideBubble('info', `<details class="guide-vocab"><summary>📖 Les mots de l'étape</summary>${items.map(x => `<div class="prep-row"><span class="prep-nl">${rpEscapeHtml(x.nl)}</span><span class="prep-fr">${rpEscapeHtml(x.fr || '')}</span><span class="prep-actions">${speakBtnHtml(x.nl)}</span></div>`).join('')}</details>`);
+                if (!r.skipped) await gSay(r.missed.length ? 'Bien. Tu vas retrouver ces mots tout de suite dans la conversation.' : 'Sans faute ! Maintenant, on les retrouve dans une conversation.');
             },
 
             async ecoute(e, token) {
@@ -22937,7 +23197,7 @@ ${fmt}`;
         function buddyPartner() { return TALK_PARTNERS[buddySettings().partner]; }
 
         // Écrans qui ont déjà leur propre micro : le bouton flottant s'y efface.
-        const BUDDY_HIDDEN_VIEWS = ['timeattack-view', 'car-view', 'routine-view', 'listen-view', 'tutor-view', 'talk-view', 'replay-view', 'prof-view', 'modguide-view', 'roleplay-view', 'scene-view', 'compte-view', 'onboarding-view'];
+        const BUDDY_HIDDEN_VIEWS = ['pairs-view', 'timeattack-view', 'car-view', 'routine-view', 'listen-view', 'tutor-view', 'talk-view', 'replay-view', 'prof-view', 'modguide-view', 'roleplay-view', 'scene-view', 'compte-view', 'onboarding-view'];
         function buddyRefreshFab() {
             const fab = document.getElementById('buddy-fab');
             if (!fab) return;
@@ -22989,6 +23249,7 @@ ${fmt}`;
             rejouer: { desc: 'rejouer un vrai entretien mot pour mot', run: () => rpShowReplayList() },
             etude_de_cas: { desc: 'étude de cas (business case)', run: () => { showRoleplay('travail'); rpShowCaseHome(); } },
             travail: { desc: 'mises en situation dans mon métier', run: () => { showRoleplay('travail'); rpShowJobHome(); } },
+            relier: { desc: "apprendre de nouveaux mots en les reliant à leur traduction", run: () => showPairs() },
             jeux: { desc: "jeux de vocabulaire ; params.jeu parmi memory, chrono (⚡ Rush, 60 secondes), anagramme, tri", run: p => ({ memory: startMemory, chrono: startRush, anagramme: startAnagram, tri: showSwipeSelect }[p.jeu] || showReviser)() },
             profil: { desc: 'profil, statistiques, carte des compétences', run: () => showProfil() }
         };
@@ -23035,6 +23296,7 @@ ${fmt}`;
                 const named = all.find(x => normalize(x.titre).split(/\s+/).some(w => w.length > 4 && t.includes(' ' + w + ' ')));
                 return { action: 'module', params: { module: named ? named.id : null } };
             }
+            if (has(/relier|nouveaux mots/)) return { action: 'relier' };
             if (has(/memory/)) return { action: 'jeux', params: { jeu: 'memory' } };
             if (has(/contre la montre|chrono|\brush\b/)) return { action: 'jeux', params: { jeu: 'chrono' } };
             if (has(/anagram|melange/)) return { action: 'jeux', params: { jeu: 'anagramme' } };
