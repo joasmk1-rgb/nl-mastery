@@ -54,6 +54,15 @@
         .header-stats { display: flex; align-items: center; gap: 8px; }
         .xp-mini-badge { background: var(--surface-2); color: var(--text); padding: 5px 10px; border-radius: var(--radius-pill); font-weight: 700; font-size: 0.78rem; display: flex; align-items: center; gap: 4px; }
         .notif-bell-btn { position: relative; background: none; border: none; font-size: 1.15rem; cursor: pointer; padding: 4px; line-height: 1; color: var(--text); }
+        .lang-switch { position: relative; }
+        .lang-flag { display: block; width: 27px; height: 18px; border-radius: 4px; box-shadow: 0 0 0 1px var(--border); flex: none; }
+        #lang-btn { padding: 11px 4px; }
+        .lang-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 1600; min-width: 200px; padding: 6px; border-radius: 14px; border: 1px solid var(--border); background: var(--card-bg); box-shadow: 0 10px 28px rgba(0,0,0,.3); }
+        .lang-menu button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 46px; padding: 8px 10px; border: none; border-radius: 10px; background: none; color: var(--text); font: inherit; font-size: 1rem; text-align: left; cursor: pointer; }
+        .lang-menu button.on { background: color-mix(in srgb, var(--primary) 16%, transparent); font-weight: 700; }
+        .lang-menu button:disabled { opacity: .5; }
+        .lang-menu b { margin-left: auto; color: var(--primary); }
+        @media (max-width: 430px) { header { padding-left: 12px; padding-right: 10px; } .header-stats { gap: 5px; } .header-title { font-size: 1.05rem; white-space: nowrap; } .xp-mini-badge { padding: 5px 7px; font-size: 0.72rem; white-space: nowrap; } #cecr-badge { padding: 5px 8px; font-size: 0.8rem; } }
         .notif-badge { position: absolute; top: -2px; right: -4px; background: var(--wrong); color: white; font-size: 0.62rem; font-weight: 800; min-width: 15px; height: 15px; border-radius: 999px; display: flex; align-items: center; justify-content: center; padding: 0 3px; line-height: 1; }
 
         /* Navigation & Views */

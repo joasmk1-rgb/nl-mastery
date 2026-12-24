@@ -9423,6 +9423,39 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
             location.reload();
         }
 
+        // Drapeau en haut à droite (Joas, 25 décembre 2026) : changer de langue étudiée depuis n'importe
+        // quel écran à bandeau. Drapeaux dessinés : Windows n'affiche pas les drapeaux emoji.
+        const LANG_FLAGS = {
+            nl: '<path fill="#fff" d="M0 0h30v20H0z"/><path fill="#ae1c28" d="M0 0h30v6.7H0z"/><path fill="#21468b" d="M0 13.3h30V20H0z"/>',
+            en: '<path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="M0 0l30 20M30 0L0 20"/><path stroke="#c8102e" stroke-width="1.6" d="M0 0l30 20M30 0L0 20"/><path stroke="#fff" stroke-width="6.6" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/>',
+            es: '<path fill="#aa151b" d="M0 0h30v20H0z"/><path fill="#f1bf00" d="M0 5h30v10H0z"/>',
+            ru: '<path fill="#fff" d="M0 0h30v20H0z"/><path fill="#0039a6" d="M0 6.7h30v6.6H0z"/><path fill="#d52b1e" d="M0 13.3h30V20H0z"/>',
+            ar: '<path fill="#0f766e" d="M0 0h30v20H0z"/><text x="15" y="14" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">ع</text>'
+        };
+        const LANG_MENU_NAMES = { nl: 'Néerlandais', en: 'Anglais', es: 'Espagnol', ru: 'Russe <small>(essai)</small>', ar: 'Arabe <small>(essai)</small>' };
+        const langFlagSvg = c => `<svg class="lang-flag" viewBox="0 0 30 20" aria-hidden="true">${LANG_FLAGS[c] || ''}</svg>`;
+        function langMenuRender() {
+            const box = document.getElementById('lang-switch');
+            if (!box) return;
+            const cur = studyLangCode();
+            box.innerHTML = `<button type="button" id="lang-btn" class="notif-bell-btn" aria-haspopup="true" aria-expanded="false" aria-label="Langue étudiée : ${LANG_MENU_NAMES[cur].replace(/<.*/, '')}. Changer" onclick="langMenuToggle()">${langFlagSvg(cur)}</button>
+                <div id="lang-menu" class="lang-menu" hidden>${Object.keys(LANG_MENU_NAMES).map(c => `<button type="button" class="${c === cur ? 'on' : ''}" ${c === cur ? 'aria-current="true"' : ''} onclick="langMenuPick('${c}')">${langFlagSvg(c)}<span>${LANG_MENU_NAMES[c]}</span>${c === cur ? '<b>✓</b>' : ''}</button>`).join('')}</div>`;
+        }
+        function langMenuToggle(open) {
+            const m = document.getElementById('lang-menu'), b = document.getElementById('lang-btn');
+            if (!m || !b) return;
+            m.hidden = open === undefined ? !m.hidden : !open;
+            b.setAttribute('aria-expanded', String(!m.hidden));
+        }
+        function langMenuPick(c) {
+            if (c === studyLangCode()) { langMenuToggle(false); return; }
+            document.querySelectorAll('#lang-menu button').forEach(b => { b.disabled = true; });
+            studyLangChange(c);
+        }
+        document.addEventListener('click', e => { if (!e.target.closest('#lang-switch')) langMenuToggle(false); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') langMenuToggle(false); });
+        langMenuRender();
+
 
         // ===== Configuration Gemini centralisée (Profil → 🤖 Intelligence IA) =====
         // SOURCE UNIQUE de configuration Gemini dans toute l'application : localStorage
