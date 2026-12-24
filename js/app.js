@@ -1734,6 +1734,7 @@ async function adminTransfer() {
             progress_en: old.progress_en || {},
             progressRev_en: syncNewRev(), progressEpoch_en: Date.now()
         };
+        if (old.progress_es) { patchTo.progress_es = old.progress_es; patchTo.progressRev_es = syncNewRev(); patchTo.progressEpoch_es = Date.now(); }
         if (old.beta) { patchTo.beta = true; if (old.inviteCode) patchTo.inviteCode = old.inviteCode; }
         await db.collection('users').doc(to).update(patchTo);
         await db.collection('users').doc(from).update({ disabled: true, transferredTo: to });
