@@ -460,6 +460,30 @@
         .conj-audio-controls .btn { margin: 0; flex: 1; padding: 10px 6px; }
         .audio-live { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border, rgba(127,127,127,.2)); }
         .audio-live .conj-audio-chips { justify-content: center; }
+        /* Écoute en plein écran : la phrase au centre, le reste discret */
+        .conj-card.listen-stage { position: fixed; inset: 0; z-index: 1500; margin: 0; max-width: none; width: auto; border: none; border-radius: 0; box-shadow: none; background: var(--bg); display: flex; flex-direction: column; align-items: center; overflow-y: auto; padding: calc(10px + env(safe-area-inset-top, 0px)) 18px calc(18px + env(safe-area-inset-bottom, 0px)); }
+        .listen-stage > * { width: 100%; max-width: 680px; flex: none; box-sizing: border-box; }
+        .ls-top { display: flex; align-items: center; justify-content: space-between; }
+        .ls-top button { width: 48px; height: 48px; border: none; background: none; color: var(--text-secondary); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+        .ls-x { margin-left: -12px; }
+        .ls-gear { margin-right: -12px; }
+        .listen-stage .audio-timer { margin: 0; font-size: 0.95rem; }
+        .listen-stage .conj-audio-now { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; padding: 12px 0; }
+        .listen-stage .conj-audio-verb { font-size: 1rem; margin-bottom: 14px; }
+        .listen-stage .conj-audio-nl, .listen-stage .conj-audio-fr { margin: 10px 0; text-wrap: balance; overflow-wrap: anywhere; line-height: 1.3; color: var(--text); }
+        .listen-stage .conj-audio-nl { font-size: clamp(2rem, 9vw, 3rem); }
+        .listen-stage .conj-audio-fr { font-size: clamp(1.3rem, 5.6vw, 1.8rem); color: var(--text-secondary); }
+        .listen-stage .conj-audio-fr:nth-child(2) { font-size: clamp(1.7rem, 7.5vw, 2.4rem); font-weight: 700; color: var(--text); }
+        .listen-stage .long .conj-audio-nl, .listen-stage .long .conj-audio-fr:nth-child(2) { font-size: clamp(1.45rem, 6.4vw, 2.1rem); }
+        .listen-stage .long .conj-audio-fr { font-size: clamp(1.1rem, 4.8vw, 1.45rem); }
+        .listen-stage .conj-audio-nl b { color: color-mix(in srgb, var(--primary) 60%, var(--text)); }
+        .listen-stage .conj-audio-controls { justify-content: center; }
+        .listen-stage .conj-audio-controls .btn { flex: 0 1 150px; background: none; box-shadow: none; color: var(--text-secondary); }
+        .listen-stage .wa-mark .btn { min-height: 56px; border: 2px solid; background: none; box-shadow: none; color: var(--text); }
+        .listen-stage .wa-mark .btn-green { border-color: color-mix(in srgb, var(--success) 65%, transparent); }
+        .listen-stage .wa-mark .btn-red { border-color: color-mix(in srgb, var(--wrong) 65%, transparent); }
+        .listen-stage #wa-mark-fb { min-height: 1.4em; margin-top: 8px; text-align: center; }
+        .listen-stage:not(.open) .audio-live { display: none; }
         .conj-tense-card { background: var(--surface-2); border-radius: var(--radius-md); padding: 10px 12px; }
         .conj-tense-name { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); margin-bottom: 4px; }
         .conj-tense-row { display: flex; align-items: center; gap: 8px; padding: 2px 0; font-size: 0.95rem; }

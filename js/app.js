@@ -5141,13 +5141,12 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
 
             audioPlayersClear();
             document.getElementById(boxId).innerHTML = `
-                <div class="conj-card conj-audio">
-                    <div class="conj-audio-title">🎧 ${cont ? 'Écoute en continu' : 'Écouter et répéter'} <span id="audio-timer" class="audio-timer"></span></div>
+                <div class="conj-card conj-audio listen-stage">
+                    ${listenStageTop(setupCall)}
                     <div id="conj-audio-now" class="conj-audio-now"></div>
                     <div class="conj-audio-controls">
                         <button type="button" class="btn btn-gray" id="conj-audio-pause" data-audio-pause onclick="conjAudioTogglePause()">⏸ Pause</button>
                         <button type="button" class="btn btn-gray" onclick="conjAudioSkip()">⏭ Passer</button>
-                        <button type="button" class="btn btn-gray" onclick="conjAudioStop(); ${setupCall};">⏹ Arrêter</button>
                     </div>
                     <div class="wa-mark">
                         <button type="button" class="btn btn-green" onclick="conjAudioMark(true)">✅ Je la connais</button>
@@ -5214,8 +5213,8 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                         const frText = fr && fr[t] && fr[t][p.key] ? String(fr[t][p.key]) : '';
                         const header = `<div class="conj-audio-verb">${rpEscapeHtml(v.infinitief)} <span>— ${CONJ_TENSE_NAMES[t]} · ${p.plural ? 'pluriel' : 'singulier'}</span></div>`;
                         const card = (showNl, extra) => header +
-                            `<div class="conj-audio-fr">${rpEscapeHtml(frText || '—')}</div>` +
-                            `<div class="conj-audio-nl">${showNl ? rpEscapeHtml(sentence) : '…'}</div>` + (extra || '');
+                            (s.order === 'fr' ? [1, 0] : [0, 1]).map(k => k ? `<div class="conj-audio-fr">${rpEscapeHtml(frText || '—')}</div>`
+                                : `<div class="conj-audio-nl">${showNl ? rpEscapeHtml(sentence) : '…'}</div>`).join('') + (extra || '');
                         if (s.order === 'fr' && frText) {
                             conjAudioShow(card(false));
                             await conjAudioSay(frText, 'fr', s.rate);
@@ -5311,6 +5310,23 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
         // Un lecteur quitté sans l'arrêter (changement d'écran) reste dans la page avec les mêmes identifiants
         // (minuteur, message, réglages) : on l'enlève avant d'en ouvrir un autre, sinon c'est lui qu'on met à jour.
         function audioPlayersClear() { document.querySelectorAll('.conj-audio-now').forEach(el => { const c = el.closest('.conj-card'); if (c) c.remove(); }); }
+        // Écoute en plein écran (Joas, 26 décembre 2026 : « le focus n'est pas sur le texte ») : pendant la
+        // lecture, la carte des deux lecteurs (.listen-stage) couvre la page : ✕, temps restant, ⚙️ (sens,
+        // niveau, temps : repliés), la phrase au centre. Le bouton retour du téléphone la ferme.
+        function listenStageTop(stopCall) {
+            return `<div class="ls-top"><button type="button" class="ls-x" aria-label="Arrêter l'écoute" onclick="conjAudioStop(); ${stopCall};">✕</button>
+                <span id="audio-timer" class="audio-timer"></span>
+                <button type="button" class="ls-gear" aria-label="Réglages" aria-expanded="false" onclick="listenStageGear(this)">⚙️</button></div>`;
+        }
+        function listenStageGear(btn) {
+            const open = btn.closest('.listen-stage').classList.toggle('open');
+            btn.setAttribute('aria-expanded', String(open));
+        }
+        function listenStageBack() {
+            const x = document.querySelector('.view.active .listen-stage .ls-x');
+            if (x) x.click();
+            return !!x;
+        }
         const audioLiveBreath = () => new Promise(r => setTimeout(r, 150));
         function audioLiveHtml(run) {
             const L = run && run.live;
@@ -5581,13 +5597,12 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             const box = document.getElementById(wordAudioCtx.boxId);
             audioPlayersClear();
             box.innerHTML = `
-                <div class="conj-card conj-audio">
-                    <div class="conj-audio-title"><span id="audio-timer" class="audio-timer"></span></div>
+                <div class="conj-card conj-audio listen-stage">
+                    ${listenStageTop('wordAudioRenderSetup()')}
                     <div id="word-audio-now" class="conj-audio-now"></div>
                     <div class="conj-audio-controls">
                         <button type="button" class="btn btn-gray" data-audio-pause onclick="conjAudioTogglePause()">⏸ Pause</button>
                         <button type="button" class="btn btn-gray" onclick="conjAudioSkip()">⏭ Passer</button>
-                        <button type="button" class="btn btn-gray" onclick="conjAudioStop(); wordAudioRenderSetup();">⏹ Arrêter</button>
                     </div>
                     ${ctx.noMark ? '' : `<div class="wa-mark">
                         <button type="button" class="btn btn-green" onclick="wordAudioMark(true)">✅ Je le connais</button>
@@ -5605,6 +5620,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                 const el = document.getElementById('word-audio-now');
                 if (!el) return;
                 const frH = i.frHtml || rpEscapeHtml(i.fr), nlH = i.nlHtml || rpEscapeHtml(i.nl);
+                el.classList.toggle('long', Math.max(String(i.nl).length, String(i.fr).length) > 75);
                 if (s.order === 'nlonly') {
                     el.innerHTML = `<div class="conj-audio-verb"><span>${idx + 1} / ${list.length} · ${i.tag ? rpEscapeHtml(i.tag) : rpEscapeHtml(categoryLabel(i.file))}</span></div>` +
                         `<div class="conj-audio-nl">${nlH}</div><div class="conj-audio-fr">${showSecond ? frH : '…'}</div>`;
@@ -8244,6 +8260,10 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
                 const sheet = document.getElementById('buddy-sheet');
                 if (sheet && sheet.classList.contains('open')) {
                     buddyClose();
+                    try { history.pushState({ nlm: 1, v: NAV_HISTORY.cur, nav: navMode }, ''); } catch (err) { /* pas grave */ }
+                    return;
+                }
+                if (listenStageBack()) {
                     try { history.pushState({ nlm: 1, v: NAV_HISTORY.cur, nav: navMode }, ''); } catch (err) { /* pas grave */ }
                     return;
                 }
