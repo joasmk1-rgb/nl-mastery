@@ -5213,8 +5213,8 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                         run.curForm = { key: formKey, inf: v.infinitief, tense: t, pk: p.stat, label: sentence };
                         const frText = fr && fr[t] && fr[t][p.key] ? String(fr[t][p.key]) : '';
                         const header = `<div class="conj-audio-verb">${rpEscapeHtml(v.infinitief)} <span>— ${CONJ_TENSE_NAMES[t]} · ${p.plural ? 'pluriel' : 'singulier'}</span></div>`;
-                        const card = (showNl, extra, hideFr) => header +
-                            `<div class="conj-audio-fr">${hideFr ? '…' : rpEscapeHtml(frText || '—')}</div>` +
+                        const card = (showNl, extra) => header +
+                            `<div class="conj-audio-fr">${rpEscapeHtml(frText || '—')}</div>` +
                             `<div class="conj-audio-nl">${showNl ? rpEscapeHtml(sentence) : '…'}</div>` + (extra || '');
                         if (s.order === 'fr' && frText) {
                             conjAudioShow(card(false));
@@ -5224,12 +5224,11 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                             conjAudioShow(card(true));
                             await conjAudioSay(sentence, 'nl', s.rate);
                         } else if (s.order === 'nlonly') {
-                            // Compréhension : le néerlandais seul ; la traduction s'affiche après, sans être dite.
-                            conjAudioShow(card(true, '', true));
+                            // Compréhension : seul le néerlandais est dit ; la traduction est affichée dès le début.
+                            conjAudioShow(card(true));
                             await conjAudioSay(sentence, 'nl', s.rate);
                             if (run.stop || run.skip) continue;
                             await conjAudioWait(700);
-                            conjAudioShow(card(true));
                         } else {
                             conjAudioShow(card(true));
                             await conjAudioSay(sentence, 'nl', s.rate);
@@ -5435,7 +5434,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                         ${chip(s.order === 'fr', "wordAudioSet('order','fr')", wordAudioCtx.frFirst || '🇫🇷 Français d\'abord (je cherche)')}
                         ${chip(s.order === 'nlonly', "wordAudioSet('order','nlonly')", '🇳🇱 Néerlandais seulement')}
                     </div>
-                    ${s.order === 'nlonly' ? '<p class="conj-audio-hint">Pour la compréhension : rien n\'est dit en français, la traduction s\'affiche juste après, pour vérifier.</p>' : ''}
+                    ${s.order === 'nlonly' ? '<p class="conj-audio-hint">Pour la compréhension : rien n\'est dit en français, la traduction reste affichée.</p>' : ''}
                     ${audioSpeedPauseHtml(s, 'wordAudioSet')}
                     ${wordAudioCtx.leveled ? `<div class="conj-audio-label">Niveau</div>
                     <div class="conj-audio-chips">${LISTEN_LEVELS.map(([k, l]) => chip(wordListenLevel() === k, `wordAudioSet('level','${k}')`, l)).join('')}</div>` : ''}
@@ -5680,12 +5679,12 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                     show(i, idx, true);
                     await sayNl(i);
                 } else if (s.order === 'nlonly') {
-                    // Compréhension : le néerlandais seul ; la traduction s'affiche après, sans être dite.
-                    show(i, idx, false);
+                    // Compréhension : seul le néerlandais est dit ; la traduction est affichée dès le début
+                    // (Joas, 26 décembre 2026 : « j'en ai besoin pour mieux comprendre »).
+                    show(i, idx, true);
                     await sayNl(i);
                     if (run.stop || run.skip) continue;
                     await conjAudioWait(700);
-                    show(i, idx, true);
                 } else {
                     show(i, idx, true);
                     await sayNl(i);
