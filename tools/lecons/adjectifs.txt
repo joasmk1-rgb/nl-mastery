@@ -1,0 +1,537 @@
+== groot+klein
+: groot grote = grand | klein kleine = petit
+# Les deux mots
+*Groot*, c'est grand. Pense à « gros » : ça commence pareil, mais ici on parle bien de la taille.
+> Het huis is groot. | La maison est grande.
+L'inverse, c'est *klein*, petit.
+> Mijn kamer is klein. | Ma chambre est petite.
+Ici, l'adjectif vient après *is*. Et là, bonne nouvelle : il ne bouge jamais.
+# Le petit e
+Mets maintenant l'adjectif devant le nom. Avec un mot en *de*, on ajoute un e à la fin.
+> een grote auto | une grande voiture
+> een kleine tafel | une petite table
+Avec un mot en *het*, si tu dis *een* devant, pas de e.
+> een groot huis | une grande maison
+> een klein probleem | un petit problème
+Mais avec *het* lui-même, le e revient.
+> het grote huis | la grande maison
+Cette règle vaut pour presque tous les adjectifs. On va la croiser à chaque fois, donc n'essaie pas de tout retenir aujourd'hui.
+# Dans la vie
+Pour les vêtements, trop petit, c'est *te klein*.
+> Deze schoenen zijn te klein. | Ces chaussures sont trop petites.
+> Hoe groot ben je? | Tu mesures combien ?
+# À toi
+? La maison est grande. | Het huis is groot.
+? une grande voiture | een grote auto
+? un petit problème | een klein probleem
+? Ces chaussures sont trop petites. | Deze schoenen zijn te klein.
+~ de auto | une grande voiture | une petite voiture
+~ het huis | une grande maison | une petite maison
+@ Het is groot. | C'est grand. | Het is een dier. | C'est un animal. | de olifant = l'éléphant | de vrachtwagen = le camion | de berg = la montagne | de muis = la souris
+@ Het is klein. | C'est petit. | Je opent er de deur mee. | Tu ouvres la porte avec. | de sleutel = la clé | de muis = la souris | de munt = la pièce de monnaie | de olifant = l'éléphant
+
+== goed+slecht
+: goed goede = bon, bien | slecht slechte = mauvais, mal
+# Les deux mots
+*Goed*, c'est bon, ou bien. En néerlandais, c'est le même mot pour les deux, tu n'as pas à choisir.
+> Dat is een goed idee. | C'est une bonne idée.
+> Je spreekt goed Nederlands. | Tu parles bien néerlandais.
+Le contraire, c'est *slecht* : mauvais, ou mal.
+> Het weer is slecht. | Il fait mauvais.
+> Ik heb slecht geslapen. | J'ai mal dormi.
+# Le petit e
+*Idee* est un mot en *het*, donc *een goed idee*, sans e. Mais *vraag* est un mot en *de*.
+> Dat is een goede vraag. | C'est une bonne question.
+> Dat is een slechte gewoonte. | C'est une mauvaise habitude.
+# Le piège
+Pour un plat, *goed* n'est pas le premier mot qui vient. On dit *lekker*.
+> Dat is lekker! | C'est bon !
+# Ce que tu vas entendre partout
+> Alles goed? | Tout va bien ?
+> Niet slecht! | Pas mal !
+# À toi
+? C'est une bonne idée. | Dat is een goed idee.
+? Il fait mauvais. | Het weer is slecht.
+? C'est une bonne question. | Dat is een goede vraag.
+? Pas mal ! | Niet slecht!
+~ het idee | une bonne idée | une mauvaise idée
+~ de dag | une bonne journée | une mauvaise journée
+@ Het is goed voor je. | C'est bon pour toi. | Je drinkt het. | Ça se boit. | het water = l'eau | de sport = le sport | de appel = la pomme | de sigaret = la cigarette
+@ Het is slecht voor je. | C'est mauvais pour toi. | Er komt rook uit. | Il en sort de la fumée. | de sigaret = la cigarette | het bier = la bière | de suiker = le sucre | de appel = la pomme
+
+== nieuw+oud
+: nieuw/jong nieuwe = nouveau, neuf | oud oude = vieux
+# Les deux mots
+*Nieuw*, c'est nouveau, ou neuf. Un seul mot pour les deux.
+> Ik heb een nieuwe telefoon. | J'ai un nouveau téléphone.
+> Is dat nieuw? | C'est neuf ?
+Le contraire, c'est *oud*, vieux. Le d à la fin se prononce comme un t.
+> Mijn auto is oud. | Ma voiture est vieille.
+# Le petit e
+Toujours pareil : *foto* est un mot en *de*, donc *oude*. *Boek* est un mot en *het*, donc pas de e.
+> een oude foto | une vieille photo
+> een oud boek | un vieux livre
+Et au pluriel, c'est simple : le e est toujours là.
+> nieuwe schoenen | de nouvelles chaussures
+# Le piège
+Pour une personne, le contraire de *oud* n'est pas *nieuw*, c'est *jong*, jeune.
+> Mijn zus is nog jong. | Ma sœur est encore jeune.
+Et pour demander l'âge, on demande à quel point tu es vieux, même à un enfant.
+> Hoe oud ben je? | Tu as quel âge ?
+# À toi
+? J'ai un nouveau téléphone. | Ik heb een nieuwe telefoon.
+? Ma voiture est vieille. | Mijn auto is oud.
+? un vieux livre | een oud boek
+? Tu as quel âge ? | Hoe oud ben je?
+~ de auto | une voiture neuve | une vieille voiture
+~ het boek | un nouveau livre | un vieux livre
+@ Het is elke dag nieuw. | C'est nouveau chaque jour. | Je leest het. | Ça se lit. | de krant = le journal | het brood = le pain | het weer = la météo | het kasteel = le château
+@ Het is heel oud. | C'est très vieux. | Er woonde een koning. | Un roi y habitait. | het kasteel = le château | de kerk = l'église | de berg = la montagne | de baby = le bébé
+
+== duur+goedkoop
+: duur dure = cher | goedkoop goedkope = bon marché
+# Les deux mots
+*Duur*, c'est cher. Pour le retenir : c'est « dur » pour le porte-monnaie.
+> Dat is te duur. | C'est trop cher.
+Le contraire, c'est *goedkoop*. Dedans, tu entends *goed*, bon, et *koop*, achat. Un bon achat, donc bon marché.
+> De trein is goedkoop. | Le train est bon marché.
+# Le petit e
+Regarde bien l'écriture : *duur* a deux u, mais *dure* n'en a plus qu'un. Et *goedkoop* devient *goedkope*. À l'oreille, le son reste le même.
+> een dure auto | une voiture chère
+> een goedkoop hotel | un hôtel bon marché
+# Dans la vie
+Pour dire « plus cher », on dit *duurder*.
+> Dat is duurder dan vroeger. | C'est plus cher qu'avant.
+Et au magasin, cette phrase est bien utile.
+> Hebt u iets goedkopers? | Vous avez quelque chose de moins cher ?
+# À toi
+? C'est trop cher. | Dat is te duur.
+? une voiture chère | een dure auto
+? un hôtel bon marché | een goedkoop hotel
+? Vous avez quelque chose de moins cher ? | Hebt u iets goedkopers?
+~ het hotel | un hôtel cher | un hôtel bon marché
+~ de winkel | un magasin cher | un magasin bon marché
+@ Het is duur. | C'est cher. | Je woont erin. | On habite dedans. | het huis = la maison | de auto = la voiture | de gouden ring = la bague en or | het brood = le pain
+@ Het is goedkoop. | C'est bon marché. | Je schrijft ermee. | On écrit avec. | de pen = le stylo | het brood = le pain | de banaan = la banane | de auto = la voiture
+
+== makkelijk+moeilijk
+: makkelijk/gemakkelijk/eenvoudig makkelijke/gemakkelijke/eenvoudige = facile | moeilijk/lastig moeilijke/lastige = difficile
+# Les deux mots
+*Makkelijk*, c'est facile. Tu entendras aussi *gemakkelijk*, surtout en Belgique : c'est le même mot.
+> Dat is makkelijk. | C'est facile.
+Le contraire, c'est *moeilijk*, difficile. La fin de ces deux mots se dit « leuk », très légèrement.
+> Nederlands is niet zo moeilijk. | Le néerlandais n'est pas si difficile.
+# Le petit e
+*Vraag* est un mot en *de*, *woord* est un mot en *het*. Tu devines la suite.
+> een makkelijke vraag | une question facile
+> een moeilijk woord | un mot difficile
+# Dans la vie
+> Dat is moeilijk te zeggen. | C'est difficile à dire.
+Et au travail, écoute bien celle-ci : c'est souvent une façon polie de te dire non.
+> Dat wordt moeilijk. | Ça va être compliqué.
+# À toi
+? C'est facile. | Dat is makkelijk.
+? un mot difficile | een moeilijk woord
+? une question facile | een makkelijke vraag
+? Ça va être compliqué. | Dat wordt moeilijk.
+~ de vraag | une question facile | une question difficile
+~ het woord | un mot facile | un mot difficile
+@ Het is makkelijk, ook voor kinderen. | C'est facile, même pour les enfants. | Je doet het met een bal. | Ça se fait avec un ballon. | voetballen = jouer au foot | tekenen = dessiner | zingen = chanter | autorijden = conduire
+@ Het is moeilijk. | C'est difficile. | Het gaat over getallen. | Ça parle de nombres. | de wiskunde = les maths | de grammatica = la grammaire | de marathon = le marathon | het ontbijt = le petit-déjeuner
+
+== warm+koud
+: warm/heet warme/hete = chaud | koud koude = froid
+# Les deux mots
+*Warm*, c'est chaud, une chaleur plutôt agréable. Quand ça brûle, on dit *heet*.
+> De soep is warm. | La soupe est chaude.
+> Pas op, het is heet! | Attention, c'est brûlant !
+Le contraire, c'est *koud*, froid. Le d se prononce comme un t.
+> Het water is koud. | L'eau est froide.
+Pour la météo, on garde *is*, là où le français dit « il fait ».
+> Het is warm vandaag. | Il fait chaud aujourd'hui.
+# Le petit e
+> een warme trui | un pull chaud
+> een koud biertje | une bière bien fraîche
+Petite astuce : un mot qui finit par *tje* est toujours un mot en *het*. Donc pas de e.
+# Le piège
+Toi, tu ne « es » pas froid, tu « l'as » froid. Le petit *het* est obligatoire.
+> Ik heb het koud. | J'ai froid.
+> Heb je het warm? | Tu as chaud ?
+# À toi
+? Il fait chaud aujourd'hui. | Het is warm vandaag.
+? L'eau est froide. | Het water is koud.
+? J'ai froid. | Ik heb het koud.
+? un pull chaud | een warme trui
+~ de dag | une journée chaude | une journée froide
+~ het land | un pays chaud | un pays froid
+@ Het is warm. | C'est chaud. | Je drinkt het 's morgens. | Ça se boit le matin. | de koffie = le café | de zon = le soleil | de trui = le pull | de sneeuw = la neige
+@ Het is koud. | C'est froid. | Het staat in de keuken. | C'est dans la cuisine. | de koelkast = le frigo | de sneeuw = la neige | de winter = l'hiver | de zon = le soleil
+
+== lang+kort
+: lang lange = long | kort korte = court
+# Les deux mots
+*Lang*, c'est long. *Kort*, c'est court. Les deux ressemblent au français, profites-en.
+> De vergadering was lang. | La réunion était longue.
+> Mijn haar is kort. | J'ai les cheveux courts.
+# Le petit e
+*Dag* est un mot en *de*, *gesprek* est un mot en *het*.
+> een lange dag | une longue journée
+> een kort gesprek | une courte conversation
+# Le piège
+Pour une personne, *lang* veut dire grand.
+> Mijn broer is heel lang. | Mon frère est très grand.
+# Dans la vie
+*Lang*, c'est aussi « longtemps ».
+> Hoe lang duurt het? | Ça dure combien de temps ?
+> Dat duurt te lang. | Ça dure trop longtemps.
+# À toi
+? La réunion était longue. | De vergadering was lang.
+? une longue journée | een lange dag
+? une courte conversation | een kort gesprek
+? Ça dure combien de temps ? | Hoe lang duurt het?
+~ de vergadering | une longue réunion | une courte réunion
+~ het gesprek | une longue conversation | une courte conversation
+@ Het is lang. | C'est long. | Er rijden auto's op. | Des voitures roulent dessus. | de weg = la route | de trein = le train | de slang = le serpent | de minuut = la minute
+@ Het is kort. | C'est court. | Het duurt zestig seconden. | Ça dure soixante secondes. | de minuut = la minute | de pauze = la pause | de rok = la jupe | de rivier = le fleuve
+
+== snel+traag
+: snel snelle = rapide, vite | traag/langzaam trage/langzame = lent
+# Les deux mots
+*Snel*, c'est rapide, ou vite. Un seul mot pour les deux.
+> De trein is snel. | Le train est rapide.
+> Kom snel! | Viens vite !
+Le contraire, c'est *traag*, lent. Aux Pays-Bas, on dit plutôt *langzaam*. En Belgique, tu entendras surtout *traag*.
+> Mijn computer is traag. | Mon ordinateur est lent.
+# Le petit e
+Ici, l'écriture bouge un peu : *snelle* prend deux l, et *trage* perd un a.
+> een snelle auto | une voiture rapide
+> een traag begin | un début lent
+# Dans la vie
+> Je spreekt te snel. | Tu parles trop vite.
+Garde bien la suivante, elle sauve des conversations.
+> Kunt u wat trager spreken? | Vous pouvez parler un peu plus lentement ?
+> Zo snel mogelijk. | Le plus vite possible.
+# À toi
+? Mon ordinateur est lent. | Mijn computer is traag.
+? Tu parles trop vite. | Je spreekt te snel.
+? Vous pouvez parler un peu plus lentement ? | Kunt u wat trager spreken?
+? Le plus vite possible. | Zo snel mogelijk.
+~ de computer | un ordinateur rapide | un ordinateur lent
+~ het antwoord | une réponse rapide | une réponse lente
+@ Het is snel. | C'est rapide. | Het vliegt. | Ça vole. | het vliegtuig = l'avion | de trein = le train | het paard = le cheval | de slak = l'escargot
+@ Het is traag. | C'est lent. | Het draagt zijn huis op zijn rug. | Ça porte sa maison sur le dos. | de slak = l'escargot | de tractor = le tracteur | de file = l'embouteillage | het vliegtuig = l'avion
+
+== vroeg+laat
+: vroeg vroege = tôt | laat late = tard
+# Les deux mots
+*Vroeg*, c'est tôt. *Laat*, c'est tard.
+> Ik sta vroeg op. | Je me lève tôt.
+> Het is al laat. | Il est déjà tard.
+# Le piège
+En retard, c'est *te laat*, « trop tard ». Toujours avec *te*. Et en avance, c'est *te vroeg*.
+> Sorry, ik ben te laat. | Désolé, je suis en retard.
+> Je bent te vroeg. | Tu es en avance.
+# Le petit e
+*Laat* perd un a : *late*. Au travail, tu l'entendras pour les équipes.
+> de vroege ploeg | l'équipe du matin
+> de late ploeg | l'équipe du soir
+# Dans la vie
+> Hoe laat is het? | Il est quelle heure ?
+> Hoe laat begint het? | Ça commence à quelle heure ?
+Et *vroeger*, c'est « avant », « autrefois ».
+> Vroeger woonde ik in Brussel. | Avant, j'habitais à Bruxelles.
+# À toi
+? Je me lève tôt. | Ik sta vroeg op.
+? Désolé, je suis en retard. | Sorry, ik ben te laat.
+? Il est quelle heure ? | Hoe laat is het?
+? l'équipe du matin | de vroege ploeg
+~ de trein | un train tôt le matin | un train tard le soir
+~ het ontbijt | un petit-déjeuner matinal | un petit-déjeuner tardif
+@ Het is vroeg. | C'est tôt. | Je eet dan. | On mange à ce moment-là. | het ontbijt = le petit-déjeuner | de wekker = le réveil | de zonsopgang = le lever du soleil | het avondeten = le souper
+@ Het is laat. | C'est tard. | Iedereen slaapt. | Tout le monde dort. | de nacht = la nuit | de avond = le soir | het avondeten = le souper | de ochtend = le matin
+
+== vol+leeg
+: vol volle = plein | leeg lege = vide
+# Les deux mots
+*Vol*, c'est plein. Le v se dit presque comme un f. *Leeg*, c'est vide.
+> De trein is vol. | Le train est plein.
+> Mijn glas is leeg. | Mon verre est vide.
+# Le petit e
+Regarde l'écriture : *volle* prend deux l, et *lege* perd un e.
+> een volle doos | une boîte pleine
+> een leeg glas | un verre vide
+# Dans la vie
+> Mijn batterij is bijna leeg. | Ma batterie est presque à plat.
+> De bak is leeg. | Le bac est vide.
+Et quand tu as assez mangé, tu peux le dire comme ça.
+> Ik zit vol. | Je n'ai plus faim.
+# À toi
+? Le train est plein. | De trein is vol.
+? Ma batterie est presque à plat. | Mijn batterij is bijna leeg.
+? une boîte pleine | een volle doos
+? un verre vide | een leeg glas
+~ de doos | une boîte pleine | une boîte vide
+~ het glas | un verre plein | un verre vide
+@ Het is vol. | C'est plein. | Het rijdt naar Brussel. | Ça roule vers Bruxelles. | de trein = le train | het café = le café | de koelkast = le frigo | de woestijn = le désert
+@ Het is leeg. | C'est vide. | Er is alleen zand. | Il n'y a que du sable. | de woestijn = le désert | de fles = la bouteille | de portefeuille = le portefeuille | de volle bus = le bus plein
+
+== zwaar+licht
+: zwaar/donker zware = lourd | licht lichte = léger
+# Les deux mots
+*Zwaar*, c'est lourd. *Licht*, c'est léger.
+> Die doos is zwaar. | Cette boîte est lourde.
+> Mijn tas is licht. | Mon sac est léger.
+# Le petit e
+*Zwaar* perd un a : *zware*.
+> een zware koffer | une valise lourde
+> een licht pakket | un colis léger
+# Les autres sens
+Une journée peut aussi être *zwaar* : dure, fatigante.
+> Het was een zware dag. | C'était une journée difficile.
+Et *licht*, c'est aussi clair, ou la lumière. Son contraire est alors *donker*, sombre.
+> Het is al licht buiten. | Il fait déjà jour dehors.
+> Het is donker. | Il fait noir.
+# À toi
+? Cette boîte est lourde. | Die doos is zwaar.
+? un colis léger | een licht pakket
+? C'était une journée difficile. | Het was een zware dag.
+? Il fait noir. | Het is donker.
+~ het pakket | un colis lourd | un colis léger
+~ de tas | un sac lourd | un sac léger
+@ Het is zwaar. | C'est lourd. | Het is een dier. | C'est un animal. | de olifant = l'éléphant | de piano = le piano | de vrachtwagen = le camion | de veer = la plume
+@ Het is licht. | C'est léger. | Een vogel heeft er veel. | Un oiseau en a beaucoup. | de veer = la plume | het papier = le papier | de ballon = le ballon | de piano = le piano
+
+== hoog+laag
+: hoog hoge = haut | laag lage = bas
+# Les deux mots
+*Hoog*, c'est haut. *Laag*, c'est bas. Le g de la fin racle un peu dans la gorge.
+> Die toren is hoog. | Cette tour est haute.
+> Het plafond is laag. | Le plafond est bas.
+# Le petit e
+Les deux perdent une lettre : *hoge*, *lage*.
+> een hoge muur | un mur haut
+> een laag gebouw | un bâtiment bas
+# Dans la vie
+Les prix et les chiffres montent et descendent, comme en français.
+> De prijzen zijn hoog. | Les prix sont élevés.
+> De stock is te laag. | Le stock est trop bas.
+# Le piège
+On n'est jamais *hoog* quand on est grand. Pour une personne, c'est *groot* ou *lang*.
+> Zij is groot. | Elle est grande.
+# À toi
+? Cette tour est haute. | Die toren is hoog.
+? Les prix sont élevés. | De prijzen zijn hoog.
+? Le stock est trop bas. | De stock is te laag.
+? un mur haut | een hoge muur
+~ de muur | un mur haut | un mur bas
+~ het gebouw | un bâtiment haut | un bâtiment bas
+@ Het is hoog. | C'est haut. | Je kan er skiën. | On peut y faire du ski. | de berg = la montagne | de toren = la tour | de boom = l'arbre | het tapijt = le tapis
+@ Het is laag. | C'est bas. | Je loopt erop in de woonkamer. | On marche dessus dans le salon. | het tapijt = le tapis | de salontafel = la table basse | het krukje = le tabouret | de toren = la tour
+
+== open+dicht
+: open open = ouvert | dicht/toe/gesloten dichte = fermé
+# Les deux mots
+*Open*, c'est ouvert. Facile. Le contraire, c'est *dicht*, fermé.
+> De winkel is open. | Le magasin est ouvert.
+> De deur is dicht. | La porte est fermée.
+Sur la porte d'un magasin, tu liras plutôt *gesloten*. Et en Flandre, tu entendras souvent *toe*.
+> Wij zijn gesloten op zondag. | Nous sommes fermés le dimanche.
+# Le petit e
+Une surprise : *open* ne prend jamais de e. C'est pareil pour tous les adjectifs qui finissent déjà par *en*.
+> een open deur | une porte ouverte
+> een dichte deur | une porte fermée
+> een open raam | une fenêtre ouverte
+# Dans la vie
+Avec *doen*, tu ouvres et tu fermes. Le petit mot part à la fin.
+> Doe het raam open. | Ouvre la fenêtre.
+> Doe de deur dicht. | Ferme la porte.
+# À toi
+? Le magasin est ouvert. | De winkel is open.
+? La porte est fermée. | De deur is dicht.
+? Ouvre la fenêtre. | Doe het raam open.
+? une porte ouverte | een open deur
+~ de deur | une porte ouverte | une porte fermée
+~ het raam | une fenêtre ouverte | une fenêtre fermée
+@ Het is ook 's nachts open. | C'est ouvert la nuit aussi. | Je gaat erheen als je heel ziek bent. | On y va quand on est très malade. | het ziekenhuis = l'hôpital | de discotheek = la discothèque | het tankstation = la station-service | de school = l'école
+@ Het is dicht op zondag. | C'est fermé le dimanche. | Kinderen leren er lezen. | Les enfants y apprennent à lire. | de school = l'école | de bank = la banque | het postkantoor = le bureau de poste | het ziekenhuis = l'hôpital
+
+== druk+rustig
+: druk drukke = animé, chargé | rustig/kalm rustige/kalme = calme
+# Les deux mots
+*Druk*, c'est quand il y a du monde, du bruit ou beaucoup de travail. *Rustig*, c'est calme.
+> Het is druk in de winkel. | Il y a du monde dans le magasin.
+> Het is rustig vandaag. | C'est calme aujourd'hui.
+# Le petit e
+*Druk* double son k : *drukke*.
+> een drukke week | une semaine chargée
+> een rustig dorp | un village calme
+# Le piège
+Si c'est toi qui es débordé, tu ne dis pas que tu es *druk*. Tu dis que tu « l'as ».
+> Ik heb het druk. | Je suis débordé.
+# Dans la vie
+> Rustig aan! | Doucement !
+> Het is altijd druk op maandag. | Le lundi, c'est toujours chargé.
+# À toi
+? C'est calme aujourd'hui. | Het is rustig vandaag.
+? Je suis débordé. | Ik heb het druk.
+? une semaine chargée | een drukke week
+? Doucement ! | Rustig aan!
+~ de straat | une rue animée | une rue calme
+~ het café | un café animé | un café calme
+@ Het is er druk. | Il y a beaucoup de monde. | Er vertrekken vliegtuigen. | Des avions en partent. | de luchthaven = l'aéroport | het station = la gare | de markt = le marché | het bos = la forêt
+@ Het is er rustig. | C'est calme. | Er staan veel bomen. | Il y a beaucoup d'arbres. | het bos = la forêt | de bibliotheek = la bibliothèque | de kerk = l'église | de luchthaven = l'aéroport
+
+== sterk+zwak
+: sterk sterke = fort | zwak zwakke = faible
+# Les deux mots
+*Sterk*, c'est fort. *Zwak*, c'est faible.
+> Zij is heel sterk. | Elle est très forte.
+> Ik voel me zwak. | Je me sens faible.
+# Le petit e
+*Zwak* double son k : *zwakke*.
+> een sterke koffie | un café fort
+> een zwak signaal | un signal faible
+# Dans la vie
+En entretien, on te demandera tes points forts. Avec *mijn* devant, on met le e.
+> Dat is mijn sterke punt. | C'est mon point fort.
+> Wiskunde is mijn zwakke punt. | Les maths, c'est mon point faible.
+# Le piège
+Pour un bruit, *sterk* ne marche pas. On dit *hard*.
+> De muziek staat te hard. | La musique est trop forte.
+# À toi
+? Elle est très forte. | Zij is heel sterk.
+? C'est mon point fort. | Dat is mijn sterke punt.
+? un café fort | een sterke koffie
+? La musique est trop forte. | De muziek staat te hard.
+~ de man | un homme fort | un homme faible
+~ het signaal | un signal fort | un signal faible
+@ Het is sterk. | C'est fort. | Het is de koning van de dieren. | C'est le roi des animaux. | de leeuw = le lion | de olifant = l'éléphant | de beer = l'ours | de muis = la souris
+@ Het is nog zwak. | C'est encore faible. | Het kan nog niet lopen. | Ça ne sait pas encore marcher. | de baby = le bébé | de zieke man = l'homme malade | de zieke hond = le chien malade | de leeuw = le lion
+
+== proper+vuil
+: proper/schoon propere/schone = propre | vuil/vies vuile/vieze = sale
+# Les deux mots
+*Proper*, c'est propre. C'est le mot de Flandre. Aux Pays-Bas, on dit *schoon*. Le contraire, c'est *vuil*, sale.
+> De keuken is proper. | La cuisine est propre.
+> Mijn handen zijn vuil. | J'ai les mains sales.
+# Le piège
+En Flandre, quand on te dit que quelque chose est *schoon*, ça veut souvent dire que c'est beau.
+> Dat is een schoon huis. | C'est une belle maison.
+# Le petit e
+> een vuile vloer | un sol sale
+> een proper bord | une assiette propre
+# Dans la vie
+> Maak de tafel proper. | Nettoie la table.
+> Dat is vuil werk. | C'est un travail salissant.
+# À toi
+? La cuisine est propre. | De keuken is proper.
+? J'ai les mains sales. | Mijn handen zijn vuil.
+? une assiette propre | een proper bord
+? Nettoie la table. | Maak de tafel proper.
+~ de keuken | une cuisine propre | une cuisine sale
+~ het bord | une assiette propre | une assiette sale
+@ Het is proper. | C'est propre. | Het komt uit de wasmachine. | Ça sort de la machine à laver. | het hemd = la chemise | het bord = l'assiette | het glas = le verre | de vuilnisbak = la poubelle
+@ Het is vuil. | C'est sale. | Je zet het 's avonds buiten. | On la sort le soir. | de vuilnisbak = la poubelle | de werkplaats = l'atelier | de stoep = le trottoir | het nieuwe hemd = la chemise neuve
+
+== nat+droog
+: nat natte = mouillé | droog droge = sec
+# Les deux mots
+*Nat*, c'est mouillé. *Droog*, c'est sec.
+> Mijn schoenen zijn nat. | Mes chaussures sont mouillées.
+> De was is droog. | Le linge est sec.
+# Le petit e
+*Natte* prend deux t, et *droge* perd un o.
+> een natte jas | un manteau mouillé
+> een droog hemd | une chemise sèche
+# Dans la vie
+Au bulletin météo, tu entendras ces deux-là tout le temps.
+> Morgen blijft het droog. | Demain, il ne pleuvra pas.
+> Het was een natte zomer. | C'était un été pluvieux.
+Et celle-ci, tu la verras sur un panneau.
+> Pas op, de vloer is nat. | Attention, le sol est mouillé.
+# À toi
+? Mes chaussures sont mouillées. | Mijn schoenen zijn nat.
+? Le linge est sec. | De was is droog.
+? un manteau mouillé | een natte jas
+? Demain, il ne pleuvra pas. | Morgen blijft het droog.
+~ de jas | un manteau mouillé | un manteau sec
+~ het hemd | une chemise mouillée | une chemise sèche
+@ Het is nat. | C'est mouillé. | Het valt uit de lucht. | Ça tombe du ciel. | de regen = la pluie | de zee = la mer | het zwembad = la piscine | de woestijn = le désert
+@ Het is droog. | C'est sec. | Er leven kamelen. | Des chameaux y vivent. | de woestijn = le désert | het oude brood = le vieux pain | de handdoek = la serviette | de zee = la mer
+
+== gezond+ziek
+: gezond gezonde = en bonne santé | ziek/ongezond zieke/ongezonde = malade
+# Les deux mots
+*Gezond*, c'est en bonne santé, ou bon pour la santé. *Ziek*, c'est malade.
+> Ik voel me gezond. | Je me sens en bonne santé.
+> Mijn zoon is ziek. | Mon fils est malade.
+# Le petit e
+> een zieke collega | un collègue malade
+> een gezond ontbijt | un petit-déjeuner sain
+# Dans la vie
+> Fruit is gezond. | Les fruits, c'est bon pour la santé.
+Le jour où tu ne peux pas aller travailler, voilà la phrase.
+> Ik meld me ziek. | Je me déclare malade.
+Et quand quelqu'un éternue, tu lui souhaites la santé.
+> Gezondheid! | À tes souhaits !
+# À toi
+? Mon fils est malade. | Mijn zoon is ziek.
+? un petit-déjeuner sain | een gezond ontbijt
+? Je me déclare malade. | Ik meld me ziek.
+? À tes souhaits ! | Gezondheid!
+~ het kind | un enfant en bonne santé | un enfant malade
+~ de hond | un chien en bonne santé | un chien malade
+@ Het is gezond. | C'est bon pour la santé. | Het is oranje en het groeit in de grond. | C'est orange et ça pousse dans la terre. | de wortel = la carotte | de appel = la pomme | de spinazie = les épinards | de chocolade = le chocolat
+@ Je bent ziek, je gaat naar hem toe. | Tu es malade, tu vas le voir. | Hij schrijft een voorschrift. | Il écrit une ordonnance. | de dokter = le médecin | de apotheker = le pharmacien | de tandarts = le dentiste | de bakker = le boulanger
+
+== leuk+saai
+: leuk/plezant leuke/plezante = chouette | saai/vervelend saaie/vervelende = ennuyeux
+# Les deux mots
+*Leuk*, c'est chouette, sympa, amusant. Un mot passe-partout, tu vas l'adorer.
+> Dat is leuk! | C'est chouette !
+Le contraire, c'est *saai*, ennuyeux.
+> Die film was saai. | Ce film était ennuyeux.
+# Le petit e
+> een leuke collega | un collègue sympa
+> een saai boek | un livre ennuyeux
+# Ce que tu vas entendre partout
+> Ik vind het leuk. | Ça me plaît.
+> Leuk je te ontmoeten. | Ravi de te rencontrer.
+Et en Flandre, on dit aussi *plezant*. C'est la même idée.
+> Het was plezant! | C'était chouette !
+# À toi
+? C'est chouette ! | Dat is leuk!
+? Ce film était ennuyeux. | Die film was saai.
+? un collègue sympa | een leuke collega
+? Ça me plaît. | Ik vind het leuk.
+~ de film | un film chouette | un film ennuyeux
+~ het feest | une fête chouette | une fête ennuyeuse
+@ Het is leuk. | C'est chouette. | Er is taart en iedereen zingt. | Il y a du gâteau et tout le monde chante. | het verjaardagsfeest = la fête d'anniversaire | de vakantie = les vacances | de film = le film | de file = l'embouteillage
+@ Het is saai. | C'est ennuyeux. | Je staat stil in je auto. | Tu es à l'arrêt dans ta voiture. | de file = l'embouteillage | de wachtkamer = la salle d'attente | de afwas = la vaisselle | het feest = la fête
+
+== duidelijk+onduidelijk
+: duidelijk duidelijke = clair | onduidelijk onduidelijke = pas clair
+# Les deux mots
+*Duidelijk*, c'est clair, facile à comprendre. Et pour le contraire, tu colles juste *on* devant : *onduidelijk*.
+> Dat is duidelijk. | C'est clair.
+> De mail is onduidelijk. | Le mail n'est pas clair.
+# L'astuce
+Ce petit *on*, c'est comme notre « im » dans « impossible ». Il t'offre plein de contraires d'un coup.
+> Is dat mogelijk? | C'est possible ?
+> Dat is onmogelijk. | C'est impossible.
+> Hij is onbeleefd. | Il est impoli.
+# Le petit e
+> een duidelijke vraag | une question claire
+> een duidelijk antwoord | une réponse claire
+# Dans la vie
+> Is het duidelijk voor iedereen? | C'est clair pour tout le monde ?
+> Dat is mij niet duidelijk. | Ce n'est pas clair pour moi.
+# À toi
+? C'est clair. | Dat is duidelijk.
+? Le mail n'est pas clair. | De mail is onduidelijk.
+? C'est impossible. | Dat is onmogelijk.
+? une réponse claire | een duidelijk antwoord
+~ de vraag | une question claire | une question pas claire
+~ het antwoord | une réponse claire | une réponse pas claire
+@ Het moet duidelijk zijn. | Ça doit être clair. | Rood betekent stop. | Rouge veut dire stop. | het verkeerslicht = le feu de circulation | de uitleg = l'explication | het adres = l'adresse | het geheim = le secret
+@ Het is vaak onduidelijk. | C'est souvent pas clair. | De dokter schrijft het. | C'est le médecin qui l'écrit. | het voorschrift = l'ordonnance | de droom = le rêve | de oude kaart = la vieille carte | het verkeerslicht = le feu de circulation

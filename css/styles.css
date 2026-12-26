@@ -933,6 +933,8 @@
         .routine-q { font-size: 1.05rem; }
         .routine-q small { display: block; font-size: 0.72rem; color: var(--text-secondary); }
         .routine-q > div { font-weight: 700; margin: 2px 0; }
+        .q-fr { border: none; background: none; color: var(--text-secondary); font: inherit; font-size: 0.88rem; padding: 8px 4px 2px; cursor: pointer; text-align: inherit; }
+        .q-fr:disabled { cursor: default; opacity: 1; color: var(--text-secondary); }
         .routine-fb.ok { color: var(--success); }
         .routine-fb.ko { color: var(--wrong); }
         .routine-home { cursor: pointer; border: 2px solid var(--primary); }

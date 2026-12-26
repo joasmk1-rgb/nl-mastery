@@ -3068,6 +3068,11 @@ if (firebaseAvailable) {
                         <div class="hub-card-title">Conjugaison</div>
                         <div class="hub-card-desc">Tables et entraînement</div>
                     </div>
+                    ${studyLangCode() === 'nl' ? `<div class="hub-card" style="grid-column:1 / -1;" onclick="adjOpen()">
+                        <span class="hub-card-icon">👨‍🏫</span>
+                        <div class="hub-card-title">Les adjectifs</div>
+                        <div class="hub-card-desc">Par contraires, avec ton prof</div>
+                    </div>` : ''}
                     <div class="hub-card" style="grid-column:1 / -1;" onclick="vocabListenOpen()">
                         <span class="hub-card-icon">🎧</span>
                         <div class="hub-card-title">Écoute en continu</div>
@@ -7489,6 +7494,8 @@ Reste bref et concret, évite les corrections interminables. Ne remets jamais en
             if (!box) return;
             if (box.innerHTML && !conjAudioRun) { box.innerHTML = ''; return; }
             conjAudioStop();
+            const adj = document.getElementById('vocab-adj-box');
+            if (adj) adj.innerHTML = '';
             const src = (state.settings && state.settings.vocabListenSrc) || { kind: 'file', key: 'NOMS_NL' };
             vocabListenPick(src.kind, src.key);
             box.scrollIntoView({ block: 'nearest' });
@@ -15551,6 +15558,7 @@ Juge d'abord le FOND (décisions, qui fait quoi, pour quand, clair et profession
                     ? [{ id: 'reply', label: '↩️ Répondre à des mails', say: 'répondre à des mails', keys: /repond/, run: () => wrkMailsTrain('repondre') }]
                     : [{ id: 'wrk', label: '📼 Au boulot, en vrai', say: 'les scènes du boulot', keys: /boulot|scene|briefing/, run: () => { showRoleplay('travail'); wrkShowHome(); } }];
                 case 'canevas': return gem ? [{ id: 'rh', label: '🧑‍💼 Entretien RH sur mesure', say: 'un entretien sur mesure', keys: /entretien/, run: () => rpCanvasInterview() }] : [];
+                case 'contraires': return [adjNext(), { id: 'adjlecon', label: '👨‍🏫 Revoir la leçon', say: 'revoir la leçon', keys: /lecon|expliqu|revoir/, run: () => adjStart(t.pairs, true) }];
                 case 'fond': return !t.test && t.palier ? [{ id: 'fondtest', label: '📝 Tester ce palier', say: 'tester ce palier', keys: /test/, run: () => fondStart(t.palier, true) }] : [];
                 default: return [];
             }
@@ -20801,6 +20809,11 @@ Réponds UNIQUEMENT en JSON : {"questions": [{"verdict": "juste|partiel|faux", "
                 },
                 whyPassive: "On écoute des mails de travail : une langue, un blanc pour y penser, puis l'autre."
             },
+            contraires: {
+                icon: '👨‍🏫', label: 'Les contraires', run: r => routineDrillAdj(r),
+                why: "On s'exerce sur ces adjectifs. Je te dis un mot, tu me donnes son contraire.",
+                whyPassive: "On écoute les contraires : le mot, un instant pour chercher, puis son contraire."
+            },
             dehet: {
                 icon: '⚖️', label: 'De ou het ?', run: r => routineDrillDeHet(r),
                 why: "De ou het ? Je te dis un nom : réponds avec son article, par exemple « de tafel », ou touche DE ou HET. Deux bonnes réponses, et le nom est acquis.",
@@ -22614,7 +22627,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
         // ===== Leçons « comme un prof » =====
         // Joas, 26 décembre 2026 : « que ça ait vraiment l'air de quelqu'un qui t'apprend plutôt que de la récitation
         // ennuyante ». Sans Gemini : data/curriculum/lecons.json (sources et contrôles dans tools/lecons) contient les
-        // 20 verbes essentiels, 7 comparaisons de verbes et les mots de chaque étape des modules, écrits à la main ;
+        // 20 verbes essentiels, 7 comparaisons de verbes, 20 paires d'adjectifs et les mots de chaque étape des modules, écrits à la main ;
         // les autres verbes ont une leçon plus courte, fabriquée par leconAuto. Une ligne = « # partie »,
         // « > nl | fr » (exemple), « ? fr | nl » (à toi : un blanc puis la réponse), sinon le prof parle (*mot* =
         // dit en néerlandais). Sert à Conjugaison → Un verbe à fond, à la session guidée et au Cours à écouter.
@@ -22660,6 +22673,10 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
                 } else { S.push(leconProf(l)); gap(250); fresh = true; }
             });
             return S;
+        }
+        // La même phrase dite hors du lecteur de leçons (écran du tuteur).
+        async function leconSayFree(text, on) {
+            for (const p of leconProf(text).parts) { if (!on()) return; await conjAudioSpeak(p.text, p.lang, p.lang === 'fr' ? 1.05 : 0.9); }
         }
         async function leconSay(it) {
             for (const p of it.parts) {
@@ -22849,14 +22866,60 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
         }
         let focusFrom = null;
         const focusCount = () => { const n = state.settings && state.settings.focusCount; return [1, 5, 10].includes(n) ? n : 1; };
-        // Le programme : les prochains verbes pas encore vus (à partir de celui qu'il a touché), sinon les plus anciens.
-        function focusPick() {
-            const list = focusList(), st = focusState(), n = focusCount();
-            const from = focusFrom ? Math.max(0, list.findIndex(v => v.infinitief === focusFrom)) : 0;
-            const out = focusFrom ? [list[from]] : [];
-            list.slice(from).concat(list.slice(0, from)).forEach(v => { if (out.length < n && !out.includes(v) && !st[v.infinitief]) out.push(v); });
-            if (out.length < n) list.slice().sort((a, b) => ((st[a.infinitief] || {}).last || 0) - ((st[b.infinitief] || {}).last || 0)).forEach(v => { if (out.length < n && !out.includes(v)) out.push(v); });
+        // Le programme : les prochains pas encore vus (à partir de celui qu'il a touché), sinon les plus anciens.
+        // Commun aux verbes et aux adjectifs ; keys = noms, st = { nom: { n, last } }.
+        function profPick(keys, st, n, first) {
+            const at = first ? Math.max(0, keys.indexOf(first)) : 0, out = first ? [keys[at]] : [];
+            const last = k => (st[k] || {}).last || 0;
+            const add = k => { if (out.length < n && !out.includes(k)) out.push(k); };
+            keys.slice(at).concat(keys.slice(0, at)).filter(k => !st[k]).forEach(add);
+            keys.slice().sort((a, b) => last(a) - last(b)).forEach(add);
             return out;
+        }
+        function profSeen(st, k) { st[k] = { n: ((st[k] || {}).n || 0) + 1, last: Date.now() }; save(); }
+        // Le panneau de réglage : combien, lesquels, commencer.
+        function profPanelHtml(o) {
+            const at = o.keys.indexOf(o.pick[0]), page = Math.floor(Math.max(0, at) / 20) * 20;
+            const js = s => s.replace(/'/g, "\\'");
+            return `<div class="conj-card conj-audio">
+                    <div class="conj-audio-title">👨‍🏫 ${o.title}</div>
+                    <p class="conj-audio-hint" style="margin-top:0;">${o.hint}</p>
+                    <div class="conj-audio-chips">${[1, 5, 10].map(k => `<button type="button" class="conj-filter-chip${o.n === k ? ' active' : ''}" onclick="${o.fn}Set(${k})">${k === 1 ? '1 ' + o.unit : k + ' ' + o.unit + 's'}</button>`).join('')}</div>
+                    <div class="conj-audio-label">Au programme (touche ${o.touch} pour commencer par ${o.lui})</div>
+                    <div class="conj-audio-chips">${o.keys.slice(page, page + 20).map(k => `<button type="button" class="conj-filter-chip${o.pick.includes(k) ? ' active' : ''}" onclick="${o.fn}Choose('${js(k)}')">${o.st[k] ? '✅ ' : ''}${rpEscapeHtml(k.replace('+', ' / '))}</button>`).join('')}</div>
+                    <button type="button" class="btn btn-green" style="margin-top:8px;" onclick="${o.fn}Start()">▶️ Commencer (${o.min} min)</button>${o.more || ''}
+                </div>`;
+        }
+        // Une séance avec le prof, en plein écran : les leçons l'une après l'autre, puis la révision s'il y en a plusieurs.
+        // o : box, viewId, items [{ key, name, lines }], hello(i), review(), seen(key), onExit(). Rend le nombre de
+        // phrases entendues, ou null s'il a quitté.
+        async function leconSession(o) {
+            conjAudioStop();
+            audioPlayersClear();
+            const run = { stop: false, paused: false, skip: false, wakeLock: null, viewId: o.viewId };
+            conjAudioRun = run;
+            o.box.innerHTML = '';
+            const stage = leconStage(o.box, { onExit: () => { conjAudioStop(); stage.el.remove(); o.onExit(); } });
+            try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(w => { if (run.stop) w.release(); else run.wakeLock = w; }).catch(() => {}); } catch (e) { /* pas grave */ }
+            const n = o.items.length;
+            let heard = 0;
+            for (let i = 0; i < n && !run.stop; i++) {
+                const it = o.items[i];
+                stage.title(n > 1 ? `${it.name} · ${i + 1} sur ${n}` : it.name);
+                const h = await leconPlay(run, leconSteps([o.hello(i)].concat(it.lines)), stage.show);
+                heard += h;
+                if (!run.stop && h >= 4) o.seen(it.key);
+            }
+            if (!run.stop && n > 1) { stage.title('Révision'); heard += await leconPlay(run, leconSteps(o.review()), stage.show); }
+            stage.el.remove();
+            if (run.stop || conjAudioRun !== run) return null;
+            conjAudioRelease(run);
+            conjAudioRun = null;
+            return heard;
+        }
+        function focusPick() {
+            const by = new Map(focusList().map(v => [v.infinitief, v]));
+            return profPick([...by.keys()], focusState(), focusCount(), focusFrom).map(k => by.get(k));
         }
         async function focusOpen() {
             const box = document.getElementById('conj-listen-box');
@@ -22874,20 +22937,12 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
             const box = document.getElementById('conj-listen-box');
             if (!box) return;
             box.dataset.panel = 'focus';
-            const list = focusList(), st = focusState(), pick = focusPick(), n = focusCount();
-            const at = list.indexOf(pick[0]), page = Math.floor(Math.max(0, at) / 20) * 20;
-            const W = (leconData && leconData.verbes) || {};
-            const min = Math.round(pick.reduce((s, v) => s + (W[v.infinitief] ? 3 : 2), 0) + (n > 1 ? 4 : 0));
-            const js = s => s.replace(/'/g, "\\'");
-            box.innerHTML = `
-                <div class="conj-card conj-audio">
-                    <div class="conj-audio-title">👨‍🏫 Un verbe à fond</div>
-                    <p class="conj-audio-hint" style="margin-top:0;">Ton prof t'explique le verbe : à quoi il sert, ses formes dans de vraies phrases, le piège, le passé. Puis il te pose des questions. Tu peux juste écouter.</p>
-                    <div class="conj-audio-chips">${[1, 5, 10].map(k => `<button type="button" class="conj-filter-chip${n === k ? ' active' : ''}" onclick="focusSet(${k})">${k === 1 ? '1 verbe' : k + ' verbes'}</button>`).join('')}</div>
-                    <div class="conj-audio-label">Au programme (touche un verbe pour commencer par lui)</div>
-                    <div class="conj-audio-chips">${list.slice(page, page + 20).map(v => `<button type="button" class="conj-filter-chip${pick.includes(v) ? ' active' : ''}" onclick="focusChoose('${js(v.infinitief)}')">${st[v.infinitief] ? '✅ ' : ''}${rpEscapeHtml(v.infinitief)}</button>`).join('')}</div>
-                    <button type="button" class="btn btn-green" style="margin-top:8px;" onclick="focusStart()">▶️ Commencer (${min} min)</button>
-                </div>`;
+            const pick = focusPick().map(v => v.infinitief), n = focusCount(), W = (leconData && leconData.verbes) || {};
+            box.innerHTML = profPanelHtml({
+                fn: 'focus', title: 'Un verbe à fond', unit: 'verbe', touch: 'un verbe', lui: 'lui', n, pick, st: focusState(), keys: focusList().map(v => v.infinitief),
+                hint: "Ton prof t'explique le verbe : à quoi il sert, ses formes dans de vraies phrases, le piège, le passé. Puis il te pose des questions. Tu peux juste écouter.",
+                min: Math.round(pick.reduce((t, k) => t + (W[k] ? 3 : 2), 0) + (n > 1 ? 4 : 0))
+            });
         }
         // Après 5 ou 10 verbes : ceux qu'on confond, puis des questions dans le désordre.
         function focusReview(verbs) {
@@ -22904,30 +22959,16 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
             const verbs = only ? [].concat(only).map(x => list.find(v => v.infinitief === x)).filter(Boolean) : focusPick();
             const box = document.getElementById('conj-listen-box');
             if (!verbs.length || !box) return;
-            conjAudioStop();
-            audioPlayersClear();
-            const run = { stop: false, paused: false, skip: false, wakeLock: null, viewId: 'conjugaison-view' };
-            conjAudioRun = run;
-            box.innerHTML = '';
-            const stage = leconStage(box, { onExit: () => { conjAudioStop(); stage.el.remove(); if (typeof only !== 'string') focusRender(); } });
-            try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(w => { if (run.stop) w.release(); else run.wakeLock = w; }).catch(() => {}); } catch (e) { /* pas grave */ }
-            const st = focusState(), n = verbs.length;
-            let heard = 0;
-            for (let i = 0; i < n && !run.stop; i++) {
-                const v = verbs[i], inf = v.infinitief;
-                stage.title(n > 1 ? `${inf} · ${i + 1} sur ${n}` : inf);
-                const hello = i ? leconPick([`Bien. On passe à *${inf}*.`, `Verbe suivant : *${inf}*.`, `Allez, au tour de *${inf}*.`])
-                    : redo ? (n > 1 ? `On reprend les ${n} mêmes verbes, depuis le début. Le premier : *${inf}*.` : `On reprend *${inf}* depuis le début.`)
-                    : n > 1 ? `Aujourd'hui, on prend ${n} verbes, un par un, tranquillement. Le premier : *${inf}*.` : leconPick([`Aujourd'hui, on prend le temps sur un seul verbe : *${inf}*.`, `Installe-toi. On va faire le tour d'un verbe : *${inf}*.`]);
-                const h = await leconPlay(run, leconSteps([hello].concat(leconVerbe(v))), stage.show);
-                heard += h;
-                if (!run.stop && h >= 4) { st[inf] = { n: ((st[inf] || {}).n || 0) + 1, last: Date.now() }; save(); }
-            }
-            if (!run.stop && n > 1) { stage.title('Révision'); heard += await leconPlay(run, leconSteps(focusReview(verbs)), stage.show); }
-            if (run.stop || conjAudioRun !== run) { stage.el.remove(); return; }
-            conjAudioRelease(run);
-            conjAudioRun = null;
-            stage.el.remove();
+            const n = verbs.length, name = i => verbs[i].infinitief;
+            const heard = await leconSession({
+                box, viewId: 'conjugaison-view', items: verbs.map(v => ({ key: v.infinitief, name: v.infinitief, lines: leconVerbe(v) })),
+                hello: i => i ? leconPick([`Bien. On passe à *${name(i)}*.`, `Verbe suivant : *${name(i)}*.`, `Allez, au tour de *${name(i)}*.`])
+                    : redo ? (n > 1 ? `On reprend les ${n} mêmes verbes, depuis le début. Le premier : *${name(0)}*.` : `On reprend *${name(0)}* depuis le début.`)
+                    : n > 1 ? `Aujourd'hui, on prend ${n} verbes, un par un, tranquillement. Le premier : *${name(0)}*.` : leconPick([`Aujourd'hui, on prend le temps sur un seul verbe : *${name(0)}*.`, `Installe-toi. On va faire le tour d'un verbe : *${name(0)}*.`]),
+                review: () => focusReview(verbs), seen: k => profSeen(focusState(), k),
+                onExit: () => { if (typeof only !== 'string') focusRender(); }
+            });
+            if (heard === null) return;
             focusFrom = null;
             box.dataset.panel = 'focus-end';
             const next = focusPick(), names = verbs.map(v => v.infinitief), drill = names.filter(x => conjugationData.some(v => v.infinitief === x));
@@ -22938,6 +22979,196 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
                         drill.length && { id: 'conjtrain', label: n > 1 ? "🎯 M'entraîner sur ces verbes" : "🎯 M'entraîner sur ce verbe", say: "t'entraîner dessus", keys: /entrain|exerc/, run: () => startConjTrainingSession({ label: drill.join(', '), verbs: new Set(drill) }) }],
                     back: { label: '← Conjugaison', run: () => { box.innerHTML = ''; showConjugaison(); } } })}</div>`;
             box.scrollIntoView({ block: 'nearest' });
+        }
+
+        // ----- Vocabulaire → 👨‍🏫 Les adjectifs, par contraires -----
+        // Demandé le 26 décembre 2026 : le même prof que pour les verbes, sur les adjectifs, puis des exercices tirés de
+        // jeux d'enfants mais SOBRES (« je veux pas que ce soit trop jeux, ça doit rester sérieux ») et faisables en A2 :
+        // on reconnaît avant de produire. 20 paires écrites (tools/lecons/adjectifs.txt), néerlandais seulement pour
+        // l'instant. Exercices (drill contraires, sans Gemini) : le contraire seul, puis devant un nom (le -e), puis
+        // « de quoi je parle ? » (un indice, un deuxième sur demande). Vu : state.adjFocus[paire] = { n, last }.
+        const adjLines = k => (leconData && leconData.adjectifs && leconData.adjectifs[k]) || [];
+        const adjKeys = () => Object.keys((leconData && leconData.adjectifs) || {});
+        const adjState = () => state.adjFocus || (state.adjFocus = {});
+        const adjCount = () => { const n = state.settings && state.settings.adjCount; return [1, 5, 10].includes(n) ? n : 1; };
+        let adjFrom = null;
+        const adjPick = () => profPick(adjKeys(), adjState(), adjCount(), adjFrom);
+        // Une paire en données : cotes = [{ court: [formes], long: [formes], fr }, …], noms, indices.
+        function adjPair(k) {
+            const of = c => adjLines(k).filter(l => l[0] === c).map(l => l.slice(2).split(' | '));
+            const eq = t => { const [nl, fr] = t.split(' = '); return { nl, fr }; };
+            return {
+                k,
+                cotes: of(':')[0].map(eq).map(x => { const [court, long] = x.nl.split(' ').map(f => f.split('/')); return { court, long, fr: x.fr }; }),
+                noms: of('~').map(([n, a, b]) => ({ art: n.split(' ')[0], nom: n.split(' ').slice(1).join(' '), fr: [a, b] })),
+                indices: of('@').map(q => ({ nl: q[0], fr: q[1], nl2: q[2], fr2: q[3], choix: q.slice(4).map(eq) }))
+            };
+        }
+        async function adjOpen() {
+            const box = document.getElementById('vocab-adj-box');
+            if (!box) return;
+            if (box.innerHTML && !conjAudioRun) { box.innerHTML = ''; return; }
+            conjAudioStop();
+            adjFrom = null;
+            document.getElementById('vocab-listen-box').innerHTML = '';
+            await leconLoad();
+            adjRender();
+            box.scrollIntoView({ block: 'nearest' });
+        }
+        function adjSet(n) { if (!state.settings) state.settings = {}; state.settings.adjCount = n; save(); adjRender(); }
+        function adjChoose(k) { adjFrom = k; adjRender(); }
+        function adjRender() {
+            const box = document.getElementById('vocab-adj-box'), keys = adjKeys();
+            if (!box) return;
+            if (!keys.length) { box.innerHTML = ''; toast('Les leçons ne sont pas chargées : réessaie dans un instant.'); return; }
+            const n = adjCount(), pick = adjPick();
+            box.innerHTML = profPanelHtml({
+                fn: 'adj', title: 'Les adjectifs, par contraires', unit: 'paire', touch: 'une paire', lui: 'elle', n, pick, keys, st: adjState(),
+                hint: "Ton prof t'explique deux adjectifs contraires : leur sens, le petit -e, le piège, les phrases de tous les jours. Tu peux juste écouter. Ensuite, des exercices courts.",
+                min: n * 2 + (n > 1 ? 2 : 0),
+                more: '<button type="button" class="btn btn-gray" onclick="adjTrain()">🎯 Juste les exercices</button>'
+            });
+        }
+        function adjReview(keys) {
+            const asks = [].concat(...keys.map(k => cardShuffle(adjLines(k).filter(l => l[0] === '?')).slice(0, keys.length > 5 ? 1 : 2)));
+            return ['# On mélange tout', 'Et maintenant, on mélange tout. Cherche dans ta tête, la réponse arrive.'].concat(cardShuffle(asks), "Voilà, tu as fait le tour.");
+        }
+        // only = une liste de paires ; redo = les mêmes, une fois de plus.
+        async function adjStart(only, redo) {
+            if (!document.querySelector('#vocab-view.active')) showVocab('train');
+            await leconLoad();
+            const box = document.getElementById('vocab-adj-box'), keys = only || adjPick(), n = keys.length;
+            if (!box || !n) return;
+            const duo = i => keys[i].split('+').map(x => `*${x}*`).join(' et ');
+            const heard = await leconSession({
+                box, viewId: 'vocab-view', items: keys.map(k => ({ key: k, name: k.replace('+', ' / '), lines: adjLines(k).filter(l => !':~@'.includes(l[0])) })),
+                hello: i => i ? leconPick([`Bien. On passe à ${duo(i)}.`, `Les deux suivants : ${duo(i)}.`, `Allez, au tour de ${duo(i)}.`])
+                    : redo ? `On reprend depuis le début, avec ${duo(0)}.`
+                    : n > 1 ? `Aujourd'hui, on prend ${n} paires d'adjectifs, une par une. La première : ${duo(0)}.` : `Aujourd'hui, deux adjectifs contraires : ${duo(0)}.`,
+                review: () => adjReview(keys), seen: k => profSeen(adjState(), k), onExit: adjRender
+            });
+            if (heard === null) return;
+            adjFrom = null;
+            box.innerHTML = `<div class="conj-card conj-audio"><div class="conj-audio-title">👨‍🏫 ${n > 1 ? n + ' paires vues' : rpEscapeHtml(keys[0].replace('+', ' / ')) + ', vu'} · ${heard} phrases entendues</div>
+                ${nextStepHtml({ kind: 'mots',
+                    again: { label: '🎯 Les exercices sur ces mots', say: 'les exercices', keys: /exerc|entrain|pratiqu|continu|la suite|^ oui|^ ok|vas y/, run: () => adjTrain(keys) },
+                    recos: [nextRedo(n > 1 ? `🔁 Refaire ces ${n} paires` : '🔁 Refaire cette leçon', 'refaire la leçon', () => adjStart(keys, true)), adjNext()],
+                    back: { label: '← Vocabulaire', run: () => { box.innerHTML = ''; showVocab('train'); } } })}</div>`;
+            box.scrollIntoView({ block: 'nearest' });
+        }
+        function adjNext() {
+            const next = adjPick();
+            return { id: 'adjnext', label: next.length > 1 ? `▶️ Les ${next.length} paires suivantes` : `▶️ La suivante : ${next[0].replace('+', ' / ')}`, say: 'la suite', keys: /suivant|d autres|une autre|nouvel/, run: () => adjStart() };
+        }
+        async function adjTrain(only) {
+            conjAudioStop();
+            await leconLoad();
+            const pairs = only || adjPick();
+            if (pairs.length) routineDrill('contraires', () => showVocab('train'), { label: 'Les contraires', pairs, back: '← Vocabulaire' });
+        }
+
+        // Une réponse à la voix : tous ces mots sont-ils dedans ?
+        const adjHeard = (given, words) => { const h = ' ' + cardKey(normalize(given)) + ' '; return words.every(w => h.includes(' ' + cardKey(normalize(w)) + ' ')); };
+        const adjTr = fr => `<button type="button" class="q-fr" onclick="this.textContent = this.dataset.fr; this.disabled = true;" data-fr="${rpEscapeHtml(fr).replace(/"/g, '&quot;')}">🌐 Traduire</button>`;
+        // Le contraire, seul. Compte pour le mot, comme dans Relier les mots.
+        function adjQuestionMot(p, i, all) {
+            const q = p.cotes[i], a = p.cotes[1 - i], good = a.court[0];
+            const others = cardShuffle(all.filter(x => x.k !== p.k).map(x => leconPick(x.cotes).court[0]));
+            return {
+                small: 'le contraire de…', nl: q.court[0], fr: q.fr, good, goodFr: a.fr, cards: cardChoices(good, others),
+                judge: g => a.court.some(f => adjHeard(g, [f])) || a.long.some(f => adjHeard(g, [f])),
+                extra: rpEscapeHtml(`${q.court[0]} = ${q.fr} · ${good} = ${a.fr}`),
+                record: ok => { const item = fullDb.find(x => x.file === 'ADJECTIFS_NL' && x.nl === good); if (item) rushRecord({ item, toNl: true }, ok); }
+            };
+        }
+        // Le contraire devant un nom : « een grote auto » → « een kleine auto ». C'est là qu'on travaille le -e.
+        function adjQuestionNom(p, i, nom, all) {
+            const a = p.cotes[1 - i], e = nom.art === 'de';
+            const say = c => `een ${(e ? c.long : c.court)[0]} ${nom.nom}`;
+            const good = say(a), faux = `een ${(e ? a.court : a.long)[0]} ${nom.nom}`;
+            const others = cardShuffle(all.filter(x => x.k !== p.k)).slice(0, 3).map(x => say(leconPick(x.cotes)));
+            const formes = e ? a.long : a.court.slice(0, a.long.length);
+            const regle = a.court[0] === a.long[0] ? `*${a.court[0]}* ne change jamais : il finit déjà par *en*.`
+                : e ? `*${nom.nom}* est un mot en *de*, donc on ajoute un e : *${a.long[0]}*.` : `*${nom.nom}* est un mot en *het* : après *een*, pas de e.`;
+            return {
+                small: 'le contraire, avec un nom', nl: say(p.cotes[i]), fr: nom.fr[i], good, goodFr: nom.fr[1 - i], cards: cardChoices(good, (faux === good ? [] : [faux]).concat(others)),
+                judge: g => formes.some(f => adjHeard(g, [f, nom.nom])), extra: rpEscapeHtml(nom.fr[1 - i]),
+                record: ok => recordNotionAttempt('adjectif_devant_nom', ok),
+                regle: g => adjHeard(g, [faux.split(' ')[1]]) ? regle : null
+            };
+        }
+        async function routineDrillAdj(r) {
+            await leconLoad();
+            const pairs = (r.train.pairs || []).filter(k => adjLines(k).length).map(adjPair), all = adjKeys().map(adjPair);
+            if (!pairs.length) { await routineSay(r, "Les leçons ne sont pas chargées, réessaie dans un instant."); return 'empty'; }
+            const one = pairs.length === 1, side = () => Math.floor(Math.random() * 2);
+            const mots = one ? [0, 1].map(i => adjQuestionMot(pairs[0], i, all)) : cardShuffle(pairs).slice(0, 7).map(p => adjQuestionMot(p, side(), all));
+            const noms = one ? pairs[0].noms.map((n, j) => adjQuestionNom(pairs[0], j, n, all)) : cardShuffle(pairs).slice(0, 7).map(p => adjQuestionNom(p, side(), leconPick(p.noms), all));
+            const indices = one ? cardShuffle(pairs[0].indices) : cardShuffle(pairs).slice(0, 6).map(p => leconPick(p.indices));
+            const total = mots.length + noms.length + indices.length;
+            let n = 0, ok = 0, asked = 0, rate = 0; // rate : adjectifs envoyés dans les mots à revoir
+            const html = (small, nl, fr) => `<div class="routine-q"><small>${n}/${total} · ${small}</small><div>${rpEscapeHtml(nl)}</div>${adjTr(fr)}</div>`;
+            const after = async (text, fr) => { // fr : en écoute seule, le sens aussi
+                if (routineActive(r)) await conjAudioSpeak(text, 'nl', 0.9);
+                if (fr && routineActive(r)) await conjAudioSpeak(fr, 'fr', 1.05);
+            };
+            for (const q of mots.concat(noms)) {
+                if (!routineActive(r)) return false;
+                if (q === noms[0]) await routineSay(r, "Maintenant, avec un nom derrière. Écoute bien le petit e.");
+                n++;
+                r.ctx = `donner le contraire de « ${q.nl} » (réponse : ${q.good})`;
+                const say = () => conjAudioSpeak(q.nl, 'nl', 0.9);
+                const given = await routineAskAnswer(r, html(q.small, q.nl, q.fr), say, say, { cards: q.cards });
+                if (given === null) return false;
+                if (given === '__stop') return adjDrillEnd(r, ok, asked, rate);
+                if (given === '__passive') { routineFeedback(null, q.good, q.extra, true); await after(q.good, q.goodFr); continue; }
+                const card = cardResult(given), good = !!given && (card !== null ? card : q.judge(given));
+                asked++;
+                if (good) ok++;
+                q.record(good);
+                save();
+                if (!good && mots.includes(q)) rate++;
+                const regle = !good && given && q.regle ? q.regle(given) : null;
+                routineFeedback(good, q.good, q.extra, true);
+                await after(q.good);
+                if (regle && routineActive(r)) { routineBubble('info', `<div class="report-meta">📘 ${leconProf(regle).show.html}</div>`); await leconSayFree(regle, () => routineActive(r)); }
+            }
+            if (routineActive(r)) await routineSay(r, "Pour finir, je te décris quelque chose. Trouve ce que c'est." + (routinePassive() ? '' : " S'il te manque un indice, demande-le."));
+            for (const q of indices) {
+                if (!routineActive(r)) return false;
+                n++;
+                const good = q.choix[0], cards = cardChoices(good.nl, q.choix.slice(1).map(c => c.nl));
+                const mot = q.choix.map(c => `${c.nl} = ${c.fr}`).join(' · ');
+                r.ctx = `deviner de quoi je parle : « ${q.nl} ${q.nl2} » (réponse : ${good.nl})`;
+                const tip = 'Nog een tip, graag.', both = q.nl + ' ' + q.nl2;
+                const sayAll = () => conjAudioSpeak(both, 'nl', 0.85);
+                const trouve = g => !!g && adjHeard(g, [stripArticle(good.nl)]);
+                // Premier indice : plusieurs réponses se tiennent, donc rien n'est compté faux (cartes sans bonne réponse
+                // montrée) ; à côté, 🤷 ou « un autre indice » amènent le deuxième.
+                const libres = { kind: 'choix', list: cards.list.map(c => ({ t: c.t, ok: null })) };
+                let given = await routineAskAnswer(r, html('de quoi je parle ?', routinePassive() ? both : q.nl, (routinePassive() ? q.fr + ' ' + q.fr2 : q.fr) + ' — ' + mot),
+                    routinePassive() ? sayAll : () => conjAudioSpeak(q.nl, 'nl', 0.85), sayAll, { cards: libres, btns: [[tip, '💡 Un autre indice', 'btn-gray btn-half']] });
+                if (given !== null && given !== '__stop' && given !== '__passive' && !trouve(given)) {
+                    routineBubble('info', `<div class="report-meta">${given && !/\b(tip|hint|indice)\b/i.test(given) ? 'Pas tout à fait. ' : ''}Un autre indice :</div>`);
+                    given = await routineAskAnswer(r, html('de quoi je parle ?', both, q.fr + ' ' + q.fr2 + ' — ' + mot), () => conjAudioSpeak(q.nl2, 'nl', 0.85), sayAll, { cards });
+                }
+                if (given === null) return false;
+                if (given === '__stop') return adjDrillEnd(r, ok, asked, rate);
+                const extra = rpEscapeHtml(`${good.fr} · ${both}`);
+                if (given === '__passive') { routineFeedback(null, good.nl, extra, true); await after(good.nl, good.fr); continue; }
+                const card = cardResult(given), yes = card !== null ? card : trouve(given);
+                asked++;
+                if (yes) ok++;
+                routineFeedback(yes, good.nl, extra, true);
+                await after(good.nl);
+            }
+            return adjDrillEnd(r, ok, asked, rate);
+        }
+        async function adjDrillEnd(r, ok, asked, rate) {
+            r.ctx = null;
+            if (!routineActive(r)) return false;
+            if (asked) await routineSay(r, `${ok} sur ${asked}.${ok === asked ? ' Tout est juste.' : rate ? ' Les adjectifs ratés sont dans tes mots à revoir.' : ''}`);
+            return true;
         }
 
         // ===== Cours à écouter =====
@@ -23683,6 +23914,7 @@ ${fmt}`;
             conjugaison: { desc: `conjugaison ${studyLang().nom} ; params.verbe = infinitif pour ouvrir sa fiche ; params.entrainer=true pour l'entraînement`, run: p => { const v = p.verbe && conjugationLoaded && conjugationData.find(x => normalize(x.infinitief) === normalize(p.verbe)); if (p.entrainer && !v) return startConjTrainingSession(); showConjugaison(); if (v) showConjugaisonDetail(v.infinitief); } },
             ecoute_continue: { desc: "écoute en continu, passive, en boucle avec minuteur ou pour s'endormir ; params.quoi parmi conjugaison, mots, blocs, revoir, dehet, nombres", run: p => vocabListenShow({ conjugaison: 'conj', mots: 'mots', blocs: 'chunks', revoir: 'revoir', dehet: 'dehet', nombres: 'nombres' }[p.quoi] || null) },
             verbe_a_fond: { desc: "le prof explique un verbe à fond (sens, formes, pièges, passé, questions) ; params.verbe = infinitif, vide = le prochain verbe courant", run: p => { const v = p.verbe && conjugationLoaded && conjugationData.find(x => normalize(x.infinitief) === normalize(p.verbe)); showConjugaison(); if (v && langFull() && focusOk(v)) focusStart(v.infinitief); else if (langFull()) focusOpen(); } },
+            contraires: { desc: "le prof explique des adjectifs par contraires (groot / klein), puis exercices courts", run: async () => { showVocab('train'); const b = document.getElementById('vocab-adj-box'); if (b) b.innerHTML = ''; await adjOpen(); } },
             separables: { desc: "entraînement aux verbes à particule séparable", run: () => startSeparableTrainingSession() },
             blocs: { desc: 'blocs de mots (mots en contexte)', run: () => showChunkTraining() },
             test: { desc: 'mesurer mon niveau de vocabulaire (test rapide par fréquence)', run: () => startAdaptiveTest() },
@@ -23712,8 +23944,8 @@ ${fmt}`;
             profil: { desc: 'profil, statistiques, carte des compétences', run: () => showProfil() }
         };
         function buddyActionEntries() {
-            const unavailableEnglish = new Set(['boulot', 'mails', 'dehet', 'separables', 'blocs', 'ordre', 'module', 'situation', 'faire_le_point', 'entretiens', 'rejouer', 'etude_de_cas', 'travail', 'progresser']);
-            const unavailableSpanish = new Set(['separables', 'ordre', 'progresser']);
+            const unavailableEnglish = new Set(['contraires', 'boulot', 'mails', 'dehet', 'separables', 'blocs', 'ordre', 'module', 'situation', 'faire_le_point', 'entretiens', 'rejouer', 'etude_de_cas', 'travail', 'progresser']);
+            const unavailableSpanish = new Set(['contraires', 'separables', 'ordre', 'progresser']);
             return Object.entries(BUDDY_ACTIONS).filter(([key]) => studyLangCode() === 'nl'
                 || !(studyLangCode() === 'en' ? unavailableEnglish : unavailableSpanish).has(key));
         }
@@ -23730,6 +23962,7 @@ ${fmt}`;
             const verbe = conjugationLoaded ? conjugationData.find(v => t.includes(' ' + normalize(v.infinitief) + ' ')) : null;
             if (has(/ecoute en continu|ecoute passive|en boucle|m.?endormir|ecouter (les |des |mes )?(blocs|chunks|mots a revoir|nombres|articles)/)) return { action: 'ecoute_continue', params: { quoi: has(/bloc|chunk/) ? 'blocs' : has(/conjug/) ? 'conjugaison' : has(/de ou het|article/) ? 'dehet' : has(/nombre|chiffre/) ? 'nombres' : has(/revoir|rate/) ? 'revoir' : has(/mot/) ? 'mots' : null } };
             if (has(/a fond|(explique|apprends|enseigne)[ -]moi (le |un )?verbe/) && has(/verbe|conjug/) || (verbe && has(/a fond|explique[ -]moi/))) return { action: 'verbe_a_fond', params: { verbe: verbe && verbe.infinitief } };
+            if (studyLangCode() === 'nl' && has(/contraire|adjectif/) && has(/contraire|a fond|prof|expliqu|apprend/)) return { action: 'contraires' };
             if (has(/conjug|vervoeg/)) return { action: 'conjugaison', params: { verbe: verbe && verbe.infinitief, entrainer: has(/entrain|exerc|interroge/) } };
             if (has(/separable|particule/)) return { action: 'separables' };
             if (has(/erreur|rate|fautes|mots a revoir/)) return { action: 'erreurs' };

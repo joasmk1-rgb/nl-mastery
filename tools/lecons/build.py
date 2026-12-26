@@ -1,12 +1,16 @@
 # Leçons « comme un prof » : verbes à fond (Conjugaison) et mots des modules.
-# Sources à éditer : verbes.txt, mots_a1.txt, mots_a2.txt, mots_b.txt. Sortie : data/curriculum/lecons.json
+# Sources à éditer : verbes.txt, adjectifs.txt, mots_a1.txt, mots_a2.txt, mots_b.txt. Sortie : data/curriculum/lecons.json
 #   == clé            verbe (zijn), paire de verbes (doen+maken) ou étape de module (premier_contact:travail)
 #   # titre           nouvelle partie
 #   > nl | fr         phrase d'exemple
 #   ? fr | nl         « à toi » : la question, un blanc, la réponse
 #   autre ligne       le prof parle en français ; *mot* = dit en néerlandais
+# Dans adjectifs.txt seulement (paires de contraires, groot+klein), pour les exercices d'après la leçon :
+#   : a/variante a+e = fr | b b+e = fr             les deux formes de chaque adjectif (variantes acceptées à l'oral)
+#   ~ de auto | fr avec a | fr avec b              le nom à décrire (« een grote auto » → « een kleine auto »)
+#   @ indice | fr | 2e indice | fr | de x = le x | …   de quoi je parle ? La première des quatre réponses est la bonne
 # Usage : python tools/lecons/build.py [--noms liste.txt] [--voir]
-import glob, json, os, re, sys, unicodedata
+import csv, glob, json, os, re, sys, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.join(ROOT, 'tools', 'lecons')
@@ -32,13 +36,14 @@ def parse(name):
             errs.append(f'{where} ligne mal formée : {l}')
         if l[0] not in '>?#' and l.count('*') % 2:
             errs.append(f'{where} étoile seule : {l}')
-        if l[0] in '>?#' and '*' in l:
+        if l[0] in '>?#:~@' and '*' in l:
             errs.append(f'{where} étoile dans un exemple : {l}')
         out[key].append(l)
     return out
 
 
 verbes = parse('verbes.txt')
+adjectifs = parse('adjectifs.txt')
 paires = {k: verbes.pop(k) for k in [k for k in verbes if '+' in k]}
 mots = {}
 for f in ('mots_a1.txt', 'mots_a2.txt', 'mots_b.txt'):
@@ -48,13 +53,42 @@ for f in ('mots_a1.txt', 'mots_a2.txt', 'mots_b.txt'):
         mots[k] = v
 
 # Chaque question d'un verbe doit avoir été entendue dans la leçon (sauf dans les paires).
-for k, ls in verbes.items():
+for k, ls in [*verbes.items(), *adjectifs.items()]:
     seen = {norm(l[2:].split(' | ')[0]) for l in ls if l[0] == '>'}
     for l in ls:
         if l[0] == '?' and norm(l[2:].split(' | ')[1]) not in seen:
             errs.append(f'{k} : question jamais entendue : {l}')
     if sum(l[0] == '?' for l in ls) < 3:
         errs.append(f'{k} : moins de 3 questions')
+
+# Adjectifs : lignes d'exercice bien formées, articles vérifiés dans le vocabulaire, bonnes réponses distinctes.
+genre = {}
+for r in csv.DictReader(open(os.path.join(ROOT, 'NOMS_NL.csv'), encoding='utf-8-sig'), delimiter=';'):
+    art, _, nom = r['nl'].partition(' ')
+    genre.setdefault(nom, set()).add(art)
+for k, ls in adjectifs.items():
+    a, b = k.split('+')
+    of = lambda c: [l[2:].split(' | ') for l in ls if l[0] == c]
+    f = [[x.split('/') for x in side.split(' = ')[0].split(' ')] for side in (of(':')[0] if of(':') else [])]
+    if len(of(':')) != 1 or len(f) != 2 or any(x.count(' = ') != 1 for x in of(':')[0]) or any(len(x) != 2 for x in f) or f[0][0][0] != a or f[1][0][0] != b:
+        errs.append(f'{k} : ligne des formes mal formée')
+        continue
+    if len(of('~')) < 2 or len(of('@')) < 2:
+        errs.append(f'{k} : il faut deux noms (~) et deux devinettes (@)')
+    if {x[0].split(' ')[0] for x in of('~')} != {'de', 'het'}:
+        errs.append(f'{k} : un nom en de et un nom en het (~)')
+    for x in of('~') + [[c.split(' = ')[0], 1, 1] for q in of('@') for c in q[4:]]:
+        art, _, nom = x[0].partition(' ')
+        if len(x) != 3 or (art in ('de', 'het') and genre.get(nom) and art not in genre[nom]):
+            errs.append(f'{k} : article ou ligne à revoir : {x}')
+    for q in of('@'):
+        c = [y.split(' = ') for y in q[4:]]
+        if len(q) != 8 or any(len(y) != 2 for y in c) or len({y[0] for y in c}) != 4:
+            errs.append(f'{k} : devinette mal formée : {q}')
+    dit = norm(' '.join(l for l in ls if l[0] == '>'))
+    for x in [a, b]:
+        if not re.search(rf'\b{x}\b', dit):
+            errs.append(f'{k} : {x} jamais dit dans un exemple')
 
 # Tous les mots de chaque étape doivent être dans sa leçon.
 bare = lambda s: re.sub(r'^(de|het|een) ', '', norm(s)).strip(' !?.')
@@ -140,16 +174,16 @@ for v in conj:
 
 if '--noms' in sys.argv:
     noms = [n.strip() for n in open(sys.argv[sys.argv.index('--noms') + 1], encoding='utf-8') if n.strip() and not n.startswith('#')]
-    tout = json.dumps([verbes, paires, mots, phrases], ensure_ascii=False).lower()
+    tout = json.dumps([verbes, paires, adjectifs, mots, phrases], ensure_ascii=False).lower()
     errs += [f'NOM INTERDIT : {n}' for n in noms if re.search(r'(?<!\w)' + re.escape(n.lower()) + r'(?!\w)', tout)]
 
 if errs:
     print('\n'.join(errs))
     sys.exit(f'{len(errs)} erreur(s), rien écrit')
-out = {'verbes': verbes, 'paires': paires, 'mots': mots, 'phrases': phrases}
+out = {'verbes': verbes, 'paires': paires, 'adjectifs': adjectifs, 'mots': mots, 'phrases': phrases}
 dest = os.path.join(ROOT, 'data', 'curriculum', 'lecons.json')
 json.dump(out, open(dest, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
-print(f'{len(verbes)} verbes, {len(paires)} paires, {len(mots)} étapes, phrases pour {len(phrases)} autres verbes, {os.path.getsize(dest) // 1024} Ko')
+print(f'{len(verbes)} verbes, {len(paires)} paires, {len(adjectifs)} paires d\'adjectifs, {len(mots)} étapes, phrases pour {len(phrases)} autres verbes, {os.path.getsize(dest) // 1024} Ko')
 print('verbes de module absents de leur leçon :', ', '.join(soft) or 'aucun')
 if '--voir' in sys.argv:
     for v in sorted(conj, key=lambda v: -(v.get('freq') or 0)):
