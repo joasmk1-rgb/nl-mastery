@@ -1,0 +1,229 @@
+== b1_t1:s1
+# Venir chez quelqu'un
+*Geraken*, c'est arriver à aller quelque part, réussir à y être. Un mot très flamand, tu l'entendras tous les jours.
+> Hoe geraak ik bij jou? | Comment j'arrive chez toi ?
+Suis le trajet. *De halte*, l'arrêt. *Uitstappen*, descendre. *Oversteken*, traverser. *Rechtdoor*, tout droit. Et *aanbellen*, sonner à la porte.
+> Je stapt uit aan de tweede halte en je steekt de straat over. | Tu descends au deuxième arrêt et tu traverses la rue.
+> Ga rechtdoor en bel aan op nummer tien. | Va tout droit et sonne au numéro dix.
+# Avant de partir
+*Vertrekken*, partir. *Meebrengen*, apporter avec soi. *Vooraf*, à l'avance, et *reserveren*, réserver.
+> Moet ik iets meebrengen? | Je dois apporter quelque chose ?
+> Je moet vooraf reserveren. | Il faut réserver à l'avance.
+> Ik vertrek over vijf minuten. | Je pars dans cinq minutes.
+? Comment j'arrive chez toi ? | Hoe geraak ik bij jou?
+? Je dois apporter quelque chose ? | Moet ik iets meebrengen?
+
+== b1_t1:s2
+# Le jour du déménagement
+*Verhuizen*, déménager. *Huren*, louer. *Inpakken*, faire les cartons. *Tillen*, soulever, et là, on a vite *nood aan* des amis.
+> We verhuizen zaterdag en we huren een busje. | On déménage samedi et on loue une camionnette.
+> Kan je helpen inpakken en tillen? | Tu peux aider à emballer et à porter ?
+> We hebben nood aan een extra paar handen. | On a besoin d'une paire de mains en plus.
+*Nood hebben aan*, avoir besoin de. Avec *aan*, toujours.
+# Vivre ensemble
+*De afwas*, la vaisselle, le grand sujet de dispute. *Storen*, déranger. *Zeuren*, râler sans s'arrêter.
+> Stoor ik? | Je dérange ?
+> Hij zeurt altijd over de afwas. | Il râle toujours à propos de la vaisselle.
+# Raconter en court
+*Het bericht*, le message. *Samenvatten*, résumer : *samen*, ensemble, *vatten*, saisir. Tu saisis tout d'un coup.
+> Kan je het bericht even samenvatten? | Tu peux résumer le message ?
+? Je dérange ? | Stoor ik?
+? Tu peux résumer le message ? | Kan je het bericht even samenvatten?
+
+== b1_t2:s1
+# Un voyage qui tourne mal
+*De reis*, le voyage. *Pech hebben*, ne pas avoir de chance, et sur la route, tomber en panne. *Plots*, tout à coup. *Het lampje*, le voyant.
+> We hadden pech op reis. | On a eu un pépin pendant le voyage.
+> Plots ging er een lampje branden. | Tout à coup, un voyant s'est allumé.
+*Gebeuren*, se passer. *Ernstig*, grave. *Toen*, à ce moment-là.
+> Wat is er toen gebeurd? | Qu'est-ce qui s'est passé alors ?
+> Gelukkig was het niet ernstig. | Heureusement, ce n'était pas grave.
+# La fin de l'histoire
+*Eindelijk* et *uiteindelijk* se ressemblent, mais écoute la différence. *Eindelijk*, enfin : tu attendais, tu soupires. *Uiteindelijk*, finalement : voilà comment ça s'est terminé.
+> We zijn er eindelijk! | On y est, enfin !
+> Uiteindelijk zijn we om middernacht aangekomen. | Finalement, on est arrivés à minuit.
+*Aankomen*, arriver.
+? Qu'est-ce qui s'est passé alors ? | Wat is er toen gebeurd?
+? On y est, enfin ! | We zijn er eindelijk!
+
+== b1_t2:s2
+# Parler d'une série
+*De serie*, la série. *Ontroerend*, émouvant : elle te remue. *Spannend*, prenant. Et surtout, on ne doit pas *verklappen*, raconter la fin.
+> Die serie is spannend en ontroerend. | Cette série est prenante et émouvante.
+> Niets verklappen! | Ne dévoile rien !
+*Aanraden*, recommander.
+> Ik kan ze je echt aanraden. | Je te la recommande vraiment.
+# Ville ou campagne ?
+*Het voordeel*, l'avantage, *het nadeel*, l'inconvénient. *De file*, l'embouteillage. *Missen*, manquer à quelqu'un.
+> Het grootste nadeel is de file. | Le plus gros inconvénient, ce sont les embouteillages.
+> Het voordeel is de rust, maar ik mis mijn vrienden. | L'avantage, c'est le calme, mais mes amis me manquent.
+*Het eens zijn met*, être d'accord avec.
+> Ik ben het niet met je eens. | Je ne suis pas d'accord avec toi.
+? Ne dévoile rien ! | Niets verklappen!
+? Je ne suis pas d'accord avec toi. | Ik ben het niet met je eens.
+
+== b1_t3:s1
+# À la commune
+*De identiteitskaart*, la carte d'identité. Elle est *vervallen*, périmée. Voilà, tu es bon pour aller *aan het loket*, au guichet.
+> Mijn identiteitskaart is vervallen. | Ma carte d'identité est périmée.
+> U moet naar loket drie. | Vous devez aller au guichet trois.
+*De afspraak*, le rendez-vous. *De pasfoto*, la photo d'identité. *Het formulier*, le formulaire, qu'on doit *invullen*, remplir.
+> Ik heb een afspraak om tien uur. | J'ai rendez-vous à dix heures.
+> Kunt u dit formulier invullen? Hebt u een pasfoto bij? | Vous pouvez remplir ce formulaire ? Vous avez une photo ?
+*Afhalen*, venir retirer.
+> U kan de kaart volgende week afhalen. | Vous pourrez retirer la carte la semaine prochaine.
+# Si ça va trop vite
+*Herhalen*, répéter. *Trager*, plus lentement.
+> Kunt u dat trager herhalen, alstublieft? | Vous pouvez répéter plus lentement, s'il vous plaît ?
+? Ma carte d'identité est périmée. | Mijn identiteitskaart is vervallen.
+? J'ai rendez-vous à dix heures. | Ik heb een afspraak om tien uur.
+
+== b1_t3:s2
+# Plus de chauffage
+*De huurder*, le locataire. *De verwarming*, le chauffage. *Uitvallen*, tomber en panne. *Sindsdien*, depuis ce moment-là.
+> De verwarming is maandag uitgevallen. | Le chauffage est tombé en panne lundi.
+> Sindsdien hebben we het koud. | Depuis, on a froid.
+> Ik ben de huurder van het tweede. | Je suis le locataire du deuxième.
+*Vervelend*, embêtant. C'est le mot poli pour dire que tu en as assez.
+> Dat is heel vervelend. | C'est très embêtant.
+# La réparation
+*De technieker*, le technicien. *Herstellen*, réparer. *De factuur*, la facture. Et si tout va bien, tu es *tevreden*, satisfait.
+> De technieker heeft alles hersteld. | Le technicien a tout réparé.
+> Wie betaalt de factuur? | Qui paie la facture ?
+> Ik ben tevreden, het gaat vooruit. | Je suis content, ça avance.
+*Vooruitgaan*, avancer, progresser. Comme ton néerlandais.
+? C'est très embêtant. | Dat is heel vervelend.
+? Qui paie la facture ? | Wie betaalt de factuur?
+
+== b1_t4:s1
+# Te présenter au travail
+*De opleiding*, la formation. *De ervaring*, l'expérience. *Het magazijn*, l'entrepôt.
+> Ik heb een opleiding gevolgd en ik heb ervaring in het magazijn. | J'ai suivi une formation et j'ai de l'expérience en entrepôt.
+# Suivre un colis
+*De levering*, la livraison. *Het pakje*, le colis. *Het etiket*, l'étiquette, qu'il faut *afdrukken*, imprimer.
+> De levering is binnen, maar één pakje heeft geen etiket. | La livraison est là, mais un colis n'a pas d'étiquette.
+> Kan je het etiket opnieuw afdrukken? | Tu peux réimprimer l'étiquette ?
+# Quand ça coince
+*Melden*, signaler. *De verantwoordelijke*, le responsable. *Oplossen*, résoudre. Dans cet ordre-là, c'est parfait.
+> Ik meld het aan de verantwoordelijke. | Je le signale au responsable.
+> We lossen het vandaag nog op. | On règle ça aujourd'hui encore.
+? Je le signale au responsable. | Ik meld het aan de verantwoordelijke.
+? Tu peux réimprimer l'étiquette ? | Kan je het etiket opnieuw afdrukken?
+
+== b1_t4:s2
+# Un horaire à partager
+*Het uurrooster*, l'horaire. *De ploeg*, l'équipe, celle qui travaille avec toi. *Kiezen*, choisir. *Eerlijk*, équitable.
+> Het nieuwe uurrooster is niet eerlijk voor onze ploeg. | Le nouvel horaire n'est pas équitable pour notre équipe.
+> We mogen zelf kiezen. | On peut choisir nous-mêmes.
+# Peser, proposer
+*Aan de ene kant*, d'un côté. *Aan de andere kant*, de l'autre. Tu gagnes du temps pour réfléchir, et tu as l'air très posé.
+> Aan de ene kant is het vroeg, aan de andere kant zijn we sneller thuis. | D'un côté c'est tôt, de l'autre on est plus vite à la maison.
+*Voorstellen*, proposer. *Voorleggen*, soumettre à quelqu'un qui décide. *Het compromis*, le compromis.
+> Ik stel een compromis voor. | Je propose un compromis.
+> We leggen het voor aan de chef. | On le soumet au chef.
+Et pour conclure, *kortom*, bref. Tu entends *kort*, court.
+> Kortom, iedereen akkoord. | Bref, tout le monde est d'accord.
+? Je propose un compromis. | Ik stel een compromis voor.
+? On le soumet au chef. | We leggen het voor aan de chef.
+
+== b2_v1:s1
+# Trier en Belgique, un art
+*Het afval*, les déchets : ce qui « tombe ». *Sorteren*, trier. *De verpakking*, l'emballage. Et ce qu'on ne sait pas où mettre, c'est *het restafval*, les déchets résiduels.
+> Wij sorteren al ons afval. | Nous trions tous nos déchets.
+> Hoort die verpakking bij het restafval? | Cet emballage va avec les déchets résiduels ?
+# Le bon jour
+*Ophalen*, ramasser, et *de ophaling*, le ramassage. *Buitenzetten*, sortir devant la porte. Trop tôt, tu risques *een boete*, une amende.
+> De ophaling is op dinsdag. | Le ramassage a lieu le mardi.
+> Zet de zak niet te vroeg buiten, anders krijg je een boete. | Ne sors pas le sac trop tôt, sinon tu auras une amende.
+> Het papier wordt om de twee weken opgehaald. | Le papier est ramassé toutes les deux semaines.
+# Être précis
+*Afhangen van*, dépendre de. *Concreet*, concrètement.
+> Dat hangt van de gemeente af. | Ça dépend de la commune.
+> Wat betekent dat concreet? | Concrètement, ça veut dire quoi ?
+? Ça dépend de la commune. | Dat hangt van de gemeente af.
+? Concrètement, ça veut dire quoi ? | Wat betekent dat concreet?
+
+== b2_v1:s2
+# Expliquer un retard
+*De vertraging*, le retard. *De oorzaak*, la cause. *Krap*, serré, comme un pantalon trop petit.
+> Wat is de oorzaak van de vertraging? | Quelle est la cause du retard ?
+> De planning is te krap. | Le planning est trop serré.
+Deux raisons ? *Enerzijds*, d'une part, *anderzijds*, d'autre part. Une liste ? *Ten eerste*, premièrement.
+> Enerzijds is er te weinig volk, anderzijds is er te veel werk. | D'une part il y a trop peu de monde, d'autre part il y a trop de travail.
+> Ten eerste moeten we de planning aanpassen. | Premièrement, nous devons adapter le planning.
+# Prendre des mesures
+*De maatregel*, la mesure. *Bijhouden*, tenir à jour. *Opvolgen*, suivre un dossier. *De ploegleider*, le chef d'équipe.
+> Welke maatregelen nemen we? | Quelles mesures prenons-nous ?
+> De ploegleider houdt een lijst bij. | Le chef d'équipe tient une liste à jour.
+> Wie volgt dat op? | Qui suit ça ?
+? Qui suit ça ? | Wie volgt dat op?
+? Le planning est trop serré. | De planning is te krap.
+
+== b2_v1:s3
+# Une facture étrange
+*De factuur*, la facture. *De meterstand*, le relevé de compteur. *Het verbruik*, la consommation. Souvent, ils ne l'ont pas lue, ils l'ont *geschat*, estimée. *Schatten*, estimer.
+> Mijn factuur klopt niet. | Ma facture n'est pas correcte.
+> Het verbruik is geschat, niet gemeten. | La consommation est estimée, pas mesurée.
+> Ik geef u de juiste meterstand door. | Je vous transmets le bon relevé.
+# Ne pas payer trop vite
+*De klantendienst*, le service clients. *Bijbetalen*, payer un supplément. *Opschorten*, suspendre.
+> Ik moet driehonderd euro bijbetalen. | Je dois payer trois cents euros en plus.
+> Kan de klantendienst de betaling opschorten? | Le service clients peut suspendre le paiement ?
+# Tout garder par écrit
+*Schriftelijk*, par écrit. *Het bewijs*, la preuve. Et la formule du négociateur : *op voorwaarde dat*, à condition que.
+> Ik betaal, op voorwaarde dat u het schriftelijk bevestigt. | Je paie, à condition que vous le confirmiez par écrit.
+> Hier is het bewijs. | Voici la preuve.
+? Ma facture n'est pas correcte. | Mijn factuur klopt niet.
+? Voici la preuve. | Hier is het bewijs.
+
+== b2_v2:s1
+# Une idée qui divise
+*De vierdagenweek*, la semaine de quatre jours. *Invoeren*, instaurer. *Vrijwillig*, volontaire.
+> Moeten we de vierdagenweek invoeren? | Faut-il instaurer la semaine de quatre jours ?
+> Alleen als het vrijwillig is. | Seulement si c'est volontaire.
+*Vermoeiend*, fatigant. *Hoewel*, bien que, et le verbe va à la fin.
+> Hoewel het vermoeiend is, zie ik voordelen. | Même si c'est fatigant, je vois des avantages.
+# Défendre un avis
+*Het standpunt*, la position, le point où tu te tiens debout. *Nuanceren*, nuancer. *Stel dat*, supposons que.
+> Ik wil mijn standpunt nuanceren. | Je veux nuancer ma position.
+> Stel dat iedereen meedoet, wat dan? | Supposons que tout le monde participe, et alors ?
+Et une image magnifique : *dat argument snijdt hout*, cet argument « coupe du bois ». Il est solide.
+> Dat argument snijdt hout. | Cet argument tient la route.
+> Alles bij elkaar genomen ben ik voor. | Tout bien considéré, je suis pour.
+? Cet argument tient la route. | Dat argument snijdt hout.
+? Je veux nuancer ma position. | Ik wil mijn standpunt nuanceren.
+
+== b2_v2:s2
+# Une réunion sur les colis cassés
+*De klacht*, la réclamation. *Beschadigd*, abîmé. *Ontstaan*, naître : d'où vient le problème. *Het gevolg*, la conséquence, ce qui « suit ».
+> We krijgen veel klachten over beschadigde pakjes. | Nous recevons beaucoup de réclamations pour des colis abîmés.
+> Hoe is het probleem ontstaan? | D'où vient le problème ?
+> Dat heeft gevolgen voor de klant. | Ça a des conséquences pour le client.
+# Prendre la parole
+*Inpikken*, intervenir, rebondir sur ce qu'on vient de dire. Sinon, *inpikken*, c'est aussi piquer quelque chose à quelqu'un !
+> Mag ik daar even op inpikken? | Je peux rebondir là-dessus ?
+# Chercher une solution
+*De terugzending*, le retour d'un colis. *Besparen*, économiser. *Op lange termijn*, à long terme. *Uittesten*, tester. *Redelijk*, raisonnable.
+> Minder terugzendingen, zo besparen we op lange termijn. | Moins de retours, comme ça on économise à long terme.
+> Dat lijkt me redelijk, we testen het een maand uit. | Ça me paraît raisonnable, on le teste pendant un mois.
+? Je peux rebondir là-dessus ? | Mag ik daar even op inpikken?
+? D'où vient le problème ? | Hoe is het probleem ontstaan?
+
+== b2_v2:s3
+# La publicité et ses ficelles
+*De reclame*, la publicité. *Overtuigen*, convaincre. *Inspelen op*, jouer sur, comme on joue sur une corde sensible.
+> De reclame speelt in op onze emoties. | La publicité joue sur nos émotions.
+> Dat overtuigt mij niet. | Ça ne me convainc pas.
+Et puis il y a *de kleine lettertjes*, les petits caractères, tout en bas.
+> Lees altijd de kleine lettertjes. | Lis toujours les petits caractères.
+# Deux expressions savoureuses
+*Gebakken lucht verkopen*, vendre de l'air cuit au four. Du vent, quoi.
+> Ze verkopen gebakken lucht. | Ils vendent du vent.
+Et *iemand knollen voor citroenen verkopen* : vendre des navets en disant que ce sont des citrons. Rouler quelqu'un.
+> Hij verkoopt je knollen voor citroenen. | Il te roule dans la farine.
+# Une mesure officielle
+*De bewoner*, l'habitant. *De aanvraag*, la demande. *Gelden voor*, s'appliquer à. *Rechtstreeks*, directement.
+> De maatregel geldt voor alle bewoners. | La mesure s'applique à tous les habitants.
+> U kunt de aanvraag rechtstreeks indienen. | Vous pouvez introduire la demande directement.
+? Ça ne me convainc pas. | Dat overtuigt mij niet.
+? La mesure s'applique à tous les habitants. | De maatregel geldt voor alle bewoners.

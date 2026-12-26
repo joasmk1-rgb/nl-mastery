@@ -4193,7 +4193,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
             document.getElementById('conjugaison-view').classList.add('active');
             const cards = document.querySelectorAll('#conjugaison-view .hub-grid .hub-card');
-            if (cards[1]) cards[1].style.display = studyLangCode() === 'nl' ? '' : 'none';
+            [0, 2].forEach(i => { if (cards[i]) cards[i].style.display = studyLangCode() === 'nl' ? '' : 'none'; }); // Un verbe à fond, Particules séparables
             const search = document.getElementById('conj-search');
             if (search) search.placeholder = studyLangCode() === 'nl' ? 'Cherche un verbe (NL ou FR)…' : `Cherche un verbe (${studyLang().nom} ou français)…`;
             setActiveNav('nav-vocab');
@@ -4529,7 +4529,8 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                     <div id="conj-fr-note" style="font-size:0.72rem; color:var(--text-secondary); margin-top:8px;"></div>
                     ${hasWeak ? '<div style="font-size:0.72rem; color:var(--wrong); margin-top:8px;">En rouge : les formes ratées à ta dernière tentative.</div>' : ''}
                     ${v.exempleNl ? `<div class="conj-sentence">${v.exempleNl} ${speakBtnHtml(v.exempleNl)}<br>${v.exempleFr}</div>` : ''}
-                    <button class="btn btn-green" style="margin-top:12px;" onclick="conjExerciseStart('${esc(v.infinitief)}')">🎯 S'entraîner sur ce verbe</button>
+                    ${studyLangCode() === 'nl' && focusOk(v) ? `<button class="btn btn-green" style="margin-top:12px;" onclick="focusStart('${esc(v.infinitief)}')">👨‍🏫 L'apprendre à fond</button>` : ''}
+                    <button class="btn ${studyLangCode() === 'nl' ? 'btn-gray' : 'btn-green'}" style="margin-top:8px;" onclick="conjExerciseStart('${esc(v.infinitief)}')">🎯 S'entraîner sur ce verbe</button>
                     <button class="btn btn-gray" style="margin-top:8px;" onclick="conjAudioOpen()">🎧 Écouter et répéter</button>
                     <button class="btn btn-gray" style="margin-top:8px;" onclick="conjHandsfreeVerb('${esc(v.infinitief)}')">🗣️ Mains libres : répondre ou écouter</button>
                     <button type="button" class="report-link" data-report="${encodeURIComponent(JSON.stringify({ kind: 'conjugaison', ref: v.infinitief, nl: v.infinitief, fr: v.fr, context: 'fiche du verbe (précise la forme dans le message)' }))}" onclick="reportFromBtn(this)">⚠️ Signaler une erreur sur ce verbe</button>
@@ -4801,7 +4802,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
         function conjListenOpen() {
             const box = document.getElementById('conj-listen-box');
             if (!box) return;
-            if (box.innerHTML && !conjAudioRun) { box.innerHTML = ''; conjAudioPanel = 'verb'; return; }
+            if (box.innerHTML && box.dataset.panel === 'listen' && !conjAudioRun) { box.innerHTML = ''; conjAudioPanel = 'verb'; return; }
             conjAudioStop();
             conjListenRender();
             box.scrollIntoView({ block: 'nearest' });
@@ -4810,6 +4811,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             const box = document.getElementById('conj-listen-box');
             if (!box) return;
             conjAudioPanel = 'listen';
+            box.dataset.panel = 'listen';
             const s = conjAudioSettings();
             if (![20, 50, 100].includes(s.range)) s.range = 20;
             const chip = (active, onclick, label) => `<button type="button" class="conj-filter-chip${active ? ' active' : ''}" onclick="${onclick}">${label}</button>`;
@@ -17262,14 +17264,15 @@ Réponds UNIQUEMENT en JSON : {"forces": ["2 ou 3 points forts précis, avec un 
                 <div class="md-title"></div><div class="md-body"></div><div class="md-foot"></div>`;
             host.appendChild(el);
             const packs = o.packs.map(p => p.slice()), all = [].concat(...packs);
-            const d = md = { el, o, all, missed: new Set(), total: all.length * 4, done: 0, voice: 0, resolve: null };
+            const d = md = { el, o, all, missed: new Set(), total: all.length * 4 - (o.taught ? all.filter(x => o.taught.has(x)).length : 0), done: 0, voice: 0, resolve: null };
             el.querySelector('.md-x').onclick = () => { mdStop(); o.onExit(); };
             if (o.skip) el.querySelector('.md-skip').onclick = () => { if (d.resolve) d.resolve('skip'); };
             let n = 0;
             const run = async () => {
                 for (const p of packs) {
-                    const pack = await mdDiscover(d, p);
-                    if (!Array.isArray(pack)) return pack;
+                    const seen = await mdDiscover(d, o.taught ? p.filter(x => !o.taught.has(x)) : p);
+                    if (!Array.isArray(seen)) return seen;
+                    const pack = o.taught ? p : seen;
                     if (!pack.length) continue;
                     n += pack.length;
                     for (const f of [() => pack.length > 1 ? mdMatch(d, pack, false) : (mdBar(d, 1), true),
@@ -17563,6 +17566,7 @@ Réponds UNIQUEMENT en JSON : {"forces": ["2 ou 3 points forts précis, avec un 
             }
         }
 
+        const guideVocabHtml = items => `<details class="guide-vocab"><summary>📖 Les mots de l'étape</summary>${items.map(x => `<div class="prep-row"><span class="prep-nl">${rpEscapeHtml(x.nl)}</span><span class="prep-fr">${rpEscapeHtml(x.fr || '')}</span><span class="prep-actions">${speakBtnHtml(x.nl)}</span></div>`).join('')}</details>`;
         const GUIDE_FN = {
             async scene(e, token, pos) {
                 const m = guide.m;
@@ -17607,12 +17611,33 @@ Réponds UNIQUEMENT en JSON : {"forces": ["2 ou 3 points forts précis, avec un 
             async vocab(e, token) {
                 const verbFr = v => { const c = conjugationData.find(x => x.infinitief === v); return c ? c.fr : ''; };
                 const items = e.vocab.verbes.map(v => ({ nl: v, fr: verbFr(v) })).concat(e.vocab.mots, e.vocab.phrases || []);
-                await gSay("On apprend d'abord les mots de cette étape.");
+                await leconLoad();
+                if (!guideAlive(token)) return;
+                const lecon = leconMots(guide.id + ':' + e.id), host = document.getElementById('modguide-view');
+                let taught = null;
+                if (lecon) {
+                    const run = guide.run;
+                    const stage = leconStage(host, { onExit: () => { guideQuit(); showApprendre(); }, known: () => { run.quit = true; conjAudioSkip(); } });
+                    stage.title('Les mots');
+                    await leconPlay(run, leconSteps(lecon.concat('Maintenant, on les relie.')), stage.show);
+                    stage.el.remove();
+                    const known = run.quit;
+                    run.quit = run.skip = run.redo = false;
+                    if (!guideAlive(token)) return;
+                    if (known) {
+                        guideBubble('info', guideVocabHtml(items));
+                        return;
+                    }
+                    const text = mdKey(lecon.join(' ').replace(/\*/g, ''));
+                    taught = new Set(items.filter(x => text.includes(mdKey(x.nl))));
+                    await audioLiveBreath();
+                } else await gSay("On apprend d'abord les mots de cette étape.");
                 if (!guideAlive(token) || guide.skipBeat) return;
                 // Mots et phrases en paquets séparés, sauf s'il n'y a qu'une ou deux phrases.
                 const short = items.filter(x => x.nl && x.fr), ph = e.vocab.phrases || [];
                 const words = ph.length > 2 ? short.filter(x => !ph.includes(x)) : short;
-                const r = await mdRun(document.getElementById('modguide-view'), {
+                const r = await mdRun(host, {
+                    taught,
                     packs: mdPacks(words).concat(ph.length > 2 ? mdPacks(short.filter(x => ph.includes(x))) : []),
                     skip: true,
                     onExit: () => { guideQuit(); showApprendre(); },
@@ -17625,7 +17650,7 @@ Réponds UNIQUEMENT en JSON : {"forces": ["2 ou 3 points forts précis, avec un 
                 if (!r) return;
                 mdStop();
                 if (!guideAlive(token)) return;
-                guideBubble('info', `<details class="guide-vocab"><summary>📖 Les mots de l'étape</summary>${items.map(x => `<div class="prep-row"><span class="prep-nl">${rpEscapeHtml(x.nl)}</span><span class="prep-fr">${rpEscapeHtml(x.fr || '')}</span><span class="prep-actions">${speakBtnHtml(x.nl)}</span></div>`).join('')}</details>`);
+                guideBubble('info', guideVocabHtml(items));
                 if (!r.skipped) await gSay(r.missed.length ? 'Bien. Tu vas retrouver ces mots tout de suite dans la conversation.' : 'Sans faute ! Maintenant, on les retrouve dans une conversation.');
             },
 
@@ -22547,6 +22572,276 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
             const head = out.slice(0, 30).sort(() => Math.random() - 0.5), tail = out.slice(30).sort(() => Math.random() - 0.5);
             return head.concat(tail);
         }
+        // ===== Leçons « comme un prof » =====
+        // Joas, 26 décembre 2026 : « que ça ait vraiment l'air de quelqu'un qui t'apprend plutôt que de la récitation
+        // ennuyante ». Sans Gemini : data/curriculum/lecons.json (sources et contrôles dans tools/lecons) contient les
+        // 20 verbes essentiels, 7 comparaisons de verbes et les mots de chaque étape des modules, écrits à la main ;
+        // les autres verbes ont une leçon plus courte, fabriquée par leconAuto. Une ligne = « # partie »,
+        // « > nl | fr » (exemple), « ? fr | nl » (à toi : un blanc puis la réponse), sinon le prof parle (*mot* =
+        // dit en néerlandais). Sert à Conjugaison → Un verbe à fond, à la session guidée et au Cours à écouter.
+        let leconData = null, leconReady = null;
+        function leconLoad() {
+            if (studyLangCode() !== 'nl') return Promise.resolve(null);
+            if (!leconReady) leconReady = fetch('data/curriculum/lecons.json').then(r => r.ok ? r.json() : null).catch(() => null)
+                .then(d => { leconData = d; if (!d) leconReady = null; return d; });
+            return leconReady;
+        }
+        const leconMots = key => (leconData && leconData.mots && leconData.mots[key]) || null;
+        function leconProf(text) {
+            const parts = [];
+            let html = '';
+            String(text).split(/\*([^*]+)\*/).forEach((p, i) => {
+                const nl = i % 2 === 1;
+                html += nl ? `<b>${rpEscapeHtml(p)}</b>` : rpEscapeHtml(p);
+                const say = p.replace(/[«»]/g, ' ').replace(/\s+/g, ' ').replace(/^[\s,.;:!?]+/, '').trim();
+                if (/[A-Za-zÀ-ÿ0-9]/.test(say)) parts.push({ text: say, lang: nl ? 'nl' : 'fr' });
+            });
+            return { k: 'prof', parts, show: { html } };
+        }
+        const LECON_ASK = ['Comment tu dirais :', 'Et ça, comment tu le dis :', 'À ton tour :', 'Essaie de trouver :', 'Et en néerlandais :'];
+        function leconSteps(lines) {
+            const S = [];
+            const gap = ms => S.push({ k: 'gap', ms });
+            let ask = Math.floor(Math.random() * LECON_ASK.length), fresh = false; // fresh : le prof vient d'expliquer
+            (lines || []).forEach(l => {
+                const [a, b] = l.slice(2).split(' | ');
+                if (l[0] === '#') S.push({ k: 'sec', h: l.slice(2) });
+                else if (l[0] === '>') {
+                    S.push({ k: 'nl', text: a, show: { nl: a, fr: b } }); gap(300);
+                    S.push({ k: 'fr', text: b, show: { nl: a, fr: b } });
+                    if (fresh) { gap(400); S.push({ k: 'nl', text: a, show: { nl: a, fr: b } }); }
+                    fresh = false;
+                    gap(900);
+                } else if (l[0] === '?') {
+                    S.push({ k: 'fr', text: LECON_ASK[ask++ % LECON_ASK.length], show: { fr: a } });
+                    S.push({ k: 'fr', text: a, show: { fr: a } }); gap(3500);
+                    S.push({ k: 'nl', text: b, show: { nl: b, fr: a } }); gap(700);
+                    S.push({ k: 'nl', text: b, rate: 0.8, show: { nl: b, fr: a } }); gap(1100);
+                } else { S.push(leconProf(l)); gap(250); fresh = true; }
+            });
+            return S;
+        }
+        async function leconSay(it) {
+            for (const p of it.parts) {
+                const run = conjAudioRun;
+                if (!run || run.stop || run.skip) return;
+                await conjAudioSay(p.text, p.lang, p.lang === 'fr' ? 1 : 0.85);
+            }
+        }
+        // Lit une leçon. ⏭ = partie suivante ; 🔁 (run.redo) = reprend la partie, ou la précédente si elle vient de
+        // commencer ; une phrase coupée par Pause est redite à la reprise. Rend le nombre de phrases entendues.
+        async function leconPlay(run, steps, show) {
+            let i = 0, sec = '', heard = 0;
+            while (i < steps.length && !run.stop && !run.quit) {
+                const it = steps[i];
+                if (it.k === 'sec') { sec = it.h; i++; continue; }
+                if (it.k === 'gap') await conjAudioWait(it.ms);
+                else {
+                    show(it, sec);
+                    if (it.k === 'prof') await leconSay(it);
+                    else await conjAudioSay(it.text, it.k, it.k === 'fr' ? 1 : (it.rate || 0.9));
+                }
+                if (run.stop || run.quit) break;
+                if (run.skip) {
+                    const redo = run.redo;
+                    run.skip = run.redo = false;
+                    await audioLiveBreath(); // Chrome Android avale une phrase lancée juste après une coupure
+                    if (redo) {
+                        const back = from => { let j = from; while (j > 0 && steps[j].k !== 'sec') j--; return j; };
+                        const start = back(i);
+                        i = i - start <= 2 && start > 0 ? back(start - 1) : start;
+                    } else { i++; while (i < steps.length && steps[i].k !== 'sec') i++; }
+                    continue;
+                }
+                if (it.k !== 'gap' && run.paused) continue;
+                if (it.k === 'nl') { heard++; xpGain(2); }
+                i++;
+            }
+            return heard;
+        }
+        // Le plein écran de l'écoute en continu, avec le prof au centre.
+        function leconStage(host, o) {
+            const el = document.createElement('div');
+            el.className = 'conj-card conj-audio listen-stage lecon-stage';
+            el.innerHTML = `<div class="ls-top"><button type="button" class="ls-x" aria-label="Arrêter la leçon">✕</button>
+                    <span class="audio-timer lecon-title"></span>
+                    ${o.known ? '<button type="button" class="md-skip">Je les connais ⏭</button>' : speedBtnHtml()}</div>
+                <div class="conj-audio-now"></div>
+                <div class="conj-audio-controls">
+                    <button type="button" class="btn btn-gray lecon-redo">🔁 Redis</button>
+                    <button type="button" class="btn btn-gray" data-audio-pause onclick="conjAudioTogglePause()">⏸ Pause</button>
+                    <button type="button" class="btn btn-gray" onclick="conjAudioSkip()">⏭ Suite</button>
+                </div>`;
+            host.appendChild(el);
+            el.querySelector('.ls-x').onclick = o.onExit;
+            el.querySelector('.lecon-redo').onclick = () => { if (conjAudioRun) { conjAudioRun.redo = true; conjAudioSkip(); } };
+            if (o.known) el.querySelector('.md-skip').onclick = o.known;
+            const now = el.querySelector('.conj-audio-now');
+            return {
+                el,
+                title: t => { el.querySelector('.lecon-title').textContent = t; },
+                show: (it, sec) => {
+                    const s = it.show || {};
+                    now.classList.toggle('long', (s.nl || s.fr || '').length > 75);
+                    now.innerHTML = `<div class="conj-audio-verb">${rpEscapeHtml(sec || '')}</div>` + (s.html ? `<div class="lecon-prof">${s.html}</div>`
+                        : `${s.nl ? `<div class="conj-audio-nl">${rpEscapeHtml(s.nl)}</div>` : ''}${s.fr ? `<div class="conj-audio-fr">${rpEscapeHtml(s.fr)}</div>` : ''}`);
+                }
+            };
+        }
+
+        // ----- Conjugaison → 👨‍🏫 Un verbe à fond -----
+        // Verbes qui ne se disent qu'avec « het » ou « er » : [sujet, présent, passé, « a … »]
+        const LECON_IMPERS = {
+            kosten: ['Het', 'Ça coûte cher.', 'Ça coûtait cher.', 'Ça a coûté cher.', ' veel'], duren: ['Het', 'Ça dure longtemps.', 'Ça durait longtemps.', 'Ça a duré longtemps.', ' lang'],
+            lukken: ['Het', 'Ça marche.', 'Ça marchait.', 'Ça a marché.', ''], gebeuren: ['Het', 'Ça arrive.', 'Ça arrivait.', "C'est arrivé.", ''],
+            regenen: ['Het', 'Il pleut.', 'Il pleuvait.', 'Il a plu.', ''], sneeuwen: ['Het', 'Il neige.', 'Il neigeait.', 'Il a neigé.', ''],
+            waaien: ['Het', 'Il y a du vent.', 'Il y avait du vent.', 'Il y a eu du vent.', ''], ontbreken: ['Er', 'Il manque quelque chose.', 'Il manquait quelque chose.', 'Il a manqué quelque chose.', ' iets']
+        };
+        const leconPick = l => l[Math.floor(Math.random() * l.length)];
+        // Leçon courte d'un verbe sans leçon écrite : son sens, des phrases réelles, ses formes, le passé, à toi.
+        function leconAuto(v) {
+            const inf = v.infinitief, L = [], p = v.present, rows = {};
+            buildConjugationGrid(v).forEach(r => { rows[r.pronomKey] = r; });
+            const F = conjFrStatic[inf] || null, up = s => s.charAt(0).toUpperCase() + s.slice(1);
+            const fr = (t, k) => F && F[t] && F[t][k] ? up(F[t][k]) : '';
+            const ex = (nl, f) => { if (nl && f) L.push(`> ${nl} | ${f}`); };
+            const refl = /^zich /.test(inf), two = p.ik.split(' '), part = !refl && two.length === 2 && inf.startsWith(two[1]) ? two[1] : '';
+            const sens = String(v.fr || '').replace(/\s*\([^)]*\)/g, '').split(/\s*[\/;]\s*/).filter(Boolean).slice(0, 2).join(', ou ');
+            const imp = LECON_IMPERS[inf], asks = [];
+            L.push('# Son sens', `*${inf}*, c'est ${sens}.`);
+            if (part) L.push(`Il est en deux morceaux : *${part}*, et *${inf.slice(part.length)}*. Quand tu parles, *${part}* part à la fin de la phrase.`);
+            if (refl) L.push('Le petit mot change avec la personne, comme en français : me, te, se.');
+            const real = ((leconData && leconData.phrases && leconData.phrases[inf]) || []).slice();
+            if (v.exempleNl && v.exempleFr && v.exempleNl.length < 90 && !/\|/.test(v.exempleNl + v.exempleFr)) real.push([v.exempleNl, v.exempleFr]);
+            if (real.length) { L.push(leconPick(["Écoute-le d'abord dans de vraies phrases.", 'Voilà comment on l\'utilise.', "D'abord, l'oreille."])); real.slice(0, 3).forEach(x => ex(x[0], x[1])); }
+            L.push('# Ses formes');
+            if (imp) {
+                L.push(`Celui-là est facile : on ne le dit presque qu'avec *${imp[0].toLowerCase()}*.`);
+                ex(`${imp[0]} ${p.hij}${imp[4]}.`, imp[1]);
+                asks.push([imp[1], `${imp[0]} ${p.hij}${imp[4]}.`]);
+            } else {
+                L.push(`Avec « je » : *${p.ik}*.`); ex(`Ik ${p.ik}.`, fr('present', 'ik') && fr('present', 'ik') + '.');
+                const base = two[0], jij = p.jij.split(' ')[0], adds = jij === base + 't', same = jij === base;
+                L.push(adds ? leconPick(['Avec « tu », « il » ou « elle », on ajoute un t.', 'Pour « tu », « il » et « elle », un t en plus.']) : same ? 'Avec « tu », « il » ou « elle », rien ne change.' : `Avec « tu », « il » ou « elle » : *${p.hij}*.`);
+                ex(`Hij ${p.hij}.`, fr('present', 'hij') && fr('present', 'hij') + '.');
+                if (!refl) {
+                    if (!same) L.push('Et dans la question avec « tu », le t tombe.');
+                    const q = `${up(base)} je${part ? ' ' + part : ''}?`, f = fr('present', 'jij');
+                    if (f) { ex(q, f + ' ?'); asks.push([f + ' ?', q]); }
+                }
+                L.push('À plusieurs :'); ex(`We ${p.wij}.`, fr('present', 'wij') && fr('present', 'wij') + '.');
+            }
+            L.push('# Hier');
+            const past = v.preteritum, stem = past.split(' ')[0], regular = /(te|de)$/.test(stem) && stem.slice(0, 2) === two[0].slice(0, 2) && stem.length > two[0].length;
+            L.push(regular ? `Au passé, il est très sage : *${past}*.` : `Au passé, il change : *${past}*. Celui-là, il faut le retenir à l'oreille.`);
+            if (imp) ex(`${imp[0]} ${past}${imp[4]}.`, imp[2]);
+            else if (!refl) ex(`Ik ${past}.`, fr('imperfectum', 'ik') && fr('imperfectum', 'ik') + '.');
+            L.push(`Et pour raconter : *${v.participePasse}*${v.auxiliaire === 'zijn' ? ', avec *zijn* devant' : ''}.`);
+            if (imp) { const s = `${imp[0]} ${v.auxiliaire === 'zijn' ? 'is' : 'heeft'}${imp[4]} ${v.participePasse}.`; ex(s, imp[3]); asks.push([imp[3], s]); }
+            else if (!refl && fr('perfectum', 'ik')) { const s = `Ik ${rows.ik.perfectum}.`; ex(s, fr('perfectum', 'ik') + '.'); asks.push([fr('perfectum', 'ik') + '.', s]); }
+            const short = real.find(x => x[0].split(' ').length <= 8);
+            if (short) asks.push([short[1], short[0]]);
+            if (asks.length) { L.push('# À toi'); asks.forEach(a => L.push(`? ${a[0]} | ${a[1]}`)); }
+            return L;
+        }
+        const leconVerbe = v => (leconData && leconData.verbes && leconData.verbes[v.infinitief]) || leconAuto(v);
+
+        const focusState = () => state.verbFocus || (state.verbFocus = {}); // { infinitif: { n, last } }
+        const focusOk = v => !/^(?!zich ).* |\(/.test(v.infinitief); // « punten geven », « letten (op) » : pas de leçon
+        // Les 20 verbes écrits d'abord, puis tous les autres, du plus courant au plus rare.
+        function focusList() {
+            const W = (leconData && leconData.verbes) || {}, all = conjByFrequency().sorted.filter(focusOk);
+            return all.filter(v => W[v.infinitief]).concat(all.filter(v => !W[v.infinitief]));
+        }
+        let focusFrom = null;
+        const focusCount = () => { const n = state.settings && state.settings.focusCount; return [1, 5, 10].includes(n) ? n : 1; };
+        // Le programme : les prochains verbes pas encore vus (à partir de celui qu'il a touché), sinon les plus anciens.
+        function focusPick() {
+            const list = focusList(), st = focusState(), n = focusCount();
+            const from = focusFrom ? Math.max(0, list.findIndex(v => v.infinitief === focusFrom)) : 0;
+            const out = focusFrom ? [list[from]] : [];
+            list.slice(from).concat(list.slice(0, from)).forEach(v => { if (out.length < n && !out.includes(v) && !st[v.infinitief]) out.push(v); });
+            if (out.length < n) list.slice().sort((a, b) => ((st[a.infinitief] || {}).last || 0) - ((st[b.infinitief] || {}).last || 0)).forEach(v => { if (out.length < n && !out.includes(v)) out.push(v); });
+            return out;
+        }
+        async function focusOpen() {
+            const box = document.getElementById('conj-listen-box');
+            if (!box || !conjugationLoaded) return;
+            if (box.innerHTML && box.dataset.panel === 'focus' && !conjAudioRun) { box.innerHTML = ''; return; }
+            conjAudioStop();
+            focusFrom = null;
+            await leconLoad();
+            focusRender();
+            box.scrollIntoView({ block: 'nearest' });
+        }
+        function focusSet(n) { if (!state.settings) state.settings = {}; state.settings.focusCount = n; save(); focusRender(); }
+        function focusChoose(inf) { focusFrom = inf; focusRender(); }
+        function focusRender() {
+            const box = document.getElementById('conj-listen-box');
+            if (!box) return;
+            box.dataset.panel = 'focus';
+            const list = focusList(), st = focusState(), pick = focusPick(), n = focusCount();
+            const at = list.indexOf(pick[0]), page = Math.floor(Math.max(0, at) / 20) * 20;
+            const W = (leconData && leconData.verbes) || {};
+            const min = Math.round(pick.reduce((s, v) => s + (W[v.infinitief] ? 3 : 2), 0) + (n > 1 ? 4 : 0));
+            const js = s => s.replace(/'/g, "\\'");
+            box.innerHTML = `
+                <div class="conj-card conj-audio">
+                    <div class="conj-audio-title">👨‍🏫 Un verbe à fond</div>
+                    <p class="conj-audio-hint" style="margin-top:0;">Ton prof t'explique le verbe : à quoi il sert, ses formes dans de vraies phrases, le piège, le passé. Puis il te pose des questions. Tu peux juste écouter.</p>
+                    <div class="conj-audio-chips">${[1, 5, 10].map(k => `<button type="button" class="conj-filter-chip${n === k ? ' active' : ''}" onclick="focusSet(${k})">${k === 1 ? '1 verbe' : k + ' verbes'}</button>`).join('')}</div>
+                    <div class="conj-audio-label">Au programme (touche un verbe pour commencer par lui)</div>
+                    <div class="conj-audio-chips">${list.slice(page, page + 20).map(v => `<button type="button" class="conj-filter-chip${pick.includes(v) ? ' active' : ''}" onclick="focusChoose('${js(v.infinitief)}')">${st[v.infinitief] ? '✅ ' : ''}${rpEscapeHtml(v.infinitief)}</button>`).join('')}</div>
+                    <button type="button" class="btn btn-green" style="margin-top:8px;" onclick="focusStart()">▶️ Commencer (${min} min)</button>
+                </div>`;
+        }
+        // Après 5 ou 10 verbes : ceux qu'on confond, puis des questions dans le désordre.
+        function focusReview(verbs) {
+            const names = verbs.map(v => v.infinitief), P = (leconData && leconData.paires) || {}, L = [];
+            const pairs = Object.keys(P).filter(k => k.split('+').every(x => names.includes(x)));
+            cardShuffle(pairs).slice(0, 3).forEach((k, i) => { L.push(`# ${k.replace('+', ' ou ')} ?`); if (!i) L.push('Avant de finir, regardons ceux qu\'on confond souvent.'); L.push(...P[k]); });
+            const asks = [].concat(...verbs.map(v => cardShuffle(leconVerbe(v).filter(l => l[0] === '?')).slice(0, verbs.length > 5 ? 1 : 2)));
+            return L.concat('# On mélange tout', "Et maintenant, on mélange tous les verbes. Cherche dans ta tête, la réponse arrive.", cardShuffle(asks), 'Voilà, c\'est fini pour cette fois. Laisse reposer, ça va se ranger tout seul.');
+        }
+        async function focusStart(only) {
+            await leconLoad();
+            const verbs = only ? [conjugationData.find(v => v.infinitief === only)].filter(Boolean) : focusPick();
+            const box = document.getElementById('conj-listen-box');
+            if (!verbs.length || !box) return;
+            conjAudioStop();
+            audioPlayersClear();
+            const run = { stop: false, paused: false, skip: false, wakeLock: null, viewId: 'conjugaison-view' };
+            conjAudioRun = run;
+            box.innerHTML = '';
+            const stage = leconStage(box, { onExit: () => { conjAudioStop(); stage.el.remove(); if (!only) focusRender(); } });
+            try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(w => { if (run.stop) w.release(); else run.wakeLock = w; }).catch(() => {}); } catch (e) { /* pas grave */ }
+            const st = focusState(), n = verbs.length;
+            let heard = 0;
+            for (let i = 0; i < n && !run.stop; i++) {
+                const v = verbs[i], inf = v.infinitief;
+                stage.title(n > 1 ? `${inf} · ${i + 1} sur ${n}` : inf);
+                const hello = i ? leconPick([`Bien. On passe à *${inf}*.`, `Verbe suivant : *${inf}*.`, `Allez, au tour de *${inf}*.`])
+                    : n > 1 ? `Aujourd'hui, on prend ${n} verbes, un par un, tranquillement. Le premier : *${inf}*.` : leconPick([`Aujourd'hui, on prend le temps sur un seul verbe : *${inf}*.`, `Installe-toi. On va faire le tour d'un verbe : *${inf}*.`]);
+                const h = await leconPlay(run, leconSteps([hello].concat(leconVerbe(v))), stage.show);
+                heard += h;
+                if (!run.stop && h >= 4) { st[inf] = { n: ((st[inf] || {}).n || 0) + 1, last: Date.now() }; save(); }
+            }
+            if (!run.stop && n > 1) { stage.title('Révision'); heard += await leconPlay(run, leconSteps(focusReview(verbs)), stage.show); }
+            if (run.stop || conjAudioRun !== run) { stage.el.remove(); return; }
+            conjAudioRelease(run);
+            conjAudioRun = null;
+            stage.el.remove();
+            focusFrom = null;
+            box.dataset.panel = 'focus-end';
+            const next = focusPick(), names = verbs.map(v => v.infinitief);
+            box.innerHTML = `<div class="conj-card conj-audio"><div class="conj-audio-title">👨‍🏫 ${n > 1 ? n + ' verbes vus à fond' : '« ' + rpEscapeHtml(names[0]) + ' » vu à fond'} · ${heard} phrases entendues</div>
+                ${nextStepHtml({ kind: 'conjugaison',
+                    again: { label: next.length > 1 ? `▶️ Les ${next.length} verbes suivants` : `▶️ Le verbe suivant : ${next[0].infinitief}`, say: next.length > 1 ? 'les verbes suivants' : 'le verbe suivant', run: () => focusStart() },
+                    recos: [{ id: 'conjtrain', label: n > 1 ? "🎯 M'entraîner sur ces verbes" : "🎯 M'entraîner sur ce verbe", say: "t'entraîner dessus", keys: /entrain|exerc/, run: () => startConjTrainingSession({ label: names.join(', '), verbs: new Set(names) }) }],
+                    back: { label: '← Conjugaison', run: () => { box.innerHTML = ''; showConjugaison(); } } })}</div>`;
+            box.scrollIntoView({ block: 'nearest' });
+        }
+
         // ===== Cours à écouter =====
         // Demande du 22 décembre 2026 : « un mode immersif à la manière d'un vrai cours de langue à écouter » : le prof
         // parle tantôt en français, tantôt en néerlandais, explique les règles, fait écouter en boucle et passe à la
@@ -22584,14 +22879,14 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
         // Séances B1 / B2 (data/modules_conv) : chaque séance devient une étape, avec le contenu à écouter de cours_audio.json.
         const acoursConv = {};
         async function acoursLoad() {
-            await modRpLoadAll();
+            await Promise.all([modRpLoadAll(), leconLoad()]);
             if (studyLangCode() !== 'nl' || Object.keys(acoursConv).length) return;
             const [cd, au] = await Promise.all([convLoad().catch(() => null), fetch('data/modules_conv/cours_audio.json').then(r => r.ok ? r.json() : null).catch(() => null)]);
             const seances = au && au.seances || {};
             ((cd && cd.modules) || []).forEach(mo => {
                 const etapes = (mo.seances || []).map(se => {
                     const c = seances[mo.id + ':' + se.id];
-                    return c ? Object.assign({ titre: se.titre, intro: se.intro_fr }, c) : null;
+                    return c ? Object.assign({ id: se.id, titre: se.titre, intro: se.intro_fr }, c) : null;
                 }).filter(Boolean);
                 if (etapes.length) acoursConv['conv:' + mo.id] = { id: 'conv:' + mo.id, niveau: mo.niveau, titre: mo.titre, objectif: mo.objectif, etapes };
             });
@@ -22627,7 +22922,12 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
                 });
             }
             const mots = (e.vocab && Array.isArray(e.vocab.mots) ? e.vocab.mots : []).filter(w => w.nl && w.fr).slice(0, 12);
-            if (mots.length) {
+            const lecon = leconMots(m.id.replace(/^conv:/, '') + ':' + e.id);
+            if (lecon) {
+                sec('Les mots');
+                fr(acoursPick('mots'));
+                S.push(...leconSteps(lecon));
+            } else if (mots.length) {
                 sec('Les mots');
                 fr(acoursPick('mots'));
                 mots.forEach(w => { nl(w.nl, w.fr, { rate: 0.8 }); gap(900); nl(w.nl, w.fr); gap(300); fr(w.fr, { nl: w.nl, fr: w.fr }); gap(900); });
@@ -22751,6 +23051,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
             const s = it.show || {};
             el.innerHTML = `<div class="acours-sec">${rpEscapeHtml(sec || '')}</div>
                 ${it.who ? `<div class="scene-who">${rpEscapeHtml(it.who)}</div>` : ''}
+                ${s.html ? `<div class="acours-prof">${s.html}</div>` : ''}
                 ${s.nl ? `<div class="acours-nl">${rpEscapeHtml(s.nl)}</div>` : ''}
                 ${s.fr ? `<div class="acours-fr">${rpEscapeHtml(s.fr)}</div>` : ''}`;
         }
@@ -22770,6 +23071,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
                 if (it.k === 'gap') return conjAudioWait(run.sleep ? it.ms * 1.4 : it.ms);
                 if (it.k === 'nl') { await conjAudioSay(it.text, 'nl', it.rate || 0.9, it.qui); if (!run.stop && !run.skip && !run.sleep) { heard++; xpGain(2); } return; }
                 if (it.k === 'fr') return conjAudioSay(it.text, 'fr', 1);
+                if (it.k === 'prof') return leconSay(it);
                 for (const s of bilingualSegments(langSayText(it.text))) {
                     if (run.stop || run.skip) return;
                     await conjAudioSay(s.text, s.lang, s.lang === 'fr' ? 1 : 0.85);
@@ -23278,6 +23580,7 @@ ${fmt}`;
             dehet: { desc: 'réviser les articles de / het', run: () => { studyReturnFn = showHome; startArticleRevision(); } },
             conjugaison: { desc: `conjugaison ${studyLang().nom} ; params.verbe = infinitif pour ouvrir sa fiche ; params.entrainer=true pour l'entraînement`, run: p => { const v = p.verbe && conjugationLoaded && conjugationData.find(x => normalize(x.infinitief) === normalize(p.verbe)); if (p.entrainer && !v) return startConjTrainingSession(); showConjugaison(); if (v) showConjugaisonDetail(v.infinitief); } },
             ecoute_continue: { desc: "écoute en continu, passive, en boucle avec minuteur ou pour s'endormir ; params.quoi parmi conjugaison, mots, blocs, revoir, dehet, nombres", run: p => vocabListenShow({ conjugaison: 'conj', mots: 'mots', blocs: 'chunks', revoir: 'revoir', dehet: 'dehet', nombres: 'nombres' }[p.quoi] || null) },
+            verbe_a_fond: { desc: "le prof explique un verbe à fond (sens, formes, pièges, passé, questions) ; params.verbe = infinitif, vide = le prochain verbe courant", run: p => { const v = p.verbe && conjugationLoaded && conjugationData.find(x => normalize(x.infinitief) === normalize(p.verbe)); showConjugaison(); if (v && studyLangCode() === 'nl' && focusOk(v)) focusStart(v.infinitief); else if (studyLangCode() === 'nl') focusOpen(); } },
             separables: { desc: "entraînement aux verbes à particule séparable", run: () => startSeparableTrainingSession() },
             blocs: { desc: 'blocs de mots (mots en contexte)', run: () => showChunkTraining() },
             test: { desc: 'mesurer mon niveau de vocabulaire (test rapide par fréquence)', run: () => startAdaptiveTest() },
@@ -23324,6 +23627,7 @@ ${fmt}`;
             if (m) return { translate: { dir: 'nl2fr', q: m[1].trim() } };
             const verbe = conjugationLoaded ? conjugationData.find(v => t.includes(' ' + normalize(v.infinitief) + ' ')) : null;
             if (has(/ecoute en continu|ecoute passive|en boucle|m.?endormir|ecouter (les |des |mes )?(blocs|chunks|mots a revoir|nombres|articles)/)) return { action: 'ecoute_continue', params: { quoi: has(/bloc|chunk/) ? 'blocs' : has(/conjug/) ? 'conjugaison' : has(/de ou het|article/) ? 'dehet' : has(/nombre|chiffre/) ? 'nombres' : has(/revoir|rate/) ? 'revoir' : has(/mot/) ? 'mots' : null } };
+            if (has(/a fond|(explique|apprends|enseigne)[ -]moi (le |un )?verbe/) && has(/verbe|conjug/) || (verbe && has(/a fond|explique[ -]moi/))) return { action: 'verbe_a_fond', params: { verbe: verbe && verbe.infinitief } };
             if (has(/conjug|vervoeg/)) return { action: 'conjugaison', params: { verbe: verbe && verbe.infinitief, entrainer: has(/entrain|exerc|interroge/) } };
             if (has(/separable|particule/)) return { action: 'separables' };
             if (has(/erreur|rate|fautes|mots a revoir/)) return { action: 'erreurs' };

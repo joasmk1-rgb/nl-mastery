@@ -484,6 +484,12 @@
         .listen-stage .wa-mark .btn-red { border-color: color-mix(in srgb, var(--wrong) 65%, transparent); }
         .listen-stage #wa-mark-fb { min-height: 1.4em; margin-top: 8px; text-align: center; }
         .listen-stage:not(.open) .audio-live { display: none; }
+        /* Leçon « comme un prof » : son explication au centre, le néerlandais en couleur */
+        .lecon-prof { font-size: clamp(1.25rem, 5.6vw, 1.75rem); line-height: 1.45; color: var(--text); text-wrap: balance; overflow-wrap: anywhere; }
+        .lecon-prof b, .acours-prof b { color: color-mix(in srgb, var(--primary) 60%, var(--text)); }
+        .lecon-stage .ls-top { gap: 8px; }
+        .lecon-stage .ls-top .md-skip, .lecon-stage .ls-top .speed-btn { width: auto; height: 44px; font-size: 0.85rem; font-weight: 600; }
+        .lecon-stage .lecon-title { flex: 1; text-align: center; }
         .conj-tense-card { background: var(--surface-2); border-radius: var(--radius-md); padding: 10px 12px; }
         .conj-tense-name { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); margin-bottom: 4px; }
         .conj-tense-row { display: flex; align-items: center; gap: 8px; padding: 2px 0; font-size: 0.95rem; }
@@ -1415,5 +1421,6 @@
 .acours-now { margin-top: 12px; min-height: 70px; padding: 10px 12px; border-radius: 10px; background: rgba(127,127,127,0.08); }
 .acours-now:empty { display: none; }
 .acours-sec { font-size: 0.8rem; opacity: 0.65; margin-bottom: 4px; }
+.acours-prof { font-size: 1.05rem; line-height: 1.45; }
 .acours-nl { font-size: 1.15rem; font-weight: 600; }
 .acours-fr { opacity: 0.8; margin-top: 2px; }

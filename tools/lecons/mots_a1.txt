@@ -1,0 +1,829 @@
+== premier_contact:salutations
+# Dire bonjour
+En néerlandais, on salue selon l'heure. Et c'est facile, parce que tout commence par *goed*, bien. Bon matin, bon après-midi, bonne soirée.
+> goedemorgen | bonjour, le matin
+> goedemiddag | bonjour, l'après-midi
+> goedenavond | bonsoir
+Si tu ne sais pas quelle heure il est, dis *dag*. Ça marche toujours, même pour partir. Et avec les amis, *hallo*.
+*Groeten*, c'est saluer. Au bureau, on salue tout le monde, même ceux qu'on ne connaît pas.
+> Dag, hallo iedereen! | Bonjour, salut tout le monde !
+# Se présenter poliment
+*Meneer*, c'est monsieur. *Mevrouw*, c'est madame. Et quand on te présente quelqu'un, tu dis *aangenaam*, enchanté.
+> Dag mevrouw, aangenaam. | Bonjour madame, enchanté.
+> Dag meneer, hoe gaat het? | Bonjour monsieur, comment allez-vous ?
+*Gaan*, c'est aller, et *zijn*, c'est être. Tu vas les croiser partout.
+> Het gaat goed, dank je. | Ça va bien, merci.
+# Partir
+Tous les au revoir commencent par *tot*, jusqu'à. Tu ajoutes le moment, et c'est fini.
+> tot straks | à tout à l'heure
+> tot morgen | à demain
+> tot ziens | au revoir
+Le dernier, mot à mot, c'est « jusqu'à se voir ».
+? Bonsoir. | Goedenavond.
+? À demain. | Tot morgen.
+? Ça va bien, merci. | Het gaat goed, dank je.
+
+== premier_contact:identite
+# Ton nom
+*De naam*, c'est le nom. Devant, *voor* : *de voornaam*, le prénom. Après, *achter* : *de achternaam*, le nom de famille. Ton prénom est devant, ton nom est derrière, c'est logique.
+> Wat is uw achternaam? | Quel est votre nom de famille ?
+*Heten*, c'est s'appeler. Pas de « me », pas de « te », juste le verbe.
+> Ik heet Alex. | Je m'appelle Alex.
+# D'où tu viens
+*Komen*, c'est venir, et *wonen*, c'est habiter. *Het land*, c'est le pays, *de stad*, c'est la ville. Et *België*, tu l'as reconnu, c'est la Belgique.
+> Ik kom uit België en ik woon in de stad. | Je viens de Belgique et j'habite en ville.
+*De nationaliteit*, la nationalité. On dit *Belgisch*, belge, ou *Frans*, français, avec une majuscule.
+> Ik ben Belgisch, mijn partner is Frans. | Je suis belge, mon ou ma partenaire est français.
+# Ton âge
+*De leeftijd*, c'est l'âge. *Het jaar*, c'est l'année. Et *oud* veut dire vieux, mais il sert aussi à demander l'âge d'un bébé. Le verbe, c'est *zijn*, être.
+> Hoe oud ben je? | Quel âge as-tu ?
+> Ik ben dertig jaar oud. | J'ai trente ans.
+? Je m'appelle Alex. | Ik heet Alex.
+? Je viens de Belgique. | Ik kom uit België.
+? Quel âge as-tu ? | Hoe oud ben je?
+
+== premier_contact:famille
+# Les parents et les enfants
+*De familie*, la famille. *De ouders*, les parents : tu entends *oud* dedans, vieux. Les parents, ce sont « les plus vieux ».
+*De vader* et *de moeder*, le père et la mère. Ça ressemble à l'anglais, profites-en.
+> Mijn vader en mijn moeder wonen in Gent. | Mon père et ma mère habitent à Gand.
+*Het kind*, l'enfant. Au pluriel, il fait bande à part : *de kinderen*. *De zoon*, c'est le fils, et *de dochter*, c'est la fille.
+> Zij heeft twee kinderen: een zoon en een dochter. | Elle a deux enfants : un fils et une fille.
+# Frères, sœurs et partenaire
+*De broer*, le frère. *De zus*, la sœur. Et *hebben*, c'est avoir.
+> Heb je een broer of een zus? | Tu as un frère ou une sœur ?
+*Getrouwd*, c'est marié, du verbe *trouwen*, se marier. *Alleenstaand*, c'est célibataire. Mot à mot : « qui se tient seul ».
+> Hij is getrouwd, zij is alleenstaand. | Il est marié, elle est célibataire.
+*De partner*, comme en français. Et habiter ensemble, c'est *samenwonen* : *samen*, ensemble, *wonen*, habiter. Pour l'état civil, c'est *zijn*, être.
+> Ik woon samen met mijn partner. | J'habite avec mon ou ma partenaire.
+? Tu as un frère ou une sœur ? | Heb je een broer of een zus?
+? Elle a deux enfants. | Zij heeft twee kinderen.
+? Il est marié. | Hij is getrouwd.
+
+== premier_contact:travail
+# Où tu travailles
+*Werken*, travailler, et *het werk*, le travail. *De job*, c'est l'emploi, tout le monde dit ça en Flandre.
+> Ik zoek een job. | Je cherche un emploi.
+*Zoeken*, c'est chercher. Et quelqu'un qui cherche du travail est *werkzoekend*. Tu vois les deux morceaux ? Travail, cherchant.
+*Het bedrijf*, l'entreprise. *Het kantoor*, le bureau. *Het magazijn*, l'entrepôt. Attention, ce n'est ni un magasin, ni un magazine.
+> Het bedrijf heeft een kantoor en een magazijn. | L'entreprise a un bureau et un entrepôt.
+# Qui tu es là-bas
+*De collega*, le ou la collègue. *De bediende*, l'employé de bureau. *De magazijnier*, le magasinier.
+> Mijn collega is magazijnier. | Mon collègue est magasinier.
+*Voltijds*, c'est à temps plein.
+> Ik werk voltijds als bediende. | Je travaille à temps plein comme employé.
+# Apprendre
+*Leren*, apprendre. *Studeren*, faire des études. *De student*, l'étudiant, et *de opleiding*, la formation. Et une formation, on la « fait », avec *doen*.
+> Ik doe een opleiding om Nederlands te leren. | Je fais une formation pour apprendre le néerlandais.
+> De student wil nog een jaar studeren. | L'étudiant veut encore étudier un an.
+? Je cherche un emploi. | Ik zoek een job.
+? Je travaille à temps plein. | Ik werk voltijds.
+? Je fais une formation. | Ik doe een opleiding.
+
+== premier_contact:loisirs
+# Ton temps libre
+*De vrije tijd*, le temps libre. *De hobby*, le loisir. Et *het weekend*, celui-là, tu l'as déjà.
+> Wat doe je in je vrije tijd? | Qu'est-ce que tu fais pendant ton temps libre ?
+Le petit mot magique, c'est *graag*. Tu le mets après le verbe, et tu dis que tu aimes faire quelque chose.
+> Ik lees graag. | J'aime lire.
+*Lezen*, lire, et *het boek*, le livre. *De film*, le film. *De muziek*, la musique, qu'on écoute avec *luisteren*.
+> Ik luister graag naar muziek. | J'aime écouter de la musique.
+> In het weekend kijk ik een film of lees ik een boek. | Le week-end, je regarde un film ou je lis un livre.
+# Bouger
+*De sport*, le sport. *Sporten*, faire du sport. *Fietsen*, faire du vélo, un seul mot. *Wandelen*, se promener. *Reizen*, voyager. *Koken*, cuisiner. Et *kijken*, regarder.
+> We fietsen en wandelen graag. | On aime faire du vélo et se promener.
+> Zij kookt graag en reist veel. | Elle aime cuisiner et voyage beaucoup.
+# Tes langues
+*De taal*, la langue. *Spreken*, parler. Et tu nuances : *een beetje*, un peu, ou *vloeiend*, couramment. *Vloeien*, c'est couler, comme de l'eau.
+> Ik spreek een beetje Nederlands. | Je parle un peu néerlandais.
+> Zij spreekt vloeiend drie talen. | Elle parle couramment trois langues.
+? J'aime lire. | Ik lees graag.
+? Je parle un peu néerlandais. | Ik spreek een beetje Nederlands.
+? On aime se promener. | We wandelen graag.
+
+== rendez_vous:nombres
+# Les nombres
+Une seule chose à changer dans ta tête : après vingt, les unités passent devant. Vingt et un devient « un et vingt ». *Tellen*, c'est compter. Compte avec moi.
+> nul | zéro
+> twaalf | douze
+> twintig | vingt
+> eenentwintig | vingt et un
+Trente, quarante, cinquante, ça finit toujours en « tig ». Et cent, c'est *honderd*, sans « un » devant.
+> dertig, veertig, vijftig | trente, quarante, cinquante
+> honderd | cent
+# Ton numéro
+*Het nummer*, le numéro. *Het telefoonnummer*, le numéro de téléphone, tout collé. Et en Belgique, le portable s'appelle *de gsm*.
+> Wat is je telefoonnummer? | Quel est ton numéro de téléphone ?
+> Ik geef je mijn gsm-nummer. | Je te donne mon numéro de portable.
+*Bellen*, c'est appeler. *Noteren*, noter. Et si ça va trop vite, demande de répéter, *herhalen*.
+> Kunt u dat herhalen? Ik noteer het. | Vous pouvez répéter ? Je le note.
+> Bel me morgen op dit nummer. | Appelle-moi demain à ce numéro.
+? Vingt et un. | Eenentwintig.
+? Quel est ton numéro de téléphone ? | Wat is je telefoonnummer?
+? Vous pouvez répéter ? | Kunt u dat herhalen?
+
+== rendez_vous:epeler
+# Tes noms
+Tu les as peut-être déjà vus : *de naam*, le nom, *de voornaam*, le prénom, *de achternaam*, le nom de famille.
+> Hoe schrijf je je achternaam? | Comment s'écrit ton nom de famille ?
+*Schrijven*, écrire. *Zeggen*, dire. *Spellen*, épeler. Rien à voir avec jouer, qui se dit *spelen*, avec un seul l.
+> Kunt u uw naam spellen? | Vous pouvez épeler votre nom ?
+# Lettre par lettre
+*De letter*, la lettre. *Het alfabet*, l'alphabet. Quand une lettre revient deux fois, on dit *dubbel*, double.
+> Met dubbele l. | Avec deux l.
+*De hoofdletter*, la majuscule : mot à mot, « la lettre-tête ». Et *het koppelteken*, le trait d'union : « le signe qui attache ».
+> Met een hoofdletter en een koppelteken. | Avec une majuscule et un trait d'union.
+*Herhalen*, répéter. Tu en auras besoin au téléphone.
+> Ik herhaal de letters één voor één. | Je répète les lettres une par une.
+? Vous pouvez épeler votre nom ? | Kunt u uw naam spellen?
+? Avec une majuscule. | Met een hoofdletter.
+? Comment s'écrit ton nom de famille ? | Hoe schrijf je je achternaam?
+
+== rendez_vous:heure
+# Lire l'heure
+*Het uur*, l'heure, et *de minuut*, la minute. *Het kwartier*, le quart d'heure. Jusque-là, tout va bien.
+> Het is kwart over drie. | Il est trois heures et quart.
+*Kwart over*, et quart. *Kwart voor*, moins le quart.
+> Het is kwart voor vijf. | Il est cinq heures moins le quart.
+Et maintenant, le grand piège. *Half vier*, ce n'est pas quatre heures et demie. C'est la moitié du chemin vers quatre, donc trois heures et demie.
+> Het is half vier. | Il est trois heures et demie.
+Beaucoup de rendez-vous ratés commencent là. Pense « à mi-chemin vers ».
+# Le moment de la journée
+*'s Ochtends*, le matin. *'s Middags*, l'après-midi. *'s Avonds*, le soir. Le petit s devant, tu l'entends à peine.
+> Ik werk 's ochtends, niet 's avonds. | Je travaille le matin, pas le soir.
+> 's Middags heb ik tijd. | L'après-midi, j'ai du temps.
+*Vroeg*, tôt. *Laat*, tard.
+> Ik sta vroeg op en ik ga laat slapen. | Je me lève tôt et je me couche tard.
+# Le début et la fin
+*Beginnen*, commencer. *Eindigen*, finir. *Duren*, durer. Et *wachten*, attendre.
+> De vergadering begint om negen uur en eindigt om tien uur. | La réunion commence à neuf heures et finit à dix heures.
+> Het duurt een kwartier. Kan je even wachten? | Ça dure un quart d'heure. Tu peux attendre un peu ?
+? Il est trois heures et demie. | Het is half vier.
+? Il est cinq heures moins le quart. | Het is kwart voor vijf.
+? La réunion commence à neuf heures. | De vergadering begint om negen uur.
+
+== rendez_vous:jours
+# La semaine
+*De week*, la semaine. Tous les jours finissent par *dag*, jour. Écoute-les comme une chanson.
+> maandag, dinsdag, woensdag | lundi, mardi, mercredi
+> donderdag, vrijdag | jeudi, vendredi
+> zaterdag, zondag | samedi, dimanche
+Deux se ressemblent beaucoup : *dinsdag*, mardi, et *donderdag*, jeudi. Pense au tonnerre, *donder*, le jour de Jupiter.
+# Demain et après
+*Morgen*, demain. *Overmorgen*, après-demain. En français, il faut trois mots, ici un seul suffit. Et *volgende week*, la semaine prochaine.
+> Morgen kan ik niet, overmorgen wel. | Demain je ne peux pas, après-demain oui.
+> Past volgende week? | La semaine prochaine, ça te va ?
+*Passen*, convenir. *Verplaatsen*, déplacer.
+> Kunnen we het verplaatsen naar vrijdag? | On peut déplacer ça à vendredi ?
+# La date
+*De datum*, la date. *De maand*, le mois. *Noteren*, noter. Et *kloppen*, être correct. *Klopt!* tout seul, ça veut dire « c'est exact ».
+> Ik noteer de datum. Klopt dat? | Je note la date. C'est correct ?
+> Welke maand is het? | On est quel mois ?
+? La semaine prochaine, ça te va ? | Past volgende week?
+? Demain je ne peux pas. | Morgen kan ik niet.
+? C'est correct ? | Klopt dat?
+
+== rendez_vous:rdv
+# Trouver un moment
+*De afspraak*, le rendez-vous. Et *afspreken*, c'est convenir de quelque chose, ou se donner rendez-vous.
+> Ik wil graag een afspraak maken. | Je voudrais prendre un rendez-vous.
+*De praktijk*, c'est le cabinet du médecin ou du dentiste. *Het tijdstip*, le moment précis. *De agenda*, l'agenda.
+> Ik kijk even in de agenda van de praktijk. | Je regarde dans l'agenda du cabinet.
+> Welk tijdstip past voor u? | Quel moment vous convient ?
+*Passen*, c'est convenir, comme un vêtement qui te va.
+# Libre ou pris
+*Vrij*, libre. *Bezet*, pris, occupé. C'est aussi ce que tu lis sur la porte des toilettes. *Beschikbaar*, disponible, c'est un peu plus officiel.
+> Dinsdag is bezet, maar woensdag is nog vrij. | Mardi est pris, mais mercredi est encore libre.
+> De dokter is om tien uur beschikbaar. | Le médecin est disponible à dix heures.
+# Confirmer ou changer
+*Bevestigen*, confirmer. *Verplaatsen*, déplacer. *Annuleren*, annuler. Et quand tout va bien : *perfect!*
+> Ik wil mijn afspraak verplaatsen, niet annuleren. | Je veux déplacer mon rendez-vous, pas l'annuler.
+> Perfect, ik bevestig het per mail. | Parfait, je confirme par mail.
+> We spreken af om drie uur. | On se donne rendez-vous à trois heures.
+? Je voudrais prendre un rendez-vous. | Ik wil graag een afspraak maken.
+? Mercredi est encore libre. | Woensdag is nog vrij.
+? Je veux déplacer mon rendez-vous. | Ik wil mijn afspraak verplaatsen.
+
+== courses:produits
+# Entrer dans le magasin
+*De winkel*, le magasin. *De supermarkt*, le supermarché. Et tu y vas pour *kopen*, acheter.
+> Ik koop brood in de supermarkt. | J'achète du pain au supermarché.
+*Het brood*, le pain. *De melk*, le lait. *De kaas*, le fromage. *Het water*, l'eau. *Het ei*, l'œuf. Au pluriel, il devient *eieren*, un drôle de pluriel.
+> We hebben melk, kaas en water nodig. | On a besoin de lait, de fromage et d'eau.
+> Een ei bij het ontbijt, lekker. | Un œuf au petit-déjeuner, miam.
+# Les rayons
+*Het vlees*, la viande. *De groenten*, les légumes. *Groen*, c'est vert, tu ne l'oublieras plus. *Het fruit*, les fruits, toujours au singulier. *De appel*, la pomme, et *de rijst*, le riz.
+> Het fruit ligt naast de groenten. | Les fruits sont à côté des légumes.
+> Ik neem een appel, rijst en vlees. | Je prends une pomme, du riz et de la viande.
+# Demander où c'est
+*Zoeken*, chercher. *Vinden*, trouver. Et dans un rayon, les choses sont debout, *staan*, ou couchées, *liggen*. Une bouteille est debout, une pomme est couchée.
+> Ik zoek de rijst. Waar staat die? | Je cherche le riz. Il est où ?
+> Ik kan de kaas niet vinden. | Je ne trouve pas le fromage.
+> De appels liggen daar. | Les pommes sont là-bas.
+? J'achète du pain. | Ik koop brood.
+? Je ne trouve pas le fromage. | Ik kan de kaas niet vinden.
+? Les pommes sont là-bas. | De appels liggen daar.
+
+== courses:quantites
+# Le prix
+*De prijs*, le prix. *Kosten*, coûter. *De euro* et *de cent* ne prennent jamais de pluriel après un nombre : trois euro, vingt cent.
+> Hoeveel kost dat? | Combien ça coûte ?
+> Dat kost drie euro twintig. | Ça coûte trois euros vingt.
+> Het is maar vijftig cent. | C'est seulement cinquante centimes.
+*Goedkoop*, bon marché : mot à mot, un « bon achat ». *Duur*, cher. Et *de promotie*, la promotion.
+> De prijs is te duur. Is er geen promotie? | Le prix est trop élevé. Il n'y a pas de promotion ?
+> Brood is hier goedkoop. | Le pain est bon marché ici.
+# Combien tu en veux
+*De kilo*, le kilo. *Het gram*, le gramme. *Wegen*, peser.
+> Ik weeg een halve kilo appels. | Je pèse une livre de pommes.
+> Honderd gram kaas, alstublieft. | Cent grammes de fromage, s'il vous plaît.
+Et là, pas de « de » entre les deux. En français, une bouteille « d' »eau. En néerlandais, tu colles : *een fles water*.
+> een fles water | une bouteille d'eau
+> een pak melk | une brique de lait
+> een doos eieren | une boîte d'œufs
+> een stuk taart | un morceau de tarte
+*De fles*, *het pak*, *de doos*, *het stuk*. *Nemen*, prendre, et *betalen*, payer.
+> Ik neem twee stuks en ik betaal met de kaart. | J'en prends deux et je paie par carte.
+? Combien ça coûte ? | Hoeveel kost dat?
+? Une bouteille d'eau. | Een fles water.
+? Le pain est bon marché ici. | Brood is hier goedkoop.
+
+== courses:commander
+# Chez les commerçants
+*De bakker*, le boulanger. *De slager*, le boucher. *De markt*, le marché. Pour dire « chez le boulanger », c'est *bij*.
+> Ik koop brood bij de bakker. | J'achète du pain chez le boulanger.
+> Op zaterdag ga ik naar de markt en naar de slager. | Le samedi, je vais au marché et chez le boucher.
+# Les bons mots chez le boulanger
+En Belgique, le pain a une couleur. *Het wit brood*, le pain blanc. *Het bruin brood*, le pain gris, qui est brun pour les Flamands.
+> Een groot bruin brood, alstublieft. | Un grand pain gris, s'il vous plaît.
+> Hebt u nog wit brood? | Vous avez encore du pain blanc ?
+*Het broodje*, le petit pain. Le « je » à la fin rend tout plus petit. *De croissant*, facile. Et *de taart*, la tarte ou le gâteau.
+> Twee broodjes, een croissant en een taart. | Deux petits pains, un croissant et une tarte.
+# Commander poliment
+*Willen*, vouloir, avec *graag*. *Mogen*, pour demander la permission. Les deux sont polis.
+> Ik wil graag een brood. | Je voudrais un pain.
+> Mag ik ook twee croissants? | Je peux aussi avoir deux croissants ?
+*Snijden*, couper, et *gesneden*, tranché. *Inpakken*, emballer. À la fin, on te demande toujours si c'est tout, *alles*.
+> Gesneden, alstublieft. | Tranché, s'il vous plaît.
+> Zal ik het snijden en inpakken? Is dat alles? | Je le coupe et je l'emballe ? C'est tout ?
+? Je voudrais un pain. | Ik wil graag een brood.
+? Tranché, s'il vous plaît. | Gesneden, alstublieft.
+? C'est tout ? | Is dat alles?
+
+== courses:decrire
+# La taille et la couleur
+*Groot*, grand, gros. *Klein*, petit. *Rood*, rouge. *Groen*, vert. Devant un nom, on ajoute souvent un e, et l'oreille s'habitue vite.
+> Een grote rode tomaat. | Une grosse tomate rouge.
+> Een kleine groene appel. | Une petite pomme verte.
+*De tomaat*, la tomate. *De pompoen*, la citrouille. *Het stokbrood*, la baguette : mot à mot, le « pain-bâton ».
+> Die pompoen is te groot. | Cette citrouille est trop grosse.
+> Een klein stokbrood is genoeg. | Une petite baguette, ça suffit.
+# Le goût
+*Lekker*, c'est bon, délicieux. Les Flamands le disent pour tout : la nourriture, mais aussi le beau temps. *Zoet*, sucré.
+> Dat is lekker zoet. | C'est bien sucré, c'est bon.
+*Vers*, frais. *Rijp*, mûr. Attention à *vers*, ça ne veut pas dire « vers » !
+> Is het brood vers? | Le pain est frais ?
+> De bananen zijn nog niet rijp. | Les bananes ne sont pas encore mûres.
+# Choisir
+*Kiezen*, choisir. *Proeven*, goûter. *Zien*, voir, et *nemen*, prendre.
+> Mag ik eens proeven? | Je peux goûter ?
+> Ik zie er twee. Welke kies je? | J'en vois deux. Tu choisis lequel ?
+> Ik neem de rode. | Je prends la rouge.
+? Je peux goûter ? | Mag ik eens proeven?
+? Le pain est frais ? | Is het brood vers?
+? Une petite pomme verte. | Een kleine groene appel.
+
+== courses:caisse
+# Payer
+*De kassa*, la caisse, et *betalen*, payer. On te posera toujours la même question : *de kaart*, la carte, ou *cash*, en liquide ?
+> Betaalt u met de kaart of cash? | Vous payez par carte ou en liquide ?
+*De pincode*, le code. *Samen*, ensemble. Le caissier l'utilise pour te dire le total.
+> Dat is samen twaalf euro. | Ça fait douze euros en tout.
+> U mag uw pincode ingeven. | Vous pouvez taper votre code.
+# Ce qu'on te rend
+*Geven*, donner. *Het wisselgeld*, la monnaie : l'argent qui a changé de forme. Et *terugkrijgen*, récupérer.
+> Ik krijg nog twee euro terug. | On doit encore me rendre deux euros.
+> Hier is uw wisselgeld. Ik geef u ook het ticket. | Voici votre monnaie. Je vous donne aussi le ticket.
+*Het ticket*, le ticket. *De klantenkaart*, la carte de fidélité : la « carte du client ».
+> Hebt u een klantenkaart? | Vous avez une carte de fidélité ?
+*De zak*, le sac, et *inpakken*, emballer. *Zak*, c'est aussi la poche.
+> Mag ik een zak? Ik zal het zelf inpakken. | Je peux avoir un sac ? Je vais emballer moi-même.
+? Je peux avoir un sac ? | Mag ik een zak?
+? Ça fait douze euros en tout. | Dat is samen twaalf euro.
+? Vous payez par carte ? | Betaalt u met de kaart?
+
+== logement:pieces
+# Le logement
+*Het huis*, la maison. *Het appartement*, l'appartement. *Wonen*, habiter, et *huren*, louer.
+> Ik huur een appartement in Gent. | Je loue un appartement à Gand.
+*De verdieping*, l'étage, et *de lift*, l'ascenseur.
+> Ik woon op de derde verdieping, zonder lift. | J'habite au troisième étage, sans ascenseur.
+# Une pièce, un mot
+*De kamer*, c'est la pièce. Et maintenant, regarde comme c'est bien fait. *Slapen*, dormir : *de slaapkamer*, la chambre. *Baden*, se baigner : *de badkamer*, la salle de bain. *Wonen*, vivre : *de woonkamer*, le salon.
+> De slaapkamer is naast de badkamer. | La chambre est à côté de la salle de bain.
+> We zitten in de woonkamer. | On est dans le salon.
+> Mijn kamer is klein. | Ma chambre est petite.
+# Le reste
+*De keuken*, la cuisine, qui n'a pas suivi la règle. *Het toilet*, les toilettes, au singulier. *De tuin*, le jardin, et *het terras*, la terrasse.
+> Er is een keuken en een toilet. | Il y a une cuisine et des toilettes.
+> Het huis heeft een tuin en een terras. | La maison a un jardin et une terrasse.
+*Hebben*, avoir. Et *delen*, partager.
+> Wij delen de keuken. | On partage la cuisine.
+? Je loue un appartement. | Ik huur een appartement.
+? La maison a un jardin. | Het huis heeft een tuin.
+? On partage la cuisine. | Wij delen de keuken.
+
+== logement:placer
+# Les petits mots de place
+Imagine une table, *de tafel*. Le chat est dessus : *op*. Il descend : *onder*, dessous. Il se cache derrière : *achter*. Il revient devant : *voor*.
+> De kat zit op de tafel. | Le chat est sur la table.
+> De kat zit onder de tafel. | Le chat est sous la table.
+Et il s'installe *naast*, à côté, ou *tussen*, entre deux. Ou bien *in*, dans quelque chose.
+> De kat ligt tussen de stoel en de kast. | Le chat est couché entre la chaise et l'armoire.
+> Hij zit achter de deur, voor het raam, naast mij. | Il est derrière la porte, devant la fenêtre, à côté de moi.
+# Les meubles
+*De stoel*, la chaise. *De kast*, l'armoire, le placard. *Het bed*, le lit. Et *de sleutel*, la clé, celle qu'on cherche toujours.
+> De sleutel ligt in de kast. | La clé est dans l'armoire.
+> De stoel staat naast het bed. | La chaise est à côté du lit.
+# Debout, couché, pendu
+En néerlandais, un objet n'« est » pas simplement là. Il est debout, *staan*. Il est couché, *liggen*. Ou il pend, *hangen*.
+> De lamp hangt boven de tafel. | La lampe est au-dessus de la table.
+Et quand c'est toi qui places l'objet : debout, *zetten*, à plat, *leggen*.
+> Ik zet de fles op tafel en ik leg het boek op bed. | Je mets la bouteille sur la table et le livre sur le lit.
+? La clé est dans l'armoire. | De sleutel ligt in de kast.
+? La chaise est à côté du lit. | De stoel staat naast het bed.
+? Je mets la bouteille sur la table. | Ik zet de fles op tafel.
+
+== logement:decrire
+# Les contraires
+Les adjectifs se retiennent mieux par deux. *Licht*, clair, et *donker*, sombre.
+> De woonkamer is licht, maar de gang is donker. | Le salon est clair, mais le couloir est sombre.
+*Rustig*, calme, et *lawaaierig*, bruyant. Dans le deuxième, tu entends *lawaai*, le bruit.
+> Is het hier rustig of lawaaierig? | C'est calme ou bruyant, ici ?
+*Nieuw*, neuf, et *oud*, vieux.
+> Het huis is oud, maar de keuken is nieuw. | La maison est vieille, mais la cuisine est neuve.
+# Le mot qu'on ne traduit pas
+*Gezellig*. Il n'existe pas en français. C'est chaleureux, on s'y sent bien, il y a du monde ou une bougie. Garde-le, il fait toujours plaisir.
+> Wat een gezellig appartement! | Quel appartement chaleureux !
+*De buurt*, le quartier, et *het raam*, la fenêtre.
+> Ik vind de buurt leuk. | J'aime bien le quartier.
+> Er is maar één raam. | Il n'y a qu'une fenêtre.
+# Et le loyer ?
+*De huur*, le loyer, *betalen*, payer, et *duur*, cher.
+> De huur is te duur. | Le loyer est trop cher.
+> Hoeveel huur betaal je? | Tu paies combien de loyer ?
+Alors on *zoekt*, on cherche, et un jour on déménage. *Zoeken*, *vinden*, trouver, et *verhuizen*, déménager.
+> We zoeken iets anders, we willen verhuizen. | On cherche autre chose, on veut déménager.
+? Le loyer est trop cher. | De huur is te duur.
+? J'aime bien le quartier. | Ik vind de buurt leuk.
+? On veut déménager. | We willen verhuizen.
+
+== logement:panne
+# Ça ne marche plus
+Le verbe à connaître, c'est *werken*. Une machine aussi « travaille ». Et si elle ne travaille plus, elle est *kapot*, cassée.
+> De verwarming werkt niet. | Le chauffage ne marche pas.
+> De lamp is kapot. | La lampe est cassée.
+*De verwarming*, le chauffage : il y a *warm* dedans. *Het warm water*, l'eau chaude. *Koud*, froid.
+> Er is geen warm water, alles is koud. | Il n'y a pas d'eau chaude, tout est froid.
+# L'eau qui coule
+*Lekken*, fuir, et *het lek*, la fuite. Un seul k, et rien à voir avec *lekker* ! *De kraan*, le robinet.
+> De kraan lekt sinds gisteren. | Le robinet fuit depuis hier.
+> Er is een lek onder de deur. | Il y a une fuite sous la porte.
+*Sinds*, depuis. *De lamp*, la lampe, et *de deur*, la porte.
+# Qui appeler
+*De eigenaar*, le propriétaire. *De technieker*, le technicien. On l'envoie, *sturen*, et il répare, *herstellen*.
+> De eigenaar stuurt een technieker. | Le propriétaire envoie un technicien.
+> Hij komt de verwarming herstellen. | Il vient réparer le chauffage.
+? Le chauffage ne marche pas. | De verwarming werkt niet.
+? Il n'y a pas d'eau chaude. | Er is geen warm water.
+? Le robinet fuit depuis hier. | De kraan lekt sinds gisteren.
+
+== logement:visite
+# Parler d'argent
+*De huur*, le loyer, *per maand*, par mois. *De kosten*, les charges. La question qui compte : est-ce que c'est compris, *inbegrepen* ?
+> Zijn de kosten inbegrepen? | Les charges sont comprises ?
+> De huur is achthonderd euro per maand. | Le loyer est de huit cents euros par mois.
+*De waarborg*, la garantie : en Belgique, souvent deux ou trois mois de loyer. Et *betalen*, payer.
+> Hoeveel waarborg moet ik betalen? | Combien de garantie je dois payer ?
+# Visiter
+*De makelaar*, l'agent immobilier. *Bezoeken*, visiter. *Vrij*, libre.
+> Wanneer is het appartement vrij? | L'appartement est libre quand ?
+> De makelaar heeft tijd. We bezoeken het morgen. | L'agent a le temps. On le visite demain.
+*Gemeubeld*, meublé. Et si tu as un chat, pense à *het huisdier* : l'« animal de maison ».
+> Is het gemeubeld? Mag ik een huisdier hebben? | C'est meublé ? Je peux avoir un animal ?
+# Se décider
+*Het huurcontract*, le bail. *Tekenen*, c'est signer, et aussi dessiner. Ensuite tu peux *huren*, louer, et *verhuizen*, déménager.
+> Ik wil het huren. Wanneer kan ik het huurcontract tekenen? | Je veux le louer. Quand est-ce que je peux signer le bail ?
+> We verhuizen in mei. | On déménage en mai.
+? Les charges sont comprises ? | Zijn de kosten inbegrepen?
+? L'appartement est libre quand ? | Wanneer is het appartement vrij?
+? On déménage en mai. | We verhuizen in mei.
+
+== deplacer:chemin
+# Trouver son chemin
+*Rechts*, à droite. *Links*, à gauche. Et *rechtdoor*, tout droit. Fais attention, *rechts* et *rechtdoor* commencent pareil. Écoute bien la fin du mot.
+> Ga rechtdoor en dan links. | Va tout droit, puis à gauche.
+> Het is rechts, niet rechtdoor. | C'est à droite, pas tout droit.
+*Gaan*, aller, *nemen*, prendre, *volgen*, suivre.
+> Neem de eerste straat rechts. | Prends la première rue à droite.
+> Volg de straat tot het kruispunt. | Suis la rue jusqu'au carrefour.
+*De straat*, la rue. *Het kruispunt*, le carrefour. *De hoek*, le coin.
+> De bakker is op de hoek. | Le boulanger est au coin.
+# Demander
+*Zoeken*, chercher, *vinden*, trouver. *Het station*, la gare. *De halte*, l'arrêt de bus ou de tram.
+> Ik zoek het station. | Je cherche la gare.
+> Waar kan ik de halte vinden? | Où est-ce que je peux trouver l'arrêt ?
+# Loin ou près
+*Ver*, loin. *Dichtbij*, tout près. *Te voet*, à pied.
+> Is het ver te voet? | C'est loin à pied ?
+> Nee, het is dichtbij. | Non, c'est tout près.
+? Je cherche la gare. | Ik zoek het station.
+? Prends la première rue à droite. | Neem de eerste straat rechts.
+? C'est loin à pied ? | Is het ver te voet?
+
+== deplacer:transports
+# Avec quoi tu viens
+Tu viens « avec » le train, « avec » le bus. Donc *met*, toujours *met*.
+> Ik kom met de trein. | Je viens en train.
+*De bus*, *de tram*, *de metro*, tu les as déjà. *De fiets*, le vélo, et *de auto*, la voiture.
+> Neem je de bus, de tram of de metro? | Tu prends le bus, le tram ou le métro ?
+> Mijn auto is kapot, ik kom met de fiets. | Ma voiture est en panne, je viens à vélo.
+*Nemen*, prendre, *komen*, venir. Et pour tous les transports ensemble, *het openbaar vervoer*, les transports en commun.
+> Ik neem altijd het openbaar vervoer. | Je prends toujours les transports en commun.
+# Conduire
+*Rijden*, c'est rouler, conduire. Avec *het rijbewijs*, le permis : la « preuve de conduire ». Et *fietsen*, rouler à vélo.
+> Ik heb een rijbewijs, maar ik fiets liever. | J'ai le permis, mais je préfère le vélo.
+> Hij rijdt met de auto naar het werk. | Il va au travail en voiture.
+# Le temps que ça prend
+*Duren*, durer. *Ongeveer*, environ. Et *de file*, l'embouteillage. Oui, en Flandre, la « file » est sur l'autoroute.
+> Het duurt ongeveer een halfuur. | Ça prend environ une demi-heure.
+> Ik sta in de file. | Je suis dans les embouteillages.
+? Je viens en train. | Ik kom met de trein.
+? J'ai le permis. | Ik heb een rijbewijs.
+? Ça prend environ une demi-heure. | Het duurt ongeveer een halfuur.
+
+== deplacer:ticket
+# Au guichet
+*Het loket*, le guichet, avec quelqu'un derrière. *De automaat*, l'automate, avec un écran. Et tu veux *kopen*, acheter, *het ticket*, le billet.
+> Ik wil een ticket kopen. | Je veux acheter un billet.
+> Het loket is gesloten, neem de automaat. | Le guichet est fermé, prends l'automate.
+*Enkel*, aller simple. *Heen en terug*, aller-retour : « vers là-bas et retour ».
+> Enkel of heen en terug? | Aller simple ou aller-retour ?
+> Heen en terug naar Brugge, tweede klas. | Un aller-retour pour Bruges, deuxième classe.
+*De klas*, la classe.
+# Payer moins
+*Kosten*, coûter. *De korting*, la réduction. Dans le mot, il y a *kort*, court : on raccourcit le prix. *Het abonnement*, l'abonnement.
+> Krijg ik korting met een abonnement? | J'ai une réduction avec un abonnement ?
+> Hoeveel kost dat? | Combien ça coûte ?
+# Sur le quai
+*Het perron*, le quai. *De dienstregeling*, l'horaire. Long mot, mais écoute les morceaux : *dienst*, service, *regeling*, organisation.
+> Kijk op de dienstregeling. | Regarde l'horaire.
+*Vertrekken*, partir. *Aankomen*, arriver. Le petit *aan* s'envole à la fin.
+> De trein vertrekt van perron drie. | Le train part du quai trois.
+> Hij komt om negen uur aan. | Il arrive à neuf heures.
+? Je veux acheter un billet. | Ik wil een ticket kopen.
+? Un aller-retour pour Bruges. | Heen en terug naar Brugge.
+? Le train part du quai trois. | De trein vertrekt van perron drie.
+
+== deplacer:correspondance
+# Trois verbes, une famille
+*Stappen*, c'est faire un pas. Tu fais un pas dedans : *instappen*, monter. Un pas dehors : *uitstappen*, descendre. Un pas de l'autre côté : *overstappen*, changer.
+> Je stapt in Brussel over. | Tu changes à Bruxelles.
+> Ik stap hier uit. | Je descends ici.
+> Snel, we moeten instappen! | Vite, il faut monter !
+Et le changement lui-même, c'est *de overstap*. Si c'est prévu pour attraper le train suivant, *de aansluiting*.
+> Ik heb zeven minuten voor de overstap. | J'ai sept minutes pour la correspondance.
+> We missen onze aansluiting. | On rate notre correspondance.
+# À bord
+*De conducteur*, attention, ce n'est pas celui qui conduit. C'est le contrôleur. *Direct*, sans changement. *Volgende*, prochain.
+> Is deze trein direct? | Ce train est direct ?
+> Vraag het aan de conducteur. | Demande au contrôleur.
+> De volgende halte is de onze. | Le prochain arrêt est le nôtre.
+*De halte*, l'arrêt, *stoppen*, s'arrêter, et *het spoor*, la voie.
+> De trein stopt op spoor vier. | Le train s'arrête voie quatre.
+*Vertrekken*, partir, *aankomen*, arriver.
+> We vertrekken om acht uur en komen om negen uur aan. | On part à huit heures et on arrive à neuf heures.
+? Je descends ici. | Ik stap hier uit.
+? Ce train est direct ? | Is deze trein direct?
+? Tu changes à Bruxelles. | Je stapt in Brussel over.
+
+== deplacer:retard
+# Ce qui s'est passé
+*De vertraging*, le retard du train. Dedans, il y a *traag*, lent. *Te laat*, c'est toi qui es en retard : « trop tard ».
+> De trein heeft vertraging. | Le train a du retard.
+> Ik ben te laat. | Je suis en retard.
+*Afgeschaft*, supprimé. *De staking*, la grève. *Het ongeval*, l'accident. Trois mots que tu verras sur les écrans de la gare.
+> Er is een staking: mijn trein is afgeschaft. | Il y a une grève : mon train est supprimé.
+> Er was een ongeval op de autostrade. | Il y a eu un accident sur l'autoroute.
+# Prévenir
+*Verwittigen*, prévenir. C'est le mot flamand, on te le dira au travail.
+> Kan je de baas verwittigen? | Tu peux prévenir le chef ?
+*Kunnen*, pouvoir, *moeten*, devoir, *wachten*, attendre, *missen*, rater.
+> Ik mis mijn bus, ik moet wachten. | Je rate mon bus, je dois attendre.
+> Ik neem de volgende trein. | Je prends le train suivant.
+*De volgende trein*, le train suivant. *Op tijd*, à l'heure. Et *spijtig*, dommage, très flamand aussi.
+> Spijtig, ik ben niet op tijd. | Dommage, je ne serai pas à l'heure.
+? Je suis en retard. | Ik ben te laat.
+? Le train a du retard. | De trein heeft vertraging.
+? Je prends le train suivant. | Ik neem de volgende trein.
+
+== journee:matin
+# Le réveil
+*De wekker*, le réveil. *De ochtend*, le matin. Et quand c'est tous les matins, on dit *'s ochtends*. Tu te lèves, *opstaan*, mot à mot « se mettre debout ».
+> De wekker gaat om zes uur. | Le réveil sonne à six heures.
+> Ik sta vroeg op. | Je me lève tôt.
+*Vroeg*, tôt. *Meestal*, en général.
+> 's Ochtends ben ik meestal moe. | Le matin, je suis en général fatigué.
+> Het is een mooie ochtend. | C'est une belle matinée.
+# Dans l'ordre
+*Eerst*, d'abord. *Daarna*, ensuite. Avec ces deux-là, tu racontes n'importe quelle matinée. Juste après, vient le verbe.
+> Eerst douche ik, daarna eet ik. | D'abord je me douche, ensuite je mange.
+*Douchen*, se doucher, sans « se ». *Eten*, manger, *drinken*, boire.
+# Le petit-déjeuner
+*Het ontbijt*, le petit-déjeuner, et *ontbijten*, le prendre. *De koffie*, le café, *de thee*, le thé.
+> We ontbijten samen. | On prend le petit-déjeuner ensemble.
+> Drink je koffie of thee bij het ontbijt? | Tu bois du café ou du thé au petit-déjeuner ?
+? Je me lève tôt. | Ik sta vroeg op.
+? D'abord je me douche. | Eerst douche ik.
+? Tu bois du café ou du thé ? | Drink je koffie of thee?
+
+== journee:trajet
+# Partir et arriver
+*Vertrekken*, partir. Il reste toujours en un morceau. *Aankomen*, arriver, se coupe en deux.
+> Ik vertrek om zeven uur. | Je pars à sept heures.
+> Ik kom om acht uur aan. | J'arrive à huit heures.
+*Op tijd*, à l'heure. Le but de tout le monde.
+> Ze is elke dag op tijd op het werk. | Elle est chaque jour à l'heure au travail.
+*Elke dag*, chaque jour. *Het werk*, le travail.
+# En route
+*De weg*, le chemin, la route. Et *onderweg*, en chemin. Quand on t'appelle dans la voiture, tu réponds juste ça.
+> Ik ben onderweg. | Je suis en route.
+> Ken je de weg? | Tu connais le chemin ?
+*De rit*, le trajet. *Lang*, long, *kort*, court. *Duren*, durer.
+> De rit duurt niet lang. | Le trajet ne dure pas longtemps.
+> Het is maar een korte rit. | C'est juste un court trajet.
+*Nemen*, prendre, et *lezen*, lire.
+> Ik neem de trein, dan kan ik lezen. | Je prends le train, comme ça je peux lire.
+? Je suis en route. | Ik ben onderweg.
+? J'arrive à huit heures. | Ik kom om acht uur aan.
+? Le trajet ne dure pas longtemps. | De rit duurt niet lang.
+
+== journee:habitudes
+# De toujours à jamais
+Imagine une échelle. Tout en haut, *altijd*, toujours. Puis *meestal*, la plupart du temps. *Vaak*, souvent. *Soms*, parfois. Et en bas, *nooit*, jamais.
+> Ik ben altijd op tijd. | Je suis toujours à l'heure.
+> Hij is soms te laat, maar nooit lang. | Il est parfois en retard, mais jamais longtemps.
+> We eten meestal samen. | On mange ensemble la plupart du temps.
+> Ze belt vaak. | Elle appelle souvent.
+Et *nooit* se suffit à lui-même. Pas besoin d'ajouter *niet*.
+# Au travail
+*Werken*, travailler, *elke dag*, chaque jour. *Per week*, par semaine.
+> Ik werk vijf dagen per week, maar niet elke dag op kantoor. | Je travaille cinq jours par semaine, mais pas chaque jour au bureau.
+*De vergadering*, la réunion, et *vergaderen*, être en réunion. *Mailen*, envoyer un mail, un seul mot.
+> We vergaderen elke maandag. De vergadering duurt een uur. | On se réunit chaque lundi. La réunion dure une heure.
+> Ik mail het je straks. | Je te l'envoie par mail tout à l'heure.
+# La pause
+*De middagpauze*, la pause de midi. *Pauzeren*, faire une pause, *lunchen*, déjeuner. Et *de refter*, le réfectoire, un mot bien flamand.
+> We lunchen in de refter. | On déjeune au réfectoire.
+> Tijdens de middagpauze wandel ik. | Pendant la pause de midi, je me promène.
+> Even pauzeren? | On fait une petite pause ?
+? Je suis toujours à l'heure. | Ik ben altijd op tijd.
+? On déjeune au réfectoire. | We lunchen in de refter.
+? Elle appelle souvent. | Ze belt vaak.
+
+== journee:soir
+# Rentrer
+*De avond*, le soir. Et si c'est une habitude, *'s avonds*. *Thuiskomen*, rentrer chez soi : « venir à la maison ».
+> Ik kom rond zes uur thuis. | Je rentre vers six heures.
+*Rond*, rond, comme un cercle. Autour de six heures, donc vers six heures.
+> Het was een lange avond. | C'était une longue soirée.
+# Manger et se poser
+*Het avondeten*, le repas du soir : « le manger du soir », tout simplement. *Koken*, cuisiner.
+> Wie kookt vanavond het avondeten? | Qui prépare le repas ce soir ?
+*De tv*, la télé, *de serie*, la série. *Kijken*, regarder.
+> 's Avonds kijken we tv of een serie. | Le soir, on regarde la télé ou une série.
+# Dormir
+*Moe*, fatigué. *Het bed*, le lit. *Slapen*, dormir. Et *studeren*, étudier, s'il te reste du courage.
+> Ik ben moe, ik ga slapen. | Je suis fatigué, je vais dormir.
+> Ik studeer nog een uur en dan ga ik naar bed. | J'étudie encore une heure et puis je vais au lit.
+? Je rentre vers six heures. | Ik kom rond zes uur thuis.
+? Je vais dormir. | Ik ga slapen.
+? Le soir, on regarde la télé. | 's Avonds kijken we tv.
+
+== journee:semaine
+# La semaine
+*De werkdag*, le jour de travail. *Door de week*, en semaine. Et quand tu as congé, tu es *vrij*, libre.
+> Door de week heb ik weinig tijd. | En semaine, j'ai peu de temps.
+> Morgen ben ik vrij. | Demain, j'ai congé.
+> Een werkdag duurt acht uur. | Une journée de travail dure huit heures.
+# Le week-end
+*Het weekend*. Pour les jours, c'est *op* : *op zaterdag*, le samedi, *op zondag*, le dimanche.
+> Op zaterdag doe ik boodschappen. | Le samedi, je fais les courses.
+*De boodschappen*, les courses. Au singulier, *een boodschap*, c'est un message. Et *doen*, faire.
+> Op zondag bezoeken we de familie. | Le dimanche, on rend visite à la famille.
+*Bezoeken*, rendre visite, et *de familie*, la famille.
+# Se reposer
+*Rusten*, se reposer. *Uitslapen*, faire la grasse matinée : dormir jusqu'au bout. *Sporten*, faire du sport.
+> In het weekend slaap ik uit. | Le week-end, je fais la grasse matinée.
+> Eerst sporten, dan rusten. | D'abord le sport, puis le repos.
+? Demain, j'ai congé. | Morgen ben ik vrij.
+? Le samedi, je fais les courses. | Op zaterdag doe ik boodschappen.
+? Le week-end, je fais la grasse matinée. | In het weekend slaap ik uit.
+
+== travail_a1:lieu
+# Se repérer
+*Het gebouw*, le bâtiment. Il a deux niveaux : *beneden*, en bas, et *boven*, en haut.
+> Het magazijn is beneden, de kantoren zijn boven. | L'entrepôt est en bas, les bureaux sont en haut.
+*Het onthaal*, l'accueil. Le premier endroit où tu vas, en entrant. *Binnenkomen*, entrer.
+> Kom binnen, het onthaal is hier. | Entre, l'accueil est ici.
+> Het gebouw is groot. | Le bâtiment est grand.
+# Les pièces
+*Het kantoor*, le bureau. *Het magazijn*, l'entrepôt. *De vergaderzaal*, la salle de réunion. *De refter*, le réfectoire. *De kleedkamer*, le vestiaire : la « pièce des habits ».
+> De kleedkamer is naast de refter. | Le vestiaire est à côté du réfectoire.
+> De vergaderzaal is bezet. | La salle de réunion est occupée.
+> Zij zit op kantoor. | Elle est au bureau.
+# Trouver les choses
+*De printer*, l'imprimante, *de computer*, l'ordinateur : merci l'anglais. *Zoeken*, chercher, *vinden*, trouver, *tonen*, montrer.
+> Ik zoek de printer. Kan je hem tonen? | Je cherche l'imprimante. Tu peux me la montrer ?
+> Je vindt de computer op je bureau. | Tu trouveras l'ordinateur sur ton bureau.
+? Je cherche l'imprimante. | Ik zoek de printer.
+? L'entrepôt est en bas. | Het magazijn is beneden.
+? La salle de réunion est occupée. | De vergaderzaal is bezet.
+
+== travail_a1:taches
+# Ce que tu dois faire
+*De taak*, la tâche. *Moeten*, devoir. *Vandaag*, aujourd'hui. *Voor de middag*, avant midi. Avec ça, tu comprends déjà la moitié d'un briefing.
+> Wat moet ik vandaag doen? | Qu'est-ce que je dois faire aujourd'hui ?
+> Deze taak moet voor de middag klaar zijn. | Cette tâche doit être finie avant midi.
+*De lijst*, la liste, et *plannen*, planifier.
+> We plannen alles met een lijst. | On planifie tout avec une liste.
+# Ce qui arrive
+*De levering*, la livraison. *De bestelling*, la commande. *De doos*, le carton. *Controleren*, vérifier, et pas « contrôler » comme un gendarme.
+> Ik controleer de levering. | Je vérifie la livraison.
+*Inboeken*, c'est enregistrer dans le système. *Inpakken*, emballer.
+> Eerst inboeken, dan inpakken in een doos. | D'abord l'enregistrer, puis l'emballer dans un carton.
+> De bestelling is binnen. | La commande est arrivée.
+# Le client
+*De klant*, le client. *Bellen*, l'appeler. *Mailen*, lui écrire. *De mail*, le mail.
+> Kan je de klant bellen? | Tu peux appeler le client ?
+> Ik mail hem straks. Heb je mijn mail gekregen? | Je lui écris tout à l'heure. Tu as reçu mon mail ?
+? Qu'est-ce que je dois faire aujourd'hui ? | Wat moet ik vandaag doen?
+? Je vérifie la livraison. | Ik controleer de levering.
+? Tu peux appeler le client ? | Kan je de klant bellen?
+
+== travail_a1:aide
+# Demander
+*Helpen*, aider, et *de hulp*, l'aide. *De vraag*, la question. *Kunnen*, pouvoir.
+> Ik heb een vraag. Kan je mij helpen? | J'ai une question. Tu peux m'aider ?
+> Bedankt voor je hulp. | Merci pour ton aide.
+On te répondra souvent *natuurlijk*, bien sûr. Tu entends « naturellement » ?
+> Natuurlijk, geen probleem. | Bien sûr, pas de problème.
+# Quand tu n'as pas compris
+*Begrijpen*, comprendre. Dis-le tout de suite, personne ne t'en voudra. *Langzaam*, lentement. *Nog eens*, encore une fois. *Herhalen*, répéter.
+> Ik begrijp het niet. | Je ne comprends pas.
+> Kan je dat nog eens herhalen? Langzaam, alsjeblieft. | Tu peux répéter encore une fois ? Lentement, s'il te plaît.
+# Se faire montrer
+*Uitleggen*, expliquer. *Tonen*, montrer. *De scanner*, le scanner, *de knop*, le bouton, *de code*, le code.
+> Kan je uitleggen hoe de scanner werkt? | Tu peux expliquer comment marche le scanner ?
+> Ik toon het: druk op de knop en geef de code in. | Je te montre : appuie sur le bouton et tape le code.
+? Tu peux m'aider ? | Kan je mij helpen?
+? Je ne comprends pas. | Ik begrijp het niet.
+? Bien sûr, pas de problème. | Natuurlijk, geen probleem.
+
+== travail_a1:consigne
+# L'ordre des choses
+Une consigne, c'est une suite. *Eerst*, d'abord. *Dan*, puis. *Daarna*, ensuite. *Tot slot*, pour finir. Si tu attrapes ces quatre mots, tu ne perds plus le fil.
+> Eerst scannen, dan tellen, daarna tekenen. | D'abord scanner, puis compter, ensuite signer.
+> Tot slot zet je de pallet op zijn plaats. | Pour finir, tu mets la palette à sa place.
+*Meteen*, tout de suite. *Dus*, donc.
+> Het is dringend, dus doe het meteen. | C'est urgent, donc fais-le tout de suite.
+# Avec les mains
+*De pallet*, la palette. *De kaai*, le quai, là où arrivent les camions. *Het etiket*, l'étiquette. *Zetten*, poser, *plakken*, coller, *brengen*, apporter.
+> Plak het etiket op de doos. | Colle l'étiquette sur le carton.
+> Breng de pallet naar de kaai. | Amène la palette au quai.
+> Zet het daar maar. | Pose ça là.
+# Commencer et vérifier
+*Beginnen*, commencer. *Nakijken*, vérifier : « regarder après ».
+> Waar moet ik beginnen? | Je dois commencer où ?
+> Kijk de lijst nog eens na. | Vérifie encore une fois la liste.
+? Colle l'étiquette sur le carton. | Plak het etiket op de doos.
+? Je dois commencer où ? | Waar moet ik beginnen?
+? Fais-le tout de suite. | Doe het meteen.
+
+== travail_a1:probleme
+# Dire ce qui ne va pas
+*Het probleem*, le problème. *De fout*, l'erreur. *Kapot*, cassé. Et *werken*, fonctionner. Commence par *er is*, il y a.
+> Er is een probleem met de printer. | Il y a un problème avec l'imprimante.
+> De scanner werkt niet, hij is kapot. | Le scanner ne marche pas, il est cassé.
+*De foutmelding*, le message d'erreur. *De fout*, *melden*, signaler : tu vois, tu connaissais déjà les deux moitiés.
+> Ik krijg een foutmelding. | J'ai un message d'erreur.
+# Il manque quelque chose
+*Ontbreken*, manquer. Au travail, tu diras surtout *er ontbreekt*, il manque.
+> Er ontbreekt een doos. | Il manque un carton.
+*Genoeg*, assez. *Het papier*, le papier.
+> Er is niet genoeg papier. | Il n'y a pas assez de papier.
+# Le dire tout de suite
+*Melden*, signaler. *Zich vergissen*, se tromper. *Afwerken*, terminer un travail. Et *klaar*, fini.
+> Ik heb me vergist. Ik meld het meteen. | Je me suis trompé. Je le signale tout de suite.
+> Ik werk dit af en dan ben ik klaar. | Je termine ça et puis j'ai fini.
+? Il manque un carton. | Er ontbreekt een doos.
+? J'ai un message d'erreur. | Ik krijg een foutmelding.
+? Je me suis trompé. | Ik heb me vergist.
+
+== weekend:hebben
+# Raconter hier
+Pour raconter, tu prends *ik heb*, et tu mets l'autre verbe tout au bout, habillé avec *ge* devant. *Gisteren*, hier.
+> Ik heb gisteren gewerkt. | J'ai travaillé hier.
+> We hebben goed gerust. | On s'est bien reposés.
+*Werken* donne *gewerkt*. *Rusten*, se reposer, donne *gerust*.
+> Ze heeft de hele dag gespeeld. | Elle a joué toute la journée.
+*Spelen*, jouer, donne *gespeeld*, avec un d à la fin.
+# Ton week-end
+*Dit weekend*, ce week-end. *Vorige week*, la semaine passée. *Koken*, cuisiner : *gekookt*. *Sporten*, faire du sport : *gesport*.
+> Dit weekend heb ik gekookt en gesport. | Ce week-end, j'ai cuisiné et fait du sport.
+*Maken*, faire : *gemaakt*. Et *kopen*, acheter, n'en fait qu'à sa tête : *gekocht*.
+> Ik heb een taart gemaakt. | J'ai fait un gâteau.
+> Vorige week heb ik een fiets gekocht. | La semaine passée, j'ai acheté un vélo.
+? J'ai travaillé hier. | Ik heb gisteren gewerkt.
+? J'ai fait un gâteau. | Ik heb een taart gemaakt.
+? La semaine passée, j'ai acheté un vélo. | Vorige week heb ik een fiets gekocht.
+
+== weekend:zijn
+# Quand tu bouges
+Dès qu'il y a un déplacement, *hebben* laisse sa place à *zijn*. C'est comme « je suis allé », « je suis venu ».
+> Ik ben naar zee gegaan. | Je suis allé à la mer.
+*Gaan* donne *gegaan*. *Naar*, c'est vers, pour dire où tu vas.
+> Mijn broer is ook gekomen. | Mon frère est venu aussi.
+> We zijn om tien uur vertrokken. | On est partis à dix heures.
+*Komen* donne *gekomen*, et *vertrekken*, partir, donne *vertrokken*, sans ge.
+# Rester et revenir
+*Blijven*, rester, prend aussi *zijn*, même si tu ne bouges pas : *gebleven*. *De hele dag*, toute la journée.
+> Ik ben de hele dag thuis gebleven. | Je suis resté toute la journée à la maison.
+Quand le verbe a un petit mot devant, le ge se glisse au milieu. *Terugkomen*, revenir : *teruggekomen*. *Thuiskomen*, rentrer : *thuisgekomen*.
+> Ze zijn zondag teruggekomen. | Ils sont revenus dimanche.
+> Hoe laat ben je thuisgekomen? | Tu es rentré à quelle heure ?
+? On est partis à dix heures. | We zijn om tien uur vertrokken.
+? Tu es rentré à quelle heure ? | Hoe laat ben je thuisgekomen?
+? Mon frère est venu aussi. | Mijn broer is ook gekomen.
+
+== weekend:irreguliers
+# À table
+Ceux-là, il n'y a pas de règle, on les apprend à l'oreille. On commence à table. *Eten*, manger : *gegeten*. *Drinken*, boire : *gedronken*.
+> We hebben goed gegeten en gedronken. | On a bien mangé et bien bu.
+Puis tu vas dormir. *Slapen* : *geslapen*. Celui-là, il est gentil.
+> Heb je goed geslapen? | Tu as bien dormi ?
+Et *nemen*, prendre : *genomen*. *Geven* te donne *gegeven*, donné.
+> Ik heb de trein genomen. | J'ai pris le train.
+> Zij heeft mij een boek gegeven. | Elle m'a donné un livre.
+# Lire, écrire, voir
+*Lezen*, lire : *gelezen*. *Schrijven*, écrire : *geschreven*. *Zien*, voir : *gezien*.
+> Ik heb je mail gelezen. | J'ai lu ton mail.
+> Heb je die film gezien? | Tu as vu ce film ?
+> Hij heeft niets geschreven. | Il n'a rien écrit.
+Et les deux derniers, très utiles : *gedaan*, fait, et *gevonden*, trouvé.
+> Wat heb je gedaan? | Qu'est-ce que tu as fait ?
+> Ik heb mijn sleutels gevonden! | J'ai trouvé mes clés !
+? Tu as bien dormi ? | Heb je goed geslapen?
+? J'ai pris le train. | Ik heb de trein genomen.
+? Qu'est-ce que tu as fait ? | Wat heb je gedaan?
+
+== weekend:meteo
+# Le sujet préféré des Belges
+*Het weer*, le temps qu'il fait. *Mooi weer*, beau temps. *Slecht weer*, mauvais temps. Tu peux commencer n'importe quelle conversation avec ça.
+> Wat een mooi weer! | Quel beau temps !
+> Het was slecht weer dit weekend. | Il a fait mauvais ce week-end.
+*Warm*, chaud, *koud*, froid. *De graden*, les degrés.
+> Het is koud: maar drie graden. | Il fait froid : trois degrés seulement.
+> Gisteren was het warm. | Hier, il faisait chaud.
+# Dans le ciel
+*De zon*, le soleil. *De regen*, la pluie. *De wind*, le vent. *De wolk*, le nuage. Et chacun a son verbe : *schijnen*, briller, *regenen*, pleuvoir, *waaien*, souffler.
+> De zon schijnt. | Le soleil brille.
+> Het heeft de hele dag geregend. | Il a plu toute la journée.
+> Het waait hard, er is veel wind. | Ça souffle fort, il y a beaucoup de vent.
+> Geen wolk te zien. | Pas un nuage en vue.
+Et *sneeuwen*, neiger. Rare, mais ça fait toujours parler.
+> Kijk, het sneeuwt! | Regarde, il neige !
+> Na de regen komt de zon. | Après la pluie vient le soleil.
+? Quel beau temps ! | Wat een mooi weer!
+? Il a plu toute la journée. | Het heeft de hele dag geregend.
+? Il fait froid. | Het is koud.
+
+== weekend:reagir
+# Montrer que tu écoutes
+Une conversation, ce n'est pas seulement parler. C'est réagir. Un seul mot suffit. *Echt?*, vraiment ? *Leuk!*, sympa ! *Fijn!*, chouette !
+> Echt? Leuk! | Vraiment ? Sympa !
+> Fijn dat je er was. | C'est chouette que tu aies été là.
+Et quand c'est triste, *jammer!*, dommage. Quand c'est ennuyeux, *saai*. Et quand c'est génial, *super*.
+> Jammer, de film was saai. | Dommage, le film était ennuyeux.
+> Het concert was super! | Le concert était super !
+*Het concert*, le concert.
+# Relancer
+Deux petits mots, et la balle est dans l'autre camp : *en jij?*, et toi ?
+> Ik heb gewandeld. En jij? | Je me suis promené. Et toi ?
+*Vragen*, demander, *vertellen*, raconter. *Wandelen*, se promener, *het bos*, la forêt, et *bezoeken*, visiter.
+> Vertel eens, wat heb je gedaan? | Raconte, qu'est-ce que tu as fait ?
+> We hebben in het bos gewandeld en vrienden bezocht. | On s'est promenés en forêt et on a rendu visite à des amis.
+> Mag ik iets vragen? | Je peux te demander quelque chose ?
+? Vraiment ? Sympa ! | Echt? Leuk!
+? Raconte, qu'est-ce que tu as fait ? | Vertel eens, wat heb je gedaan?
+? Le concert était super ! | Het concert was super!
