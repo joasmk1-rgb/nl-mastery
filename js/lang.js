@@ -64,7 +64,7 @@ function langFull() { return studyLangCode() === 'nl' || langHas('complet'); }
 
 // Version des données d'une langue : À CHANGER quand ses fichiers changent avec le code, sinon le
 // téléphone sert d'abord les anciens (sw.js garde les données en cache).
-const LANG_DATA_V = { es: '20261219c' };
+const LANG_DATA_V = { es: '20261226a' };
 function langDataV() { return LANG_DATA_V[studyLangCode()] ? '?v=' + LANG_DATA_V[studyLangCode()] : ''; }
 
 // Clé de stockage local propre à la langue (le néerlandais garde ses clés d'origine).

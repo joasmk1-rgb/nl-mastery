@@ -1,0 +1,323 @@
+=== es_b1_1:s1
+R: Rubén, un ami
+D A: Oye, el sábado voy a tu fiesta. ¿Me puedes decir cómo se llega? = Dis, samedi je viens à ta fête. Tu peux me dire comment on y va ?
+D B: Claro. ¿Vienes en coche o en metro? = Bien sûr. Tu viens en voiture ou en métro ?
+D A: En metro. ¿Sabes si hay metro por la noche? = En métro. Tu sais s'il y a un métro la nuit ?
+D B: Sí, el último sale a la una y media. = Oui, le dernier part à une heure et demie.
+D A: Perfecto. ¿Y dónde me bajo? = Parfait. Et je descends où ?
+D B: En la parada que está al lado del mercado. = À l'arrêt qui est à côté du marché.
+D A: Vale. ¿Y después? = D'accord. Et après ?
+D B: Primero cruzas la plaza y luego sigues recto hasta el bar donde quedamos en mayo. = D'abord tu traverses la place, et ensuite tu continues tout droit jusqu'au bar où on s'est vus en mai.
+D A: O sea, cruzo la plaza y sigo recto. = Autrement dit, je traverse la place et je continue tout droit.
+D B: Eso es. Por último, llamas al timbre del segundo. = C'est ça. Pour finir, tu sonnes au deuxième.
+D A: ¿Hace falta llevar algo? = Il faut apporter quelque chose ?
+D B: Lo que quieras. Lo que más falta hace es hielo. = Ce que tu veux. Ce qui manque le plus, c'est de la glace.
+M: bajarse = descendre (du bus, du métro) ; el timbre = la sonnette ; por último = pour finir ; o sea = autrement dit ; hacer falta = être nécessaire ; el horario = l'horaire ; de antemano = à l'avance ; pelar = éplucher ; el aparato = l'appareil ; el enchufe = la prise
+G: Que, donde, lo que : préciser de quoi on parle :: Pour préciser, trois petits mots. « Que » sert pour les gens et pour les choses : « la parada que está al lado del mercado », l'arrêt qui est à côté du marché. « Donde », c'est où : « el bar donde quedamos ». Et « lo que », c'est ce que, ou ce qui : « lo que más me gusta », ce que je préfère. Et pour expliquer comment on fait en général, l'espagnol dit « se » : « se cruza la plaza », on traverse la place. Si la chose est au pluriel, le verbe aussi : « se pelan las patatas », on épluche les pommes de terre.
+E: Es el sitio donde compro el pan. = C'est l'endroit où j'achète le pain. ; Lo que más me gusta es la terraza. = Ce que je préfère, c'est la terrasse. ; Primero se pelan las patatas. = D'abord, on épluche les pommes de terre. ; ¿Sabes si hay que reservar? = Tu sais s'il faut réserver ?
+Q: « C'est l'endroit où j'achète le pain » : :: Es el sitio que compro el pan. | *Es el sitio donde compro el pan. | Es el sitio lo que compro el pan.
+X: Tu sais s'il faut réserver ? :: ¿Sabes si hay que reservar?
+T: Se ___ las patatas. :: pelan :: On épluche les pommes de terre.
+S: ¿Me puedes decir a qué hora empieza? = Tu peux me dire à quelle heure ça commence ?
+L: Lo que más falta hace es hielo. = Ce qui manque le plus, c'est de la glace.
+W: ¿Cómo se llega a tu casa? = Comment on va chez toi ? :: Primero coges el tren hasta la estación. Luego sigues recto y, por último, llamas al timbre.
+=== es_b1_1:s2
+R: Marta, ta colocataire
+D A: Oye, el viernes vienen mis padres a cenar. = Dis, vendredi mes parents viennent dîner.
+D B: ¡Qué bien! ¿Necesitas que te ayude? = Super ! Tu as besoin que je t'aide ?
+D A: Pues sí. Quiero que la casa esté limpia. = Eh bien oui. Je veux que la maison soit propre.
+D B: Vale, yo me encargo de la cocina. = D'accord, je m'occupe de la cuisine.
+D A: Y no les digas que he dejado el trabajo, por favor. = Et ne leur dis pas que j'ai quitté mon travail, s'il te plaît.
+D B: Tranquila. Pero te recomiendo que hables con ellos. = Tranquille. Mais je te conseille de leur en parler.
+D A: Ya, pero me da miedo que se enfaden. = Je sais, mais j'ai peur qu'ils se fâchent.
+D B: No te preocupes tanto. Son tus padres. = Ne t'inquiète pas autant. Ce sont tes parents.
+D A: Tienes razón. Ojalá salga bien. = Tu as raison. Pourvu que ça se passe bien.
+D B: Por cierto, ha llamado tu hermano. Dice que llega el viernes a las ocho. = Au fait, ton frère a appelé. Il dit qu'il arrive vendredi à huit heures.
+D A: ¿Y puede traer el postre? = Et il peut apporter le dessert ?
+D B: Pregunta si prefieres tarta o helado. = Il demande si tu préfères du gâteau ou de la glace.
+M: enfadarse = se fâcher ; ojalá = pourvu que ; recomendar = conseiller ; el recado = le message ; tener cuidado = faire attention ; tranquilo = tranquille, calme ; por cierto = au fait ; la mentira = le mensonge ; aconsejar = conseiller ; de parte de = de la part de
+G: Vouloir que quelqu'un fasse :: Quand tu veux quelque chose pour toi, un simple verbe suffit : « quiero venir », je veux venir. Mais si tu veux que l'autre le fasse, il faut « que », et une forme spéciale, le subjonctif : « quiero que vengas », je veux que tu viennes. Pour le fabriquer, on échange les voyelles. Les verbes en « ar » prennent un e : « hablar » donne « hables ». Les autres prennent un a : « comer » donne « comas ». La même forme sert à interdire : « no toques eso », ne touche pas ça. Et après « ojalá », pourvu que, c'est toujours elle.
+E: Quiero que vengas pronto. = Je veux que tu viennes tôt. ; Te recomiendo que hables con ella. = Je te conseille de lui parler. ; No se lo digas a nadie. = Ne le dis à personne. ; Ojalá salga bien. = Pourvu que ça se passe bien.
+T: Quiero que ___ pronto. :: vengas :: Je veux que tu viennes tôt.
+X: Ne t'inquiète pas. :: No te preocupes.
+Q: « J'ai besoin que tu m'aides » : :: Necesito que me ayudas. | *Necesito que me ayudes. | Necesito que ayudarme.
+S: Dice que llega el viernes. = Il dit qu'il arrive vendredi.
+L: No toques eso, está caliente. = Ne touche pas ça, c'est chaud.
+W: Estoy muy cansado estos días. ¿Qué me recomiendas? = Je suis très fatigué ces jours-ci. Que me conseilles-tu ? :: Te recomiendo que duermas más y que no trabajes los domingos.
+=== es_b1_2:s1
+R: Clara, une amie
+D A: Cuéntame, ¿qué tal las vacaciones? = Raconte-moi, comment étaient les vacances ?
+D B: Uf, la primera noche fue una aventura. = Ouf, la première nuit a été une aventure.
+D A: ¿Por qué? ¿Qué pasó? = Pourquoi ? Qu'est-ce qui s'est passé ?
+D B: Llegamos a medianoche. Hacía frío y no había nadie en la calle. = On est arrivés à minuit. Il faisait froid et il n'y avait personne dans la rue.
+D A: ¿Y el hotel? = Et l'hôtel ?
+D B: Cerrado. El dueño se había ido a dormir. = Fermé. Le propriétaire était parti dormir.
+D A: ¡No me digas! ¿Y no teníais las llaves? = Pas possible ! Et vous n'aviez pas les clés ?
+D B: No, y además se me había olvidado el móvil en el tren. = Non, et en plus j'avais oublié mon portable dans le train.
+D A: ¿Y qué hicisteis? = Et qu'est-ce que vous avez fait ?
+D B: De repente se abrió una ventana y una señora mayor nos invitó a pasar. = Soudain, une fenêtre s'est ouverte et une dame âgée nous a invités à entrer.
+D A: ¡Qué maja! Yo me habría muerto de miedo. = Qu'elle est gentille ! Moi, je serais morte de peur.
+D B: Al final cenamos con ella. Yo volvería mañana mismo. = Finalement, on a dîné avec elle. J'y retournerais dès demain.
+M: la medianoche = minuit ; el dueño = le propriétaire ; olvidarse = oublier ; el miedo = la peur ; mayor = âgé ; la aventura = l'aventure ; de repente = soudain ; darse cuenta = se rendre compte ; ocurrir = arriver, se produire ; el ruido = le bruit
+G: Ce qui s'était passé avant :: Dans une histoire, il y a trois plans. Le décor : « hacía frío », il faisait froid. L'action : « llegamos », on est arrivés. Et ce qui s'était passé encore avant : « había » plus le participe. « El dueño se había ido », le propriétaire était parti. C'est notre plus-que-parfait, mais toujours avec « haber », jamais avec être. Et pour rêver, il y a le conditionnel : tu prends le verbe entier et tu ajoutes « ía ». « Viajar » donne « viajaría », je voyagerais.
+E: Cuando llegamos, el tren ya había salido. = Quand on est arrivés, le train était déjà parti. ; Nunca había visto el mar. = Je n'avais jamais vu la mer. ; Viajaría por toda España. = Je voyagerais dans toute l'Espagne. ; No trabajaría los lunes. = Je ne travaillerais pas le lundi.
+Q: « Le train était déjà parti » : :: El tren ya era salido. | *El tren ya había salido. | El tren ya ha salía.
+T: Nunca había ___ el mar. :: visto :: Je n'avais jamais vu la mer.
+X: Je voyagerais dans toute l'Espagne. :: Viajaría por toda España.
+S: Hacía mucho frío y no había nadie en la calle. = Il faisait très froid et il n'y avait personne dans la rue.
+L: Se me había olvidado la cartera. = J'avais oublié mon portefeuille.
+W: ¿Qué harías con un año libre? = Que ferais-tu d'une année libre ? :: Viajaría por América y aprendería a cocinar.
+=== es_b1_2:s2
+R: Javi, un collègue
+D A: ¿Viste anoche la película de la que habla todo el mundo? = Tu as vu hier soir le film dont tout le monde parle ?
+D B: Sí. Va de una chica que lo deja todo para vivir en una isla. = Oui. C'est l'histoire d'une fille qui quitte tout pour vivre sur une île.
+D A: ¿Y te gustó? = Et ça t'a plu ?
+D B: Me encantó. Para mí, lo mejor es la música. = J'ai adoré. Pour moi, le meilleur, c'est la musique.
+D A: Pues yo creo que es demasiado larga. = Eh bien moi, je crois qu'il est trop long.
+D B: No creo que sea larga. Es tranquila, que no es lo mismo. = Je ne crois pas qu'il soit long. Il est calme, ce n'est pas pareil.
+D A: Me parece raro que una persona se vaya así, sin avisar. = Je trouve bizarre que quelqu'un parte comme ça, sans prévenir.
+D B: Es normal que quiera cambiar de vida. Su trabajo era horrible. = C'est normal qu'elle veuille changer de vie. Son travail était horrible.
+D A: En parte tienes razón. Sin embargo, el final no me convence. = En partie, tu as raison. Cependant, la fin ne me convainc pas.
+D B: No me cuentes el final delante de Ana, que no la ha visto. = Ne raconte pas la fin devant Ana, elle ne l'a pas vu.
+D A: Vale, vale. ¿Y tú qué harías en su lugar? = D'accord, d'accord. Et toi, que ferais-tu à sa place ?
+M: ir de = parler de, avoir pour sujet ; el final = la fin ; convencer = convaincre ; raro = bizarre ; ya que = puisque ; en su lugar = à sa place ; el personaje = le personnage ; recomendable = à conseiller ; estar harto = en avoir assez ; el tema = le sujet
+G: Creo que, no creo que :: Voilà la règle qui change tout dans une discussion. « Creo que » : tu affirmes, donc le verbe est normal. « Creo que es verdad », je crois que c'est vrai. « No creo que » : tu mets en doute, donc subjonctif. « No creo que sea verdad », je ne crois pas que ce soit vrai. Même chose quand tu juges : « es normal que », « me parece raro que ». « Es normal que esté cansado », c'est normal qu'il soit fatigué. Ça tombe bien, le français fait presque pareil.
+E: No creo que sea verdad. = Je ne crois pas que ce soit vrai. ; Es normal que esté cansado. = C'est normal qu'il soit fatigué. ; Me parece raro que no llame. = Je trouve bizarre qu'il n'appelle pas. ; Creo que tienes razón. = Je crois que tu as raison.
+Q: « Je ne crois pas que ce soit vrai » : :: No creo que es verdad. | *No creo que sea verdad. | No creo ser verdad.
+T: Es normal que ___ cansado. :: esté :: C'est normal qu'il soit fatigué.
+X: Je ne suis pas tout à fait d'accord. :: No estoy del todo de acuerdo.
+S: En parte tienes razón, pero no me convence. = En partie, tu as raison, mais ça ne me convainc pas.
+L: Me parece raro que no llame. = Je trouve bizarre qu'il n'appelle pas.
+W: Mucha gente dice que la tele no sirve para nada. ¿Y tú? = Beaucoup de gens disent que la télé ne sert à rien. Et toi ? :: En parte es verdad. Sin embargo, no creo que todo sea malo: hay series muy buenas.
+=== es_b1_3:s1
+R: Une employée de la mairie
+D A: Buenos días, ¿en qué puedo ayudarle? = Bonjour, en quoi puis-je vous aider ?
+D B: Buenos días. Quería empadronarme. ¿Qué documentos necesito? = Bonjour. Je voudrais m'inscrire à la mairie. De quels documents ai-je besoin ?
+D A: El pasaporte, el contrato de alquiler y este formulario. = Le passeport, le contrat de location et ce formulaire.
+D B: ¿Tengo que pedir cita? = Je dois prendre rendez-vous ?
+D A: Sí, por internet. Cuando tenga la cita, venga con todo. = Oui, sur internet. Quand vous aurez le rendez-vous, venez avec tout.
+D B: ¿Y cuánto tarda el trámite? = Et la démarche prend combien de temps ?
+D A: Se hace en el momento. En cuanto firme, le doy el certificado. = Ça se fait sur-le-champ. Dès que vous aurez signé, je vous donne le certificat.
+D B: Perdone, ¿qué quiere decir «compulsar»? Lo pone aquí. = Pardon, que veut dire « compulsar » ? C'est écrit ici.
+D A: Es comprobar que la copia es igual que el original. = C'est vérifier que la copie est identique à l'original.
+D B: Entonces, primero pido cita, luego traigo los papeles y firmo aquí. = Donc, d'abord je prends rendez-vous, ensuite j'apporte les papiers et je signe ici.
+D A: Exacto. Y traiga una copia, para que no tenga que volver. = Exact. Et apportez une copie, pour que vous n'ayez pas à revenir.
+D B: Perfecto, muchas gracias. = Parfait, merci beaucoup.
+M: el trámite = la démarche ; el ayuntamiento = la mairie ; empadronarse = s'inscrire à la mairie ; el formulario = le formulaire ; rellenar = remplir (un formulaire) ; el certificado = le certificat ; en cuanto = dès que ; la copia = la copie ; servir para = servir à ; el plazo = le délai
+G: Quand j'aurai le papier :: En français, on dit « quand j'aurai le papier », avec un futur. En espagnol, jamais de futur après « cuando » : tant que ce n'est pas encore arrivé, on met le subjonctif. « Cuando tenga el papel, abriré una cuenta », quand j'aurai le papier, j'ouvrirai un compte. Pareil avec « en cuanto », dès que : « en cuanto me llamen ». Et avec « para que », pour que : « para que lo sepa ». Mais si c'est une habitude, le verbe redevient normal : « cuando tengo tiempo, leo », quand j'ai le temps, je lis.
+E: Cuando tenga la cita, le aviso. = Quand j'aurai le rendez-vous, je vous préviens. ; En cuanto me llamen, voy. = Dès qu'on m'appelle, j'y vais. ; Se lo digo para que lo sepa. = Je vous le dis pour que vous le sachiez. ; Es una cosa que sirve para abrir botellas. = C'est une chose qui sert à ouvrir des bouteilles.
+T: Cuando ___ el papel, abriré una cuenta. :: tenga :: Quand j'aurai le papier, j'ouvrirai un compte.
+X: De quels documents ai-je besoin ? :: ¿Qué documentos necesito?
+Q: « Dès qu'on m'appelle, j'y vais » : :: En cuanto me llamarán, voy. | *En cuanto me llamen, voy. | En cuanto me llaman, iría.
+S: ¿Podría decirme si tengo que pedir cita? = Pourriez-vous me dire si je dois prendre rendez-vous ?
+L: Entonces, primero pido cita y luego traigo los papeles. = Donc, d'abord je prends rendez-vous et ensuite j'apporte les papiers.
+W: ¿Qué harás cuando tengas el certificado? = Que feras-tu quand tu auras le certificat ? :: Cuando lo tenga, abriré una cuenta en el banco.
+=== es_b1_3:s2
+R: Le service clients du chauffage
+D A: Atención al cliente, ¿dígame? = Service clients, j'écoute ?
+D B: Buenas tardes. Le llamo porque la calefacción no funciona desde el lunes. = Bonjour. Je vous appelle parce que le chauffage ne marche pas depuis lundi.
+D A: Vaya, lo siento. ¿Ha llamado antes? = Mince, je suis désolé. Vous avez déjà appelé ?
+D B: Sí, dos veces. Me dijeron que vendría un técnico el martes, y no vino nadie. = Oui, deux fois. On m'a dit qu'un technicien viendrait mardi, et personne n'est venu.
+D A: Entiendo. Esta semana estamos muy ocupados. = Je comprends. Cette semaine, nous sommes très occupés.
+D B: Ya, pero tengo dos niños y la casa está helada. = Oui, mais j'ai deux enfants et la maison est glacée.
+D A: Puedo mandarle a alguien el viernes. = Je peux vous envoyer quelqu'un vendredi.
+D B: Necesito que venga antes. Si no lo arreglan mañana, tendré que reclamar. = J'ai besoin qu'il vienne avant. Si vous ne le réparez pas demain, je devrai faire une réclamation.
+D A: Un momento… Mañana entre las nueve y las once. ¿Le viene bien? = Un instant… Demain entre neuf et onze heures. Ça vous convient ?
+D B: Sí, gracias. ¿Me lo confirma por escrito? = Oui, merci. Vous me le confirmez par écrit ?
+D A: Claro, le mando un mensaje ahora mismo. = Bien sûr, je vous envoie un message tout de suite.
+M: la calefacción = le chauffage ; helado = glacé ; reclamar = réclamer ; el vecino = le voisin ; cortar el agua = couper l'eau ; la obra = les travaux ; según = selon ; devolver el dinero = rembourser ; el aviso = l'avis, l'avertissement ; hacerse cargo = prendre en charge
+G: Si, avec le présent, puis le futur :: Pour prévenir de ce qui va se passer, c'est exactement comme en français. « Si » plus le présent, puis le futur : « si no lo arreglan, tendré que reclamar », si vous ne le réparez pas, je devrai réclamer. Jamais de subjonctif ici. Et pour rapporter ce qu'on t'a dit : « dicen que », ils disent que, ou « me han dicho que », on m'a dit que. Un dernier piège : l'état d'une chose, c'est « estar ». « La factura está mal », la facture est fausse. « La casa está helada », la maison est glacée.
+E: Si no vienen mañana, tendré que reclamar. = Si vous ne venez pas demain, je devrai réclamer. ; Me han dicho que tarda una semana. = On m'a dit que ça prend une semaine. ; Han dicho que cortan el agua el martes. = Ils ont dit qu'ils coupent l'eau mardi. ; La factura está mal. = La facture est fausse.
+X: Je vous appelle parce que le chauffage ne marche pas. :: Le llamo porque la calefacción no funciona.
+T: Si no lo arreglan, ___ que reclamar. :: tendré :: Si vous ne le réparez pas, je devrai réclamer.
+Q: « La facture est fausse » : :: La factura es mal. | *La factura está mal. | La factura hay mal.
+S: Ya he llamado dos veces. = J'ai déjà appelé deux fois.
+L: Han dicho que cortan el agua el martes. = Ils ont dit qu'ils coupent l'eau mardi.
+W: ¿Cuál es el problema exactamente? = Quel est le problème exactement ? :: La lavadora no funciona desde el sábado. Ya he llamado, pero nadie ha venido.
+=== es_b1_4:s1
+R: Une recruteuse bienveillante
+D A: Bueno, cuénteme un poco su experiencia. = Bon, parlez-moi un peu de votre expérience.
+D B: Llevo tres años trabajando en logística. = Je travaille dans la logistique depuis trois ans.
+D A: ¿Y antes? = Et avant ?
+D B: Estudié contabilidad, pero dejé de estudiar para trabajar. = J'ai étudié la comptabilité, mais j'ai arrêté mes études pour travailler.
+D A: ¿Qué hace en su puesto actual? = Que faites-vous à votre poste actuel ?
+D B: Me encargo de los pedidos y del contacto con los proveedores. = Je m'occupe des commandes et du contact avec les fournisseurs.
+D A: Hábleme de un problema que haya resuelto. = Parlez-moi d'un problème que vous avez résolu.
+D B: Un día nos faltó material. Llamé a otro proveedor y lo solucioné en una hora. = Un jour, il nous a manqué du matériel. J'ai appelé un autre fournisseur et j'ai réglé ça en une heure.
+D A: ¿Y qué aprendió? = Et qu'avez-vous appris ?
+D B: A organizarme mejor. Desde entonces vuelvo a comprobar el stock cada tarde. = À mieux m'organiser. Depuis, je revérifie le stock chaque après-midi.
+D A: ¿Y sus planes para el futuro? = Et vos projets pour l'avenir ?
+D B: Me gustaría seguir aprendiendo. Acabo de empezar un curso de inglés. = J'aimerais continuer à apprendre. Je viens de commencer un cours d'anglais.
+M: el puesto = le poste ; el proveedor = le fournisseur ; solucionar = résoudre ; encargarse de = s'occuper de ; la formación = la formation ; el logro = la réussite ; montar un negocio = monter une affaire ; el socio = l'associé ; ahorrar = économiser ; el sueldo = le salaire
+G: Quatre tournures que tout le monde emploie :: L'espagnol adore combiner deux verbes. « Llevo tres años trabajando » : je travaille depuis trois ans, mot à mot je porte trois ans travaillant. « Acabo de empezar » : je viens de commencer. « He dejado de fumar » : j'ai arrêté de fumer. Et « vuelvo a llamar » : je rappelle, je le fais encore une fois. Ajoute « sigo trabajando », je travaille toujours. Avec ces cinq-là, tu racontes toute une vie professionnelle.
+E: Llevo dos años viviendo aquí. = Je vis ici depuis deux ans. ; Acabo de hablar con el jefe. = Je viens de parler avec le chef. ; Dejé de estudiar para trabajar. = J'ai arrêté mes études pour travailler. ; Sigo aprendiendo. = Je continue d'apprendre.
+Q: « Je viens de commencer » : :: Vengo de empezar. | *Acabo de empezar. | Dejo de empezar.
+T: Llevo tres años ___ en logística. :: trabajando :: Je travaille dans la logistique depuis trois ans.
+X: J'aimerais monter une petite affaire. :: Me gustaría montar un pequeño negocio.
+S: Me encargo de los pedidos. = Je m'occupe des commandes.
+L: Lo solucioné hablando con el proveedor. = J'ai réglé ça en parlant avec le fournisseur.
+W: ¿Cuánto tiempo lleva en su trabajo actual? = Depuis combien de temps êtes-vous dans votre travail actuel ? :: Llevo dos años trabajando en la misma empresa.
+=== es_b1_4:s2
+R: Elena, une collègue
+D A: Yo creo que deberíamos trabajar siempre desde casa. = Moi, je crois qu'on devrait toujours travailler de la maison.
+D B: En mi opinión, dos días a la semana es suficiente. = À mon avis, deux jours par semaine, c'est suffisant.
+D A: ¿Por qué? Ahorraríamos un montón de tiempo. = Pourquoi ? On gagnerait un tas de temps.
+D B: Es verdad, pero lo que me preocupa es el equipo. = C'est vrai, mais ce qui m'inquiète, c'est l'équipe.
+D A: No creo que sea un problema. Tenemos el teléfono. = Je ne crois pas que ce soit un problème. On a le téléphone.
+D B: Entiendo lo que dices. Sin embargo, los nuevos aprenden mirando a los demás. = Je comprends ce que tu dis. Cependant, les nouveaux apprennent en regardant les autres.
+D A: Bueno, pero la oficina es carísima… = Bon, mais le bureau coûte très cher…
+D B: Perdona, déjame terminar. Además, en casa no todos tienen sitio. = Pardon, laisse-moi finir. En plus, à la maison, tout le monde n'a pas de place.
+D A: Vale, eso no lo había pensado. = D'accord, je n'y avais pas pensé.
+D B: Por eso prefiero una solución intermedia. = C'est pour ça que je préfère une solution intermédiaire.
+D A: Entonces, ¿en qué quedamos? = Alors, on fait quoi ?
+D B: Propongo que lo probemos tres meses. = Je propose qu'on essaie pendant trois mois.
+M: el equipo = l'équipe ; los demás = les autres ; el argumento = l'argument ; interrumpir = interrompre ; por un lado = d'un côté ; por otro lado = d'un autre côté ; durar = durer ; estar a favor = être pour ; estar en contra = être contre ; quedar en = se mettre d'accord sur
+G: Lo que, pour mettre ton idée en avant :: Quand tu veux qu'on t'écoute, commence par « lo que ». « Lo que me preocupa es el precio », ce qui m'inquiète, c'est le prix. « Lo que pasa es que », ce qui se passe, c'est que : c'est la façon espagnole de dire « le problème, c'est que ». Ensuite, tu relies tes idées : « además », en plus, « por eso », c'est pourquoi, « sin embargo », cependant. Et pour proposer, « propongo que » demande le subjonctif : « propongo que lo probemos », je propose qu'on essaie.
+E: Lo que me preocupa es el precio. = Ce qui m'inquiète, c'est le prix. ; La primera es más cara, pero dura más. = La première est plus chère, mais elle dure plus longtemps. ; Yo me quedaría con la segunda. = Moi, je garderais la deuxième. ; Entiendo lo que dices, sin embargo no estoy de acuerdo. = Je comprends ce que tu dis, cependant je ne suis pas d'accord.
+T: ___ me preocupa es el precio. :: Lo que :: Ce qui m'inquiète, c'est le prix.
+Q: « Laisse-moi finir » : :: Déjame de terminar. | *Déjame terminar. | Dejo terminar.
+X: Pardon de t'interrompre. :: Perdona que te interrumpa.
+S: En mi opinión, deberíamos esperar. = À mon avis, on devrait attendre.
+L: Entonces, ¿en qué quedamos? = Alors, on fait quoi ?
+W: ¿Estás a favor o en contra de trabajar desde casa? = Tu es pour ou contre le télétravail ? :: Estoy a favor, pero solo dos días. Lo que me preocupa es el equipo.
+=== es_b2_1:s1
+R: Une stagiaire curieuse
+D A: ¿Me explicas cómo funciona esto? No entiendo nada. = Tu m'expliques comment ça marche ? Je n'y comprends rien.
+D B: Claro. En primer lugar, el pedido se registra en el sistema. = Bien sûr. En premier lieu, la commande est enregistrée dans le système.
+D A: ¿Y quién lo comprueba? = Et qui la vérifie ?
+D B: Se comprueba automáticamente. A continuación, se prepara la mercancía. = Elle est vérifiée automatiquement. Ensuite, on prépare la marchandise.
+D A: ¿Y si no hay stock? = Et s'il n'y a pas de stock ?
+D B: En ese caso, se avisa al cliente. De lo contrario, habría quejas. = Dans ce cas, on prévient le client. Sinon, il y aurait des plaintes.
+D A: ¿Cuánto dura todo el proceso? = Combien de temps dure tout le processus ?
+D B: Depende de varios factores, pero por lo general, dos días. = Ça dépend de plusieurs facteurs, mais en général, deux jours.
+D A: ¿Y qué pasa con los pedidos que fueron cancelados? = Et que se passe-t-il pour les commandes qui ont été annulées ?
+D B: Buena pregunta. Ahora mismo no lo sé, pero lo miro y te digo. = Bonne question. Là, je ne sais pas, mais je regarde et je te dis.
+D A: Gracias. En resumen: registrar, comprobar, preparar y enviar. = Merci. En résumé : enregistrer, vérifier, préparer et envoyer.
+D B: Eso es. Lo has entendido perfectamente. = C'est ça. Tu as parfaitement compris.
+M: en primer lugar = en premier lieu ; a continuación = ensuite ; en cuanto a = quant à ; de lo contrario = sinon ; por lo general = en général ; en resumen = en résumé ; comprobar = vérifier ; el proceso = le processus ; la mercancía = la marchandise ; el aspecto = l'aspect
+G: Se, plutôt que le passif :: Quand on explique un processus, peu importe qui agit. Le français dit : la commande est enregistrée. L'espagnol préfère « se » : « el pedido se registra ». Au pluriel, le verbe suit : « los pedidos se preparan por la tarde ». Le vrai passif existe, avec « ser » : « el puente fue construido en 1920 », le pont a été construit en 1920. Mais tu le liras plus que tu ne l'entendras. Et pour le résultat, c'est « estar » : « la puerta está cerrada », la porte est fermée, c'est fait.
+E: El pedido se registra en el sistema. = La commande est enregistrée dans le système. ; Los pedidos se preparan por la tarde. = Les commandes sont préparées l'après-midi. ; La obra fue terminada en mayo. = Les travaux ont été terminés en mai. ; En cuanto al segundo punto, depende del precio. = Quant au deuxième point, ça dépend du prix.
+T: Los pedidos se ___ por la tarde. :: preparan :: Les commandes sont préparées l'après-midi.
+Q: « Sinon, il y aurait des retards » : :: Al contrario, había retrasos. | *De lo contrario, habría retrasos. | Sin embargo, habría retrasos.
+X: Ça dépend de plusieurs facteurs. :: Depende de varios factores.
+S: Voy a hablaros de dos aspectos. = Je vais vous parler de deux aspects.
+L: Ahora mismo no lo sé, pero lo miro y te digo. = Là, je ne sais pas, mais je regarde et je te dis.
+W: ¿Puedes explicar un proceso de tu trabajo? = Tu peux expliquer un processus de ton travail ? :: En primer lugar, se recibe la mercancía. A continuación, se comprueba y se guarda en el almacén.
+=== es_b2_1:s2
+R: Óscar, un ami
+D A: ¿Fuiste a la charla sobre la ciudad sin coches? = Tu es allé à la conférence sur la ville sans voitures ?
+D B: Sí. El ponente sostenía que se puede hacer en diez años. = Oui. L'intervenant soutenait qu'on peut le faire en dix ans.
+D A: ¿Y daba datos? = Et il donnait des chiffres ?
+D B: Algunos. Dijo que el sesenta por ciento de los viajes eran muy cortos. = Quelques-uns. Il a dit que soixante pour cent des trajets étaient très courts.
+D A: Eso es un hecho, no una opinión. = Ça, c'est un fait, pas un avis.
+D B: Sí. En cambio, cuando afirmó que todos seríamos más felices, eso ya es su opinión. = Oui. En revanche, quand il a affirmé qu'on serait tous plus heureux, ça, c'est son avis.
+D A: ¿Le preguntaste algo? = Tu lui as demandé quelque chose ?
+D B: Le pregunté si habría más autobuses. = Je lui ai demandé s'il y aurait plus de bus.
+D A: ¿Y qué te contestó? = Et qu'est-ce qu'il t'a répondu ?
+D B: Reconoció que hacía falta mucho dinero, y me pidió que le escribiera. = Il a reconnu qu'il fallait beaucoup d'argent, et il m'a demandé de lui écrire.
+D A: O sea, que no lo tiene tan claro. = Autrement dit, il n'en est pas si sûr.
+D B: Aun así, valió la pena. = Malgré tout, ça valait la peine.
+M: el ponente = l'intervenant ; sostener = soutenir (une idée) ; señalar = signaler, faire remarquer ; el hecho = le fait ; el dato = la donnée, le chiffre ; en cambio = en revanche ; aun así = malgré tout ; reconocer = reconnaître ; afirmar = affirmer ; la charla = la conférence, la causerie
+G: Rapporter : tout recule d'un temps :: Quand tu rapportes au passé, chaque verbe fait un pas en arrière. « Está listo », c'est prêt, devient « me dijo que estaba listo », il m'a dit que c'était prêt. « Lo haré », je le ferai, devient « dijo que lo haría ». Jusque-là, c'est comme en français. La différence, ce sont les ordres. « Escríbeme », écris-moi, devient « me pidió que le escribiera », avec un subjonctif passé. Pour le fabriquer, pars de « escribieron », ils ont écrit : enlève « ron », ajoute « ra ».
+E: Me dijo que estaba todo listo. = Il m'a dit que tout était prêt. ; Dijo que lo haría el lunes. = Il a dit qu'il le ferait lundi. ; Me pidió que le mandara los papeles. = Il m'a demandé de lui envoyer les papiers. ; Le pregunté si podría venir. = Je lui ai demandé s'il pourrait venir.
+Q: « Il m'a demandé de lui envoyer les papiers » : :: Me pidió de mandar los papeles. | *Me pidió que le mandara los papeles. | Me pidió que le mando los papeles.
+T: Me dijo que ___ todo listo. :: estaba :: Il m'a dit que tout était prêt.
+X: Ça, en revanche, c'est son avis. :: Eso, en cambio, es su opinión.
+S: Además, señala que falta dinero. = En plus, il signale qu'il manque de l'argent.
+L: Le pregunté si podría venir el lunes. = Je lui ai demandé s'il pourrait venir lundi.
+W: ¿Qué te dijo tu jefe la última vez? = Qu'est-ce que ton chef t'a dit la dernière fois ? :: Me dijo que estaba contento y me pidió que llegara antes el lunes.
+=== es_b2_1:s3
+R: Un agent immobilier
+D A: Buenas, ¿qué tipo de piso busca? = Bonjour, quel type d'appartement cherchez-vous ?
+D B: Busco un piso que tenga ascensor y que no esté lejos del centro. = Je cherche un appartement qui ait un ascenseur et qui ne soit pas loin du centre.
+D A: Tengo uno perfecto: novecientos cincuenta al mes. = J'en ai un parfait : neuf cent cinquante par mois.
+D B: Es bonito, no digo que no, pero se me va de presupuesto. = Il est joli, je ne dis pas le contraire, mais c'est au-dessus de mon budget.
+D A: El dueño no suele bajar el precio. = Le propriétaire ne baisse pas le prix, d'habitude.
+D B: ¿Y si lo dejáramos en ochocientos cincuenta? = Et si on disait huit cent cinquante ?
+D A: Uf, difícil. ¿Qué ofrece usted a cambio? = Ouf, difficile. Qu'offrez-vous en échange ?
+D B: Estaría dispuesto a firmar tres años, siempre que pinten la cocina. = Je serais prêt à signer pour trois ans, à condition que vous repeigniez la cuisine.
+D A: Mmm. Podría proponerle novecientos, con la cocina pintada. = Hmm. Je pourrais lui proposer neuf cents, avec la cuisine repeinte.
+D B: Le agradecería que se lo preguntara hoy mismo. = Je vous serais reconnaissant de le lui demander aujourd'hui même.
+D A: De acuerdo. ¿Algo más? = D'accord. Autre chose ?
+D B: Sí. Me habría gustado que me avisaran antes de lo de la fianza. = Oui. J'aurais aimé qu'on me prévienne avant, pour la caution.
+D A: Tiene razón, disculpe. Entonces quedamos en novecientos. = Vous avez raison, excusez-moi. Donc on dit neuf cents.
+M: el presupuesto = le budget, le devis ; estar dispuesto a = être prêt à ; siempre que = à condition que ; a cambio = en échange ; ceder = céder ; soler = avoir l'habitude de ; agradecer = être reconnaissant ; la culpa = la faute ; firme = ferme ; el acuerdo = l'accord
+G: Chercher ce qui n'existe peut-être pas :: « Busco un piso que tiene ascensor » : je pense à un appartement précis, que je connais. « Busco un piso que tenga ascensor » : j'en veux un comme ça, s'il existe. Avec le subjonctif, tu décris ton souhait. Ensuite, pour négocier en douceur, le subjonctif passé : « ¿y si lo dejáramos en ochocientos? », et si on disait huit cents ? « Le agradecería que lo revisara », je vous serais reconnaissant de le vérifier. C'est très poli, et ça marche.
+E: Necesito a alguien que sepa francés. = J'ai besoin de quelqu'un qui sache le français. ; No quiero nada que esté lejos. = Je ne veux rien qui soit loin. ; Le agradecería que lo revisara. = Je vous serais reconnaissant de le vérifier. ; No digo que sea culpa suya. = Je ne dis pas que ce soit votre faute.
+T: Busco un piso que ___ ascensor. :: tenga :: Je cherche un appartement qui ait un ascenseur.
+X: Et si on disait huit cents ? :: ¿Y si lo dejáramos en ochocientos?
+Q: « Je serais prêt à signer » : :: Estaría listo a firmar. | *Estaría dispuesto a firmar. | Sería dispuesto de firmar.
+S: No digo que sea culpa suya, pero hay un error. = Je ne dis pas que ce soit votre faute, mais il y a une erreur.
+L: Me habría gustado que me avisaran. = J'aurais aimé qu'on me prévienne.
+W: ¿Qué tipo de trabajo buscas? = Quel genre de travail cherches-tu ? :: Busco un trabajo que me permita aprender y que no esté muy lejos.
+=== es_b2_2:s1
+R: Irene, une amie
+D A: ¿Tú qué piensas de la semana de cuatro días? = Tu penses quoi de la semaine de quatre jours ?
+D B: Aunque tiene ventajas, no me convence del todo. = Bien qu'elle ait des avantages, elle ne me convainc pas tout à fait.
+D A: ¿Por qué? Si trabajáramos menos, viviríamos mejor. = Pourquoi ? Si on travaillait moins, on vivrait mieux.
+D B: Puede ser. Ahora bien, ¿quién atendería a los clientes el viernes? = Peut-être. Cela dit, qui s'occuperait des clients le vendredi ?
+D A: Se haría por turnos. Un estudio dice que se produce lo mismo. = On le ferait à tour de rôle. Une étude dit qu'on produit autant.
+D B: Ese dato no demuestra que funcione en un hospital. = Ce chiffre ne prouve pas que ça marche dans un hôpital.
+D A: Ahí tienes razón. = Là, tu as raison.
+D B: Si yo fuera el jefe, lo probaría primero en un departamento. = Si j'étais le chef, je l'essaierais d'abord dans un service.
+D A: ¿Y si saliera mal? = Et si ça se passait mal ?
+D B: Aun suponiendo que saliera mal, aprenderíamos algo. = Même en supposant que ça se passe mal, on apprendrait quelque chose.
+D A: Me gusta. A pesar del riesgo, merece la pena intentarlo. = Ça me plaît. Malgré le risque, ça vaut la peine d'essayer.
+D B: Eso sí: depende de cómo se aplique. = Par contre, ça dépend de comment on l'applique.
+M: aunque = bien que, même si ; a pesar de = malgré ; ahora bien = cela dit ; demostrar = démontrer, prouver ; la medida = la mesure ; el riesgo = le risque ; suponer = supposer ; el alcalde = le maire ; prohibir = interdire ; eso sí = par contre
+G: Si j'étais, je ferais :: Pour imaginer, le français dit « si j'étais », avec un imparfait. L'espagnol met un subjonctif passé : « si fuera ». Et derrière, le conditionnel, comme chez nous. « Si fuera alcalde, prohibiría los coches », si j'étais maire, j'interdirais les voitures. Pour le fabriquer, pars toujours de « ils ont » au passé : « tuvieron », enlève « ron », ajoute « ra », « tuviera ». Et « aunque » a deux vies. « Aunque es caro », c'est cher, je le sais. « Aunque sea caro », même si c'est cher, peu importe.
+E: Si tuviera tiempo, viajaría más. = Si j'avais le temps, je voyagerais plus. ; Si hubiera más trenes, nadie usaría el coche. = S'il y avait plus de trains, personne n'utiliserait la voiture. ; Aunque sea caro, lo compraré. = Même si c'est cher, je l'achèterai. ; A pesar del coste, merece la pena. = Malgré le coût, ça vaut la peine.
+Q: « Si j'avais le temps, je voyagerais » : :: Si tendría tiempo, viajaría. | *Si tuviera tiempo, viajaría. | Si tenía tiempo, viajara.
+T: Si ___ alcalde, prohibiría los coches. :: fuera :: Si j'étais maire, j'interdirais les voitures.
+X: Malgré le coût, ça vaut la peine. :: A pesar del coste, merece la pena.
+S: Puede que tengas razón en eso. = Tu as peut-être raison là-dessus.
+L: Si trabajáramos cuatro días, descansaríamos más. = Si on travaillait quatre jours, on se reposerait plus.
+W: ¿Qué cambiarías si fueras el jefe? = Que changerais-tu si tu étais le chef ? :: Si fuera el jefe, cambiaría los horarios y escucharía más al equipo.
+=== es_b2_2:s2
+R: Nuria, la responsable
+D A: Bueno, vamos a analizar lo que pasó la semana pasada. = Bon, on va analyser ce qui s'est passé la semaine dernière.
+D B: El fallo se debió a un error en el inventario. = Le problème est dû à une erreur dans l'inventaire.
+D A: ¿Se podría haber evitado? = On aurait pu l'éviter ?
+D B: Sí. Si hubiéramos revisado el stock, no habría pasado. = Oui. Si on avait vérifié le stock, ça ne serait pas arrivé.
+D A: El cliente se puso furioso. = Le client est devenu furieux.
+D B: Lo sé. Tendríamos que haberle avisado antes. = Je sais. On aurait dû le prévenir avant.
+D A: ¿Y el equipo, cómo está? = Et l'équipe, comment va-t-elle ?
+D B: Al principio nos quedamos sin palabras. Ahora se ha vuelto más cuidadoso. = Au début, on est restés sans voix. Maintenant, elle est devenue plus prudente.
+D A: Bien. ¿Propuestas? = Bien. Des propositions ?
+D B: Yo propondría que contáramos el stock cada viernes. = Je proposerais qu'on compte le stock chaque vendredi.
+D A: Quizá sería mejor que empezáramos por la formación. = Il vaudrait peut-être mieux commencer par la formation.
+D B: Podemos hacer las dos cosas, si os parece. = On peut faire les deux, si ça vous va.
+D A: Entonces queda decidido: formación en enero y recuento los viernes. = Alors c'est décidé : formation en janvier et comptage le vendredi.
+M: el fallo = l'erreur, la défaillance ; deberse a = être dû à ; evitar = éviter ; revisar = vérifier, revoir ; ponerse nervioso = s'énerver, devenir nerveux ; volverse = devenir (de caractère) ; convertirse en = se transformer en ; quedarse sin palabras = rester sans voix ; cuidadoso = soigneux, prudent ; el recuento = le comptage
+G: Si on avait su :: Pour regretter, il faut deux morceaux. « Si hubiéramos avisado », si on avait prévenu. « No habría pasado », ça ne serait pas arrivé. Et pour dire « on aurait dû » : « tendríamos que haber avisado ». Deuxième point : devenir. L'espagnol n'a pas un mot, il en a quatre. « Ponerse », pour l'humeur, d'un coup : « se puso nervioso ». « Quedarse », pour ce qui reste après : « se quedó solo ». « Volverse », pour le caractère. Et « convertirse en », pour une vraie transformation.
+E: Si hubiera sabido eso, no habría venido. = Si j'avais su ça, je ne serais pas venu. ; Tendríamos que haber revisado el stock. = On aurait dû vérifier le stock. ; El jefe se puso muy nervioso. = Le chef est devenu très nerveux. ; Se ha convertido en un problema. = C'est devenu un problème.
+T: Si hubiéramos avisado antes, no ___ pasado. :: habría :: Si on avait prévenu avant, ça ne serait pas arrivé.
+Q: « Le chef est devenu nerveux » (d'un coup) : :: El jefe se convirtió nervioso. | *El jefe se puso nervioso. | El jefe se quedó en nervioso.
+X: On aurait dû vérifier le stock. :: Tendríamos que haber revisado el stock.
+S: El fallo se debió a un error. = Le problème est dû à une erreur.
+L: Nos quedamos sin palabras. = On est restés sans voix.
+W: ¿Qué harías de otra manera? = Que ferais-tu autrement ? :: Tendría que haber preguntado antes. Si lo hubiera hecho, no habríamos perdido el pedido.
+=== es_b2_2:s3
+R: Hugo, un collègue moqueur
+D A: ¿Has visto el anuncio? «El móvil que cambiará tu vida». = Tu as vu la pub ? « Le portable qui va changer ta vie ».
+D B: Sí, y por solo mil quinientos euros. Vamos, una ganga. = Oui, et pour seulement mille cinq cents euros. Une affaire, quoi.
+D A: Lo dices con ironía, ¿no? = Tu dis ça avec ironie, non ?
+D B: Hombre, claro. ¡Cuesta un ojo de la cara! = Évidemment ! Ça coûte les yeux de la tête !
+D A: Lo que pretenden es que nos sintamos viejos con el nuestro. = Ce qu'ils veulent, c'est qu'on se sente vieux avec le nôtre.
+D B: Y no mencionan que la batería dura seis horas. = Et ils ne mentionnent pas que la batterie dure six heures.
+D A: Oye, por cierto, ¿has contestado al director? = Dis, au fait, tu as répondu au directeur ?
+D B: ¡Ay, no! Estoy en las nubes. ¿Qué le digo? = Oh non ! J'ai la tête dans les nuages. Je lui dis quoi ?
+D A: Pues que no vas a la cena. = Eh bien, que tu ne vas pas au dîner.
+D B: A ti te diría: «Paso, tío». A él, mejor: «Lamento comunicarle que no podré asistir». = À toi, je dirais : « Sans moi, mec ». À lui, plutôt : « J'ai le regret de vous informer que je ne pourrai pas être présent ».
+D A: ¡Qué fino! = Que c'est distingué !
+D B: Es que con él no tengo pelos en la lengua, pero con cuidado. = C'est qu'avec lui je ne mâche pas mes mots, mais avec prudence.
+D A: Ya, ya. No te ha gustado nada la invitación. = Oui, oui. L'invitation ne t'a pas plu du tout.
+M: el anuncio = la publicité, l'annonce ; costar un ojo de la cara = coûter les yeux de la tête ; estar en las nubes = avoir la tête dans les nuages ; no tener pelos en la lengua = ne pas mâcher ses mots ; la ironía = l'ironie ; pretender = vouloir, chercher à ; exagerar = exagérer ; la ganga = la bonne affaire ; lamentar = regretter ; asistir a = assister à
+G: Un même message, deux tenues :: À un ami, tu dis « oye, que no llego », dis, je n'arrive pas à temps. À un supérieur, tu écris « lamento comunicarle que no podré asistir ». Le sens est le même, seule la tenue change. Trois outils pour monter d'un étage : passer à « usted », employer le conditionnel, comme « le agradecería », et choisir le verbe long : « asistir » au lieu de « ir », « solicitar » au lieu de « pedir ». Un dernier piège : « asistir a », c'est être présent. Et « pretender », ce n'est pas prétendre, c'est chercher à.
+E: Oye, que no llego, lo siento. = Dis, je n'arrive pas à temps, désolé. ; Lamento comunicarle que no podré asistir. = J'ai le regret de vous informer que je ne pourrai pas être présent. ; Quiere decir que es carísimo. = Ça veut dire que c'est hors de prix. ; Lo que pretende es que compremos. = Ce qu'il cherche, c'est qu'on achète.
+Q: « Cuesta un ojo de la cara » veut dire : :: Es feo. | *Es carísimo. | Es peligroso.
+X: Ce qu'il cherche, c'est qu'on achète. :: Lo que pretende es que compremos.
+T: Lamento comunicarle que no ___ asistir. :: podré :: J'ai le regret de vous informer que je ne pourrai pas être présent.
+S: No tiene pelos en la lengua. = Il ne mâche pas ses mots.
+L: Vamos, que no le ha gustado nada. = Bref, ça ne lui a pas plu du tout.
+W: ¿Cómo le dices a un cliente que llegas tarde? = Comment dis-tu à un client que tu es en retard ? :: Lamento comunicarle que llegaré con media hora de retraso. Le agradecería que me esperara.

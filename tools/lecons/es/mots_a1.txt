@@ -1,0 +1,889 @@
+== es_a1_presentarse:salutations
+# Dire bonjour
+En Espagne, bonjour change avec la journée. Et la journée est longue. *Buenos días*, c'est jusqu'au repas de deux heures. *Buenas tardes*, tout l'après-midi. *Buenas noches*, quand il fait nuit.
+> ¡Buenos días! | Bonjour ! (le matin)
+> Buenas tardes, señora. | Bonjour, madame. (l'après-midi)
+> Buenas noches. | Bonsoir, ou bonne nuit.
+Et si tu hésites, fais comme eux : *hola*, ou juste *buenas*. Personne ne te regardera de travers.
+# La petite question d'après
+On ne dit jamais bonjour tout seul. On ajoute *¿qué tal?*, ça va ?
+> Hola, ¿qué tal? | Salut, ça va ?
+> Muy bien, ¿y tú? | Très bien, et toi ?
+Merci, c'est *gracias*. Et la réponse, c'est *de nada*, mot à mot : de rien.
+# Quelqu'un de nouveau
+*El vecino*, c'est le voisin. *La vecina*, la voisine. Quand on te le présente, tu dis *encantado*. Et si tu es une femme, *encantada*.
+> Soy Ana, la vecina. Encantada. | Je suis Ana, la voisine. Enchantée.
+*Saludar*, c'est saluer, et *llegar*, arriver.
+# Partir
+*Hasta*, c'est jusqu'à. Tu ajoutes le moment.
+> Hasta luego. | À plus tard.
+> Hasta mañana. | À demain.
+*Adiós*, c'est au revoir. Mais dans la rue, même sans te revoir, on te dira plutôt *hasta luego*.
+? Salut, ça va ? | Hola, ¿qué tal?
+? À demain. | Hasta mañana.
+? Très bien, et toi ? | Muy bien, ¿y tú?
+
+== es_a1_presentarse:identite
+# Ton nom
+*El nombre*, c'est le prénom. *El apellido*, le nom de famille. Et les Espagnols en ont deux : celui du père et celui de la mère. Ne t'étonne pas si on te demande le deuxième.
+> Me llamo Nadia. | Je m'appelle Nadia.
+*Llamarse*, mot à mot, c'est s'appeler. Comme chez nous.
+# D'où tu viens
+*El país*, le pays. *La ciudad*, la ville. *El pueblo*, le village. Et là, une chose à savoir : presque tout le monde a un *pueblo*, celui des grands-parents, où on passe l'été.
+> ¿De dónde eres? | D'où viens-tu ?
+> Soy belga, pero ahora vivo en Valencia. | Je suis belge, mais maintenant j'habite à Valence.
+*Pero*, c'est mais. *Ahora*, maintenant. Pour les nationalités : *belga*, belge, qui ne change jamais, *francés*, français, et *español*, espagnol. Au féminin, *francesa* et *española*. Et sans majuscule.
+# Ton âge
+*La edad*, c'est l'âge, et *el año*, l'année. Comme en français, on « a » des années.
+> ¿Cuántos años tienes? | Quel âge as-tu ?
+> Tengo treinta años. | J'ai trente ans.
+Un conseil : entends bien le petit chapeau sur le n de *año*. Sans lui, le mot veut dire tout autre chose, et ce n'est pas très élégant.
+? D'où viens-tu ? | ¿De dónde eres?
+? Je m'appelle Nadia. | Me llamo Nadia.
+? J'ai trente ans. | Tengo treinta años.
+
+== es_a1_presentarse:famille
+# Les paires
+La famille, en espagnol, c'est un cadeau : tu apprends un mot et tu en as deux. O pour lui, a pour elle. *El hermano*, le frère, *la hermana*, la sœur. *El hijo*, le fils, *la hija*, la fille.
+> Mi hermana se llama Lucía. | Ma sœur s'appelle Lucía.
+> ¿Tienes hijos? | Tu as des enfants ?
+Tu vois ? *Hijos*, au pluriel, ce sont les fils, mais aussi les enfants en général.
+*El padre*, le père, *la madre*, la mère. Ensemble, *los padres*, les parents. Et *los abuelos*, les grands-parents.
+> Mis abuelos viven en un pueblo. | Mes grands-parents vivent dans un village.
+# Le couple
+*El marido*, le mari. *La mujer*, la femme. Et *la pareja*, c'est très pratique : la personne avec qui tu vis, homme ou femme, marié ou pas.
+> Vivo con mi pareja. | J'habite avec mon compagnon ou ma compagne.
+*Casado*, marié. *Soltero*, célibataire. On les dit avec *estar*.
+> Estoy casado. | Je suis marié.
+> Mi hermano está soltero. | Mon frère est célibataire.
+Et pour dire que tu aimes ces gens-là, *querer*.
+> Quiero mucho a mi madre. | J'aime beaucoup ma mère.
+? Tu as des enfants ? | ¿Tienes hijos?
+? Je suis marié. | Estoy casado.
+? Ma sœur s'appelle Lucía. | Mi hermana se llama Lucía.
+
+== es_a1_presentarse:travail
+# Ce que tu fais dans la vie
+La question a l'air bizarre : à quoi tu te consacres ? C'est pourtant celle que tout le monde pose.
+> ¿A qué te dedicas? | Tu fais quoi dans la vie ?
+> Soy profesora. | Je suis professeure.
+*El camarero*, le serveur. *El administrativo*, l'employé administratif. *El estudiante*, l'étudiant, celui qui passe son temps à *estudiar*.
+# L'endroit et les gens
+*Trabajar*, c'est travailler, et *el trabajo*, le travail. *La empresa*, l'entreprise. *La oficina*, le bureau. *La fábrica*, l'usine.
+> Trabajo en una fábrica. | Je travaille dans une usine.
+*El jefe*, le chef. *El compañero*, le collègue. Et si tout le monde est *majo*, tu as de la chance : ça veut dire sympa, et c'est très espagnol.
+> Mis compañeros son muy majos. | Mes collègues sont très sympas.
+# L'argent et la recherche
+*Ganar*, gagner. *El sueldo*, le salaire. *En paro*, au chômage. *Buscar*, chercher, et *empezar*, commencer.
+> Estoy buscando trabajo. | Je cherche du travail.
+> Mi hermano está en paro. | Mon frère est au chômage.
+> Empiezo el lunes. | Je commence lundi.
+? Tu fais quoi dans la vie ? | ¿A qué te dedicas?
+? Je cherche du travail. | Estoy buscando trabajo.
+? Je travaille dans une usine. | Trabajo en una fábrica.
+
+== es_a1_presentarse:loisirs
+# Dire ce que tu aimes
+Pour aimer, l'espagnol retourne la phrase. *Gustar*, c'est plaire : la chose te plaît. Et *encantar*, c'est quand tu adores.
+> Me gusta la música. | J'aime la musique.
+> Me encanta viajar. | J'adore voyager.
+*El tiempo libre*, le temps libre. On y met *la película*, le film, *la serie*, la série, *el deporte*, le sport. Et bien sûr *el fútbol*.
+> ¿Qué te gusta hacer? | Qu'est-ce que tu aimes faire ?
+> Me gusta jugar al fútbol. | J'aime jouer au football.
+*Cocinar*, cuisiner. *Leer*, lire. *Salir*, sortir.
+# Moi aussi, moi non plus
+*También*, c'est aussi. *Tampoco*, c'est non plus. Écoute les deux réponses.
+> A mí también. | Moi aussi.
+> A mí tampoco. | Moi non plus.
+# Tes langues
+*El idioma*, c'est la langue. Il finit par a, mais il est masculin, comme *el problema*. *Un poco*, un peu. *Mucho*, beaucoup.
+> Hablo un poco de español. | Je parle un peu espagnol.
+> Leo mucho. | Je lis beaucoup.
+? J'adore voyager. | Me encanta viajar.
+? Moi aussi. | A mí también.
+? Je parle un peu espagnol. | Hablo un poco de español.
+
+== es_a1_bar:pedir
+# Au comptoir
+*La barra*, c'est le comptoir, et c'est là que tout se passe. Derrière, *el camarero*, le serveur. On ne dit pas « je voudrais », on demande : tu me mets ?
+> ¿Me pones una caña? | Tu me sers un demi ?
+*La caña*, c'est la petite bière pression. Et souvent, une *tapa* arrive avec, sans que tu la demandes.
+# À boire
+*El café solo*, le café seul, c'est l'expresso. *El café con leche*, avec du lait. *El zumo*, le jus. *El agua*, l'eau.
+> Un café con leche, por favor. | Un café au lait, s'il vous plaît.
+> Para mí, un zumo. | Pour moi, un jus.
+# À manger
+*La tostada*, la tartine grillée du matin, souvent avec de la tomate. *El bocadillo*, le sandwich dans du vrai pain.
+> Quería un bocadillo de jamón. | Je voudrais un sandwich au jambon.
+*Tomar*, c'est prendre, pour tout ce qu'on boit et qu'on mange. *Beber*, boire, *comer*, manger.
+> ¿Qué vas a tomar? | Qu'est-ce que tu prends ?
+> Nada más, gracias. | Rien d'autre, merci.
+? Tu me sers un demi ? | ¿Me pones una caña?
+? Pour moi, un jus. | Para mí, un zumo.
+? Rien d'autre, merci. | Nada más, gracias.
+
+== es_a1_bar:mesa
+# Trouver une place
+*La mesa*, la table. *La terraza*, la terrasse. Tu entres, et tu demandes s'il y en a une.
+> ¿Hay mesa para dos? | Il y a une table pour deux ?
+> ¿Podemos sentarnos en la terraza? | On peut s'asseoir en terrasse ?
+Si tu as pensé à *reservar* :
+> Tengo una reserva a nombre de Nadia. | J'ai une réservation au nom de Nadia.
+# Le menu du jour
+*La carta*, c'est la carte. Mais le vrai bon plan de midi, c'est *el menú del día* : entrée, plat, dessert, pain et boisson. On te demandera les trois, dans l'ordre. *De primero*, en entrée. *De segundo*, en plat. *De postre*, en dessert.
+> De primero, la ensalada. | En entrée, la salade.
+> De segundo, el pollo con arroz. | En plat, le poulet avec du riz.
+*La carne*, la viande. *El pescado*, le poisson. *El pollo*, le poulet. *El arroz*, le riz.
+# Choisir
+*Elegir*, choisir. *Pedir*, commander. Et *llevar*, pour un plat, c'est ce qu'il y a dedans.
+> ¿Qué lleva este plato? | Il y a quoi dans ce plat ?
+> ¿Qué nos recomiendas? | Qu'est-ce que tu nous recommandes ?
+? Il y a une table pour deux ? | ¿Hay mesa para dos?
+? En entrée, la salade. | De primero, la ensalada.
+? Il y a quoi dans ce plat ? | ¿Qué lleva este plato?
+
+== es_a1_bar:gustos
+# Ce que tu aimes
+Tu te souviens, la chose te plaît. *Gustar* pour aimer, *encantar* pour adorer. Une chose, *me gusta*. Plusieurs, *me gustan*.
+> Me gusta el queso. | J'aime le fromage.
+> Me encantan los huevos fritos. | J'adore les œufs au plat.
+*El queso*, le fromage. *El huevo*, l'œuf. *El marisco*, les fruits de mer. Et *la verdura*, au singulier, ce sont tous les légumes.
+> No me gusta nada el marisco. | Je n'aime pas du tout les fruits de mer.
+# Ce que tu ne manges pas
+*El cerdo*, le porc. *La ternera*, le bœuf ou le veau. Et si tu dis que tu ne manges pas de viande, on te proposera peut-être du jambon. Précise donc : *vegetariano*.
+> No como carne, soy vegetariano. | Je ne mange pas de viande, je suis végétarien.
+> ¿Lleva cerdo? | Il y a du porc dedans ?
+Pour une allergie, c'est *alérgico a*. *Los frutos secos*, mot à mot les fruits secs, ce sont les noix, les noisettes, les amandes.
+> Soy alérgico a los frutos secos. | Je suis allergique aux fruits à coque.
+# Goûter
+*Probar*, goûter. *Preferir*, préférer. *Rico*, d'habitude c'est riche, mais dans l'assiette, c'est délicieux. Et *picante*, piquant.
+> ¡Qué rico! | Que c'est bon !
+> ¿Es picante? | C'est piquant ?
+> Prefiero el pescado. | Je préfère le poisson.
+? Que c'est bon ! | ¡Qué rico!
+? J'aime le fromage. | Me gusta el queso.
+? Je suis allergique aux fruits à coque. | Soy alérgico a los frutos secos.
+
+== es_a1_bar:cuenta
+# Demander l'addition
+En Espagne, elle n'arrive jamais toute seule. Ce serait te mettre à la porte. Il faut la demander. *La cuenta*, c'est l'addition.
+> La cuenta, por favor. | L'addition, s'il vous plaît.
+> ¿Cuánto es? | Ça fait combien ?
+*El euro*, l'euro, et *deber*, devoir de l'argent.
+> ¿Cuánto te debo? | Je te dois combien ?
+# Payer
+*Pagar*, payer. *Cobrar*, c'est l'inverse, encaisser. Le serveur te dira peut-être *¿te cobro?*
+> ¿Me cobras? | Tu m'encaisses ?
+*La tarjeta*, la carte. *El efectivo*, les espèces. *El cambio*, la monnaie qu'on te rend.
+> ¿Puedo pagar con tarjeta? | Je peux payer par carte ?
+> Quédate con el cambio. | Garde la monnaie.
+*La propina*, le pourboire : quelques pièces, si tu veux. Ce n'est pas obligatoire.
+# Partager, ou pas
+*Juntos*, ensemble. *Por separado*, séparément. Entre amis, souvent, quelqu'un veut *invitar*.
+> ¿Pagáis juntos o por separado? | Vous payez ensemble ou séparément ?
+> Hoy invito yo. | Aujourd'hui, c'est moi qui invite.
+Et regarde quand même *el tique*, le ticket. *El error*, l'erreur, ça arrive.
+> Creo que hay un error en la cuenta. | Je crois qu'il y a une erreur dans l'addition.
+? L'addition, s'il vous plaît. | La cuenta, por favor.
+? Je peux payer par carte ? | ¿Puedo pagar con tarjeta?
+? Aujourd'hui, c'est moi qui invite. | Hoy invito yo.
+
+== es_a1_bar:quedar
+# Lancer l'idée
+*El plan*, c'est la sortie, ce qu'on a prévu. *¿Tienes plan?* veut dire : tu fais quelque chose ? Et si tu es *libre*, tu es disponible.
+> ¿Estás libre mañana? | Tu es libre demain ?
+> ¿Tomamos algo? | On prend un verre ?
+*Tomar algo*, prendre quelque chose. Personne ne sait quoi, et c'est très bien comme ça.
+# Le moment
+*Hoy*, aujourd'hui. *Mañana*, demain. *Después*, après. *La hora*, l'heure. Et *la cena*, le dîner, jamais avant neuf heures.
+> ¿Quedamos a las ocho? | On se retrouve à huit heures ?
+> ¿Vamos a tomar algo después de la cena? | On va prendre un verre après le dîner ?
+*La esquina*, le coin de la rue, un bon endroit pour se retrouver.
+> Nos vemos en el bar de la esquina. | On se voit au bar du coin.
+# Dire oui, dire non
+*Vale*, d'accord. C'est le mot le plus entendu d'Espagne. *Claro*, bien sûr.
+> Vale, me apunto. | D'accord, je suis partant.
+> Claro que sí. | Bien sûr que oui.
+> Hoy no puedo, lo siento. | Aujourd'hui je ne peux pas, désolé.
+? On prend un verre ? | ¿Tomamos algo?
+? On se retrouve à huit heures ? | ¿Quedamos a las ocho?
+? Aujourd'hui je ne peux pas, désolé. | Hoy no puedo, lo siento.
+
+== es_a1_citas:nombres
+# Ton numéro
+*El número*, le numéro. *El teléfono*, le téléphone. *El móvil*, le portable. Les Espagnols le donnent souvent par trois chiffres.
+> ¿Me das tu móvil? | Tu me donnes ton numéro ?
+> Mi número es el seis, uno, dos. | Mon numéro, c'est le six, un, deux.
+*Dar*, donner. *Apuntar*, noter. *Llamar*, appeler.
+> Espera, lo apunto. | Attends, je le note.
+# Quand ça va trop vite
+Ces deux phrases-là, apprends-les par cœur. Elles vont te sauver.
+> Más despacio, por favor. | Plus lentement, s'il vous plaît.
+> ¿Puede repetir, por favor? | Pouvez-vous répéter, s'il vous plaît ?
+# Ton adresse
+*La dirección*, l'adresse. *El código postal*, le code postal. *El piso*, c'est l'étage, et aussi l'appartement. Et *la puerta*, la porte.
+> Es el tercer piso, puerta dos. | C'est le troisième étage, porte deux.
+*El correo electrónico*, l'e-mail.
+> ¿Cuál es tu correo electrónico? | C'est quoi, ton e-mail ?
+# Les grands nombres
+*Cien*, cent, tout rond. *Mil*, mille.
+> Son cien euros. | Ça fait cent euros.
+? Tu me donnes ton numéro ? | ¿Me das tu móvil?
+? Plus lentement, s'il vous plaît. | Más despacio, por favor.
+? Attends, je le note. | Espera, lo apunto.
+
+== es_a1_citas:epeler
+# Pourquoi c'est facile
+Bonne nouvelle : en espagnol, on écrit presque toujours comme on entend. *La letra*, c'est la lettre. *Escribir*, écrire. Et *deletrear*, épeler.
+> ¿Cómo se escribe? | Comment ça s'écrit ?
+> ¿Puede deletrearlo? | Vous pouvez l'épeler ?
+On te le demandera pour *el apellido*, le nom de famille.
+# Les lettres qui posent problème
+*La be* et *la uve*, le b et le v, se prononcent pareil. Alors on précise avec une ville.
+> Con be de Barcelona. | Avec b comme Barcelone.
+> Con uve de Valencia. | Avec v comme Valence.
+*La jota*, le j, c'est le son qui racle au fond de la gorge. *La ge*, le g, fait la même chose devant e et i. *La hache*, le h, ne fait rien du tout : il est muet.
+*La i griega*, le y, c'est l'i grec. *La zeta*, le z, se dit la langue entre les dents.
+> Se escribe con hache. | Ça s'écrit avec un h.
+> López, con zeta al final. | López, avec un z à la fin.
+# Le reste
+*El acento*, l'accent. *El punto*, le point. *La arroba*, l'arobase, pour les mails. *Firmar*, signer.
+> Ana, punto, López, arroba. | Ana, point, López, arobase.
+> Todo junto. | En un seul mot.
+? Comment ça s'écrit ? | ¿Cómo se escribe?
+? En un seul mot. | Todo junto.
+? Avec b comme Barcelone. | Con be de Barcelona.
+
+== es_a1_citas:heure
+# Quelle heure est-il
+*La hora*, l'heure. *El minuto*, la minute. Une heure, *es la una*. Et à partir de deux, on passe au pluriel.
+> ¿Qué hora es? | Quelle heure est-il ?
+> Es la una. | Il est une heure.
+> Son las ocho. | Il est huit heures.
+# Et demie, et quart
+On ajoute avec *y*, on enlève avec *menos*. *Y media*, et demie. *Y cuarto*, et quart. *Menos cuarto*, moins le quart.
+> Son las ocho y media. | Il est huit heures et demie.
+> Son las diez menos cuarto. | Il est dix heures moins le quart.
+*En punto*, c'est pile. En Espagne, on l'utilise surtout pour les trains.
+> A las nueve en punto. | À neuf heures pile.
+# Le moment de la journée
+*La mañana*, le matin. *La tarde*, l'après-midi, jusqu'à huit heures. *La noche*, la nuit.
+> A las siete de la tarde. | À sept heures du soir.
+*Temprano*, tôt. *Tarde*, tard. Et *llegar tarde*, c'est arriver en retard.
+> Llego tarde. | Je suis en retard.
+# Les horaires
+*Abrir*, ouvrir. *Cerrar*, fermer. *Empezar*, commencer, et *terminar*, finir.
+> ¿A qué hora abre? | À quelle heure ça ouvre ?
+> Cierran a las dos. | Ils ferment à deux heures.
+? Quelle heure est-il ? | ¿Qué hora es?
+? Il est huit heures et demie. | Son las ocho y media.
+? À quelle heure ça ouvre ? | ¿A qué hora abre?
+
+== es_a1_citas:jours
+# La semaine
+*La semana*, la semaine. Écoute-la en entier, comme une comptine. *El lunes, el martes, el miércoles, el jueves, el viernes*. Et puis le week-end : *el sábado, el domingo*.
+> ¿Qué día es hoy? | On est quel jour ?
+> Hoy es martes. | Aujourd'hui, c'est mardi.
+On dit *el lunes* pour lundi, sans préposition. Et *los lunes*, pour tous les lundis.
+> Los sábados no trabajo. | Le samedi, je ne travaille pas.
+> El lunes que viene. | Lundi prochain.
+# Le mois et la date
+*El mes*, le mois. *La fecha*, la date. On met *de* entre le jour et le mois.
+> Es el cinco de mayo. | C'est le cinq mai.
+# Les bons jours
+*El fin de semana*, le week-end. *El festivo*, le jour férié. Et si le férié tombe un jeudi, beaucoup font le pont.
+> El viernes es festivo. | Vendredi, c'est férié.
+*El cumpleaños*, l'anniversaire : mot à mot, l'accomplit-années. *Celebrar*, fêter.
+> ¿Cuándo es tu cumpleaños? | C'est quand, ton anniversaire ?
+> Lo celebramos el domingo. | On le fête dimanche.
+? On est quel jour ? | ¿Qué día es hoy?
+? Lundi prochain. | El lunes que viene.
+? C'est quand, ton anniversaire ? | ¿Cuándo es tu cumpleaños?
+
+== es_a1_citas:cita
+# Demander un rendez-vous
+*La cita*, c'est le rendez-vous, chez le médecin, à la banque. Attention, avec des amis on ne dit pas ça, sauf si c'est amoureux. *Pedir cita*, prendre rendez-vous.
+> Quería pedir cita. | Je voudrais prendre rendez-vous.
+# Trouver un moment
+On regarde *la agenda*, l'agenda, et on cherche *un hueco*. Mot à mot, un trou. C'est le créneau.
+> ¿Tiene un hueco esta semana? | Vous avez un créneau cette semaine ?
+*Por la mañana*, le matin. *Por la tarde*, l'après-midi. *La semana que viene*, la semaine prochaine.
+> ¿Le viene bien el martes? | Mardi, ça vous convient ?
+> Mejor por la tarde. | Plutôt l'après-midi.
+# Si ça coince
+*Libre*, libre. *Ocupado*, occupé. *Antes*, avant, et *después*, après.
+> El lunes estoy ocupado. | Lundi, je suis occupé.
+> No puedo, tengo que trabajar. | Je ne peux pas, je dois travailler.
+> ¿Puede ser antes de las diez? | Ça peut être avant dix heures ?
+Et si tu as un imprévu, *cambiar*, changer.
+> ¿Puedo cambiar la cita? | Je peux changer le rendez-vous ?
+? Je voudrais prendre rendez-vous. | Quería pedir cita.
+? Mardi, ça vous convient ? | ¿Le viene bien el martes?
+? Je peux changer le rendez-vous ? | ¿Puedo cambiar la cita?
+
+== es_a1_compras:mercado
+# Arriver au marché
+Pas de file visible, tout le monde discute. Alors, quand tu arrives, tu demandes qui est le dernier. Et tu attends ton tour.
+> ¿Quién es el último? | Qui est le dernier ?
+# Demander
+*El kilo*, le kilo. *Medio kilo*, un demi-kilo, sans « un » devant. Et un quart, *un cuarto*, ça fait deux cent cinquante grammes.
+> ¿Me pone medio kilo de tomates? | Vous me mettez un demi-kilo de tomates ?
+> Un cuarto de jamón. | Deux cent cinquante grammes de jambon.
+*El tomate*, la tomate. *La cebolla*, l'oignon. *La patata*, la pomme de terre. Avec un œuf, tu as déjà une tortilla.
+Les fruits : *la naranja*, l'orange, *la manzana*, la pomme, *la fresa*, la fraise.
+> Quería una caja de fresas. | Je voudrais une barquette de fraises.
+*La caja*, la boîte ou la caisse. *La bolsa*, le sac.
+> ¿Necesita una bolsa? | Vous avez besoin d'un sac ?
+# Le prix
+*Costar*, coûter. *Barato*, bon marché. Et *maduro*, mûr. Pour un prix qui change tous les jours, on demande : à combien c'est ?
+> ¿A cuánto está? | C'est à combien ?
+> Están muy maduros y muy baratos. | Ils sont bien mûrs et pas chers du tout.
+> Así está bien. | C'est bon comme ça.
+? Qui est le dernier ? | ¿Quién es el último?
+? C'est à combien ? | ¿A cuánto está?
+? C'est bon comme ça. | Así está bien.
+
+== es_a1_compras:ropa
+# Dans la boutique
+On vient tout de suite vers toi. Tu as le droit de juste regarder.
+> ¿Te puedo ayudar? | Je peux t'aider ?
+> Solo estoy mirando. | Je regarde seulement.
+# Les vêtements
+De haut en bas. *La camisa*, la chemise. *La camiseta*, la petite chemise, c'est le t-shirt. *La chaqueta*, la veste. *El pantalón*, le pantalon. *Los vaqueros*, ce sont les cow-boys, et donc le jean. *El vestido*, la robe. *Los zapatos*, les chaussures.
+> Busco unos vaqueros. | Je cherche un jean.
+> Llevo una camisa blanca. | Je porte une chemise blanche.
+# Les couleurs
+*El color*, la couleur. *Azul*, bleu. *Negro*, noir. *Blanco*, blanc. *Rojo*, rouge. Elles se mettent après, et elles s'accordent : *una chaqueta roja*.
+> ¿La tienes en negro? | Tu l'as en noir ?
+> Me gusta el azul. | J'aime le bleu.
+# Le prix
+> ¿Cuánto cuesta esta chaqueta? | Combien coûte cette veste ?
+> ¿Me la puedo probar? | Je peux l'essayer ?
+*Probarse*, avec le petit *me*, c'est essayer sur soi.
+? Je regarde seulement. | Solo estoy mirando.
+? Tu l'as en noir ? | ¿La tienes en negro?
+? Combien coûte cette veste ? | ¿Cuánto cuesta esta chaqueta?
+
+== es_a1_compras:talla
+# Essayer
+*El probador*, la cabine d'essayage. Elle est toujours *al fondo*, au fond. Avec *el espejo*, le miroir, qui ne ment jamais.
+> ¿Dónde están los probadores? | Où sont les cabines ?
+> Están al fondo a la derecha. | Elles sont au fond à droite.
+# Ta taille
+*La talla*, la taille. Mais pour les chaussures, on dit *el número*, la pointure.
+> ¿Qué talla usas? | Tu fais quelle taille ?
+> ¿Qué número tienes? | Tu chausses du combien ?
+# Ça te va, ou pas
+C'est le verbe *quedar*. *Me queda*, et tu dis comment.
+> Me queda bien. | Ça me va bien.
+> Me queda pequeño. | C'est trop petit pour moi.
+Par paires, ça va plus vite. *Pequeño*, petit, *grande*, grand. *Largo*, long, *corto*, court. *Estrecho*, étroit, *ancho*, large. Attention à *largo*, c'est un piège : ce n'est pas large, c'est long.
+> El pantalón me queda largo. | Le pantalon est trop long pour moi.
+> Es un poco estrecho. | C'est un peu étroit.
+*Traer*, apporter.
+> ¿Tienes una talla más? | Tu as une taille au-dessus ?
+> ¿Me traes el rojo? | Tu m'apportes le rouge ?
+? Où sont les cabines ? | ¿Dónde están los probadores?
+? Ça me va bien. | Me queda bien.
+? Tu as une taille au-dessus ? | ¿Tienes una talla más?
+
+== es_a1_compras:caja
+# La file
+*El súper*, c'est le supermarché, en plus court. *La cola*, la file. *El cajero*, le caissier. Et *la caja*, la caisse.
+> Hay mucha cola en el súper. | Il y a beaucoup de queue au supermarché.
+# Les questions du caissier
+Il en pose toujours trois. Le sac, la carte, le ticket.
+> ¿Necesitas bolsa? | Tu as besoin d'un sac ?
+> ¿Con tarjeta o en efectivo? | Par carte ou en espèces ?
+> ¿Quieres el tique? | Tu veux le ticket ?
+Garde-le bien. *Guardar*, garder. Il te servira pour *devolver*, rendre un article.
+> Con tarjeta, por favor. | Par carte, s'il vous plaît.
+> ¿Me da el tique? | Vous me donnez le ticket ?
+# Le prix
+*El precio*, le prix. *Caro*, cher. *Gratis*, gratuit. *La oferta*, la promo. *El descuento*, la réduction.
+> ¿Está de oferta? | C'est en promotion ?
+> Tiene un descuento del veinte por ciento. | Il y a une réduction de vingt pour cent.
+> Es muy caro. | C'est très cher.
+? Par carte, s'il vous plaît. | Con tarjeta, por favor.
+? C'est en promotion ? | ¿Está de oferta?
+? Vous me donnez le ticket ? | ¿Me da el tique?
+
+== es_a1_compras:devolver
+# Rendre
+*Devolver*, c'est rendre : un article, un livre, de l'argent. Tu entres et tu dis la formule.
+> Quería devolver esto. | Je voudrais rendre ceci.
+On va te demander *el problema*, le problème. *Roto*, cassé ou déchiré. *Sucio*, sale. Il vient de *romper*, casser.
+> Está roto. | C'est cassé.
+> No funciona. | Ça ne marche pas.
+> El jersey está sucio. | Le pull est sale.
+*El jersey*, c'est le pull.
+# Échanger
+*Cambiar*, échanger. *Otro*, un autre, tout seul, sans « un » devant. *Nuevo*, neuf.
+> ¿Puedo cambiarlo por otro? | Je peux l'échanger contre un autre ?
+> Quiero uno nuevo. | J'en veux un neuf.
+Et *el cambio*, c'est l'échange, mais aussi la monnaie.
+# Se faire rembourser
+*El dinero*, l'argent. *La garantía*, la garantie. Et si c'était *un regalo*, un cadeau, dis-le, ça explique que tu n'as pas payé.
+> Es un regalo. | C'est un cadeau.
+> ¿Me devuelven el dinero? | Vous me rendez l'argent ?
+> Tiene tres años de garantía. | Il y a trois ans de garantie.
+? Je voudrais rendre ceci. | Quería devolver esto.
+? Ça ne marche pas. | No funciona.
+? Je peux l'échanger contre un autre ? | ¿Puedo cambiarlo por otro?
+
+== es_a1_casa:habitaciones
+# L'appartement
+*El piso*, c'est l'appartement. La plupart des Espagnols vivent en ville, dans un *piso*. On entre avec *la llave*, la clé, et on suit *el pasillo*, le couloir.
+> Vivo en un tercero sin ascensor. | J'habite au troisième sans ascenseur.
+*El ascensor*, l'ascenseur. *La planta baja*, le rez-de-chaussée.
+# Les pièces
+*La habitación*, c'est la chambre, ou une pièce. *El salón*, le salon. *La cocina*, la cuisine. *El baño*, la salle de bains.
+> Hay dos habitaciones. | Il y a deux chambres.
+> El baño está al final del pasillo. | La salle de bains est au bout du couloir.
+*El balcón*, le balcon. *La ventana*, la fenêtre.
+> Tiene mucha luz. | C'est très lumineux.
+> El salón tiene balcón. | Le salon a un balcon.
+# Vivre à plusieurs
+*Alquilar*, louer. *Compartir*, partager. *El compañero de piso*, le compagnon d'appartement : le colocataire.
+> Comparto piso. | Je suis en colocation.
+> Mi compañero de piso es italiano. | Mon colocataire est italien.
+? Il y a deux chambres. | Hay dos habitaciones.
+? Je suis en colocation. | Comparto piso.
+? C'est très lumineux. | Tiene mucha luz.
+
+== es_a1_casa:donde
+# Où c'est
+Pour dire où sont les choses, c'est toujours *estar*. Et tu vas chercher tes clés, comme tout le monde.
+> ¿Dónde están mis llaves? | Où sont mes clés ?
+Suis-moi dans la chambre. *La cama*, le lit. *El armario*, l'armoire. *La silla*, la chaise. *La mesa*, la table, et *el cajón*, le tiroir.
+# Dessus, dessous
+*Encima de*, sur. *Debajo de*, sous.
+> Encima de la mesa. | Sur la table.
+> El gato está debajo de la cama. | Le chat est sous le lit.
+*Delante de*, devant. *Detrás de*, derrière.
+> La silla está detrás de la puerta. | La chaise est derrière la porte.
+*Dentro de*, dans. *Al lado de*, à côté de. *Entre*, entre.
+> Está dentro del armario. | C'est dans l'armoire.
+> Está al lado de la ventana, entre la cama y la mesa. | C'est à côté de la fenêtre, entre le lit et la table.
+Presque tous finissent par *de*. Et *de* avec *el*, ça fait *del*.
+# Alors, tu les as ?
+*Buscar*, chercher. *Encontrar*, trouver.
+> No lo encuentro. | Je ne le trouve pas.
+> Está en el cajón. | C'est dans le tiroir.
+? Où sont mes clés ? | ¿Dónde están mis llaves?
+? C'est dans le tiroir. | Está en el cajón.
+? Sur la table. | Encima de la mesa.
+
+== es_a1_casa:describir
+# Comment il est
+Ce qui ne change pas, c'est *ser*. *Antiguo*, ancien. *Moderno*, moderne. *Bonito*, joli.
+> El piso es antiguo, pero bonito. | L'appartement est ancien, mais joli.
+Tu entends *ruido*, le bruit, dans *ruidoso*, bruyant. Le contraire, *tranquilo*, calme. Et *luz*, la lumière, donne *luminoso*, lumineux. Le contraire, *oscuro*, sombre.
+> Es muy luminoso. | Il est très lumineux.
+> La calle es un poco ruidosa. | La rue est un peu bruyante.
+> El sofá es muy cómodo. | Le canapé est très confortable.
+# Où il est
+*El barrio*, c'est le quartier, et les gens en sont fiers. *Cerca de*, près de. *Lejos de*, loin de. Là, c'est *estar*.
+> Está cerca de todo. | C'est près de tout.
+> Está lejos del centro. | C'est loin du centre.
+> El barrio es muy tranquilo. | Le quartier est très calme.
+# Ton avis
+*El alquiler*, le loyer. *Parecer*, sembler. *Me parece*, ça me semble, je trouve.
+> El alquiler es caro. | Le loyer est cher.
+> Me parece pequeño. | Je le trouve petit.
+Et bien sûr, *gustar*.
+> Me gusta mucho la cocina. | J'aime beaucoup la cuisine.
+? Il est très lumineux. | Es muy luminoso.
+? C'est près de tout. | Está cerca de todo.
+? Le loyer est cher. | El alquiler es caro.
+
+== es_a1_casa:averia
+# Rien ne marche
+*Funcionar*, fonctionner. *La avería*, la panne. *Roto*, cassé. Les trois mots du mauvais jour.
+> La lavadora no funciona. | La machine à laver ne marche pas.
+> El grifo está roto. | Le robinet est cassé.
+*La lavadora*, la machine à laver, elle lave. *El grifo*, le robinet.
+# L'eau et la lumière
+*El agua caliente*, l'eau chaude. *La calefacción*, le chauffage. *La luz*, c'est la lumière, mais aussi l'électricité. On paie la facture de *la luz*.
+> No hay agua caliente. | Il n'y a pas d'eau chaude.
+> Se ha ido la luz. | Il y a une coupure de courant.
+*La fuga*, la fuite.
+> Hay una fuga en el baño. | Il y a une fuite dans la salle de bains.
+# Appeler quelqu'un
+*El casero*, le propriétaire. *El técnico*, le technicien. *Arreglar*, réparer. *Urgente*, urgent.
+> Voy a llamar al casero. | Je vais appeler le propriétaire.
+> ¿Puede venir alguien hoy? Es urgente. | Quelqu'un peut venir aujourd'hui ? C'est urgent.
+> El técnico viene a arreglar la calefacción. | Le technicien vient réparer le chauffage.
+? Il n'y a pas d'eau chaude. | No hay agua caliente.
+? La machine à laver ne marche pas. | La lavadora no funciona.
+? Il y a une fuite dans la salle de bains. | Hay una fuga en el baño.
+
+== es_a1_casa:visita
+# L'annonce
+*Visitar*, visiter. *El dueño*, le propriétaire, celui à qui c'est. *Libre*, libre.
+> ¿El piso está libre? | L'appartement est libre ?
+*El metro cuadrado*, le mètre carré. *Amueblado*, meublé.
+> Tiene sesenta metros cuadrados. | Il fait soixante mètres carrés.
+> ¿Está amueblado? | C'est meublé ?
+# L'argent
+*El alquiler*, le loyer. *Al mes*, par mois. *Los gastos*, les charges. Pose toujours la question : est-ce que c'est *incluido*, compris ?
+> Son setecientos euros al mes. | C'est sept cents euros par mois.
+> ¿Los gastos están incluidos? | Les charges sont comprises ?
+Et *la fianza*, la caution. En général, un mois ou deux.
+> ¿Cuánto es la fianza? | Combien est la caution ?
+# Avant de signer
+*El contrato*, le contrat. *Firmar*, signer. Rien ne t'oblige à dire oui tout de suite.
+> ¿Puedo pensarlo? | Je peux y réfléchir ?
+> ¿Cuándo firmamos el contrato? | On signe le contrat quand ?
+? C'est meublé ? | ¿Está amueblado?
+? Combien est la caution ? | ¿Cuánto es la fianza?
+? Je peux y réfléchir ? | ¿Puedo pensarlo?
+
+== es_a1_ciudad:camino
+# Demander
+Tu arrêtes quelqu'un avec *perdona*, et tu te lances.
+> Perdona, ¿dónde está la estación? | Excuse-moi, où est la gare ?
+> ¿Cómo voy al centro? | Comment je vais au centre ?
+> Estoy perdido. | Je suis perdu.
+# Comprendre la réponse
+Trois directions. *Todo recto*, tout droit. *A la derecha*, à droite. *A la izquierda*, à gauche.
+> Sigue todo recto. | Continue tout droit.
+> Es la segunda a la izquierda. | C'est la deuxième à gauche.
+*Seguir*, continuer. *Girar*, tourner. *Cruzar*, traverser. *Coger*, prendre : en Espagne on l'utilise tout le temps, mais en Amérique latine, évite-le.
+> Gira en la esquina. | Tourne au coin.
+> Cruza la plaza. | Traverse la place.
+# Les repères
+*La calle*, la rue. *La plaza*, la place. *El semáforo*, le feu. *La esquina*, le coin. *La iglesia*, l'église. *El cajero*, ici, c'est le distributeur de billets. *Enfrente de*, en face de.
+> Está enfrente de la iglesia. | C'est en face de l'église.
+> Hay un cajero después del semáforo. | Il y a un distributeur après le feu.
+Et *la manzana*, tu connais, c'est la pomme. Mais en ville, c'est un pâté de maisons. *Andando*, à pied.
+> Son dos manzanas, cinco minutos andando. | C'est à deux pâtés de maisons, cinq minutes à pied.
+? Continue tout droit. | Sigue todo recto.
+? Je suis perdu. | Estoy perdido.
+? C'est en face de l'église. | Está enfrente de la iglesia.
+
+== es_a1_ciudad:transporte
+# Le petit mot en
+Pour tous les transports, c'est *en*. *El metro*, *el autobús*, le bus, *el tren*, le train, *el coche*, la voiture, *la bici*, le vélo, *la moto*.
+> Voy en metro. | J'y vais en métro.
+> ¿Vienes en coche o en bici? | Tu viens en voiture ou à vélo ?
+Une seule exception, tes pieds : *a pie*.
+> Voy a pie. | J'y vais à pied.
+*Conducir*, conduire. *Llevar*, emmener quelqu'un.
+> ¿Me llevas en moto? | Tu m'emmènes en moto ?
+# L'arrêt et la gare
+*La parada*, l'arrêt de bus. *La estación*, la gare ou la station.
+> La parada está aquí al lado. | L'arrêt est juste à côté.
+> Cojo la línea tres. | Je prends la ligne trois.
+# Combien de temps
+*Tardar*, mettre du temps. Un verbe pour ça, c'est quand même pratique.
+> Tardo media hora. | Je mets une demi-heure.
+> ¿Cuánto se tarda? | On met combien de temps ?
+*Rápido*, rapide. *Lento*, lent. *Normalmente*, d'habitude.
+> El tren es más rápido que el autobús. | Le train est plus rapide que le bus.
+> Normalmente voy en tren, el autobús es muy lento. | D'habitude j'y vais en train, le bus est très lent.
+? J'y vais en métro. | Voy en metro.
+? Je mets une demi-heure. | Tardo media hora.
+? On met combien de temps ? | ¿Cuánto se tarda?
+
+== es_a1_ciudad:billete
+# Au guichet
+*La taquilla*, le guichet. *El billete*, le billet. On dit où on va avec *para*.
+> Un billete para Sevilla, por favor. | Un billet pour Séville, s'il vous plaît.
+*Ida*, c'est l'aller, *vuelta*, le retour. *Ida y vuelta*, aller-retour. *Solo ida*, aller simple.
+> ¿Ida y vuelta o solo ida? | Aller-retour ou aller simple ?
+# L'horaire
+*Salir*, partir, donc *la salida*, le départ. *Llegar*, arriver, donc *la llegada*, l'arrivée. *El próximo*, le prochain.
+> ¿A qué hora sale el próximo? | À quelle heure part le prochain ?
+> ¿Es directo? | C'est direct ?
+# Sur le quai
+*El andén*, le quai. *La vía*, la voie. C'est le mot à guetter dans les haut-parleurs.
+> ¿De qué vía sale? | Il part de quelle voie ?
+> El tren está en el andén dos. | Le train est au quai deux.
+*El asiento*, le siège. *La ventanilla*, la petite fenêtre, celle du train.
+> Quiero un asiento de ventanilla. | Je veux un siège côté fenêtre.
+*Viajar*, voyager.
+? Aller-retour ou aller simple ? | ¿Ida y vuelta o solo ida?
+? Il part de quelle voie ? | ¿De qué vía sale?
+? C'est direct ? | ¿Es directo?
+
+== es_a1_ciudad:transbordo
+# Choisir la ligne
+*El plano*, le plan. *La línea*, la ligne. *La dirección*, la direction. *El abono*, l'abonnement du mois.
+> ¿Esta línea va al centro? | Cette ligne va au centre ?
+> Es dirección norte. | C'est direction nord.
+# Monter et descendre
+*Subir*, monter. *Bajar*, descendre. *Lleno*, plein, comme tous les matins. *El viajero*, le voyageur.
+> El metro va lleno. | Le métro est plein.
+> ¿Se baja aquí? | Vous descendez ici ?
+Cette phrase-là, dis-la quand quelqu'un bloque la porte. C'est la façon polie de dire : laissez-moi passer.
+# Changer
+*El transbordo*, la correspondance. *Cambiar*, changer. *La parada*, l'arrêt, et *la próxima*, la prochaine.
+> ¿Dónde tengo que cambiar? | Où est-ce que je dois changer ?
+> ¿Cuántas paradas son? | Il y a combien d'arrêts ?
+> Es la próxima. | C'est la prochaine.
+> Tienes que hacer transbordo en Sol. | Tu dois faire un changement à Sol.
+*La salida*, la sortie. Et *avisar*, prévenir.
+> ¿Me avisas en mi parada? | Tu me préviens à mon arrêt ?
+? Cette ligne va au centre ? | ¿Esta línea va al centro?
+? Où est-ce que je dois changer ? | ¿Dónde tengo que cambiar?
+? C'est la prochaine. | Es la próxima.
+
+== es_a1_ciudad:retraso
+# Prévenir
+*El retraso*, le retard. *Avisar*, prévenir. En Espagne, dix minutes, personne ne dit rien. Au-delà, on envoie un message.
+> Voy a llegar tarde. | Je vais arriver en retard.
+> Lo siento. | Je suis désolé.
+*Lo siento*, mot à mot, je le sens. C'est le verbe *sentir*.
+# Donner la raison
+*El atasco*, le bouchon. *La huelga*, la grève. *La avería*, la panne. *El accidente*, l'accident.
+> Hay un atasco enorme. | Il y a un bouchon énorme.
+> Hay huelga de trenes. | Il y a une grève des trains.
+> He perdido el tren. | J'ai raté le train.
+*Perder*, c'est perdre, et aussi rater. Un train, un bus, une occasion.
+# Dire quand
+*Enseguida*, tout de suite. *De camino*, en chemin. Et *unos*, devant un nombre, veut dire environ.
+> Estoy de camino. | Je suis en chemin.
+> Llego en unos veinte minutos. | J'arrive dans une vingtaine de minutes.
+> Voy enseguida. | J'arrive tout de suite.
+Et l'autre te répond, gentiment :
+> No pasa nada, te espero. | Ce n'est pas grave, je t'attends.
+? Je vais arriver en retard. | Voy a llegar tarde.
+? J'ai raté le train. | He perdido el tren.
+? Je suis en chemin. | Estoy de camino.
+
+== es_a1_dia:manana
+# Se lever
+*La mañana*, le matin. *El despertador*, le réveil, il sonne, et c'est lui le méchant. *Despertarse*, se réveiller. *Levantarse*, se lever. Entre les deux, il peut se passer du temps.
+> Me despierto a las seis. | Je me réveille à six heures.
+> Me levanto a las siete. | Je me lève à sept heures.
+Ces verbes ont un petit mot devant, comme en français : *me levanto*, je me lève. *Te levantas*, tu te lèves.
+# La salle de bains
+*La ducha*, la douche. *Ducharse*, se doucher. *Vestirse*, s'habiller. *Peinarse*, se coiffer. *Primero*, d'abord. *Luego*, ensuite. *Después*, après.
+> Primero me ducho. | D'abord je me douche.
+> Luego me visto y me peino. | Ensuite je m'habille et je me coiffe.
+# Manger un peu
+*El desayuno*, le petit-déjeuner. *Desayunar*, un seul verbe pour le prendre.
+> Desayuno un café con tostadas. | Je prends un café avec des tartines.
+*Antes de*, avant de, avec un verbe.
+> Antes de salir, saco al perro. | Avant de partir, je sors le chien.
+*Pronto*, tôt, et *tarde*, tard.
+> Salgo de casa a las ocho. | Je pars de chez moi à huit heures.
+> Hoy me levanto pronto. | Aujourd'hui, je me lève tôt.
+? Je me lève à sept heures. | Me levanto a las siete.
+? D'abord je me douche. | Primero me ducho.
+? Je pars de chez moi à huit heures. | Salgo de casa a las ocho.
+
+== es_a1_dia:trabajo
+# Les heures
+*El horario*, l'horaire. *Entrar*, entrer, c'est commencer. *Salir*, c'est finir. *El turno*, l'équipe du matin, de l'après-midi ou de la nuit.
+> Entro a las ocho. | Je commence à huit heures.
+> Trabajo de lunes a viernes. | Je travaille du lundi au vendredi.
+> Esta semana tengo turno de noche. | Cette semaine, je suis de nuit.
+# Ce que tu fais
+*El correo*, l'e-mail. *Contestar*, répondre. *El pedido*, la commande. *El cliente*, le client. *La reunión*, la réunion.
+> Contesto los correos de los clientes. | Je réponds aux e-mails des clients.
+> Tengo una reunión a las diez. | J'ai une réunion à dix heures.
+> Preparo los pedidos. | Je prépare les commandes.
+# La pause
+*El descanso*, la pause. *Descansar*, se reposer. *La comida*, c'est la nourriture, mais aussi le repas de midi, le plus important de la journée.
+> Tengo media hora para comer. | J'ai une demi-heure pour manger.
+# Combien de fois
+Du plus au moins : *siempre*, toujours. *Cada día*, chaque jour. *A veces*, parfois. *Nunca*, jamais.
+> A veces trabajo desde casa. | Parfois je travaille de chez moi.
+> Nunca termino antes de las seis. | Je ne finis jamais avant six heures.
+? Je commence à huit heures. | Entro a las ocho.
+? Parfois je travaille de chez moi. | A veces trabajo desde casa.
+? J'ai une réunion à dix heures. | Tengo una reunión a las diez.
+
+== es_a1_dia:tarde
+# Rentrer
+*La tarde*, c'est tout ce qui se passe entre le repas et le dîner. *Volver*, rentrer.
+> Vuelvo a casa a las seis. | Je rentre à la maison à six heures.
+*El gimnasio*, la salle de sport. *Los deberes*, les devoirs, ceux des enfants.
+> Voy al gimnasio dos veces por semana. | Je vais à la salle deux fois par semaine.
+> Mi hija hace los deberes. | Ma fille fait ses devoirs.
+# Le soir
+*La cena*, le dîner. *Cenar*, dîner. Neuf heures, neuf heures et demie, c'est normal.
+> Ceno a las nueve. | Je dîne à neuf heures.
+Après, *la tele*. On la « voit », avec *ver*.
+> Vemos la tele un rato. | On regarde la télé un moment.
+*Casi siempre*, presque toujours. Et *solo*, seul, ou seulement.
+> Casi siempre ceno solo. | Je dîne presque toujours seul.
+# Dormir
+*Cansado*, fatigué. *El sueño*, le sommeil, et aussi le rêve. Avoir sommeil, c'est *tener sueño*.
+> Tengo sueño. | J'ai sommeil.
+> Estoy cansado. | Je suis fatigué.
+*Acostarse*, se coucher. *La noche*, la nuit. *Dormir*, dormir.
+> Me acuesto tarde. | Je me couche tard.
+> Duermo siete horas. | Je dors sept heures.
+? Je rentre à la maison à six heures. | Vuelvo a casa a las seis.
+? J'ai sommeil. | Tengo sueño.
+? Je me couche tard. | Me acuesto tarde.
+
+== es_a1_dia:casa
+# À qui le tour
+*Tocar*, tu le connais pour jouer d'un instrument. À la maison, il sert à dire à qui c'est le tour. Et ça évite des disputes. Ou ça les commence.
+> Hoy te toca a ti. | Aujourd'hui, c'est ton tour.
+> ¿Otra vez? | Encore une fois ?
+# La cuisine
+*La cocina*, la cuisine. *Los platos*, la vaisselle. *Fregar*, faire la vaisselle, ou laver le sol. *Limpiar*, nettoyer. *Sucio*, sale, *limpio*, propre.
+> Tú cocinas y yo friego los platos. | Toi tu cuisines, et moi je fais la vaisselle.
+> La cocina está sucia. | La cuisine est sale.
+> Ya está limpio. | C'est déjà propre.
+*Ya*, c'est déjà. Il est minuscule, et tu vas l'entendre partout.
+# Le linge et les courses
+*La ropa*, le linge. *Lavar*, laver. *Planchar*, repasser. *La compra*, les courses. *La lista*, la liste. *El papel*, le papier.
+> Yo hago la compra. | Je fais les courses.
+> Hay que poner la lavadora. | Il faut lancer une machine.
+> Falta papel, ponlo en la lista. | Il manque du papier, mets-le sur la liste.
+*La basura*, la poubelle.
+> Tengo que sacar la basura. | Je dois sortir la poubelle.
+? Aujourd'hui, c'est ton tour. | Hoy te toca a ti.
+? Je dois sortir la poubelle. | Tengo que sacar la basura.
+? Je fais les courses. | Yo hago la compra.
+
+== es_a1_dia:finde
+# Les projets
+*El finde*, c'est le week-end, en version courte. Pour dire ce que tu vas faire, trois morceaux : *voy*, *a*, et le verbe.
+> ¿Qué vas a hacer este finde? | Tu vas faire quoi ce week-end ?
+> Voy a descansar. | Je vais me reposer.
+# Dehors
+*La playa*, la plage. *La montaña*, la montagne. *La excursión*, l'excursion.
+> El sábado vamos a ir a la playa. | Samedi, on va aller à la plage.
+> El domingo vamos a hacer una excursión a la montaña. | Dimanche, on va faire une excursion à la montagne.
+Tu as entendu : *el sábado*, samedi, *el domingo*, dimanche.
+# En ville
+*El cine*, le cinéma. *La fiesta*, la fête. *El partido*, le match. *Juntos*, ensemble.
+> Vamos a ver el partido juntos. | On va regarder le match ensemble.
+> Hay una fiesta en casa de Ana. | Il y a une fête chez Ana.
+Et si tu ne fais *nada*, rien, c'est très bien aussi.
+> No voy a hacer nada. | Je ne vais rien faire.
+> ¡Buen fin de semana! | Bon week-end !
+? Tu vas faire quoi ce week-end ? | ¿Qué vas a hacer este finde?
+? Je vais me reposer. | Voy a descansar.
+? Bon week-end ! | ¡Buen fin de semana!
+
+== es_a1_hoy:perfecto
+# Raconter ta journée
+*El día*, le jour, finit par a mais il est masculin. *Hoy*, aujourd'hui. Pour raconter, il te faut *haber* : *he*, *has*, *ha*. Puis le verbe : *trabajar* donne *trabajado*, *comer* donne *comido*.
+> ¿Qué tal el día? | Comment s'est passée la journée ?
+> He trabajado mucho. | J'ai beaucoup travaillé.
+> Hoy he comido con Marta. | Aujourd'hui, j'ai mangé avec Marta.
+Un seul auxiliaire pour tout. Même pour arriver.
+> He llegado tarde. | Je suis arrivé en retard.
+# Quand l'utiliser
+Tant que le moment n'est pas fini. *Esta mañana*, ce matin. *Esta tarde*, cet après-midi. *Esta semana*, cette semaine.
+> Esta mañana he tenido una reunión. | Ce matin, j'ai eu une réunion.
+> Esta semana no he salido. | Cette semaine, je ne suis pas sorti.
+> Esta tarde he hablado con mi jefe. | Cet après-midi, j'ai parlé avec mon chef.
+# Les mots pour en parler
+*La reunión*, la réunion. *Largo*, long. *La llamada*, l'appel. *El rato*, un petit moment.
+> Ha sido un día muy largo. | Ça a été une journée très longue.
+> He tenido una llamada de un cliente. | J'ai eu un appel d'un client.
+> Hemos hablado un rato. | On a parlé un moment.
+*La verdad*, la vérité. En début de phrase, c'est « franchement ».
+> La verdad, ha ido bien. | Franchement, ça s'est bien passé.
+? J'ai beaucoup travaillé. | He trabajado mucho.
+? Je suis arrivé en retard. | He llegado tarde.
+? Comment s'est passée la journée ? | ¿Qué tal el día?
+
+== es_a1_hoy:irregulares
+# Les rebelles
+Quelques verbes refusent la règle. Heureusement, ce sont les plus courants, alors tu les entendras tous les jours. *Hacer*, faire, donne *hecho*. *Decir*, dire, donne *dicho*.
+> ¿Qué has hecho? | Qu'as-tu fait ?
+> Me han dicho que está cerrado. | On m'a dit que c'est fermé.
+*Ver*, voir : *visto*. *Escribir*, écrire : *escrito*.
+> No he visto nada. | Je n'ai rien vu.
+> Te he escrito un mensaje. | Je t'ai écrit un message.
+*El mensaje*, le message, et *la película*, le film.
+> ¿Has visto la película? | Tu as vu le film ?
+# Ceux en to
+Écoute la petite famille. *Volver*, revenir, *vuelto*. *Poner*, mettre, *puesto*. *Abrir*, ouvrir, *abierto*. *Romper*, casser, *roto*.
+> He vuelto tarde. | Je suis rentré tard.
+> ¿Dónde has puesto las llaves? | Où as-tu mis les clés ?
+> Han abierto un bar nuevo. | Ils ont ouvert un nouveau bar.
+> Se ha roto el vaso. | Le verre s'est cassé.
+# Un tas de choses
+*Un montón de*, un tas de. Très oral, très courant.
+> He hecho un montón de cosas. | J'ai fait un tas de choses.
+? Qu'as-tu fait ? | ¿Qué has hecho?
+? Je n'ai rien vu. | No he visto nada.
+? Je suis rentré tard. | He vuelto tarde.
+
+== es_a1_hoy:ya
+# Déjà, pas encore
+*Ya*, déjà. *Todavía no*, pas encore. Avec ces deux-là, tu fais la moitié d'une conversation.
+> ¿Ya has comido? | Tu as déjà mangé ?
+> Todavía no. | Pas encore.
+> Ya lo he hecho. | Je l'ai déjà fait.
+Remarque la place : *ya* se met devant tout le reste.
+# Dans ta vie
+*Alguna vez*, déjà, une fois dans ta vie. *Nunca*, jamais.
+> ¿Has estado alguna vez en España? | Tu es déjà allé en Espagne ?
+> Nunca he visto el mar. | Je n'ai jamais vu la mer.
+On dit *estar*, pas « aller » : as-tu été en Espagne.
+# Combien de fois
+*Una vez*, une fois. *Dos veces*, deux fois. Le z est devenu c, mais le mot est le même. *Muchas veces*, souvent.
+> He estado dos veces en Sevilla. | Je suis allé deux fois à Séville.
+> He comido aquí muchas veces. | J'ai mangé ici plein de fois.
+> Solo una vez. | Une seule fois.
+# Les envies
+*Las vacaciones*, les vacances. *Las ganas*, l'envie. *La experiencia*, l'expérience. *Reservar*, réserver.
+> Tengo ganas de vacaciones. | J'ai envie de vacances.
+> Ha sido una experiencia increíble. | Ça a été une expérience incroyable.
+? Pas encore. | Todavía no.
+? Je l'ai déjà fait. | Ya lo he hecho.
+? Tu es déjà allé en Espagne ? | ¿Has estado alguna vez en España?
+
+== es_a1_hoy:ahora
+# En ce moment
+*El momento*, le moment. *Ahora mismo*, en ce moment même. Pour dire que tu es en train de faire quelque chose : *estoy*, et le verbe en « ando » ou « iendo ».
+> ¿Qué estás haciendo? | Qu'est-ce que tu fais ?
+> Estoy comiendo. | Je suis en train de manger.
+> Ahora mismo estoy cocinando. | Là, je suis en train de cuisiner.
+*Leer*, lire, donne *leyendo*. *Dormir*, *durmiendo*.
+> Los niños están durmiendo. | Les enfants dorment.
+*Los niños*, les enfants.
+# Au téléphone
+*Hablar por teléfono*, téléphoner. *Ocupado*, occupé. *El ruido*, le bruit. *La ducha*, la douche.
+> Está hablando por teléfono. | Il est au téléphone.
+> Estoy ocupado, te llamo luego. | Je suis occupé, je t'appelle plus tard.
+> ¿Qué es ese ruido? | C'est quoi, ce bruit ?
+> Está en la ducha. | Il est sous la douche.
+# Dehors
+*Llover*, pleuvoir. *La lluvia*, la pluie. *El sol*, le soleil. *Mientras*, pendant que.
+> Está lloviendo. | Il pleut.
+> Aquí hace sol. | Ici, il y a du soleil.
+> Yo cocino mientras tú descansas. | Je cuisine pendant que tu te reposes.
+? Qu'est-ce que tu fais ? | ¿Qué estás haciendo?
+? Il pleut. | Está lloviendo.
+? Je suis en train de manger. | Estoy comiendo.
+
+== es_a1_hoy:tiempo
+# Le temps qu'il fait
+*El tiempo*, le temps, celui des nuages et celui des montres. Pour la météo, on dit presque toujours *hace*.
+*El calor*, la chaleur. *El frío*, le froid. *El viento*, le vent.
+> Hace mucho calor. | Il fait très chaud.
+> Hace frío y viento. | Il fait froid et il y a du vent.
+Et toi, tu « as » froid, comme en français.
+> Tengo frío. | J'ai froid.
+# Ce qui tombe
+*Llover*, pleuvoir, *la lluvia*, la pluie. *Nevar*, neiger, *la nieve*, la neige. *La nube*, le nuage.
+> Llueve mucho. | Il pleut beaucoup.
+> En Madrid nieva poco. | À Madrid, il neige peu.
+> Está nublado. | C'est nuageux.
+*El paraguas*, le parapluie : il arrête les eaux, *para aguas*. Facile, non ?
+> He perdido el paraguas. | J'ai perdu mon parapluie.
+# Les saisons
+*El verano*, l'été. *El invierno*, l'hiver.
+> En verano no llueve nunca. | En été, il ne pleut jamais.
+> El invierno aquí es corto. | L'hiver, ici, est court.
+# Réagir
+*Qué*, plus un mot, et tu as une réaction. *La suerte*, la chance.
+> ¡Qué bien! | Super !
+> ¡Qué pena! | Quel dommage !
+> ¡Qué suerte! | Quelle chance !
+? Il fait très chaud. | Hace mucho calor.
+? Quel dommage ! | ¡Qué pena!
+? C'est nuageux. | Está nublado.

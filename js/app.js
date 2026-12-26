@@ -4193,7 +4193,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
             document.getElementById('conjugaison-view').classList.add('active');
             const cards = document.querySelectorAll('#conjugaison-view .hub-grid .hub-card');
-            [0, 2].forEach(i => { if (cards[i]) cards[i].style.display = studyLangCode() === 'nl' ? '' : 'none'; }); // Un verbe à fond, Particules séparables
+            [langFull(), null, studyLangCode() === 'nl'].forEach((on, i) => { if (cards[i] && on !== null) cards[i].style.display = on ? '' : 'none'; }); // Un verbe à fond ; Particules séparables
             const search = document.getElementById('conj-search');
             if (search) search.placeholder = studyLangCode() === 'nl' ? 'Cherche un verbe (NL ou FR)…' : `Cherche un verbe (${studyLang().nom} ou français)…`;
             setActiveNav('nav-vocab');
@@ -4529,8 +4529,8 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                     <div id="conj-fr-note" style="font-size:0.72rem; color:var(--text-secondary); margin-top:8px;"></div>
                     ${hasWeak ? '<div style="font-size:0.72rem; color:var(--wrong); margin-top:8px;">En rouge : les formes ratées à ta dernière tentative.</div>' : ''}
                     ${v.exempleNl ? `<div class="conj-sentence">${v.exempleNl} ${speakBtnHtml(v.exempleNl)}<br>${v.exempleFr}</div>` : ''}
-                    ${studyLangCode() === 'nl' && focusOk(v) ? `<button class="btn btn-green" style="margin-top:12px;" onclick="focusStart('${esc(v.infinitief)}')">👨‍🏫 L'apprendre à fond</button>` : ''}
-                    <button class="btn ${studyLangCode() === 'nl' ? 'btn-gray' : 'btn-green'}" style="margin-top:8px;" onclick="conjExerciseStart('${esc(v.infinitief)}')">🎯 S'entraîner sur ce verbe</button>
+                    ${langFull() && focusOk(v) ? `<button class="btn btn-green" style="margin-top:12px;" onclick="focusStart('${esc(v.infinitief)}')">👨‍🏫 L'apprendre à fond</button>` : ''}
+                    <button class="btn ${langFull() ? 'btn-gray' : 'btn-green'}" style="margin-top:8px;" onclick="conjExerciseStart('${esc(v.infinitief)}')">🎯 S'entraîner sur ce verbe</button>
                     <button class="btn btn-gray" style="margin-top:8px;" onclick="conjAudioOpen()">🎧 Écouter et répéter</button>
                     <button class="btn btn-gray" style="margin-top:8px;" onclick="conjHandsfreeVerb('${esc(v.infinitief)}')">🗣️ Mains libres : répondre ou écouter</button>
                     <button type="button" class="report-link" data-report="${encodeURIComponent(JSON.stringify({ kind: 'conjugaison', ref: v.infinitief, nl: v.infinitief, fr: v.fr, context: 'fiche du verbe (précise la forme dans le message)' }))}" onclick="reportFromBtn(this)">⚠️ Signaler une erreur sur ce verbe</button>
@@ -4945,7 +4945,7 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
         // des modules) est NL ; un mot avec accent français ou un mot-outil français est FR ; les
         // mots ambigus (de, en, je…) ou inconnus prennent la langue de leurs voisins, avec une
         // préférence pour le NL entre guillemets « ». Chaque morceau est lu par la bonne voix.
-        const BILINGUAL_FR = new Set(('le la les l un une des du de d et est sont à au aux en pour avec sans par sur sous dans entre vers chez qui que qu quoi dont où ou si mais donc car ni ne n pas plus moins très trop aussi même comme quand lorsque puis alors ensuite toujours jamais souvent parfois encore déjà ce cet cette ces c se s son sa ses mon ma mes ton ta tes notre nos votre vos leur leurs il ils elle elles on nous vous tu te t je j me m moi toi lui eux y a ai as avons avez ont été être avoir fait faire dit dire va aller vont peut peux pouvoir veut veux vouloir doit dois devoir prend prendre met mettre passe passer reste rester sert servir sert ici là voici voilà oui non bien mal tout tous toute toutes autre autres chaque quelque quelques plusieurs aucun aucune rien personne chose fois verbe verbes nom noms mot mots phrase phrases forme formes question questions réponse fin début place ordre sujet temps présent passé futur infinitif pluriel singulier article masculin féminin neutre exemple exemples règle sens comme surtout seulement souvent pareil même mêmes devant derrière après avant pendant depuis jusqu sinon') .split(' '));
+        const BILINGUAL_FR = new Set(('module moment week-end week end train kilo ticket retour lever sport bureau budget appel formule service trace compromis selon garantie type sociale social merci film stage niveau papier argument route correct tram liquide clients client lundi mardi mercredi jeudi vendredi samedi dimanche combien comment pouvez pourrais savez tournez parce le la les l un une des du de d et est sont à au aux en pour avec sans par sur sous dans entre vers chez qui que qu quoi dont où ou si mais donc car ni ne n pas plus moins très trop aussi même comme quand lorsque puis alors ensuite toujours jamais souvent parfois encore déjà ce cet cette ces c se s son sa ses mon ma mes ton ta tes notre nos votre vos leur leurs il ils elle elles on nous vous tu te t je j me m moi toi lui eux y a ai as avons avez ont été être avoir fait faire dit dire va aller vont peut peux pouvoir veut veux vouloir doit dois devoir prend prendre met mettre passe passer reste rester sert servir sert ici là voici voilà oui non bien mal tout tous toute toutes autre autres chaque quelque quelques plusieurs aucun aucune rien personne chose fois verbe verbes nom noms mot mots phrase phrases forme formes question questions réponse fin début place ordre sujet temps présent passé futur infinitif pluriel singulier article masculin féminin neutre exemple exemples règle sens comme surtout seulement souvent pareil même mêmes devant derrière après avant pendant depuis jusqu sinon') .split(' '));
         // Mots-outils français qui ne sont jamais lus en néerlandais, même s'ils existent aussi
         // en néerlandais (« les » = la leçon, « on », « pas »…).
         const BILINGUAL_FR_STRONG = new Set('le la les un une des du et est à au aux pour avec sans par sur dans qui que ce cette ces se son sa ses mon ma mes ton ta tes il ils elle elles on nous vous tu y ou où si mais donc car ne pas plus très aussi comme quand chose milieu'.split(' '));
@@ -4987,7 +4987,18 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             (fullDb || []).forEach(i => bilingualWords(i && i.fr).forEach(w => bilingualFrVocab.add(w)));
             return bilingualFrVocab;
         }
-        const BILINGUAL_ES_SHARED = new Set('la un se son me te nos tu y les le mes es'.split(' '));
+        const BILINGUAL_ES_SHARED = new Set('la un se son me te nos tu y les le mes es existe insiste normal'.split(' '));
+        // Toutes les formes conjuguées (« vengas », « tendré »), pour juger un passage entre guillemets.
+        let bilingualEsFormSet = null;
+        function bilingualEsForms() {
+            if (bilingualEsFormSet) return bilingualEsFormSet;
+            const set = new Set();
+            if (conjugationLoaded) {
+                conjugationData.forEach(v => ['present', 'imperfectum', 'imperfecto', 'futur', 'condicional', 'subjuntivo'].forEach(t => Object.values(v[t] || {}).forEach(f => bilingualWords(f).forEach(w => set.add(w)))));
+                bilingualEsFormSet = set;
+            }
+            return set;
+        }
 
         // Découpe un texte « en français » en [{ lang, text }].
         function bilingualSegments(text) {
@@ -4996,10 +5007,10 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             const es = studyLangCode() === 'es', FRV = es ? bilingualFrShared() : null;
             const parts = text.split(/([A-Za-zÀ-ÿ]+(?:['’][A-Za-zÀ-ÿ]+)*)/);
             const words = [];
-            let quote = 0;
+            let quote = 0, qid = 0;
             for (let i = 0; i < parts.length; i++) {
                 if (i % 2 === 0) {
-                    for (const ch of parts[i]) { if (ch === '«' || ch === '“') quote++; if ((ch === '»' || ch === '”') && quote > 0) quote--; }
+                    for (const ch of parts[i]) { if (ch === '«' || ch === '“') { quote++; qid++; } if ((ch === '»' || ch === '”') && quote > 0) quote--; }
                     continue;
                 }
                 const raw = parts[i], w = raw.toLowerCase();
@@ -5014,20 +5025,40 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
                 else if (BILINGUAL_ACCENT.test(w)) cls = 'fr';
                 else cls = inNl ? 'amb' : 'unk';
                 if (w.length === 1 && !['u', 'a', 'y', 'à'].includes(w)) cls = 'unk';
-                words.push({ i, cls, quote: quote > 0, sep: i > 0 ? parts[i - 1] : '' });
+                words.push({ i, cls, quote: quote > 0, qid: quote > 0 ? qid : 0, sep: i > 0 ? parts[i - 1] : '' });
+            }
+            // Espagnol : trop de petits mots communs (que, si, no, un…) pour juger mot à mot. Un passage entre
+            // guillemets est lu d'un bloc, dans la langue qui y laisse le plus d'indices.
+            if (es && qid) {
+                const F = bilingualEsForms(), groups = {};
+                words.forEach(wd => { if (wd.qid) (groups[wd.qid] = groups[wd.qid] || []).push(wd); });
+                Object.values(groups).forEach(g => {
+                    let e = 0, f = 0;
+                    g.forEach(wd => {
+                        const raw = parts[wd.i], w = raw.toLowerCase(), fr = BILINGUAL_FR.has(w) || FRV.has(w), sp = NL.has(w) || F.has(w);
+                        if (/[áíóúñ]/.test(w) || /[¿¡]/.test(wd.sep)) e += 2;
+                        else if (/['’]/.test(raw) || /[èêàâçîïôûùœ]/.test(w)) f += 2;
+                        else if (sp && !fr) e++;
+                        else if (fr && !sp) f++;
+                    });
+                    if (e > f || !e && !f) g.forEach(wd => { wd.cls = 'nl'; });
+                    else if (f > e) g.forEach(wd => { wd.cls = 'fr'; });
+                });
             }
             // 1) Mots ambigus (de, en, je, dit…) : français s'ils suivent directement un mot
             // français (« On dit », « pas de »), sinon la langue du mot qui suit (l'article
             // prend celle de son nom) ; un mot inconnu voisin compte alors comme français.
             // Entre guillemets « », néerlandais sauf si tout autour est français.
-            const near = (k, dir, val) => { for (let x = k + dir; x >= 0 && x < words.length; x += dir) { const v = val(words[x]); if (v) return v; } return null; };
+            const near = (k, dir, val) => { for (let x = k + dir; x >= 0 && x < words.length; x += dir) { if (es && qid && !words[k].quote && words[x].quote) continue; const v = val(words[x]); if (v) return v; } return null; };
             const firm = x => x.cls === 'fr' || x.cls === 'nl' ? x.cls : null;
             words.forEach((wd, k) => {
                 if (wd.cls !== 'amb') return;
                 const prevFr = k > 0 && words[k - 1].cls === 'fr' && !/[:(«=→\/·;]/.test(wd.sep);
                 const side = x => firm(x) || (x.cls === 'unk' ? 'fr' : null);
                 const l = near(k, -1, side), r = near(k, 1, side);
-                if (wd.quote) wd.res = (l === 'fr' && r === 'fr') || prevFr ? 'fr' : 'nl';
+                const nx = words[k + 1]; // « Je n'ai pas… » : le mot juste après tranche
+                const jeFr = parts[wd.i].toLowerCase() === 'je' && nx && nx.qid === wd.qid && nx.cls === 'fr';
+                if (wd.quote) wd.res = (l === 'fr' && r === 'fr') || prevFr || jeFr ? 'fr' : 'nl';
                 else wd.res = prevFr ? 'fr' : (r || l || 'fr');
             });
             // 2) Mots inconnus : néerlandais seulement entourés de néerlandais.
@@ -5041,9 +5072,12 @@ Réponds UNIQUEMENT en JSON : {"mots": [{"mot": "", "blocs": [{"c": "", "ex": ""
             const langOf = new Map(words.map(wd => [wd.i, wd.res || wd.cls]));
             // Regroupement : la ponctuation suit le mot qui la précède.
             const segs = [];
-            let cur = null;
+            let cur = null, open = '';
             for (let i = 0; i < parts.length; i++) {
-                const piece = parts[i];
+                let piece = parts[i];
+                if (es && i % 2 === 1 && open) { piece = open + piece; open = ''; }
+                const mark = es && i % 2 === 0 && i + 1 < parts.length && /[¿¡]\s*$/.exec(piece); // « ¿ » se lit avec le mot qui suit
+                if (mark) { open = mark[0]; piece = piece.slice(0, mark.index); }
                 if (!piece) continue;
                 const lang = i % 2 === 1 ? langOf.get(i) : (cur ? cur.lang : 'fr');
                 if (cur && cur.lang === lang) cur.text += piece;
@@ -22579,10 +22613,11 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
         // les autres verbes ont une leçon plus courte, fabriquée par leconAuto. Une ligne = « # partie »,
         // « > nl | fr » (exemple), « ? fr | nl » (à toi : un blanc puis la réponse), sinon le prof parle (*mot* =
         // dit en néerlandais). Sert à Conjugaison → Un verbe à fond, à la session guidée et au Cours à écouter.
+        // Espagnol : data/es/lecons_es.json (tools/lecons/es + build_es.py), même format ; leconAutoEs pour les autres verbes.
         let leconData = null, leconReady = null;
         function leconLoad() {
-            if (studyLangCode() !== 'nl') return Promise.resolve(null);
-            if (!leconReady) leconReady = fetch('data/curriculum/lecons.json').then(r => r.ok ? r.json() : null).catch(() => null)
+            if (!langFull()) return Promise.resolve(null);
+            if (!leconReady) leconReady = fetch(langPick('data/curriculum/lecons.json', 'data/es/lecons_es.json') + langDataV()).then(r => r.ok ? r.json() : null).catch(() => null)
                 .then(d => { leconData = d; if (!d) leconReady = null; return d; });
             return leconReady;
         }
@@ -22744,14 +22779,68 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
             if (asks.length) { L.push('# À toi'); asks.forEach(a => L.push(`? ${a[0]} | ${a[1]}`)); }
             return L;
         }
-        const leconVerbe = v => (leconData && leconData.verbes && leconData.verbes[v.infinitief]) || leconAuto(v);
+        // La même leçon courte pour l'espagnol : formes sans pronom, voyelle qui s'ouvre, trois façons de parler du passé.
+        // Verbes qu'on ne dit presque qu'à la 3e personne : sujet français.
+        const LECON_TERC = { costar: 'ça', valer: 'ça', significar: 'ça', sonar: 'ça', faltar: 'ça', funcionar: 'ça', existir: 'ça', depender: 'ça', compensar: 'ça', encajar: 'ça', variar: 'ça', afectar: 'ça', romperse: 'ça', estropearse: 'ça', nacer: 'il', morir: 'il' };
+        function leconAutoEs(v) {
+            const inf = v.infinitief, L = [], asks = [], F = conjFrStatic[inf] || {}, refl = !!v.pronominal;
+            const up = s => s.charAt(0).toUpperCase() + s.slice(1), bare = s => s.replace(/^(me|te|se|nos|os) /, '');
+            const terc = LECON_TERC[inf], who = terc ? 'hij' : 'ik';
+            const fr = (t, k) => { const f = F[t] && F[t][k]; return f ? up(terc === 'ça' ? f.replace(/\bil\b/, 'ça') : f) : ''; };
+            const ex = (es, f) => { if (es && f) L.push(`> ${es} | ${f}`); };
+            const sens = String(v.fr || '').replace(/\s*\([^)]*\)/g, '').split(/\s*[\/;,]\s*/).filter(Boolean).slice(0, 2).join(', ou ');
+            L.push('# Son sens', `*${inf}*, c'est ${sens}.`);
+            if (refl) L.push('Le petit *se* de la fin passe devant, et il change avec la personne, comme en français : *me*, *te*, *se*.');
+            const real = ((leconData && leconData.phrases && leconData.phrases[inf]) || []).slice();
+            if (real.length) { L.push(leconPick(["Écoute-le d'abord dans de vraies phrases.", "Voilà comment on l'utilise.", "D'abord, l'oreille."])); real.forEach(x => ex(x[0], x[1])); }
+            const p = v.present, stem = inf.replace(/se$/, '').slice(0, -2), ar = /ar(se)?$/.test(inf), end = ar ? 'as' : 'es';
+            const yo = bare(p.ik), tu = bare(p.jij), sound = x => x.replace(/gu(?=[ei])/g, 'G').replace(/g(?=[ei])/g, 'j').replace(/qu(?=[eiao])/g, 'k').replace(/c(?=[ei])/g, 'z').replace(/G/g, 'g').replace(/c/g, 'k');
+            const tuOk = tu === stem + end, yoOk = sound(yo) === sound(stem + (ar ? 'a' : 'e')).slice(0, -1) + 'o', mid = tu.slice(0, -2);
+            const wij = bare(p.wij), plain = a => a.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            L.push('# Ses formes');
+            if (terc) {
+                L.push('Celui-là, tu le diras presque toujours comme ça :');
+                ex(`${up(p.hij)}.`, fr('present', 'hij') && fr('present', 'hij') + '.');
+                L.push('Et s\'il y en a plusieurs, on ajoute un n :'); ex(`${up(p.zij)}.`, terc === 'il' ? fr('present', 'zij') + '.' : fr('present', 'zij') && fr('present', 'zij') + '.');
+                if (fr('present', 'hij')) asks.push([fr('present', 'hij') + '.', `${up(p.hij)}.`]);
+            } else {
+                L.push(tuOk && yoOk ? leconPick(['Bonne nouvelle, il est bien sage. Avec « je », un o à la fin, et pas besoin de dire le mot « je ».', 'Celui-là suit la règle. « Je », c\'est le o de la fin.'])
+                    : tuOk ? `Un seul caprice, avec « je » : *${p.ik}*. Tout le reste est régulier.` : `Avec « je » : *${p.ik}*.`);
+                ex(`${up(p.ik)}.`, fr('present', 'ik') && fr('present', 'ik') + '.');
+                const opens = stem && !tuOk && plain(mid) !== plain(stem) && wij.startsWith(stem);
+                L.push(opens ? (/i[eé]/.test(mid) && !/i[eé]/.test(stem) || /ue/.test(mid) && !/ue/.test(stem) ? 'Tu entends ? Le milieu s\'ouvre. Pour « tu », on garde ça, et on met un s à la fin.' : 'Le milieu change un peu. Pour « tu », on garde ça, et on met un s à la fin.')
+                    : leconPick(['Pour « tu », un s à la fin. Et la question, c\'est juste la voix qui monte.', '« Tu », c\'est le s de la fin.']));
+                const q = `¿${up(p.jij)}?`, f = fr('present', 'jij');
+                if (f) { ex(q, f + ' ?'); asks.push([f + ' ?', q]); }
+                L.push('Pour « il », « elle », et pour « vous » quand tu es poli, sans le s :'); ex(`${up(p.hij)}.`, fr('present', 'hij') && fr('present', 'hij') + '.');
+                L.push(opens ? 'Et avec « nous », surprise : il redevient normal.' : 'À plusieurs :'); ex(`${up(p.wij)}.`, fr('present', 'wij') && fr('present', 'wij') + '.');
+            }
+            L.push('# Au passé');
+            const pp = v.participePasse, prets = v.imperfectum[who], hier = bare(prets);
+            L.push(/[aií]do$/.test(pp) ? `Aujourd'hui, ou cette semaine : *${v.perfectum[who]}*.` : `Attention à celui-là, il ne suit pas la règle : *${pp}*.`);
+            const hoy = `Hoy ${v.perfectum[who]}.`, ayer = `Ayer ${prets}.`, antes = `Antes ${v.imperfecto[who]}.`;
+            ex(hoy, fr('perfectum', who) && fr('perfectum', who) + '.');
+            L.push(terc || /[éí]$/.test(hier) ? 'Hier, c\'est fini, et la fin claque :' : `Hier, il change, et il faut le retenir à l'oreille : *${prets}*.`);
+            ex(ayer, fr('imperfectum', who) && fr('imperfectum', who) + '.');
+            const av = F.imperfecto && F.imperfecto[who];
+            if (av) { L.push('Et pour une habitude d\'avant, le temps des souvenirs :'); ex(antes, `Avant, ${terc === 'ça' ? av.replace(/\bil\b/, 'ça') : av}.`); }
+            if (fr('perfectum', who)) asks.push([fr('perfectum', who) + '.', hoy]);
+            if (fr('imperfectum', who)) asks.push([fr('imperfectum', who) + '.', ayer]);
+            const short = real.find(x => x[0].split(' ').length <= 8);
+            if (short) asks.push([short[1], short[0]]);
+            if (asks.length) { L.push('# À toi'); asks.forEach(a => L.push(`? ${a[0]} | ${a[1]}`)); }
+            return L;
+        }
+        const leconVerbe = v => (leconData && leconData.verbes && leconData.verbes[v.infinitief]) || langPick(leconAuto, leconAutoEs)(v);
 
         const focusState = () => state.verbFocus || (state.verbFocus = {}); // { infinitif: { n, last } }
         const focusOk = v => !/^(?!zich ).* |\(/.test(v.infinitief); // « punten geven », « letten (op) » : pas de leçon
-        // Les 20 verbes écrits d'abord, puis tous les autres, du plus courant au plus rare.
+        // Les 20 verbes écrits d'abord, dans l'ordre du fichier (ceux qu'on confond se suivent), puis tous les autres, du
+        // plus courant au plus rare. Un verbe écrit peut manquer dans la conjugaison (gustar) : sa leçon suffit.
+        const focusExtra = {};
         function focusList() {
             const W = (leconData && leconData.verbes) || {}, all = conjByFrequency().sorted.filter(focusOk);
-            return all.filter(v => W[v.infinitief]).concat(all.filter(v => !W[v.infinitief]));
+            return Object.keys(W).map(k => all.find(v => v.infinitief === k) || focusExtra[k] || (focusExtra[k] = { infinitief: k })).concat(all.filter(v => !W[v.infinitief]));
         }
         let focusFrom = null;
         const focusCount = () => { const n = state.settings && state.settings.focusCount; return [1, 5, 10].includes(n) ? n : 1; };
@@ -22805,7 +22894,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
         }
         async function focusStart(only) {
             await leconLoad();
-            const verbs = only ? [conjugationData.find(v => v.infinitief === only)].filter(Boolean) : focusPick();
+            const verbs = only ? focusList().filter(v => v.infinitief === only) : focusPick();
             const box = document.getElementById('conj-listen-box');
             if (!verbs.length || !box) return;
             conjAudioStop();
@@ -22833,11 +22922,11 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
             stage.el.remove();
             focusFrom = null;
             box.dataset.panel = 'focus-end';
-            const next = focusPick(), names = verbs.map(v => v.infinitief);
+            const next = focusPick(), names = verbs.map(v => v.infinitief), drill = names.filter(x => conjugationData.some(v => v.infinitief === x));
             box.innerHTML = `<div class="conj-card conj-audio"><div class="conj-audio-title">👨‍🏫 ${n > 1 ? n + ' verbes vus à fond' : '« ' + rpEscapeHtml(names[0]) + ' » vu à fond'} · ${heard} phrases entendues</div>
                 ${nextStepHtml({ kind: 'conjugaison',
                     again: { label: next.length > 1 ? `▶️ Les ${next.length} verbes suivants` : `▶️ Le verbe suivant : ${next[0].infinitief}`, say: next.length > 1 ? 'les verbes suivants' : 'le verbe suivant', run: () => focusStart() },
-                    recos: [{ id: 'conjtrain', label: n > 1 ? "🎯 M'entraîner sur ces verbes" : "🎯 M'entraîner sur ce verbe", say: "t'entraîner dessus", keys: /entrain|exerc/, run: () => startConjTrainingSession({ label: names.join(', '), verbs: new Set(names) }) }],
+                    recos: drill.length ? [{ id: 'conjtrain', label: n > 1 ? "🎯 M'entraîner sur ces verbes" : "🎯 M'entraîner sur ce verbe", say: "t'entraîner dessus", keys: /entrain|exerc/, run: () => startConjTrainingSession({ label: drill.join(', '), verbs: new Set(drill) }) }] : [],
                     back: { label: '← Conjugaison', run: () => { box.innerHTML = ''; showConjugaison(); } } })}</div>`;
             box.scrollIntoView({ block: 'nearest' });
         }
@@ -22880,8 +22969,8 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
         const acoursConv = {};
         async function acoursLoad() {
             await Promise.all([modRpLoadAll(), leconLoad()]);
-            if (studyLangCode() !== 'nl' || Object.keys(acoursConv).length) return;
-            const [cd, au] = await Promise.all([convLoad().catch(() => null), fetch('data/modules_conv/cours_audio.json').then(r => r.ok ? r.json() : null).catch(() => null)]);
+            if (!langFull() || Object.keys(acoursConv).length) return;
+            const [cd, au] = await Promise.all([convLoad().catch(() => null), fetch(langPick('data/modules_conv/cours_audio.json', 'data/es/cours_audio_es.json') + langDataV()).then(r => r.ok ? r.json() : null).catch(() => null)]);
             const seances = au && au.seances || {};
             ((cd && cd.modules) || []).forEach(mo => {
                 const etapes = (mo.seances || []).map(se => {
@@ -22905,6 +22994,8 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
             const e = m.etapes[ei], S = [];
             const fr = (text, show) => S.push({ k: 'fr', text, show: show || { fr: text } });
             const mix = (text, show) => S.push({ k: 'mix', text: acoursClean(text), show: show || { fr: acoursClean(text) } });
+            // Une consigne tout en français : lue d'une seule voix (« J'ai 30 ans » finissait en néerlandais).
+            const ask = text => fr(text.replace(/[«»]/g, ' ').replace(/\s+/g, ' '), { fr: text });
             const nl = (text, f, o) => S.push(Object.assign({ k: 'nl', text, show: { nl: text, fr: f || '' } }, o || {}));
             const gap = ms => S.push({ k: 'gap', ms });
             const sec = h => S.push({ k: 'sec', h });
@@ -22918,7 +23009,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
                 sec('Rappel');
                 fr(acoursPick('rappel'));
                 prevMots.sort(() => Math.random() - 0.5).slice(0, 2).forEach(w => {
-                    mix(`Comment on dit « ${w.fr} » ?`); gap(3000); nl(w.nl, w.fr); gap(700);
+                    ask(`Comment on dit « ${w.fr} » ?`); gap(3000); nl(w.nl, w.fr); gap(700);
                 });
             }
             const mots = (e.vocab && Array.isArray(e.vocab.mots) ? e.vocab.mots : []).filter(w => w.nl && w.fr).slice(0, 12);
@@ -22967,12 +23058,12 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
                 const cite = f => String(f).trim().replace(/[.\s]+$/, '');
                 qs.forEach(x => {
                     if (x.type === 'qcm' && Array.isArray(x.choices) && x.choices[x.answer]) {
-                        mix(x.q); gap(3200); rep(); mix(x.choices[x.answer]);
+                        mix(x.q); gap(3200); rep(); const good = x.choices[x.answer]; mix(langPick(good, `« ${good} »`), { fr: acoursClean(good) }); // guillemets : jugé d'un bloc
                     } else if (x.type === 'trou' && x.phrase && x.answer) {
-                        if (x.fr) mix(`Complète. En français : « ${cite(x.fr)} ».`); else fr('Complète la phrase.');
+                        if (x.fr) ask(`Complète. En français : « ${cite(x.fr)} ».`); else fr('Complète la phrase.');
                         nl(x.phrase.replace(/_{2,}/g, ' … '), x.fr); gap(3200); rep(); nl(x.phrase.replace(/_{2,}/g, first(x.answer)), x.fr);
                     } else if ((x.type === 'traduire' || x.type === 'ordre' || x.type === 'dire') && x.fr && (x.answer || x.nl)) {
-                        mix(`Comment tu dirais : « ${cite(x.fr)} »${/\?$/.test(cite(x.fr)) ? '' : ' ?'}`); gap(3500); rep(); nl(first(x.answer || x.nl), x.fr); gap(600); nl(first(x.answer || x.nl), x.fr, { rate: 0.8 });
+                        ask(`Comment tu dirais : « ${cite(x.fr)} »${/\?$/.test(cite(x.fr)) ? '' : ' ?'}`); gap(3500); rep(); nl(first(x.answer || x.nl), x.fr); gap(600); nl(first(x.answer || x.nl), x.fr, { rate: 0.8 });
                     } else if (x.type === 'ecoute' && x.nl) {
                         fr('Écoute, et essaie de comprendre.'); nl(x.nl, x.fr); gap(1200); nl(x.nl, x.fr); gap(2500);
                         if (x.fr) { fr('Ça veut dire :'); fr(x.fr, { nl: x.nl, fr: x.fr }); }
@@ -23580,7 +23671,7 @@ ${fmt}`;
             dehet: { desc: 'réviser les articles de / het', run: () => { studyReturnFn = showHome; startArticleRevision(); } },
             conjugaison: { desc: `conjugaison ${studyLang().nom} ; params.verbe = infinitif pour ouvrir sa fiche ; params.entrainer=true pour l'entraînement`, run: p => { const v = p.verbe && conjugationLoaded && conjugationData.find(x => normalize(x.infinitief) === normalize(p.verbe)); if (p.entrainer && !v) return startConjTrainingSession(); showConjugaison(); if (v) showConjugaisonDetail(v.infinitief); } },
             ecoute_continue: { desc: "écoute en continu, passive, en boucle avec minuteur ou pour s'endormir ; params.quoi parmi conjugaison, mots, blocs, revoir, dehet, nombres", run: p => vocabListenShow({ conjugaison: 'conj', mots: 'mots', blocs: 'chunks', revoir: 'revoir', dehet: 'dehet', nombres: 'nombres' }[p.quoi] || null) },
-            verbe_a_fond: { desc: "le prof explique un verbe à fond (sens, formes, pièges, passé, questions) ; params.verbe = infinitif, vide = le prochain verbe courant", run: p => { const v = p.verbe && conjugationLoaded && conjugationData.find(x => normalize(x.infinitief) === normalize(p.verbe)); showConjugaison(); if (v && studyLangCode() === 'nl' && focusOk(v)) focusStart(v.infinitief); else if (studyLangCode() === 'nl') focusOpen(); } },
+            verbe_a_fond: { desc: "le prof explique un verbe à fond (sens, formes, pièges, passé, questions) ; params.verbe = infinitif, vide = le prochain verbe courant", run: p => { const v = p.verbe && conjugationLoaded && conjugationData.find(x => normalize(x.infinitief) === normalize(p.verbe)); showConjugaison(); if (v && langFull() && focusOk(v)) focusStart(v.infinitief); else if (langFull()) focusOpen(); } },
             separables: { desc: "entraînement aux verbes à particule séparable", run: () => startSeparableTrainingSession() },
             blocs: { desc: 'blocs de mots (mots en contexte)', run: () => showChunkTraining() },
             test: { desc: 'mesurer mon niveau de vocabulaire (test rapide par fréquence)', run: () => startAdaptiveTest() },
