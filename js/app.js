@@ -15355,7 +15355,10 @@ Juge d'abord le FOND (décisions, qui fait quoi, pour quand, clair et profession
         const NEXT_STEP_REG = new Map(); // jeton → { opts, ctx, said, done }
         let nextStepLast = 0, nextStepListening = 0;
         const NEXT_STOP_RE = /arret|stop|fini |termine|ca suffit|ca ira|c est tout|assez|pause|plus tard|non merci|^ non $|pas continu|plus continu|marre|genoeg|klaar|ophouden|accueil|maison/;
-        const NEXT_AGAIN_RE = /encore|recommenc|refai|continu|on y va|une autre|un autre|d autres|nouvel|suivant|pareil|meme chose|^ oui|^ ok|d accord|vas y|allez|nog|opnieuw|verder|again/;
+        const NEXT_AGAIN_RE = /encore|recommenc|refai|continu|la suite|on y va|une autre|un autre|d autres|nouvel|suivant|pareil|meme chose|^ oui|^ ok|d accord|vas y|allez|nog|opnieuw|verder|again/;
+        // « Refaire la même chose », quand le bouton vert mène à la suite : « encore » veut alors dire les mêmes.
+        const NEXT_REDO_RE = /encore|recommenc|refai|reecout|repet|reprend|les memes|la meme|meme chose|pareil|opnieuw|nog eens/;
+        const nextRedo = (label, say, run) => ({ id: 'redo', label, say, keys: NEXT_REDO_RE, run });
         const NEXT_BACK_RE = /retour|reglage|parametre|changer|terug/;
         const NEXT_ORDINALS = [/premi|eerste|^ (1|un|une) $/, /deuxi|second|tweede|^ (2|deux) $/, /troisi|derde|^ (3|trois) $/, /quatri|vierde|^ (4|quatre) $/];
         const NEXT_LABEL_SKIP = new Set(['encore', 'autre', 'autres', 'nouvelle', 'nouveau', 'retour']);
@@ -17326,16 +17329,18 @@ Réponds UNIQUEMENT en JSON : {"forces": ["2 ou 3 points forts précis, avec un 
         // Vocabulaire → 🔗 Relier les mots : 10 mots pas encore sus, du plus courant au plus rare (tout le
         // vocabulaire, ou la fiche ouverte). Su = réussi sans faute dans deux séances (rushRecord).
         let mdSeen = new Set();
-        async function showPairs(kind, key) {
+        // same = les mots de la séance d'avant, pour la refaire.
+        async function showPairs(kind, key, same) {
             conjAudioStop();
             const src = (kind ? vocabItems(kind, key) : fondWords(5000)).filter(i => i.nl && i.fr);
             const todo = src.filter(i => !state.stats.trueMastered[i.id + '::fr2nl'] && !isActiveWord(i.id));
             let pool = (todo.length ? todo : src).filter(i => !mdSeen.has(i.id));
             if (!pool.length) { mdSeen = new Set(); pool = todo.length ? todo : src; }
+            if (same) pool = same;
             if (!pool.length) { alert('Aucun mot à travailler ici pour le moment.'); return; }
             const take = () => { const x = pool.shift(); if (x) mdSeen.add(x.id); return x; };
             pool = pool.slice();
-            const items = [];
+            const items = [], worked = new Set();
             while (items.length < 10 && pool.length) items.push(take());
             let v = document.getElementById('pairs-view');
             if (!v) {
@@ -17353,7 +17358,7 @@ Réponds UNIQUEMENT en JSON : {"forces": ["2 ou 3 points forts précis, avec un 
             const r = await mdRun(v, {
                 packs: mdPacks(items), decoys: src.slice(0, 200), onExit: back, more: take,
                 known: x => { const k = x.id + '::fr2nl'; state.stats.trueMastered[k] = true; state.stats.wrongCount[k] = 0; if (!state.mastered.includes(k)) state.mastered.push(k); save(); },
-                mark: (x, ok, clean) => { if (!ok || clean) rushRecord({ item: x, toNl: true }, ok); save(); }
+                mark: (x, ok, clean) => { worked.add(x); if (!ok || clean) rushRecord({ item: x, toNl: true }, ok); save(); }
             });
             if (!r) return;
             const d = r.d;
@@ -17363,7 +17368,7 @@ Réponds UNIQUEMENT en JSON : {"forces": ["2 ou 3 points forts précis, avec un 
             d.el.querySelector('.md-foot').innerHTML = '';
             const row = x => `<div class="prep-row"><span class="prep-nl">${rpEscapeHtml(x.nl)}</span><span class="prep-fr">${rpEscapeHtml(mdFr(x.fr))}</span><span class="prep-actions">${speakBtnHtml(mdSaid(x.nl))}</span></div>`;
             d.el.querySelector('.md-body').innerHTML = `<div class="md-end"><div class="md-q">${r.total ? `🎉 ${r.total} mot${r.total > 1 ? 's' : ''} travaillé${r.total > 1 ? 's' : ''}` : '👏 Tu les connaissais tous'}</div>
-                ${nextStepHtml({ kind: 'mots', silent: true, again: { label: '🔗 10 autres mots', run: () => showPairs(kind, key) }, back: { label: '← Retour', run: back } })}
+                ${nextStepHtml({ kind: 'mots', silent: true, again: { label: '🔗 10 autres mots', run: () => showPairs(kind, key) }, recos: [worked.size && nextRedo('🔁 Les mêmes mots', 'les mêmes', () => showPairs(kind, key, [...worked]))], back: { label: '← Retour', run: back } })}
                 ${r.missed.length ? `<p class="report-meta">Ceux qui t'ont résisté :</p>${r.missed.map(row).join('')}` : r.total ? '<p class="report-meta">Sans aucune faute !</p>' : ''}</div>`;
         }
 
@@ -22892,9 +22897,11 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
             const asks = [].concat(...verbs.map(v => cardShuffle(leconVerbe(v).filter(l => l[0] === '?')).slice(0, verbs.length > 5 ? 1 : 2)));
             return L.concat('# On mélange tout', "Et maintenant, on mélange tous les verbes. Cherche dans ta tête, la réponse arrive.", cardShuffle(asks), 'Voilà, c\'est fini pour cette fois. Laisse reposer, ça va se ranger tout seul.');
         }
-        async function focusStart(only) {
+        // only = un verbe (sa fiche) ou une liste ; redo = les mêmes, une fois de plus.
+        async function focusStart(only, redo) {
             await leconLoad();
-            const verbs = only ? focusList().filter(v => v.infinitief === only) : focusPick();
+            const list = focusList();
+            const verbs = only ? [].concat(only).map(x => list.find(v => v.infinitief === x)).filter(Boolean) : focusPick();
             const box = document.getElementById('conj-listen-box');
             if (!verbs.length || !box) return;
             conjAudioStop();
@@ -22902,7 +22909,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
             const run = { stop: false, paused: false, skip: false, wakeLock: null, viewId: 'conjugaison-view' };
             conjAudioRun = run;
             box.innerHTML = '';
-            const stage = leconStage(box, { onExit: () => { conjAudioStop(); stage.el.remove(); if (!only) focusRender(); } });
+            const stage = leconStage(box, { onExit: () => { conjAudioStop(); stage.el.remove(); if (typeof only !== 'string') focusRender(); } });
             try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(w => { if (run.stop) w.release(); else run.wakeLock = w; }).catch(() => {}); } catch (e) { /* pas grave */ }
             const st = focusState(), n = verbs.length;
             let heard = 0;
@@ -22910,6 +22917,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
                 const v = verbs[i], inf = v.infinitief;
                 stage.title(n > 1 ? `${inf} · ${i + 1} sur ${n}` : inf);
                 const hello = i ? leconPick([`Bien. On passe à *${inf}*.`, `Verbe suivant : *${inf}*.`, `Allez, au tour de *${inf}*.`])
+                    : redo ? (n > 1 ? `On reprend les ${n} mêmes verbes, depuis le début. Le premier : *${inf}*.` : `On reprend *${inf}* depuis le début.`)
                     : n > 1 ? `Aujourd'hui, on prend ${n} verbes, un par un, tranquillement. Le premier : *${inf}*.` : leconPick([`Aujourd'hui, on prend le temps sur un seul verbe : *${inf}*.`, `Installe-toi. On va faire le tour d'un verbe : *${inf}*.`]);
                 const h = await leconPlay(run, leconSteps([hello].concat(leconVerbe(v))), stage.show);
                 heard += h;
@@ -22926,7 +22934,8 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
             box.innerHTML = `<div class="conj-card conj-audio"><div class="conj-audio-title">👨‍🏫 ${n > 1 ? n + ' verbes vus à fond' : '« ' + rpEscapeHtml(names[0]) + ' » vu à fond'} · ${heard} phrases entendues</div>
                 ${nextStepHtml({ kind: 'conjugaison',
                     again: { label: next.length > 1 ? `▶️ Les ${next.length} verbes suivants` : `▶️ Le verbe suivant : ${next[0].infinitief}`, say: next.length > 1 ? 'les verbes suivants' : 'le verbe suivant', run: () => focusStart() },
-                    recos: drill.length ? [{ id: 'conjtrain', label: n > 1 ? "🎯 M'entraîner sur ces verbes" : "🎯 M'entraîner sur ce verbe", say: "t'entraîner dessus", keys: /entrain|exerc/, run: () => startConjTrainingSession({ label: drill.join(', '), verbs: new Set(drill) }) }] : [],
+                    recos: [nextRedo(n > 1 ? `🔁 Refaire ces ${n} verbes` : '🔁 Refaire ce verbe', n > 1 ? 'refaire les mêmes' : 'le refaire', () => focusStart(only || names, true)),
+                        drill.length && { id: 'conjtrain', label: n > 1 ? "🎯 M'entraîner sur ces verbes" : "🎯 M'entraîner sur ce verbe", say: "t'entraîner dessus", keys: /entrain|exerc/, run: () => startConjTrainingSession({ label: drill.join(', '), verbs: new Set(drill) }) }],
                     back: { label: '← Conjugaison', run: () => { box.innerHTML = ''; showConjugaison(); } } })}</div>`;
             box.scrollIntoView({ block: 'nearest' });
         }
@@ -23156,6 +23165,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
             try { if (navigator.wakeLock) run.wakeLock = await navigator.wakeLock.request('screen'); } catch (e) { /* pas grave */ }
             const ids = acoursModules();
             let { id, e } = acoursState();
+            const from = { id, e };
             const oneModule = !run.deadline;
             let first = true, heard = 0;
             const say = async it => {
@@ -23216,6 +23226,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
             if (nx) nx.innerHTML = `<div class="conj-card conj-audio"><div class="conj-audio-title">${run.sleep ? '😴 Bonne nuit !' : '🎧 Fin de l\'écoute'}${heard ? ` · ${heard} phrases entendues` : ''}</div>
                 ${nextStepHtml({ kind: 'acours', silent: !!run.sleep,
                     again: { label: '▶️ Continuer le cours', say: 'on continue le cours', run: () => acoursPlay() },
+                    recos: [nextRedo('🔁 Réécouter la même chose', 'réécouter la même chose', () => { acoursSet(from.id, from.e); acoursPlay(); })],
                     back: { label: '← Cours', run: () => showApprendre() } })}</div>`;
         }
 
