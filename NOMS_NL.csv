@@ -34,7 +34,7 @@ NOMS_NL_31;la base / les bases;de basis;5.17;Prioritaire;Essentiel;A2;nt2lex;Abs
 NOMS_NL_32;le lit / les lits;het bed;5.13;Prioritaire;Essentiel;A1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_33;le montant / les montants;het bedrag;4.48;Prioritaire;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_34;l'entreprise / les entreprises;het bedrijf;5.23;Prioritaire;Essentiel;A1;nt2lex;Travail-études;heuristique_fr;Travail-études;heuristique_fr
-NOMS_NL_35;l'image / les images;de beeld;5.13;Prioritaire;Essentiel;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
+NOMS_NL_35;l'image / les images;het beeld;5.13;Prioritaire;Essentiel;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_36;la jambe / les jambes;het been;4.57;Prioritaire;Courant;A1;nt2lex;Corps & santé;heuristique_fr;Corps & santé;heuristique_fr
 NOMS_NL_37;le début / les débuts;het begin;5.42;Prioritaire;Essentiel;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_38;le chiffre / les chiffres;het cijfer;4.1;Prioritaire;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
@@ -155,7 +155,7 @@ NOMS_NL_152;le port / les ports;de haven;4.57;Prioritaire;Courant;A1;nt2lex;Lieu
 NOMS_NL_153;le cœur / les cœurs;het hart;5.2;Prioritaire;Essentiel;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_154;le seigneur (monsieur) / les seigneurs;de heer;5.01;Prioritaire;Essentiel;A2;nt2lex;Personnes;heuristique_fr;Personnes;heuristique_fr
 NOMS_NL_155;le présent / (pas de pluriel);het heden;4.5;Prioritaire;Courant;B1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
-NOMS_NL_156;l'univers / (pas de pluriel);de heelal;3.83;Standard;Courant;C1;freq_estime;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
+NOMS_NL_156;l'univers / (pas de pluriel);het heelal;3.83;Standard;Courant;C1;freq_estime;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_157;la moitié / les moitiés;de helft;5.04;Prioritaire;Essentiel;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_158;le souvenir / les souvenirs;de herinnering;4.44;Prioritaire;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_159;l'origine / les origines;de herkomst;4.12;Standard;Courant;B1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
@@ -178,7 +178,7 @@ NOMS_NL_175;la maison / les maisons;het huis;5.72;Prioritaire;Essentiel;A1;nt2le
 NOMS_NL_176;l'aide / (pas de pluriel);de hulp;5.3;Prioritaire;Essentiel;A1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_177;le mariage / les mariages;het huwelijk;4.96;Prioritaire;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_178;l'idée / les idées;het idee;5.41;Prioritaire;Essentiel;A1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
-NOMS_NL_179;la glace / (pas de pluriel);de ijs;4.47;Prioritaire;Courant;A1;nt2lex;Nature;heuristique_fr;Nature;heuristique_fr
+NOMS_NL_179;la glace / (pas de pluriel);het ijs;4.47;Prioritaire;Courant;A1;nt2lex;Nature;heuristique_fr;Nature;heuristique_fr
 NOMS_NL_180;l'impression / les impressions;de indruk;4.81;Prioritaire;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_181;l'industrie / les industries;de industrie;4.64;Prioritaire;Courant;B1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_182;l'information / les informations;de informatie;5.45;Prioritaire;Essentiel;A1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
@@ -187,7 +187,7 @@ NOMS_NL_184;les revenus / (toujours pluriel);de inkomsten;4.37;Prioritaire;Coura
 NOMS_NL_185;l'introduction / les introductions;de inleiding;3.98;Prioritaire;Courant;B1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_186;l'aménagement / les aménagements;de inrichting;4.08;Prioritaire;Courant;B1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_187;l'institution (ou réglage) / les institutions;de instelling;4.33;Prioritaire;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
-NOMS_NL_188;l'instrument / les instruments;de instrument;4.22;Prioritaire;Courant;A2;nt2lex;Vêtements & objets;heuristique_fr;Vêtements & objets;heuristique_fr
+NOMS_NL_188;l'instrument / les instruments;het instrument;4.22;Prioritaire;Courant;A2;nt2lex;Vêtements & objets;heuristique_fr;Vêtements & objets;heuristique_fr
 NOMS_NL_189;l'intérêt / les intérêts;de interesse;4.7;Prioritaire;Courant;B1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_190;l'influence / les influences;de invloed;4.98;Prioritaire;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_191;l'importation / (pas de pluriel);de invoer;3.54;Prioritaire;Courant;C1;freq_estime;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
@@ -209,10 +209,10 @@ NOMS_NL_206;le côté / les côtés;de kant;5.26;Prioritaire;Essentiel;A2;nt2lex
 NOMS_NL_207;le bureau (lieu) / les bureaux;het kantoor;4.87;Prioritaire;Courant;A1;nt2lex;Travail-études;heuristique_fr;Travail-études;heuristique_fr
 NOMS_NL_208;le capitaine / les capitaines;de kapitein;4.45;Standard;Courant;A2;nt2lex;Personnes;heuristique_fr;Personnes;heuristique_fr
 NOMS_NL_209;la charrette / les charrettes;de kar;3.81;Standard;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
-NOMS_NL_210;le caractère / les caractères;de karakter;4.6;Prioritaire;Courant;B1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
+NOMS_NL_210;le caractère / les caractères;het karakter;4.6;Prioritaire;Courant;B1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_211;la caisse (ou serre) / les caisses;de kas;3.87;Prioritaire;Courant;B1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_212;l'armoire / les armoires;de kast;4.52;Prioritaire;Courant;A1;nt2lex;Maison;heuristique_fr;Maison;heuristique_fr
-NOMS_NL_213;le château / les châteaux;de kasteel;4.46;Standard;Courant;A2;nt2lex;Lieux;heuristique_fr;Lieux;heuristique_fr
+NOMS_NL_213;le château / les châteaux;het kasteel;4.46;Standard;Courant;A2;nt2lex;Lieux;heuristique_fr;Lieux;heuristique_fr
 NOMS_NL_214;la fois / les fois;de keer;5.8;Prioritaire;Essentiel;A1;nt2lex;Temps;heuristique_fr;Temps;heuristique_fr
 NOMS_NL_215;la cave / les caves;de kelder;4.13;Standard;Courant;A2;nt2lex;Lieux;heuristique_fr;Lieux;heuristique_fr
 NOMS_NL_216;la connaissance / les connaissances;de kennis;5.01;Prioritaire;Essentiel;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
@@ -254,9 +254,9 @@ NOMS_NL_251;le journal / les journaux;de krant;4.77;Prioritaire;Courant;A1;nt2le
 NOMS_NL_252;le cercle / les cercles;de kring;3.99;Prioritaire;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_253;la critique / les critiques;de kritiek;4.74;Prioritaire;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_254;le café (bistrot) / les cafés;de kroeg;3.84;Standard;Courant;A2;nt2lex;Alimentation;heuristique_fr;Alimentation;heuristique_fr
-NOMS_NL_255;la croix / les croix;de kruis;4.39;Standard;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
+NOMS_NL_255;la croix / les croix;het kruis;4.39;Standard;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_256;la qualité / les qualités;de kwaliteit;4.72;Prioritaire;Courant;B1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
-NOMS_NL_257;le quart d'heure / les quarts d'heure;de kwartier;4.18;Prioritaire;Courant;A2;nt2lex;Temps;heuristique_fr;Temps;heuristique_fr
+NOMS_NL_257;le quart d'heure / les quarts d'heure;het kwartier;4.18;Prioritaire;Courant;A2;nt2lex;Temps;heuristique_fr;Temps;heuristique_fr
 NOMS_NL_258;la question (problème) / les questions;de kwestie;4.62;Prioritaire;Courant;B1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_259;la couche / les couches;de laag;4.77;Prioritaire;Courant;B1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_260;l'agriculture / (pas de pluriel);de landbouw;4.46;Prioritaire;Courant;B1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
@@ -307,7 +307,7 @@ NOMS_NL_304;le couteau / les couteaux;het mes;4.31;Prioritaire;Courant;A2;nt2lex
 NOMS_NL_305;la méthode / les méthodes;de methode;4.41;Prioritaire;Courant;B1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_306;le moyen / les moyens;het middel;4.89;Prioritaire;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_307;le midi (après-midi) / les midis;de middag;4.5;Prioritaire;Courant;A1;nt2lex;Temps;heuristique_fr;Temps;heuristique_fr
-NOMS_NL_308;le milieu / les milieux;de milieu;4.65;Prioritaire;Courant;B1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
+NOMS_NL_308;le milieu / les milieux;het milieu;4.65;Prioritaire;Courant;B1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_309;la minute / les minutes;de minuut;4.65;Prioritaire;Courant;A1;nt2lex;Temps;heuristique_fr;Temps;heuristique_fr
 NOMS_NL_310;le crime / les crimes;de misdaad;4.43;Standard;Courant;A2;nt2lex;Société;heuristique_fr;Société;heuristique_fr
 NOMS_NL_311;la mode / les modes;de mode;4.45;Prioritaire;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
@@ -327,7 +327,7 @@ NOMS_NL_324;le mur / les murs;de muur;4.83;Prioritaire;Courant;A2;nt2lex;Maison;
 NOMS_NL_325;la musique / (pas de pluriel);de muziek;5.37;Prioritaire;Essentiel;A1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_326;le nom / les noms;de naam;5.69;Prioritaire;Essentiel;A1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_327;le malaise / la désagrément / les malaises;de naarheid;0.0;Standard;Spécialisé;C1;freq_estime;Émotions & sentiments;heuristique_fr;Émotions & sentiments;heuristique_fr
-NOMS_NL_328;le désavantage / les désavantages;de nadeel;4.02;Prioritaire;Courant;B1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
+NOMS_NL_328;le désavantage / les désavantages;het nadeel;4.02;Prioritaire;Courant;B1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_329;l'accent (insistance) / (pas de pluriel);de nadruk;4.24;Prioritaire;Courant;B1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_330;la nuit / les nuits;de nacht;5.09;Prioritaire;Essentiel;A2;nt2lex;Temps;heuristique_fr;Temps;heuristique_fr
 NOMS_NL_331;la nature / (pas de pluriel);de natuur;4.85;Prioritaire;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
@@ -453,18 +453,18 @@ NOMS_NL_450;le terme / les termes;de term;4.57;Prioritaire;Courant;B1;nt2lex;Abs
 NOMS_NL_451;le terrain / les terrains;het terrein;4.61;Prioritaire;Courant;B1;nt2lex;Lieux;heuristique_fr;Lieux;heuristique_fr
 NOMS_NL_452;le retour / (pas de pluriel);de terugkeer;4.43;Prioritaire;Courant;B1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_453;le thème / les thèmes;het thema;4.64;Prioritaire;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
-NOMS_NL_454;le foyer / le chez-soi / (pas de pluriel);de thuis;5.48;Prioritaire;Essentiel;B1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
+NOMS_NL_454;le foyer / le chez-soi / (pas de pluriel);het thuis;5.48;Prioritaire;Essentiel;B1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_455;le temps / les temps;de tijd;5.96;Prioritaire;Essentiel;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_456;l'avenir / (pas de pluriel);de toekomst;5.21;Prioritaire;Essentiel;A2;nt2lex;Temps;heuristique_fr;Temps;heuristique_fr
 NOMS_NL_457;l'augmentation / les augmentations;de toename;4.19;Prioritaire;Courant;B1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_458;l'accès / les accès;de toegang;4.91;Prioritaire;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_459;l'état (situation) / les états;de toestand;4.43;Prioritaire;Courant;A2;nt2lex;Lieux;heuristique_fr;Lieux;heuristique_fr
 NOMS_NL_460;la touche / le test / les touches;de toets;4.18;Standard;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
-NOMS_NL_461;le hasard / (pas de pluriel);de toeval;4.33;Prioritaire;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
+NOMS_NL_461;le hasard / (pas de pluriel);het toeval;4.33;Prioritaire;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_462;la tonne / le tonneau / les tonnes;de ton;4.68;Standard;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_463;la scène (théâtre) / les scènes;het toneel;4.08;Prioritaire;Courant;B1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_464;le sommet / les sommets;de top;5.32;Prioritaire;Essentiel;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
-NOMS_NL_465;le total / les totaux;de totaal;5.12;Prioritaire;Essentiel;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
+NOMS_NL_465;le total / les totaux;het totaal;5.12;Prioritaire;Essentiel;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_466;la tour / les tours;de toren;4.33;Standard;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_467;la tradition / les traditions;de traditie;4.51;Prioritaire;Courant;A2;nt2lex;Société;heuristique_fr;Société;heuristique_fr
 NOMS_NL_468;le train / les trains;de trein;4.86;Prioritaire;Courant;A1;nt2lex;Transport;heuristique_fr;Transport;heuristique_fr
@@ -487,7 +487,7 @@ NOMS_NL_484;la branche (matière) / le métier / les vakken;het vak;4.48;Priorit
 NOMS_NL_485;les vacances / (souvent pluriel);de vakantie;4.96;Prioritaire;Courant;A1;nt2lex;Temps;heuristique_fr;Temps;heuristique_fr
 NOMS_NL_486;le porc / les porcs;het varken;3.78;Standard;Courant;A2;nt2lex;Animaux;heuristique_fr;Animaux;heuristique_fr
 NOMS_NL_487;la constatation / les constatations;de vaststelling;3.35;Prioritaire;Spécialisé;B1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
-NOMS_NL_488;le bétail / (pas de pluriel);de vee;4.07;Prioritaire;Courant;B1;nt2lex;Animaux;heuristique_fr;Animaux;heuristique_fr
+NOMS_NL_488;le bétail / (pas de pluriel);het vee;4.07;Prioritaire;Courant;B1;nt2lex;Animaux;heuristique_fr;Animaux;heuristique_fr
 NOMS_NL_489;le champ / les champs;het veld;4.75;Prioritaire;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_490;la fenêtre / les fenêtres;het venster;3.65;Standard;Courant;B1;nt2lex;Maison;heuristique_fr;Maison;heuristique_fr
 NOMS_NL_491;le changement / les changements;de verandering;4.66;Prioritaire;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
@@ -519,7 +519,7 @@ NOMS_NL_516;la vision / les visions;de visie;4.52;Prioritaire;Courant;B1;nt2lex;
 NOMS_NL_517;le plan / la surface / les surfaces;het vlak;4.92;Prioritaire;Courant;B1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_518;le drapeau / les drapeaux;de vlag;4.74;Standard;Courant;A2;nt2lex;Vêtements & objets;heuristique_fr;Vêtements & objets;heuristique_fr
 NOMS_NL_519;la flamme / les flammes;de vlam;3.92;Standard;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
-NOMS_NL_520;la viande / (pas de pluriel);de vlees;4.77;Prioritaire;Courant;A1;nt2lex;Alimentation;heuristique_fr;Alimentation;heuristique_fr
+NOMS_NL_520;la viande / (pas de pluriel);het vlees;4.77;Prioritaire;Courant;A1;nt2lex;Alimentation;heuristique_fr;Alimentation;heuristique_fr
 NOMS_NL_521;la mouche / les mouches;de vlieg;4.1;Standard;Courant;A2;nt2lex;Animaux;heuristique_fr;Animaux;heuristique_fr
 NOMS_NL_522;le sol (plancher) / les sols;de vloer;4.42;Prioritaire;Courant;A1;nt2lex;Maison;heuristique_fr;Maison;heuristique_fr
 NOMS_NL_523;le vol (avion/fuite) / les vols;de vlucht;4.81;Prioritaire;Courant;A2;nt2lex;Transport;heuristique_fr;Transport;heuristique_fr
@@ -529,7 +529,7 @@ NOMS_NL_526;le véhicule / les véhicules;het voertuig;4.33;Standard;Courant;B1;
 NOMS_NL_527;l'oiseau / les oiseaux;de vogel;4.5;Prioritaire;Courant;A2;nt2lex;Animaux;heuristique_fr;Animaux;heuristique_fr
 NOMS_NL_528;l'exemple / les exemples;het voorbeeld;5.03;Prioritaire;Essentiel;A1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_529;le stock / les stocks;de voorraad;4.28;Prioritaire;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
-NOMS_NL_530;l'avantage / les avantages;de voordeel;4.59;Prioritaire;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
+NOMS_NL_530;l'avantage / les avantages;het voordeel;4.59;Prioritaire;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_531;la proposition / les propositions;het voorstel;4.64;Prioritaire;Courant;B1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_532;la condition / les conditions;de voorwaarde;4.2;Prioritaire;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_533;le président / les présidents;de voorzitter;4.86;Prioritaire;Courant;B1;nt2lex;Personnes;heuristique_fr;Personnes;heuristique_fr
@@ -550,7 +550,7 @@ NOMS_NL_547;la voiture (charriot) / les voitures;de wagen;4.47;Prioritaire;Coura
 NOMS_NL_548;la paroi / les parois;de wand;3.86;Standard;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_549;la joue / les joues;de wang;4.21;Standard;Courant;A2;nt2lex;Corps & santé;heuristique_fr;Corps & santé;heuristique_fr
 NOMS_NL_550;le désespoir / (pas de pluriel);de wanhoop;3.82;Standard;Courant;C1;freq_estime;Émotions & sentiments;heuristique_fr;Émotions & sentiments;heuristique_fr
-NOMS_NL_551;l'eau / (pas de pluriel);de water;5.52;Prioritaire;Essentiel;A1;nt2lex;Alimentation;heuristique_fr;Alimentation;heuristique_fr
+NOMS_NL_551;l'eau / (pas de pluriel);het water;5.52;Prioritaire;Essentiel;A1;nt2lex;Alimentation;heuristique_fr;Alimentation;heuristique_fr
 NOMS_NL_552;la semaine / les semaines;de week;5.58;Prioritaire;Essentiel;A1;nt2lex;Temps;heuristique_fr;Temps;heuristique_fr
 NOMS_NL_553;le temps (météo) / (pas de pluriel);het weer;6.04;Prioritaire;Essentiel;A1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_554;le chemin (la route) / les chemins;de weg;5.8;Prioritaire;Essentiel;A1;nt2lex;Lieux;heuristique_fr;Lieux;heuristique_fr
@@ -562,7 +562,7 @@ NOMS_NL_559;le travail / les travaux;het werk;5.77;Prioritaire;Essentiel;A1;nt2l
 NOMS_NL_560;la réalité / (pas de pluriel);de werkelijkheid;4.55;Prioritaire;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_561;la loi / les lois;de wet;5.15;Prioritaire;Essentiel;A2;nt2lex;Société;heuristique_fr;Société;heuristique_fr
 NOMS_NL_562;la science / les sciences;de wetenschap;4.62;Prioritaire;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
-NOMS_NL_563;l'être / l'orphelin / les êtres;de wezen;4.51;Standard;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
+NOMS_NL_563;l'être / l'orphelin / les êtres;het wezen;4.51;Standard;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_564;le quartier / les quartiers;de wijk;4.89;Prioritaire;Courant;A2;nt2lex;Lieux;heuristique_fr;Lieux;heuristique_fr
 NOMS_NL_565;le vin / les vins;de wijn;4.73;Standard;Courant;A1;nt2lex;Alimentation;heuristique_fr;Alimentation;heuristique_fr
 NOMS_NL_566;la manière / l'air (musique) / les airs;de wijs;4.16;Standard;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
@@ -575,7 +575,7 @@ NOMS_NL_572;le mot / les mots;het woord;5.22;Prioritaire;Essentiel;A2;nt2lex;Abs
 NOMS_NL_573;le domicile / les domiciles;de woonplaats;4.34;Standard;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_574;l'affaire (commerce) / les affaires;de zaak;5.26;Prioritaire;Essentiel;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_575;le sac / la poche / les sacs;de zak;4.6;Prioritaire;Courant;A2;nt2lex;Vêtements & objets;heuristique_fr;Vêtements & objets;heuristique_fr
-NOMS_NL_576;le sable / (pas de pluriel);de zand;4.45;Prioritaire;Courant;A2;nt2lex;Nature;heuristique_fr;Nature;heuristique_fr
+NOMS_NL_576;le sable / (pas de pluriel);het zand;4.45;Prioritaire;Courant;A2;nt2lex;Nature;heuristique_fr;Nature;heuristique_fr
 NOMS_NL_577;la mer / les mers;de zee;5.08;Prioritaire;Essentiel;A1;nt2lex;Lieux;heuristique_fr;Lieux;heuristique_fr
 NOMS_NL_578;la certitude / les certitudes;de zekerheid;4.4;Prioritaire;Courant;A2;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
 NOMS_NL_579;l'émetteur (chaîne) / les émetteurs;de zender;4.38;Standard;Courant;B1;nt2lex;Abstrait & concepts;heuristique_fr;Abstrait & concepts;heuristique_fr
