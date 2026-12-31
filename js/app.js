@@ -8266,7 +8266,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"c": "", "ex": "", "fr": ""}]}`));
         function navHistoryLeave(id) {
             const stops = {
                 'talk-view': () => talkStop(), 'routine-view': () => routineQuitRun(), 'replay-view': () => rpReplayStop(),
-                'listen-view': () => listenStop(), 'car-view': () => carStop(), 'modguide-view': () => { mdStop(); guideStopListen(); }, 'pairs-view': () => mdStop(),
+                'listen-view': () => listenStop(), 'car-view': () => carStop(), 'modguide-view': () => { mdStop(); guideStopListen(); }, 'pairs-view': () => mdStop(), 'modrp-view': () => mdStop(),
                 'prof-view': () => profStopAudio(), 'timeattack-view': () => rushStop(),
                 'roleplay-view': () => { if (rpIsRecording && rpRecognition) rpRecognition.stop(); }
             };
@@ -13744,17 +13744,18 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
                 <button class="back-btn" onclick="modRpRenderHome()">← Le module</button>
                 <h2>${rpEscapeHtml(e.titre)}</h2>
                 <p class="prep-sub">${rpEscapeHtml(e.intro)}</p>
+                <button class="btn btn-green" style="margin-bottom:12px;" onclick="modRpLecon('${e.id}')">👨‍🏫 Revoir la leçon des mots</button>
+                <div id="modrp-lecon"></div>
                 ${e.portrait ? `<div class="conj-card"><div class="section-title" style="margin-top:0;">🗣️ Tes phrases pour cette étape</div>
                     ${perso.map(s => row(s.nl, s.fr)).join('') || `<p class="report-meta">Remplis <a href="#" onclick="modRpShowPortrait(); return false;">ton portrait</a> pour avoir tes propres phrases ici.</p>`}</div>` : ''}
                 ${(e.dialogue || []).length ? `<div class="conj-card">
                     <div class="section-title" style="margin-top:0;">🎧 Dialogue modèle</div>
-                    <p class="report-meta">${rpEscapeHtml((e.roles && e.roles.A) || 'A')} et ${rpEscapeHtml((e.roles && e.roles.B) || 'toi')}. Écoute-le, puis joue le rôle de ${rpEscapeHtml((e.roles && e.roles.B) || 'B')} : l'app dit l'autre rôle et t'écoute.</p>
-                    <div id="modrp-dialog">${e.dialogue.map((l, i) => `<div class="modrp-line modrp-${l.qui}" id="modrp-line-${i}"><b>${l.qui === 'A' ? rpEscapeHtml((e.roles && e.roles.A) || 'A') : rpEscapeHtml((e.roles && e.roles.B) || 'Toi')}</b> : <span class="modrp-line-nl">${rpEscapeHtml(l.nl)}</span> <small>${rpEscapeHtml(l.fr)}</small></div>`).join('')}</div>
+                    <p class="report-meta">${rpEscapeHtml(convWho(e, 'A'))} et toi. Écoute-le, puis joue ton rôle : l'app dit l'autre et t'écoute.</p>
+                    ${convLinesHtml(e)}
                     <div class="prep-actions-grid" style="margin-top:10px;">
                         <button class="btn btn-gray" onclick="modRpDialog('${e.id}', 'ecoute')">▶️ Écouter</button>
                         <button class="btn btn-green" onclick="modRpDialog('${e.id}', 'jouer')">🎤 Jouer mon rôle</button>
                     </div>
-                    <div id="modrp-dialog-status" class="report-meta"></div>
                 </div>` : ''}
                 <div class="conj-card modrp-rule">
                     <div class="section-title" style="margin-top:0;">💡 ${rpEscapeHtml(e.regle.titre)}</div>
@@ -13774,51 +13775,60 @@ Réponds UNIQUEMENT en JSON : {"fond_ok": true, "manque_fr": "", "juste": true, 
         }
 
         // ----- Dialogue modèle -----
-        // « ecoute » : l'app lit tout le dialogue. « jouer » : elle lit les répliques de A ; pour
-        // celles de B, elle cache le texte, montre le français, écoute l'apprenant et compare
-        // (rpSpeechMatch), puis lit la bonne réplique. Moteur audio commun (Pause/Arrêt, écran).
+        // « ecoute » : l'app dit tout le dialogue. « jouer » : elle dit les répliques de A ; pour celles de B, elle montre
+        // le français, écoute l'apprenant et compare (rpSpeechMatch), puis donne la bonne réplique. Même plein écran que
+        // la session guidée (leconStage, convLine, convEnd).
         async function modRpDialog(etapeId, mode) {
             const e = modRpData[modRpCurrent].etapes.find(x => x.id === etapeId);
             if (!e || !e.dialogue) return;
             conjAudioStop();
-            const run = { stop: false, paused: false, skip: false, wakeLock: null, viewId: 'modrp-view' };
+            const run = { stop: false, paused: false, skip: false, wakeLock: null, viewId: 'modrp-view' }, play = mode === 'jouer';
             conjAudioRun = run;
-            const status = document.getElementById('modrp-dialog-status');
-            const lines = e.dialogue;
-            let ok = 0, asked = 0;
-            const lineEl = i => document.getElementById('modrp-line-' + i);
-            document.querySelectorAll('#modrp-dialog .modrp-line').forEach(el => el.classList.remove('active', 'good', 'bad'));
-            if (mode === 'jouer') document.querySelectorAll('#modrp-dialog .modrp-B .modrp-line-nl').forEach(el => el.classList.add('hidden'));
-            for (let i = 0; i < lines.length && !run.stop; i++) {
-                const l = lines[i], el = lineEl(i);
-                if (el) { el.classList.add('active'); el.scrollIntoView({ block: 'nearest' }); }
-                if (mode === 'jouer' && l.qui === 'B') {
+            const stage = leconStage(document.getElementById('modrp-view'), { onExit: () => { conjAudioStop(); stage.el.remove(); } });
+            stage.title(play ? 'À toi de jouer' : 'La conversation');
+            const alive = () => !run.stop && conjAudioRun === run;
+            let v = 'again';
+            while (v === 'again' && alive()) {
+                const said = [];
+                let ok = 0, asked = 0;
+                for (let i = 0; i < e.dialogue.length && alive(); i++) {
+                    const l = e.dialogue[i];
+                    if (!play || l.qui !== 'B') { await convLine(stage, run, e, i, said); continue; }
                     asked++;
-                    if (status) status.innerText = '🎤 À toi : ' + l.fr;
-                    let heard = await conjAudioListen();
-                    if (run.stop) break;
-                    if (heard && heard.denied) { if (status) status.innerText = 'Micro refusé : autorise-le dans le navigateur.'; break; }
+                    const x = said[i] = {}, prev = convPrev(e, i, said);
+                    const listen = async (who, show) => {
+                        stage.show({ who, prev, show }, '');
+                        stage.now.insertAdjacentHTML('beforeend', '<div class="ls-said">🎤 J\'écoute…</div>');
+                        const heard = await conjAudioListen();
+                        if (heard && heard.length) x.dit = heard[0];
+                        return heard;
+                    };
+                    let heard = await listen('À toi', { fr: l.fr });
+                    if (!alive()) return;
+                    if (heard && heard.denied) { toast('Micro refusé : autorise-le dans le navigateur.'); conjAudioStop(); stage.el.remove(); return; }
                     let good = !!heard && heard.some(h => rpSpeechMatch(h, l.nl));
-                    if (!good && !run.stop) {
-                        if (status) status.innerText = '🔁 Écoute et répète : ' + l.fr;
-                        await conjAudioSay(l.nl, 'nl', 0.9);
-                        heard = await conjAudioListen();
+                    if (good) ok++;
+                    else {
+                        stage.show({ who: 'Écoute et répète', prev, show: { nl: l.nl, fr: l.fr } }, '');
+                        await convSay(run, l.nl, 0.9, undefined, 200);
+                        if (!alive()) return;
+                        heard = await listen('Répète', { nl: l.nl, fr: l.fr });
+                        if (!alive()) return;
                         good = !!heard && heard.some(h => rpSpeechMatch(h, l.nl));
-                    } else if (good) ok++;
-                    if (el) { el.querySelector('.modrp-line-nl').classList.remove('hidden'); el.classList.add(good ? 'good' : 'bad'); }
-                    if (good) await conjAudioWait(400); else await conjAudioSay(l.nl, 'nl', 0.9);
-                } else {
-                    await conjAudioSay(l.nl, 'nl', 0.95);
-                    await conjAudioWait(250);
+                    }
+                    x.ok = good;
+                    stage.show({ who: good ? '✓ Bien' : 'On dit', prev, show: { nl: l.nl, fr: l.fr } }, '');
+                    stage.now.classList.toggle('good', good);
+                    await convSay(run, l.nl, 0.9, undefined, 900, good);
+                    stage.now.classList.remove('good');
                 }
-                if (el) el.classList.remove('active');
+                if (!alive()) return;
+                let pick;
+                const wait = new Promise(r => { pick = r; });
+                v = await convEnd(stage, run, e, said, { pick, wait, say: play, text: play ? `${ok} sur ${asked} du premier coup.` : 'Voilà toute la conversation.', next: "← Retour à l'étape", again: play ? '🔁 La rejouer' : '🔁 Réécouter' });
             }
-            if (conjAudioRun === run) {
-                conjAudioRelease(run);
-                conjAudioRun = null;
-                document.querySelectorAll('#modrp-dialog .modrp-line-nl').forEach(el => el.classList.remove('hidden'));
-                if (status) status.innerText = mode === 'jouer' ? `Terminé : ${ok}/${asked} répliques réussies du premier coup.` : '';
-            }
+            if (conjAudioRun === run) conjAudioStop();
+            stage.el.remove();
         }
 
         // ----- Exercices -----
@@ -17466,10 +17476,21 @@ Réponds UNIQUEMENT en JSON : {"forces": ["2 ou 3 points forts précis, avec un 
             if (pos.e > 0 || pos.b > 0) {
                 const e = m.etapes[pos.e];
                 guideBubble('info', `<div class="prof-phase-title">On reprend : ${e ? `étape ${pos.e + 1} · ${rpEscapeHtml(e.titre)}` : "l'examen"}</div>`);
+                if (e && pos.b > GUIDE_BEATS.indexOf('vocab')) { guideResume(e, guide.token); return; }
             }
             // Module jamais commencé : d'abord un test d'entrée, pour ne pas refaire ce qu'on sait.
             if (pos.e === 0 && pos.b === 0 && !st.pretest && !(st.finalResult && st.finalResult.passed)) { guidePretest(guide.token); return; }
             guideLoop(guide.token);
+        }
+
+        // Reprise après les mots : on peut d'abord revoir la leçon du prof ; la position dans le module ne change pas.
+        async function guideResume(e, token) {
+            guideRenderTop();
+            const v = await guideButtons([['go', '▶️ Continuer'], ['mots', '👨‍🏫 Revoir la leçon des mots', 'btn-gray']]);
+            if (!guideAlive(token)) return;
+            guide.run.skip = guide.skipBeat = false;
+            if (v === 'mots') await GUIDE_FN.vocab(e, token);
+            guideLoop(token);
         }
 
         // Test d'entrée : la conversation de l'examen, tout de suite, sans leçon. Réussi → module
@@ -17613,6 +17634,55 @@ Réponds UNIQUEMENT en JSON : {"forces": ["2 ou 3 points forts précis, avec un 
             }
         }
 
+        // Les mots d'une étape, et les paquets à relier : mots et phrases séparés, sauf s'il n'y a qu'une ou deux phrases.
+        function modRpEtapeMots(e) {
+            const verbFr = v => { const c = conjugationData.find(x => x.infinitief === v); return c ? c.fr : ''; };
+            return e.vocab.verbes.map(v => ({ nl: v, fr: verbFr(v) })).concat(e.vocab.mots, e.vocab.phrases || []);
+        }
+        function modRpEtapePacks(e, items) {
+            const short = items.filter(x => x.nl && x.fr), ph = e.vocab.phrases || [];
+            return ph.length > 2 ? mdPacks(short.filter(x => !ph.includes(x))).concat(mdPacks(short.filter(x => ph.includes(x)))) : mdPacks(short);
+        }
+        // Le même mot dans Vocabulaire profite de l'exercice.
+        function modRpMotMark(x, ok, clean) {
+            const it = fullDb.find(i => mdKey(i.nl) === mdKey(x.nl));
+            if (it && (!ok || clean)) { rushRecord({ item: it, toNl: true }, ok); save(); }
+        }
+        // Page d'une étape : revoir la leçon du prof, ou relier les mots, sans toucher à la progression du module.
+        function modRpMotsEnd(etapeId, titre, lecon) {
+            const box = document.getElementById('modrp-lecon');
+            if (!box) return;
+            const relier = () => modRpRelier(etapeId), revoir = () => modRpLecon(etapeId);
+            box.innerHTML = `<div class="conj-card conj-audio"><div class="conj-audio-title">${titre}</div>
+                ${nextStepHtml({ kind: 'mots', silent: !lecon,
+                    again: lecon ? { label: '🔗 Relier ces mots', say: 'relier ces mots', run: relier } : { label: '✍️ Faire les exercices', say: 'faire les exercices', run: () => modRpStartEx(etapeId) },
+                    recos: [lecon ? nextRedo('🔁 Refaire la leçon', 'refaire la leçon', revoir) : nextRedo('🔁 Les relier encore', 'les relier encore', relier)],
+                    back: { label: "← L'étape", run: () => modRpShowEtape(etapeId) } })}</div>`;
+            box.scrollIntoView({ block: 'nearest' });
+        }
+        async function modRpLecon(etapeId) {
+            const id = modRpCurrent, e = modRpData[id].etapes.find(x => x.id === etapeId);
+            await leconLoad();
+            const lines = leconMots(id + ':' + etapeId), box = document.getElementById('modrp-lecon');
+            if (!e || !box) return;
+            if (!lines) { toast('La leçon ne se charge pas. Vérifie ta connexion et réessaie.'); return; }
+            const heard = await leconSession({
+                box, viewId: 'modrp-view', items: [{ key: etapeId, name: 'Les mots', lines }],
+                hello: () => leconPick([`On revoit les mots de cette étape : ${e.titre}.`, `On reprend tranquillement les mots : ${e.titre}.`]),
+                seen: () => {}, onExit: () => {}
+            });
+            if (heard !== null) modRpMotsEnd(etapeId, '👨‍🏫 Leçon revue', true);
+        }
+        async function modRpRelier(etapeId) {
+            const e = modRpData[modRpCurrent].etapes.find(x => x.id === etapeId);
+            if (!e) return;
+            conjAudioStop();
+            const r = await mdRun(document.getElementById('modrp-view'), { packs: modRpEtapePacks(e, modRpEtapeMots(e)), onExit: () => {}, mark: modRpMotMark });
+            if (!r) return;
+            mdStop();
+            modRpMotsEnd(etapeId, r.missed.length ? `🔗 ${r.total} mots reliés, ${r.missed.length} à revoir` : `🔗 ${r.total} mots reliés, sans faute`, false);
+        }
+
         const guideVocabHtml = items => `<details class="guide-vocab"><summary>📖 Les mots de l'étape</summary>${items.map(x => `<div class="prep-row"><span class="prep-nl">${rpEscapeHtml(x.nl)}</span><span class="prep-fr">${rpEscapeHtml(x.fr || '')}</span><span class="prep-actions">${speakBtnHtml(x.nl)}</span></div>`).join('')}</details>`;
         const GUIDE_FN = {
             async scene(e, token, pos) {
@@ -17623,7 +17693,7 @@ Réponds UNIQUEMENT en JSON : {"forces": ["2 ou 3 points forts précis, avec un 
                 }
                 guideBubble('info', `<div class="prof-phase-title">Étape ${pos.e + 1} / ${m.etapes.length} · ${rpEscapeHtml(e.titre)}</div>`);
                 await gSay(e.intro);
-                if (guideAlive(token) && e.roles && e.roles.A) await gSay(`Dans cette scène, tu vas parler avec ${e.roles.A}.`);
+                if (guideAlive(token) && e.roles && e.roles.A) await gSay(`Dans cette scène, tu vas parler avec ${convRole(e.roles.A)}.`);
             },
 
             async portrait(e, token) {
@@ -17656,8 +17726,7 @@ Réponds UNIQUEMENT en JSON : {"forces": ["2 ou 3 points forts précis, avec un 
             },
 
             async vocab(e, token) {
-                const verbFr = v => { const c = conjugationData.find(x => x.infinitief === v); return c ? c.fr : ''; };
-                const items = e.vocab.verbes.map(v => ({ nl: v, fr: verbFr(v) })).concat(e.vocab.mots, e.vocab.phrases || []);
+                const items = modRpEtapeMots(e);
                 await leconLoad();
                 if (!guideAlive(token)) return;
                 const lecon = leconMots(guide.id + ':' + e.id), host = document.getElementById('modguide-view');
@@ -17680,19 +17749,9 @@ Réponds UNIQUEMENT en JSON : {"forces": ["2 ou 3 points forts précis, avec un 
                     await audioLiveBreath();
                 } else await gSay("On apprend d'abord les mots de cette étape.");
                 if (!guideAlive(token) || guide.skipBeat) return;
-                // Mots et phrases en paquets séparés, sauf s'il n'y a qu'une ou deux phrases.
-                const short = items.filter(x => x.nl && x.fr), ph = e.vocab.phrases || [];
-                const words = ph.length > 2 ? short.filter(x => !ph.includes(x)) : short;
                 const r = await mdRun(host, {
-                    taught,
-                    packs: mdPacks(words).concat(ph.length > 2 ? mdPacks(short.filter(x => ph.includes(x))) : []),
-                    skip: true,
-                    onExit: () => { guideQuit(); showApprendre(); },
-                    // Le même mot dans Vocabulaire profite de l'exercice.
-                    mark: (x, ok, clean) => {
-                        const it = fullDb.find(i => mdKey(i.nl) === mdKey(x.nl));
-                        if (it && (!ok || clean)) { rushRecord({ item: it, toNl: true }, ok); save(); }
-                    }
+                    taught, skip: true, packs: modRpEtapePacks(e, items), mark: modRpMotMark,
+                    onExit: () => { guideQuit(); showApprendre(); }
                 });
                 if (!r) return;
                 mdStop();
@@ -17702,20 +17761,11 @@ Réponds UNIQUEMENT en JSON : {"forces": ["2 ou 3 points forts précis, avec un 
             },
 
             async ecoute(e, token) {
-                if (!(e.dialogue || []).length) return;
-                const A = (e.roles && e.roles.A) || 'A', B = (e.roles && e.roles.B) || 'Toi';
-                await gSay(`Écoute d'abord la conversation.`);
-                await guideDialogue(e, false, token, A, B);
+                if ((e.dialogue || []).length) await guideDialogue(e, false, token);
             },
 
             async jouer(e, token) {
-                if (!(e.dialogue || []).length) return;
-                const A = (e.roles && e.roles.A) || 'A', B = (e.roles && e.roles.B) || 'Toi';
-                await gSay(`À toi maintenant. Je fais ${A}. Quand c'est ton tour, je te montre l'idée en français : réponds en néerlandais avec tes mots, la phrase affichée n'est qu'une aide. Tu peux parler, écrire, ou passer par 🇫🇷 si tu bloques.`);
-                if (!guideAlive(token)) return;
-                const r = await guideDialogue(e, true, token, A, B);
-                if (!guideAlive(token) || guide.skipBeat || !r || !r.asked) return;
-                await gSay(r.ok === r.asked ? `Parfait, ${r.ok} sur ${r.asked} !` : `${r.ok} sur ${r.asked}. Ce n'est pas grave : on retravaille tout ça juste après.`);
+                if ((e.dialogue || []).length) await guideDialogue(e, true, token);
             },
 
             async regle(e, token) {
@@ -17807,56 +17857,136 @@ Réponds UNIQUEMENT en JSON : {"forces": ["2 ou 3 points forts précis, avec un 
             guideResolve(v);
         }
 
-        // Dialogue modèle dans le chat : écoute seule, ou l'apprenant joue le rôle B (micro court).
+        // ----- Une conversation en plein écran -----
+        // Demandé le 31 décembre 2026 : « la conversation peut-elle être en plein écran ? » Une réplique à la fois, en grand : qui
+        // parle, la phrase, le français ; la réplique d'avant reste en petit au-dessus. Sert aux dialogues des modules :
+        // session guidée (écoute, à toi de jouer) et page d'une étape. Pas « Discuter » ni le jeu de rôle : dans une
+        // conversation libre, il faut pouvoir relire ce qui a été dit.
+        const convWho = (e, qui) => (e.roles && e.roles[qui]) || (qui === 'B' ? 'Toi' : 'A');
+        // Le rôle au milieu d'une phrase : « avec une voisine », pas « avec Une voisine ».
+        const convRole = r => String(r || '').replace(/^(Une?|Les?|La|Ta|Ton|Tes)(?= )|^L(?=['’])/, m => m.toLowerCase());
+        const convPrev = (e, i, said) => i > 0 ? { who: convWho(e, e.dialogue[i - 1].qui), nl: (said && said[i - 1] && said[i - 1].nl) || e.dialogue[i - 1].nl } : null;
+        // said[i] = ce qui a vraiment été dit, s'il diffère du dialogue écrit : { nl, fr, dit (mot pour mot), ok, note }.
+        const convFr = (l, x) => x && x.fr !== undefined ? x.fr : l.fr || '';
+        // Toute la conversation, à relire.
+        function convLinesHtml(e, said) {
+            return e.dialogue.map((l, i) => {
+                const x = (said && said[i]) || {}, nl = x.nl || l.nl;
+                return `<div class="modrp-line modrp-${l.qui}${x.ok === undefined ? '' : x.ok ? ' good' : ' bad'}"><b>${rpEscapeHtml(convWho(e, l.qui))}</b> : <span class="modrp-line-nl">${rpEscapeHtml(nl)}</span> ${speakBtnHtml(nl)} <small>${rpEscapeHtml(convFr(l, x))}</small>${x.dit && x.dit !== nl ? `<div class="guide-said">🗣️ ${rpEscapeHtml(x.dit)}${x.ok ? ' ✓' : ''}</div>` : ''}${x.note ? `<small>${rpEscapeHtml(x.note)}</small>` : ''}</div>`;
+            }).join('');
+        }
+        // Dit une réplique (ou se tait : mute) puis laisse un blanc. 🔁 la redit, ⏭ coupe court, une phrase coupée par Pause est redite.
+        async function convSay(run, text, rate, opt, ms, mute) {
+            for (let say = !mute; !run.stop;) {
+                if (say) {
+                    await conjAudioSay(text, 'nl', rate, opt);
+                    if (run.paused && !run.skip) continue;
+                }
+                await conjAudioWait(ms);
+                if (!run.skip) return;
+                const redo = run.redo;
+                run.skip = run.redo = false;
+                await audioLiveBreath(); // Chrome Android avale une phrase lancée juste après une coupure
+                if (!redo) return;
+                say = true;
+            }
+        }
+        // La consigne du début, dite et affichée ; ⏭ la coupe.
+        async function convIntro(stage, run, text) {
+            stage.show({ show: { html: rpEscapeHtml(text) } }, '');
+            await conjAudioSayMixed(text, 1);
+            await conjAudioWait(300);
+            if (run.skip) { run.skip = run.redo = false; await audioLiveBreath(); }
+        }
+        async function convLine(stage, run, e, i, said) {
+            const l = e.dialogue[i], x = said[i] || (said[i] = {});
+            const nl = x.nl || l.nl;
+            stage.show({ who: convWho(e, l.qui), prev: convPrev(e, i, said), show: { nl, fr: convFr(l, x) } }, '');
+            await convSay(run, nl, 0.9, sceneVoiceOpt(l.qui), 700);
+        }
+        // Fin : continuer, recommencer, ou relire toute la conversation. wait rend le choix, pick le donne (session guidée ou page d'étape).
+        async function convEnd(stage, run, e, said, o) {
+            stage.controls(false);
+            stage.now.classList.remove('long');
+            stage.now.innerHTML = `<div class="conj-audio-verb"></div><div class="lecon-prof">${rpEscapeHtml(o.text)}</div>
+                <div class="ls-end"><button type="button" class="btn btn-green">${o.next}</button><button type="button" class="btn btn-gray">${o.again}</button></div>
+                <details class="ls-all"><summary>💬 Relire toute la conversation</summary>${convLinesHtml(e, said)}</details>`;
+            const [go, again] = stage.now.querySelectorAll('.ls-end button');
+            go.onclick = () => o.pick('go');
+            again.onclick = () => o.pick('again');
+            const spoken = o.say ? conjAudioSayMixed(o.text, 1) : null;
+            const v = await o.wait;
+            run.skip = true; // coupe la phrase en cours
+            window.speechSynthesis.cancel();
+            await spoken;
+            run.skip = run.redo = false;
+            await audioLiveBreath();
+            stage.controls(true);
+            return v;
+        }
+
         // Dialogue de l'étape : écoute (play = false) ou « à toi de jouer » (play = true). Le script est
         // une AIDE, pas une contrainte (décision de Joas) : l'apprenant répond avec le micro de
         // conversation (longListen) ou par écrit ; sa réplique est jugée sur le SENS (modèle reconnu
         // dans l'app, sinon Gemini : juste et naturelle ?), sans répétition forcée ; et la réplique
         // suivante de l'interlocuteur est adaptée à ce qu'il a vraiment dit (suite_nl).
-        async function guideDialogue(e, play, token, A, B) {
-            const pre = 'gl-' + Math.floor(Math.random() * 1e9) + '-';
-            guideBubble('info', `<div class="guide-dialog">${e.dialogue.map((l, i) => `<div class="modrp-line modrp-${l.qui}" id="${pre}${i}"><b>${rpEscapeHtml(l.qui === 'A' ? A : B)}</b> : <span class="modrp-line-nl${play && l.qui === 'B' ? ' hidden' : ''}">${rpEscapeHtml(l.nl)}</span> <small>${rpEscapeHtml(l.fr)}</small><div class="guide-said"></div></div>`).join('')}</div>`);
-            let ok = 0, asked = 0, adapted = null;
-            const row = document.getElementById('guide-input-row');
-            for (let i = 0; i < e.dialogue.length; i++) {
-                if (!guideAlive(token) || guide.skipBeat) break;
-                const l = e.dialogue[i], el = document.getElementById(pre + i);
-                if (el) { el.classList.add('active'); el.scrollIntoView({ block: 'nearest' }); }
-                if (play && l.qui === 'B') {
+        async function guideDialogue(e, play, token) {
+            const run = guide.run, A = convWho(e, 'A'), D = e.dialogue;
+            const host = document.getElementById('guide-content'), row = document.getElementById('guide-input-row');
+            const alive = () => guideAlive(token) && !guide.skipBeat;
+            const stage = leconStage(host, { onExit: () => { guideQuit(); showApprendre(); }, pass: () => guideSkip() });
+            // La zone de réponse (micro, cartes, 🇫🇷) vient dans le plein écran le temps d'une réponse, puis retourne sous le chat.
+            const answer = on => {
+                stage.controls(!on);
+                stage.el.classList.toggle('turn', on);
+                row.style.display = on ? '' : 'none';
+                (on ? stage.el : host).appendChild(row);
+            };
+            stage.title(play ? 'À toi de jouer' : 'La conversation');
+            let said = [], v = 'again';
+            for (let turn = 0; v === 'again'; turn++) {
+                said = [];
+                v = null;
+                let ok = 0, asked = 0;
+                if (!turn) await convIntro(stage, run, play ? `À toi maintenant. Je joue ${convRole(A)}. Quand c'est ton tour, je te montre l'idée en français : réponds en néerlandais, avec tes mots. Si tu bloques, touche le bouton En français.` : "Écoute d'abord la conversation.");
+                for (let i = 0; i < D.length && alive(); i++) {
+                    const l = D[i];
+                    if (!play || l.qui !== 'B') { await convLine(stage, run, e, i, said); continue; }
                     asked++;
-                    // Saisie libre : micro de conversation ou texte (et 🇫🇷 pour demander la phrase).
-                    guide.conv = { busy: false, dialogue: true, history: [], userLines: [] };
+                    const x = said[i] = {}, prev = convPrev(e, i, said);
+                    // Saisie libre : micro de conversation ou cartes (et 🇫🇷 pour demander la phrase).
+                    const ask = show => {
+                        stage.show({ who: 'À toi', prev, show }, '');
+                        const p = stage.now.querySelector('.ls-prev');
+                        if (p) p.insertAdjacentHTML('beforeend', ' ' + speakBtnHtml(prev.nl)); // réécouter la question
+                    };
+                    ask({ fr: l.fr });
+                    guide.conv = { busy: false, dialogue: true, history: [], userLines: [],
+                        reveal: () => { ask({ nl: l.nl, fr: l.fr }); conjAudioSpeak(l.nl, 'nl', 0.85); } };
                     ansZoneKind(row, 'ex');
-                    if (row) row.style.display = '';
                     const sg = document.getElementById('guide-sugg');
-                    if (sg) { sg.innerHTML = cardsHtml(cardWords(l.nl), t => guideConvSubmit(t, false), { idk: false }); }
-                    const chatEl = document.getElementById('guide-chat');
-                    if (el && chatEl) el.scrollIntoView({ block: 'nearest' }); // la zone de réponse vient de prendre de la place
+                    if (sg) sg.innerHTML = cardsHtml(cardWords(l.nl), t => guideConvSubmit(t, false), { idk: false });
+                    answer(true);
                     if (micAuto() && ansMicFirst('ex', true) && window.SpeechRecognition && !guide.rec) guideMic('nl');
                     const ans = await guideWaitFor();
                     if (sg) sg.innerHTML = '';
                     guideStopListen();
-                    if (row) row.style.display = 'none';
+                    answer(false);
                     guide.conv = null;
-                    if (!guideAlive(token) || ans === null) break;
-                    if (ans === '__skip__' || ans === '__fin__') break;
-                    const said = el && el.querySelector('.guide-said');
-                    const nlSpan = el && el.querySelector('.modrp-line-nl');
-                    if (nlSpan) nlSpan.classList.remove('hidden');
+                    if (!alive() || !ans || ans === '__skip__' || ans === '__fin__') break;
+                    x.dit = ans.text;
                     if (ans.isFr) {
                         // Il demande de l'aide en français : on lui donne la phrase, on continue.
-                        if (said) said.innerHTML = `<small>🇫🇷 ${rpEscapeHtml(ans.text)}</small>`;
-                        await conjAudioSay(l.nl, 'nl', 0.85);
-                        adapted = null;
-                        if (el) el.classList.remove('active');
+                        stage.show({ who: 'On dit', show: { nl: l.nl, fr: l.fr } }, '');
+                        await convSay(run, l.nl, 0.85, undefined, 1500);
                         continue;
                     }
-                    if (said) said.innerHTML = `🗣️ ${rpEscapeHtml(ans.text)}`;
-                    const next = e.dialogue[i + 1];
+                    const next = D[i + 1];
                     let good = rpSpeechMatch(ans.text, l.nl), verdict = null;
-                    adapted = null;
+                    const same = good;
                     if (!good && GeminiService.isAvailable()) {
-                        if (said) said.insertAdjacentHTML('beforeend', ' <small class="report-meta">🤔</small>');
+                        stage.show({ who: 'Toi', show: { nl: ans.text } }, '');
+                        stage.now.insertAdjacentHTML('beforeend', '<div class="ls-said">🤔 Je regarde…</div>');
                         try {
                             verdict = rpHelpParseJson(await GeminiService.generate(`Jeu de rôle de néerlandais (Flandre) pour un apprenant francophone. Situation : ${e.intro || e.titre || ''}
 Réplique précédente de l'interlocuteur : « ${(e.dialogue[i - 1] || {}).nl || ''} »
@@ -17866,34 +17996,32 @@ Le modèle n'est qu'une aide : accepte toute réplique correcte et naturelle qui
 ${next && next.qui === 'A' ? `Réplique suivante prévue de l'interlocuteur : « ${next.nl} ». Si ce qu'il a dit change la situation (autre lieu, autre information…), réécris cette réplique pour qu'elle réagisse à SA réponse, dans le même esprit et aussi courte ; sinon recopie-la telle quelle.` : ''}
 Réponds UNIQUEMENT en JSON : {"ok": true, "explication_fr": "une phrase courte", "correction_nl": "sa phrase corrigée, ou vide si elle est juste", "suite_nl": "${next && next.qui === 'A' ? 'la réplique suivante, adaptée ou non' : ''}", "suite_fr": "sa traduction"}`));
                         } catch (err) { verdict = null; }
-                        if (!guideAlive(token)) break;
-                        if (said) { const t = said.querySelector('.report-meta'); if (t) t.remove(); }
+                        if (!alive()) break;
                         if (verdict && typeof verdict.ok === 'boolean') good = verdict.ok;
-                        if (verdict && verdict.suite_nl && next && next.qui === 'A' && normalize(verdict.suite_nl) !== normalize(next.nl)) adapted = { nl: String(verdict.suite_nl), fr: String(verdict.suite_fr || '') };
+                        // La réplique suivante réagit à ce qu'il vient de dire.
+                        if (verdict && verdict.suite_nl && next && next.qui === 'A' && normalize(verdict.suite_nl) !== normalize(next.nl)) said[i + 1] = { nl: String(verdict.suite_nl), fr: String(verdict.suite_fr || '') };
                     }
                     if (good) ok++;
-                    if (el) el.classList.add(good ? 'good' : 'bad');
-                    if (said) said.insertAdjacentHTML('beforeend', good
-                        ? (normalize(ans.text) !== normalize(l.nl) && !rpSpeechMatch(ans.text, l.nl) ? ` <small class="report-meta">✓ (autre façon de le dire : ${rpEscapeHtml(l.nl)})</small>` : ' ✓')
-                        : `${verdict && verdict.correction_nl ? `<div class="lc-card">✨ <b>${rpEscapeHtml(verdict.correction_nl)}</b> ${speakBtnHtml(verdict.correction_nl)}${verdict.explication_fr ? `<div class="lc-err">${rpEscapeHtml(verdict.explication_fr)}</div>` : ''}</div>` : ''}`);
-                    if (!good) await conjAudioSay(verdict && verdict.correction_nl ? verdict.correction_nl : l.nl, 'nl', 0.85);
-                } else {
-                    // Réplique de l'interlocuteur, adaptée à ce que l'apprenant vient de dire si besoin.
-                    let line = l;
-                    if (adapted && l.qui === 'A') {
-                        line = adapted;
-                        const nlSpan = el && el.querySelector('.modrp-line-nl');
-                        if (nlSpan) nlSpan.innerText = adapted.nl;
-                        const fr = el && el.querySelector('small');
-                        if (fr && adapted.fr) fr.innerText = adapted.fr;
-                    }
-                    adapted = null;
-                    await conjAudioSay(line.nl, 'nl', 0.9, { speaker: l.qui === 'A' ? 0 : 1 });
-                    await conjAudioWait(250);
+                    x.ok = good;
+                    // En grand : sa phrase à lui si elle est juste, sinon la phrase corrigée.
+                    const fix = !good && verdict && verdict.correction_nl ? String(verdict.correction_nl) : '', why = fix && verdict.explication_fr ? String(verdict.explication_fr) : '';
+                    const right = good && !same ? ans.text : fix || l.nl;
+                    if (right !== l.nl) { x.nl = right; x.fr = ''; x.note = good ? 'On peut aussi dire : ' + l.nl : why; }
+                    stage.show({ who: good ? '✓ Bien' : 'On dit', show: { nl: right, fr: convFr(l, x) } }, '');
+                    if (!same) stage.now.insertAdjacentHTML('beforeend', `<div class="ls-said">${good ? 'On peut aussi dire' : 'Tu as dit'} : « ${rpEscapeHtml(good ? l.nl : ans.text)} »${why ? `<div class="ls-why">${rpEscapeHtml(why)}</div>` : ''}</div>`);
+                    stage.now.classList.toggle('good', good);
+                    // Le temps de lire la correction ; ⏸ pour rester dessus, ⏭ pour avancer.
+                    await convSay(run, right, 0.85, undefined, good ? (same ? 1300 : 2600) : Math.min(9000, 2000 + (why.length + right.length) * 45), good);
+                    stage.now.classList.remove('good');
                 }
-                if (el) el.classList.remove('active');
+                if (!alive()) break;
+                v = await convEnd(stage, run, e, said, { pick: guideResolve, wait: guideWaitFor(), say: play,
+                    text: !play ? 'Tu as tout entendu. On la joue ensemble ?' : ok === asked ? `Parfait, ${ok} sur ${asked} !` : `${ok} sur ${asked}. Ce n'est pas grave : on retravaille tout ça juste après.`,
+                    next: play ? '➡️ Continuer' : '🎤 À toi de jouer', again: play ? '🔁 La rejouer' : '🔁 Réécouter' });
+                if (!alive()) break;
             }
-            return { ok, asked };
+            stage.el.remove();
+            if (play && guideAlive(token)) guideBubble('info', `<details class="guide-vocab guide-dialog"><summary>💬 La conversation</summary>${convLinesHtml(e, said)}</details>`);
         }
 
         // Une série d'exercices dans le chat (moteur des exercices de module) ; rend { score, results }.
@@ -17995,7 +18123,7 @@ Réponds UNIQUEMENT en JSON : {"ok": true, "explication_fr": "une phrase courte"
             el.classList.toggle('show', open);
             if (open) conjAudioSpeak(el.dataset.nl, 'nl', 0.9);
         }
-        function guideToggleSugg() { ansTogglePeek(); }
+        function guideToggleSugg() { if (guide && guide.conv && guide.conv.reveal) guide.conv.reveal(); else ansTogglePeek(); }
         function guideUseSugg(i) {
             const s = guideSuggList[i];
             if (!s || !guide || !guide.conv || guide.conv.busy) return;
@@ -18008,7 +18136,7 @@ Réponds UNIQUEMENT en JSON : {"ok": true, "explication_fr": "une phrase courte"
         function guideConvSubmit(text, isFr) {
             if (!guide || !guide.conv || guide.conv.busy || !guide.resolver) return;
             const rulesMsg = courseRulesHeard(text);
-            if (rulesMsg) { guideBubble('info', `<span class="report-meta">${rulesMsg}</span>`); if (isFr) return; }
+            if (rulesMsg) { if (guide.conv.dialogue) toast(rulesMsg); else guideBubble('info', `<span class="report-meta">${rulesMsg}</span>`); if (isFr) return; }
             guideResolve({ text, isFr });
         }
 
@@ -22692,11 +22820,12 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
             while (i < steps.length && !run.stop && !run.quit) {
                 const it = steps[i];
                 if (it.k === 'sec') { sec = it.h; i++; continue; }
-                if (it.k === 'gap') await conjAudioWait(it.ms);
+                if (it.k === 'gap') await conjAudioWait(run.sleep ? it.ms * 1.4 : it.ms);
                 else {
                     show(it, sec);
                     if (it.k === 'prof') await leconSay(it);
-                    else await conjAudioSay(it.text, it.k, it.k === 'fr' ? 1 : (it.rate || 0.9));
+                    else if (it.k === 'mix') await conjAudioSayMixed(it.text, 1, 0.85);
+                    else await conjAudioSay(it.text, it.k, it.k === 'fr' ? 1 : (it.rate || 0.9), it.voix);
                 }
                 if (run.stop || run.quit) break;
                 if (run.skip) {
@@ -22711,19 +22840,21 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
                     continue;
                 }
                 if (it.k !== 'gap' && run.paused) continue;
-                if (it.k === 'nl') { heard++; xpGain(2); }
+                if (it.k === 'nl' && !run.sleep) { heard++; xpGain(2); }
                 i++;
             }
             return heard;
         }
-        // Le plein écran de l'écoute en continu, avec le prof au centre.
+        // Le plein écran de l'écoute en continu, avec le prof au centre. o : onExit (✕), known (« Je les connais »),
+        // pass (« Passer » : saute toute la partie), timer (le temps qui reste, s'il y a un minuteur).
         function leconStage(host, o) {
             const el = document.createElement('div');
             el.className = 'conj-card conj-audio listen-stage lecon-stage';
             el.innerHTML = `<div class="ls-top"><button type="button" class="ls-x" aria-label="Arrêter la leçon">✕</button>
                     <span class="audio-timer lecon-title"></span>
-                    ${o.known ? '<button type="button" class="md-skip">Je les connais ⏭</button>' : speedBtnHtml()}</div>
+                    ${o.known ? '<button type="button" class="md-skip">Je les connais ⏭</button>' : speedBtnHtml() + (o.pass ? '<button type="button" class="md-skip">Passer ⏭</button>' : '')}</div>
                 <div class="conj-audio-now"></div>
+                ${o.timer ? '<div id="audio-timer" class="audio-timer ls-timer"></div>' : ''}
                 <div class="conj-audio-controls">
                     <button type="button" class="btn btn-gray lecon-redo">🔁 Redis</button>
                     <button type="button" class="btn btn-gray" data-audio-pause onclick="conjAudioTogglePause()">⏸ Pause</button>
@@ -22732,16 +22863,19 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
             host.appendChild(el);
             el.querySelector('.ls-x').onclick = o.onExit;
             el.querySelector('.lecon-redo').onclick = () => { if (conjAudioRun) { conjAudioRun.redo = true; conjAudioSkip(); } };
-            if (o.known) el.querySelector('.md-skip').onclick = o.known;
+            if (o.known || o.pass) el.querySelector('.md-skip').onclick = o.known || o.pass;
             const now = el.querySelector('.conj-audio-now');
             return {
                 el,
                 title: t => { el.querySelector('.lecon-title').textContent = t; },
+                now,
+                controls: on => { el.querySelector('.conj-audio-controls').style.display = on ? '' : 'none'; },
+                // Dans une conversation : it.who = qui parle, it.prev = la réplique d'avant, en petit.
                 show: (it, sec) => {
-                    const s = it.show || {};
-                    now.classList.toggle('long', (s.nl || s.fr || '').length > 75);
-                    now.innerHTML = `<div class="conj-audio-verb">${rpEscapeHtml(sec || '')}</div>` + (s.html ? `<div class="lecon-prof">${s.html}</div>`
-                        : `${s.nl ? `<div class="conj-audio-nl">${rpEscapeHtml(s.nl)}</div>` : ''}${s.fr ? `<div class="conj-audio-fr">${rpEscapeHtml(s.fr)}</div>` : ''}`);
+                    const s = it.show || {}, size = (s.nl || s.fr || '').length;
+                    now.classList.toggle('long', size > 75);
+                    now.innerHTML = `<div class="conj-audio-verb">${rpEscapeHtml(sec || '')}${it.prev && size < 130 ? `<div class="ls-prev">${rpEscapeHtml(it.prev.who)} : ${rpEscapeHtml(it.prev.nl)}</div>` : ''}${it.who ? `<div class="ls-who">${rpEscapeHtml(it.who)}</div>` : ''}</div>` + (s.html ? `<div class="lecon-prof">${s.html}</div>`
+                        : `${s.nl ? `<div class="conj-audio-nl">${rpEscapeHtml(s.nl)}</div>` : ''}${s.fr ? `<div class="conj-audio-fr${s.nl ? '' : ' solo'}">${rpEscapeHtml(s.fr)}</div>` : ''}`);
                 }
             };
         }
@@ -23229,13 +23363,15 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
             const m = acoursMod(id);
             return { id, e: m && Number.isInteger(s.e) && s.e >= 0 && s.e < m.etapes.length ? s.e : 0 };
         }
-        // Le script d'une étape : une liste de { k: fr | mix | nl | gap, text, qui, rate, show: { nl, fr, h } }.
+        // Le script d'une étape, lu par leconPlay (le lecteur des leçons du prof) : { k: sec | fr | mix | nl | gap | prof, text, voix, rate, show }.
+        // Le prof parle : son texte au centre, la langue étudiée (entre guillemets) en couleur.
+        const acoursProf = text => ({ html: rpEscapeHtml(text).replace(/«\s*([^»]+?)\s*»/g, '« <b>$1</b> »') });
         function acoursEtapeScript(m, ei, prev) {
             const e = m.etapes[ei], S = [];
-            const fr = (text, show) => S.push({ k: 'fr', text, show: show || { fr: text } });
-            const mix = (text, show) => S.push({ k: 'mix', text: acoursClean(text), show: show || { fr: acoursClean(text) } });
+            const fr = (text, show) => S.push({ k: 'fr', text, show: show || { html: rpEscapeHtml(text) } });
+            const mix = (text, show) => S.push({ k: 'mix', text: acoursClean(text), show: show || acoursProf(acoursClean(text)) });
             // Une consigne tout en français : lue d'une seule voix (« J'ai 30 ans » finissait en néerlandais).
-            const ask = text => fr(text.replace(/[«»]/g, ' ').replace(/\s+/g, ' '), { fr: text });
+            const ask = text => fr(text.replace(/[«»]/g, ' ').replace(/\s+/g, ' '), { html: rpEscapeHtml(text) });
             const nl = (text, f, o) => S.push(Object.assign({ k: 'nl', text, show: { nl: text, fr: f || '' } }, o || {}));
             const gap = ms => S.push({ k: 'gap', ms });
             const sec = h => S.push({ k: 'sec', h });
@@ -23264,20 +23400,21 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
                 mots.forEach(w => { nl(w.nl, w.fr, { rate: 0.8 }); gap(900); nl(w.nl, w.fr); gap(300); fr(w.fr, { nl: w.nl, fr: w.fr }); gap(900); });
             }
             const dia = (e.dialogue || []).filter(l => l.nl);
-            const qui = l => sceneVoiceOpt(l.qui === 'B' ? 'B' : 'A');
             const who = l => l.qui === 'B' ? (roles.B || 'Toi') : (roles.A || '');
+            const parle = (l, o) => nl(l.nl, l.fr, Object.assign({ voix: sceneVoiceOpt(l.qui === 'B' ? 'B' : 'A'), who: who(l) }, o || {}));
+            const scene = () => dia.forEach((l, i) => { parle(l, i ? { prev: { who: who(dia[i - 1]), nl: dia[i - 1].nl } } : null); gap(500); });
             if (dia.length) {
                 sec('La conversation');
-                if (roles.A) fr(`Dans cette scène : ${roles.A}, et toi.`);
+                if (roles.A) fr(`Dans cette scène : ${convRole(roles.A)}, et toi.`);
                 fr(acoursPick('dialogue')); gap(600);
-                dia.forEach(l => { nl(l.nl, l.fr, { qui: qui(l), who: who(l) }); gap(500); });
+                scene();
                 gap(800);
                 fr(acoursPick('phrase'));
                 dia.forEach((l, i) => {
                     if (i && i % 3 === 0) fr(acoursPick('relance'));
-                    nl(l.nl, l.fr, { qui: qui(l), who: who(l) }); gap(400);
-                    if (l.fr) { fr(l.fr, { nl: l.nl, fr: l.fr }); gap(400); }
-                    nl(l.nl, l.fr, { qui: qui(l), who: who(l), rate: 0.75 }); gap(1300);
+                    parle(l); gap(400);
+                    if (l.fr) { fr(l.fr, { nl: l.nl, fr: l.fr }); S[S.length - 1].who = who(l); gap(400); }
+                    parle(l, { rate: 0.75 }); gap(1300);
                 });
             }
             const r = e.regle;
@@ -23298,7 +23435,7 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
                 const cite = f => String(f).trim().replace(/[.\s]+$/, '');
                 qs.forEach(x => {
                     if (x.type === 'qcm' && Array.isArray(x.choices) && x.choices[x.answer]) {
-                        mix(x.q); gap(3200); rep(); const good = x.choices[x.answer]; mix(langPick(good, `« ${good} »`), { fr: acoursClean(good) }); // guillemets : jugé d'un bloc
+                        mix(x.q); gap(3200); rep(); const good = x.choices[x.answer]; mix(langPick(good, `« ${good} »`), { nl: acoursClean(good) }); // guillemets : jugé d'un bloc
                     } else if (x.type === 'trou' && x.phrase && x.answer) {
                         if (x.fr) ask(`Complète. En français : « ${cite(x.fr)} ».`); else fr('Complète la phrase.');
                         nl(x.phrase.replace(/_{2,}/g, ' … '), x.fr); gap(3200); rep(); nl(x.phrase.replace(/_{2,}/g, first(x.answer)), x.fr);
@@ -23319,14 +23456,13 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
             if (dia.length) {
                 sec('On réécoute');
                 fr(acoursPick('reecoute')); gap(600);
-                dia.forEach(l => { nl(l.nl, l.fr, { qui: qui(l), who: who(l) }); gap(500); });
+                scene();
             }
             gap(600);
             fr(acoursPick('suite'));
             gap(1500);
             return S;
         }
-        let acoursRunning = null;
         async function acoursOpen() {
             conjAudioStop();
             document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -23350,93 +23486,60 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
             if (!v) return;
             const ids = acoursModules(), pos = acoursState(), m = acoursMod(pos.id);
             if (!m) { v.innerHTML = '<p class="report-meta">Pas de cours disponible pour l\'instant.</p>'; return; }
-            const playing = !!(acoursRunning && conjAudioRun === acoursRunning);
             v.innerHTML = `
                 <h2 style="margin-bottom:4px;">🎧 Cours à écouter</h2>
                 <p class="section-subtitle" style="margin-top:0;">Ton prof te donne le cours : tu écoutes, c'est tout. Quand il pose une question, il laisse un petit blanc, puis il donne la réponse. Il enchaîne tout seul les étapes et les modules.</p>
+                <div id="acours-next"></div>
                 <div class="conj-card conj-audio">
                     <div class="conj-audio-label">Module</div>
-                    <select class="acours-select" onchange="acoursSet(this.value, 0)" ${playing ? 'disabled' : ''}>${ids.map(id => `<option value="${id}"${id === pos.id ? ' selected' : ''}>${rpEscapeHtml(acoursMod(id).niveau + ' · ' + acoursMod(id).titre)}</option>`).join('')}</select>
+                    <select class="acours-select" onchange="acoursSet(this.value, 0)">${ids.map(id => `<option value="${id}"${id === pos.id ? ' selected' : ''}>${rpEscapeHtml(acoursMod(id).niveau + ' · ' + acoursMod(id).titre)}</option>`).join('')}</select>
                     <div class="conj-audio-label">À partir de</div>
-                    <div class="conj-audio-chips">${m.etapes.map((e, i) => `<button type="button" class="conj-filter-chip${i === pos.e ? ' active' : ''}" onclick="acoursSet('${pos.id}', ${i})" ${playing ? 'disabled' : ''}>${i + 1}. ${rpEscapeHtml(e.titre)}</button>`).join('')}</div>
-                    ${playing ? '' : audioTimerHtml('acoursRender', { zero: "Jusqu'à la fin du module" })}
+                    <div class="conj-audio-chips">${m.etapes.map((e, i) => `<button type="button" class="conj-filter-chip${i === pos.e ? ' active' : ''}" onclick="acoursSet('${pos.id}', ${i})">${i + 1}. ${rpEscapeHtml(e.titre)}</button>`).join('')}</div>
+                    ${audioTimerHtml('acoursRender', { zero: "Jusqu'à la fin du module" })}
                     <div class="conj-audio-controls" style="margin-top:10px;">
                         ${speedBtnHtml()}
-                        <button type="button" class="btn btn-green" onclick="acoursPlay()">▶️ ${playing ? 'Reprendre au début de l\'étape' : 'Écouter'}</button>
-                        <button type="button" class="btn btn-gray" data-audio-pause onclick="conjAudioTogglePause()">⏸ Pause</button>
-                        <button type="button" class="btn btn-gray" onclick="conjAudioSkip()" title="Partie suivante">⏭</button>
-                        <button type="button" class="btn btn-gray" onclick="acoursStop()">⏹</button>
+                        <button type="button" class="btn btn-green" onclick="acoursPlay()">▶️ Écouter</button>
                     </div>
-                    <div id="audio-timer" class="conj-audio-hint"></div>
-                    <div id="acours-now" class="acours-now"></div>
                 </div>
-                <div id="acours-next"></div>
                 <p class="conj-audio-hint">Garde l'écran allumé (luminosité au minimum) : sur téléphone, la voix s'arrête quand il se verrouille.</p>
                 <button type="button" class="btn btn-gray" onclick="acoursStop(); showApprendre()">← Cours</button>`;
         }
         function acoursSet(id, e) { state.audioCours = { id, e }; save(); acoursRender(); }
-        function acoursStop() { conjAudioStop(); acoursRunning = null; acoursRender(); }
-        function acoursShow(it, sec) {
-            const el = document.getElementById('acours-now');
-            if (!el) return;
-            const s = it.show || {};
-            el.innerHTML = `<div class="acours-sec">${rpEscapeHtml(sec || '')}</div>
-                ${it.who ? `<div class="scene-who">${rpEscapeHtml(it.who)}</div>` : ''}
-                ${s.html ? `<div class="acours-prof">${s.html}</div>` : ''}
-                ${s.nl ? `<div class="acours-nl">${rpEscapeHtml(s.nl)}</div>` : ''}
-                ${s.fr ? `<div class="acours-fr">${rpEscapeHtml(s.fr)}</div>` : ''}`;
-        }
+        function acoursStop() { conjAudioStop(); acoursRender(); }
+        // En plein écran, comme les leçons du prof (31 décembre 2026) : leconStage et leconPlay, le même lecteur.
         async function acoursPlay() {
             conjAudioStop();
             await acoursLoad();
+            const view = document.getElementById('acours-view');
             const run = { stop: false, paused: false, skip: false, wakeLock: null, viewId: 'acours-view' };
-            conjAudioRun = acoursRunning = run;
+            conjAudioRun = run;
             audioTimerStart(run);
-            acoursRender();
-            try { if (navigator.wakeLock) run.wakeLock = await navigator.wakeLock.request('screen'); } catch (e) { /* pas grave */ }
+            audioPlayersClear();
+            const stage = leconStage(view, { onExit: acoursStop, timer: true });
+            try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(w => { if (run.stop) w.release(); else run.wakeLock = w; }).catch(() => {}); } catch (e) { /* pas grave */ }
             const ids = acoursModules();
             let { id, e } = acoursState();
             const from = { id, e };
             const oneModule = !run.deadline;
             let first = true, heard = 0;
-            const say = async it => {
-                if (it.k === 'gap') return conjAudioWait(run.sleep ? it.ms * 1.4 : it.ms);
-                if (it.k === 'nl') { await conjAudioSay(it.text, 'nl', it.rate || 0.9, it.qui); if (!run.stop && !run.skip && !run.sleep) { heard++; xpGain(2); } return; }
-                if (it.k === 'fr') return conjAudioSay(it.text, 'fr', 1);
-                if (it.k === 'prof') return leconSay(it);
-                for (const s of bilingualSegments(langSayText(it.text))) {
-                    if (run.stop || run.skip) return;
-                    await conjAudioSay(s.text, s.lang, s.lang === 'fr' ? 1 : 0.85);
-                }
-            };
             while (!run.stop && id) {
                 const m = acoursMod(id);
+                state.audioCours = { id, e }; save();
+                stage.title(`${m.titre} · ${e + 1}/${m.etapes.length}`);
+                let script = acoursEtapeScript(m, e, e ? m.etapes[e - 1] : null);
                 if (first) {
-                    const hello = { k: 'fr', text: acoursPick(run.sleep ? 'bonsoir' : 'bonjour') + (e ? ` On reprend le module ${m.titre}, à l'étape ${e + 1}.` : ` Aujourd'hui : ${m.titre}.`) };
-                    acoursShow({ show: { fr: hello.text } }, m.titre);
-                    await say(hello);
-                    if (!e && m.objectif && !run.stop) await say({ k: 'mix', text: acoursClean(m.objectif) });
+                    const hello = acoursPick(run.sleep ? 'bonsoir' : 'bonjour') + (e ? ` On reprend le module ${m.titre}, à l'étape ${e + 1}.` : ` Aujourd'hui : ${m.titre}.`);
+                    script = [{ k: 'sec', h: m.titre }, { k: 'fr', text: hello, show: { html: rpEscapeHtml(hello) } }]
+                        .concat(!e && m.objectif ? [{ k: 'mix', text: acoursClean(m.objectif), show: acoursProf(acoursClean(m.objectif)) }] : [], script);
                     first = false;
                 }
-                state.audioCours = { id, e }; save();
-                const script = acoursEtapeScript(m, e, e ? m.etapes[e - 1] : null);
-                let sec = '';
-                for (let i = 0; i < script.length && !run.stop; i++) {
-                    const it = script[i];
-                    if (it.k === 'sec') { sec = `${m.titre} · ${it.h}`; continue; }
-                    if (run.skip) { // ⏭ : partie suivante
-                        run.skip = false;
-                        while (i < script.length && script[i].k !== 'sec') i++;
-                        i--; continue;
-                    }
-                    if (it.k !== 'gap') acoursShow(it, sec);
-                    await say(it);
-                }
+                heard += await leconPlay(run, script, stage.show);
                 if (run.stop) break;
                 if (e + 1 < m.etapes.length) { e++; continue; }
                 // Fin du module : le suivant, sauf écoute « jusqu'à la fin du module ».
                 const next = ids[ids.indexOf(id) + 1];
-                await say({ k: 'fr', text: `Bravo, tu as fini le module ${m.titre}.` + (next ? ` Prochain module : ${acoursMod(next).titre}.` : ' C\'était le dernier module.') });
+                const bravo = `Bravo, tu as fini le module ${m.titre}.` + (next ? ` Prochain module : ${acoursMod(next).titre}.` : ' C\'était le dernier module.');
+                await leconPlay(run, [{ k: 'fr', text: bravo, show: { html: rpEscapeHtml(bravo) } }], stage.show);
                 state.audioCours = { id: next || id, e: 0 }; save();
                 if (oneModule || !next) break;
                 id = next; e = 0;
@@ -23447,18 +23550,16 @@ Réponds UNIQUEMENT en JSON : {"phrases": [{"fr": "", "nl": "", "calque": ""}]}`
                 conjAudioRelease(run);
                 if (conjAudioRun === run) conjAudioRun = null;
             }
-            if (acoursRunning !== run) return;
-            acoursRunning = null;
-            if (!document.getElementById('acours-view') || !document.getElementById('acours-view').classList.contains('active')) return;
-            const stoppedByHand = run.stop && !timeUp;
+            stage.el.remove();
+            if ((run.stop && !timeUp) || !view.classList.contains('active')) return;
             acoursRender();
-            if (stoppedByHand) return;
             const nx = document.getElementById('acours-next');
             if (nx) nx.innerHTML = `<div class="conj-card conj-audio"><div class="conj-audio-title">${run.sleep ? '😴 Bonne nuit !' : '🎧 Fin de l\'écoute'}${heard ? ` · ${heard} phrases entendues` : ''}</div>
                 ${nextStepHtml({ kind: 'acours', silent: !!run.sleep,
                     again: { label: '▶️ Continuer le cours', say: 'on continue le cours', run: () => acoursPlay() },
                     recos: [nextRedo('🔁 Réécouter la même chose', 'réécouter la même chose', () => { acoursSet(from.id, from.e); acoursPlay(); })],
                     back: { label: '← Cours', run: () => showApprendre() } })}</div>`;
+            view.scrollTop = 0;
         }
 
         async function showCar() {

@@ -393,10 +393,8 @@
         .modrp-line { padding: 6px 8px; border-radius: var(--radius-md); margin-bottom: 4px; font-size: 0.9rem; }
         .modrp-line small { display: block; color: var(--text-secondary); }
         .modrp-line.modrp-B { background: var(--surface-2); }
-        .modrp-line.active { outline: 2px solid var(--primary); }
         .modrp-line.good { outline: 2px solid var(--success, #2e9e5b); }
         .modrp-line.bad { outline: 2px solid var(--wrong); }
-        .modrp-line-nl.hidden { filter: blur(6px); }
         .modrp-check { padding: 3px 0; font-size: 0.9rem; }
         .modrp-check.ok { color: var(--success, #2e9e5b); }
         .modrp-check.ko { color: var(--wrong); }
@@ -473,12 +471,12 @@
         .listen-stage .conj-audio-nl, .listen-stage .conj-audio-fr { margin: 10px 0; text-wrap: balance; overflow-wrap: anywhere; line-height: 1.3; color: var(--text); }
         .listen-stage .conj-audio-nl { font-size: clamp(2rem, 9vw, 3rem); }
         .listen-stage .conj-audio-fr { font-size: clamp(1.3rem, 5.6vw, 1.8rem); color: var(--text-secondary); }
-        .listen-stage .conj-audio-fr:nth-child(2) { font-size: clamp(1.7rem, 7.5vw, 2.4rem); font-weight: 700; color: var(--text); }
-        .listen-stage .long .conj-audio-nl, .listen-stage .long .conj-audio-fr:nth-child(2) { font-size: clamp(1.45rem, 6.4vw, 2.1rem); }
+        .listen-stage .conj-audio-fr:is(:nth-child(2), .solo) { font-size: clamp(1.7rem, 7.5vw, 2.4rem); font-weight: 700; color: var(--text); }
+        .listen-stage .long .conj-audio-nl, .listen-stage .long .conj-audio-fr:is(:nth-child(2), .solo) { font-size: clamp(1.45rem, 6.4vw, 2.1rem); }
         .listen-stage .long .conj-audio-fr { font-size: clamp(1.1rem, 4.8vw, 1.45rem); }
         .listen-stage .conj-audio-nl b { color: color-mix(in srgb, var(--primary) 60%, var(--text)); }
         .listen-stage .conj-audio-controls { justify-content: center; }
-        .listen-stage .conj-audio-controls .btn { flex: 0 1 150px; background: none; box-shadow: none; color: var(--text-secondary); }
+        .listen-stage .conj-audio-controls .btn { flex: 0 1 150px; padding: 10px 2px; white-space: nowrap; background: none; box-shadow: none; color: var(--text-secondary); }
         .listen-stage .wa-mark .btn { min-height: 56px; border: 2px solid; background: none; box-shadow: none; color: var(--text); }
         .listen-stage .wa-mark .btn-green { border-color: color-mix(in srgb, var(--success) 65%, transparent); }
         .listen-stage .wa-mark .btn-red { border-color: color-mix(in srgb, var(--wrong) 65%, transparent); }
@@ -486,10 +484,35 @@
         .listen-stage:not(.open) .audio-live { display: none; }
         /* Leçon « comme un prof » : son explication au centre, le néerlandais en couleur */
         .lecon-prof { font-size: clamp(1.25rem, 5.6vw, 1.75rem); line-height: 1.45; color: var(--text); text-wrap: balance; overflow-wrap: anywhere; }
-        .lecon-prof b, .acours-prof b { color: color-mix(in srgb, var(--primary) 60%, var(--text)); }
+        .lecon-prof b { color: color-mix(in srgb, var(--primary) 60%, var(--text)); }
         .lecon-stage .ls-top { gap: 8px; }
         .lecon-stage .ls-top .md-skip, .lecon-stage .ls-top .speed-btn { width: auto; height: 44px; font-size: 0.85rem; font-weight: 600; }
         .lecon-stage .lecon-title { flex: 1; text-align: center; }
+        .lecon-stage .ls-top :is(.md-skip, .speed-btn) { flex: none; white-space: nowrap; }
+        .ls-timer:not(:empty) { text-align: center; margin-bottom: 8px !important; }
+        /* Une conversation, une réplique à la fois : la précédente en petit, qui parle, la phrase */
+        .ls-prev { font-size: 0.95rem; font-weight: 400; line-height: 1.4; color: var(--text-secondary); margin-bottom: 22px; text-wrap: balance; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+        .ls-who { color: color-mix(in srgb, var(--primary) 60%, var(--text)); }
+        .conj-audio-now.good .ls-who { color: var(--success); }
+        .ls-said { margin-top: 16px; font-size: 1.05rem; line-height: 1.45; color: var(--text-secondary); text-wrap: balance; }
+        .ls-why { margin-top: 8px; color: var(--text); }
+        .ls-end { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 420px; margin: 28px auto 18px; }
+        .ls-end .btn { margin: 0; width: 100%; max-width: none; min-height: 54px; font-size: 1.05rem; }
+        .ls-all { text-align: left; }
+        .ls-all summary { text-align: center; padding: 10px; color: var(--text-secondary); font-weight: 600; cursor: pointer; }
+        .listen-stage.turn .conj-audio-fr.solo { font-size: clamp(1.4rem, 6.2vw, 2rem); }
+        @media (max-height: 720px) { /* petits téléphones : la question et les cartes tiennent ensemble */
+            .listen-stage.turn .conj-audio-now { padding: 2px 0; }
+            .listen-stage.turn .conj-audio-verb { margin-bottom: 4px; }
+            .listen-stage.turn .ls-prev { margin-bottom: 6px; font-size: 0.88rem; }
+            .listen-stage.turn :is(.conj-audio-fr.solo, .conj-audio-nl) { margin: 4px 0; font-size: 1.25rem; }
+            .listen-stage.turn .talk-sugg { padding: 0; }
+            .listen-stage.turn .cards-bank { gap: 6px; }
+            .listen-stage.turn .wcard { min-height: 40px; padding: 5px 11px; font-size: 0.98rem; }
+            .listen-stage.turn .m-cards .tutor-bar .tbar-btn { flex-direction: row; gap: 6px; padding: 5px 4px; }
+            .listen-stage.turn .m-cards .tutor-bar .tbar-btn:is(:disabled, .tbar-sugg) { display: none; }
+            .listen-stage.turn .m-cards .tutor-bar { grid-template-columns: 1fr 1fr; }
+        }
         .conj-tense-card { background: var(--surface-2); border-radius: var(--radius-md); padding: 10px 12px; }
         .conj-tense-name { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); margin-bottom: 4px; }
         .conj-tense-row { display: flex; align-items: center; gap: 8px; padding: 2px 0; font-size: 0.95rem; }
@@ -1420,9 +1443,3 @@
 /* Cours à écouter */
 .acours-card { cursor: pointer; margin-bottom: 10px; }
 .acours-select { width: 100%; padding: 8px; border-radius: 8px; font-size: 1rem; margin-bottom: 6px; }
-.acours-now { margin-top: 12px; min-height: 70px; padding: 10px 12px; border-radius: 10px; background: rgba(127,127,127,0.08); }
-.acours-now:empty { display: none; }
-.acours-sec { font-size: 0.8rem; opacity: 0.65; margin-bottom: 4px; }
-.acours-prof { font-size: 1.05rem; line-height: 1.45; }
-.acours-nl { font-size: 1.15rem; font-weight: 600; }
-.acours-fr { opacity: 0.8; margin-top: 2px; }
